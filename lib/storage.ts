@@ -1,7 +1,6 @@
 import { BlogPost } from './types';
 import { db, auth } from './firebase';
 import { doc, setDoc, deleteDoc, getDoc, collection, getDocs } from 'firebase/firestore';
-import articlesBackup from '../data/posts.json';
 import { stripTableOfContents } from './utils';
 import { extractFirstImageAndAlt, cleanPostForExport } from './postClean';
 export { extractFirstImageAndAlt, cleanPostForExport };
@@ -53,15 +52,14 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   throw new Error(JSON.stringify(errInfo));
 }
 
-export const INITIAL_BLOG_POSTS: BlogPost[] = (articlesBackup as unknown as BlogPost[]) || [];
+export const INITIAL_BLOG_POSTS: BlogPost[] = [];
 
 const PUBLIC_CACHE_KEY = 'aitoolhindi_public_posts_v5';
 const ADMIN_CACHE_KEY = 'aitoolhindi_admin_posts_cache_v5';
 
 // =========================================================================
 // 1. PUBLIC SITE LOADERS:
-// Strictly reads from posts.json (API or disk/repo).
-// NEVER touches Firebase, ensuring zero latency, zero quota, and pure posts.json delivery.
+// Reads from lightweight static JSON or /api/articles, never embedding 1MB+ JSON into bundles.
 // =========================================================================
 const PUBLIC_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PUBLIC_CACHE_TS_KEY = 'aitoolhindi_public_posts_ts_v5';
@@ -80,42 +78,42 @@ export async function fetchBlogPostsFromDisk(): Promise<BlogPost[]> {
     } catch {}
   }
 
-  try {
-    const res = await fetch('/api/articles');
-    if (res.ok) {
-      const data = await res.json();
-      if (data.posts && Array.isArray(data.posts) && data.posts.length > 0) {
-        if (typeof window !== 'undefined') {
-          try {
-            localStorage.setItem(PUBLIC_CACHE_KEY, JSON.stringify(data.posts));
-            localStorage.setItem(PUBLIC_CACHE_TS_KEY, String(Date.now()));
-          } catch {}
+  for (const endpoint of ['/posts-summary.json', '/api/articles']) {
+    try {
+      const res = await fetch(endpoint);
+      if (res.ok) {
+        const data = await res.json();
+        const posts: BlogPost[] = Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : [];
+        if (posts.length > 0) {
+          if (typeof window !== 'undefined') {
+            try {
+              localStorage.setItem(PUBLIC_CACHE_KEY, JSON.stringify(posts));
+              localStorage.setItem(PUBLIC_CACHE_TS_KEY, String(Date.now()));
+            } catch {}
+          }
+          return posts;
         }
-        return data.posts;
       }
+    } catch (err) {
+      console.warn('API fetch warning:', err);
     }
-  } catch (err) {
-    console.warn('API fetch warning:', err);
   }
 
   return INITIAL_BLOG_POSTS;
 }
 
 export async function fetchBlogPostsFromFirestore(): Promise<BlogPost[]> {
-  // Alias for public consumer pages
   return fetchBlogPostsFromDisk();
 }
 
 export function getStoredBlogPostsSync(): BlogPost[] {
-  const validSlugs = new Set(INITIAL_BLOG_POSTS.map(p => p.slug));
   if (typeof window !== 'undefined') {
     try {
       const cached = localStorage.getItem(PUBLIC_CACHE_KEY);
       if (cached) {
         const posts: BlogPost[] = JSON.parse(cached);
         if (Array.isArray(posts) && posts.length > 0) {
-          const filtered = posts.filter(p => validSlugs.has(p.slug));
-          if (filtered.length > 0) return filtered;
+          return posts;
         }
       }
     } catch {}
@@ -183,7 +181,7 @@ export async function fetchAdminBlogPostsFromFirestore(forceRefresh = false): Pr
     handleFirestoreError(error, OperationType.LIST, 'blogPosts');
   }
 
-  return INITIAL_BLOG_POSTS;
+  return fetchBlogPostsFromDisk();
 }
 
 

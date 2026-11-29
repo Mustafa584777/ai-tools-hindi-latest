@@ -1,25 +1,36 @@
-import fs from 'fs';
-import path from 'path';
 import { AiTool, BlogPost } from './types';
+import { readEdgeJsonAsset } from './cfAssets';
+import { getToolsFromFirestoreLite } from './firebaseServer';
 
-function readToolsFile(): AiTool[] {
-  try {
-    const filePath = path.join(process.cwd(), 'data', 'tools.json');
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        return parsed as AiTool[];
+async function readToolsCatalog(): Promise<AiTool[]> {
+  const [assetTools, fsTools] = await Promise.all([
+    readEdgeJsonAsset<AiTool[]>('/tools.json', 'data/tools.json'),
+    getToolsFromFirestoreLite(),
+  ]);
+
+  const map = new Map<string, AiTool>();
+  if (Array.isArray(assetTools)) {
+    for (const t of assetTools) {
+      if (t && t.slug) map.set(t.slug.toLowerCase(), t);
+    }
+  }
+  if (Array.isArray(fsTools)) {
+    for (const t of fsTools) {
+      if (t && t.slug) {
+        const key = t.slug.toLowerCase();
+        const existing = map.get(key);
+        if (!existing || (t.updatedAt || t.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
+          map.set(key, t);
+        }
       }
     }
-  } catch (err) {
-    console.warn('Failed to read tools.json:', err);
   }
-  return [];
+
+  return Array.from(map.values());
 }
 
-export function getAllToolsServer(): AiTool[] {
-  const tools = readToolsFile();
+export async function getAllToolsServer(): Promise<AiTool[]> {
+  const tools = await readToolsCatalog();
   return [...tools].sort((a, b) => {
     if (Boolean(a.featured) !== Boolean(b.featured)) {
       return a.featured ? -1 : 1;
@@ -28,9 +39,9 @@ export function getAllToolsServer(): AiTool[] {
   });
 }
 
-export function getToolBySlugServer(slug: string): AiTool | null {
+export async function getToolBySlugServer(slug: string): Promise<AiTool | null> {
   const clean = decodeURIComponent(slug).replace(/\/+$/, '').trim().toLowerCase();
-  const tools = readToolsFile();
+  const tools = await readToolsCatalog();
   return (
     tools.find(
       (t) =>
@@ -46,8 +57,11 @@ export function getToolBySlugServer(slug: string): AiTool | null {
  * Automatically selects 2-3 most relevant AI tools for any blog article
  * using manual overrides first, then weighted keyword + category matching.
  */
-export function getRelevantToolsForPost(post: BlogPost, maxCount = 3): AiTool[] {
-  const tools = getAllToolsServer();
+export async function getRelevantToolsForPost(
+  post: BlogPost,
+  maxCount = 3
+): Promise<AiTool[]> {
+  const tools = await getAllToolsServer();
   if (tools.length === 0) return [];
 
   // 1. Respect explicit admin overrides if present
@@ -70,7 +84,6 @@ export function getRelevantToolsForPost(post: BlogPost, maxCount = 3): AiTool[] 
     const toolName = tool.name.toLowerCase();
     const toolSlug = tool.slug.toLowerCase().replace(/-/g, ' ');
 
-    // Strong title/slug match
     if (titleLower.includes(toolName) || titleLower.includes(toolSlug)) {
       score += 40;
     }
@@ -78,14 +91,12 @@ export function getRelevantToolsForPost(post: BlogPost, maxCount = 3): AiTool[] 
       score += 15;
     }
 
-    // Tag matches
     for (const tag of tool.tags || []) {
       const t = tag.toLowerCase();
       if (titleLower.includes(t)) score += 18;
       else if (combined.includes(t)) score += 6;
     }
 
-    // Category affinity
     if (catLower.includes('image') && tool.category === 'Image Generation') score += 20;
     if (catLower.includes('video') && tool.category === 'Video Generation') score += 20;
     if (catLower.includes('coding') && tool.category === 'Coding & Dev') score += 20;
@@ -93,7 +104,6 @@ export function getRelevantToolsForPost(post: BlogPost, maxCount = 3): AiTool[] 
     if (catLower.includes('llm') && tool.category === 'AI Chatbots') score += 16;
     if (catLower.includes('best ai tools') && tool.featured) score += 10;
 
-    // Specific Hindi/Hinglish topic keywords
     if (/photo|image|thumbnail|logo|editing|4k|hd|kapde|watermark/.test(titleLower)) {
       if (['google-gemini', 'midjourney', 'leonardo-ai', 'canva-ai', 'ideogram'].includes(tool.slug)) {
         score += 14;

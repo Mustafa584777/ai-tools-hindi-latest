@@ -1,4 +1,3 @@
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 
 // Server-side in-memory summary & Q&A cache for instant responses (0ms)
@@ -22,7 +21,6 @@ function cleanMarkdownHtml(raw: string): string {
     cleaned = cleaned.replace(/^```\s*/, '').replace(/```$/i, '').trim();
   }
 
-  // Remove any inline styles, classes, wrapper divs, or top h2 title banners that clash with our clean Orange & White UI theme
   cleaned = cleaned
     .replace(/\sstyle="[^"]*"/gi, '')
     .replace(/\sstyle='[^']*'/gi, '')
@@ -56,49 +54,81 @@ function extractConciseContent(html: string, maxChars = 4500): string {
   return text.slice(0, maxChars);
 }
 
-// Executes generation with model cascade and per-model timeout
+interface GeminiRestResponse {
+  candidates?: Array<{
+    content?: {
+      parts?: Array<{ text?: string }>;
+    };
+  }>;
+  error?: { message?: string };
+}
+
+// Executes generation with Web Standard fetch() REST API, model cascade, and AbortController timeout
 async function generateWithCascade(
-  ai: GoogleGenAI,
+  apiKey: string,
   prompt: string,
   systemInstruction: string,
   perModelTimeoutMs = 7000
 ): Promise<{ text: string; modelUsed: string; durationMs: number }> {
-  let lastError: any = null;
+  let lastError: Error | null = null;
 
   for (const model of FAST_FALLBACK_MODELS) {
     const startTime = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), perModelTimeoutMs);
+
     try {
-      const config: any = {
-        systemInstruction,
+      const payload: Record<string, unknown> = {
+        systemInstruction: {
+          parts: [{ text: systemInstruction }],
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: prompt }],
+          },
+        ],
       };
 
       if (model === 'gemini-3.8-flash') {
-        config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+        payload.generationConfig = {
+          thinkingConfig: { thinkingLevel: 'LOW' },
+        };
       }
 
-      const generatePromise = ai.models.generateContent({
-        model,
-        contents: prompt,
-        config,
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent`;
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+          'User-Agent': 'aistudio-build',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(
-          () => reject(new Error(`Timeout (${perModelTimeoutMs}ms) on ${model}`)),
-          perModelTimeoutMs
-        )
-      );
+      const data = (await res.json()) as GeminiRestResponse;
+      if (!res.ok) {
+        throw new Error(data?.error?.message || `HTTP ${res.status} on ${model}`);
+      }
 
-      const response = await Promise.race([generatePromise, timeoutPromise]);
-      const outputText = response.text || '';
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const outputText = parts.map((p) => p.text || '').join('');
 
       if (outputText.trim().length > 0) {
         const durationMs = Date.now() - startTime;
         return { text: outputText, modelUsed: model, durationMs };
       }
-    } catch (err: any) {
-      console.warn(`[AI Cascade] Model ${model} failed, trying next:`, err?.message || err);
-      lastError = err;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`[AI Cascade] Model ${model} failed, trying next:`, msg);
+      lastError = err instanceof Error ? err : new Error(msg);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -121,20 +151,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
-
     // 1. Action: Summarize
     if (action === 'summarize') {
       const cacheKey = `v3:${(keywordOrTitle || 'tutorial').trim().toLowerCase()}`;
 
-      // Check server cache first unless forceRefresh is requested
       if (!forceRefresh) {
         const cached = summaryCache.get(cacheKey);
         if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
@@ -172,10 +192,9 @@ Formatting Rules (STRICT):
       const systemInstruction =
         'आप Anwar (Aitoolhindi.online के founder) के style में लिखने वाले friendly Hinglish AI buddy हैं। आपकी भाषा बिल्कुल natural, conversational और beginners के लिए super easy होनी चाहिए — कोई robotic या formal हिंदी नहीं। Output सिर्फ clean HTML हो बिना किसी inline CSS या wrapper div के।';
 
-      const result = await generateWithCascade(ai, prompt, systemInstruction, 7000);
+      const result = await generateWithCascade(apiKey, prompt, systemInstruction, 7000);
       const summaryHtml = cleanMarkdownHtml(result.text);
 
-      // Save to server cache
       summaryCache.set(cacheKey, { html: summaryHtml, timestamp: Date.now() });
 
       return NextResponse.json({
@@ -233,7 +252,7 @@ ${historyBlock}
       const systemInstruction =
         'आप Aitoolhindi.online के friendly AI buddy हैं जो हर सवाल का जवाब आसान बोलचाल की Hinglish में देते हैं।';
 
-      const result = await generateWithCascade(ai, prompt, systemInstruction, 7000);
+      const result = await generateWithCascade(apiKey, prompt, systemInstruction, 7000);
       const answerHtml = cleanMarkdownHtml(result.text);
 
       if (!hasHistory) {
@@ -252,11 +271,12 @@ ${historyBlock}
       { error: `अमान्य एक्शन: ${action}` },
       { status: 400 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[AI-Supervisor API Error]:', error);
     const message =
-      error?.message ||
-      'AI से जवाब मिलने में दिक्कत आई। कृपया थोड़ी देर में फिर से try करें।';
+      error instanceof Error && error.message
+        ? error.message
+        : 'AI से जवाब मिलने में दिक्कत आई। कृपया थोड़ी देर में फिर से try करें।';
     return NextResponse.json(
       {
         error: message,

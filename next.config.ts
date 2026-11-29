@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   },
   // Allow access to remote image patterns.
   images: {
+    unoptimized: true,
     minimumCacheTTL: 604800, // 7 days image cache
     remotePatterns: [
       {
@@ -67,6 +68,21 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+    ],
+  },
+  outputFileTracingExcludes: {
+    '*': [
+      './public/wp-content/**',
+      './public/assets/**',
+      './public/initial-articles-backup.json',
+      './public/posts.json',
+      './public/posts-by-slug/**',
+      './data/articles-backup.json',
+      './data/posts.json',
+      './node_modules/@firebase/firestore/dist/index.node.mjs',
+      './node_modules/@grpc/**',
+      './node_modules/firebase-tools/**',
+      './node_modules/@google/genai/**',
     ],
   },
   experimental: {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Search, Sparkles, ArrowRight, BookOpen, CheckCircle } from 'lucide-react';
@@ -13,15 +13,41 @@ import TopicChatbot from '@/components/TopicChatbot';
 interface HomeViewClientProps {
   initialPosts: BlogPost[];
   categories?: string[];
+  totalCount?: number;
 }
 
-export default function HomeViewClient({ initialPosts, categories }: HomeViewClientProps) {
-  const [posts] = useState<BlogPost[]>(initialPosts);
+export default function HomeViewClient({
+  initialPosts,
+  categories,
+  totalCount,
+}: HomeViewClientProps) {
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredPosts = posts.filter(post =>
-    post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    post.excerpt.toLowerCase().includes(searchQuery.toLowerCase())
+  useEffect(() => {
+    if (totalCount && initialPosts.length >= totalCount) return;
+    let cancelled = false;
+
+    fetch('/posts-summary.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: BlogPost[] | null) => {
+        if (cancelled || !Array.isArray(data) || data.length === 0) return;
+        const published = data.filter((p) => p.status !== 'draft');
+        if (published.length > initialPosts.length) {
+          setPosts(published);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialPosts.length, totalCount]);
+
+  const filteredPosts = posts.filter(
+    (post) =>
+      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (

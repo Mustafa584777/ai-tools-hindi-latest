@@ -1,19 +1,50 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { BlogPost } from '@/lib/types';
-import { getAllPostsServer, invalidatePostsCache } from '@/lib/serverPosts';
-import { cleanPostForExport } from '@/lib/postClean';
+import {
+  getAllPostsServer,
+  invalidatePostsCache,
+  normalizePostMediaUrlsAsync,
+} from '@/lib/serverPosts';
+import {
+  deletePostFromFirestoreLite,
+  savePostToFirestoreLite,
+} from '@/lib/firebaseServer';
+import { cleanPostForExport, toPostSummary } from '@/lib/postClean';
 
 export const revalidate = 604800; // 7 days
 
 const POSTS_FILE_PATH = path.join(process.cwd(), 'data', 'posts.json');
+const SUMMARY_FILE_PATH = path.join(process.cwd(), 'public', 'posts-summary.json');
+const BY_SLUG_DIR = path.join(process.cwd(), 'public', 'posts-by-slug');
+
+function tryPersistArticlesToLocalDisk(posts: BlogPost[], updatedPost?: BlogPost) {
+  try {
+    fs.writeFileSync(POSTS_FILE_PATH, JSON.stringify(posts, null, 2), 'utf-8');
+    fs.writeFileSync(
+      SUMMARY_FILE_PATH,
+      JSON.stringify(posts.map(toPostSummary)),
+      'utf-8'
+    );
+    if (updatedPost && updatedPost.slug) {
+      fs.mkdirSync(BY_SLUG_DIR, { recursive: true });
+      fs.writeFileSync(
+        path.join(BY_SLUG_DIR, `${updatedPost.slug.toLowerCase()}.json`),
+        JSON.stringify(updatedPost),
+        'utf-8'
+      );
+    }
+  } catch {
+    // Expected on read-only Cloudflare Workers filesystem; Firestore Lite remains authoritative
+  }
+}
 
 export async function GET(req: NextRequest) {
   try {
     const isAdmin = req.nextUrl.searchParams.get('admin') === '1';
-    const cleaned = getAllPostsServer();
+    const cleaned = await getAllPostsServer();
     return NextResponse.json(
       { posts: cleaned },
       {
@@ -24,9 +55,10 @@ export async function GET(req: NextRequest) {
         },
       }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Failed to read posts:', error);
-    return NextResponse.json({ error: error?.message || 'Failed to load posts' }, { status: 500 });
+    const message = error instanceof Error ? error.message : 'Failed to load posts';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -46,28 +78,30 @@ export async function POST(req: NextRequest) {
     const cleanSlug = rawSlug || `post-${Date.now()}`;
     const canonicalId = rawPost.id?.trim() || `blog-${cleanSlug}`;
 
-    const postObj = cleanPostForExport({
-      id: canonicalId,
-      slug: cleanSlug,
-      title: rawPost.title.trim(),
-      excerpt: (rawPost.excerpt || '').trim(),
-      metaDescription: (rawPost.metaDescription || '').trim(),
-      content: rawPost.content || '<p></p>',
-      category: (rawPost.category || 'AI Guides').trim(),
-      author: (rawPost.author || 'Anwar').trim(),
-      date: rawPost.date || new Date().toLocaleDateString('hi-IN'),
-      readTime: rawPost.readTime || '5 min read',
-      image: rawPost.image || '',
-      imageAlt: rawPost.imageAlt || rawPost.title.trim(),
-      status: rawPost.status || 'published',
-      noIndex: Boolean(rawPost.noIndex),
-      recommendedTools: Array.isArray(rawPost.recommendedTools)
-        ? rawPost.recommendedTools.filter(Boolean)
-        : undefined,
-      createdAt: rawPost.createdAt || Date.now(),
-    });
+    const postObj = await normalizePostMediaUrlsAsync(
+      cleanPostForExport({
+        id: canonicalId,
+        slug: cleanSlug,
+        title: rawPost.title.trim(),
+        excerpt: (rawPost.excerpt || '').trim(),
+        metaDescription: (rawPost.metaDescription || '').trim(),
+        content: rawPost.content || '<p></p>',
+        category: (rawPost.category || 'AI Guides').trim(),
+        author: (rawPost.author || 'Anwar').trim(),
+        date: rawPost.date || new Date().toLocaleDateString('hi-IN'),
+        readTime: rawPost.readTime || '5 min read',
+        image: rawPost.image || '',
+        imageAlt: rawPost.imageAlt || rawPost.title.trim(),
+        status: rawPost.status || 'published',
+        noIndex: Boolean(rawPost.noIndex),
+        recommendedTools: Array.isArray(rawPost.recommendedTools)
+          ? rawPost.recommendedTools.filter(Boolean)
+          : undefined,
+        createdAt: rawPost.createdAt || Date.now(),
+      })
+    );
 
-    const posts = getAllPostsServer();
+    const posts = await getAllPostsServer();
     const idx = posts.findIndex(
       (p) => p.id === postObj.id || p.slug.toLowerCase() === postObj.slug.toLowerCase()
     );
@@ -77,16 +111,19 @@ export async function POST(req: NextRequest) {
       posts.unshift(postObj);
     }
 
-    fs.writeFileSync(POSTS_FILE_PATH, JSON.stringify(posts, null, 2), 'utf-8');
+    await savePostToFirestoreLite(postObj);
+    tryPersistArticlesToLocalDisk(posts, postObj);
     invalidatePostsCache();
+
     try {
       revalidatePath('/');
       revalidatePath(`/${postObj.slug}`);
     } catch {}
 
     return NextResponse.json({ post: postObj, posts });
-  } catch (error: any) {
-    return NextResponse.json({ error: error?.message || 'Failed to save article' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to save article';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -98,20 +135,23 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Article id or slug is required.' }, { status: 400 });
     }
 
-    const posts = getAllPostsServer();
+    const posts = await getAllPostsServer();
     const filtered = posts.filter(
       (p) => p.id !== id && p.slug.toLowerCase() !== slug.toLowerCase()
     );
 
-    fs.writeFileSync(POSTS_FILE_PATH, JSON.stringify(filtered, null, 2), 'utf-8');
+    await deletePostFromFirestoreLite(id, slug);
+    tryPersistArticlesToLocalDisk(filtered);
     invalidatePostsCache();
+
     try {
       revalidatePath('/');
       if (slug) revalidatePath(`/${slug}`);
     } catch {}
 
     return NextResponse.json({ posts: filtered });
-  } catch (error: any) {
-    return NextResponse.json({ error: error?.message || 'Failed to delete article' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to delete article';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

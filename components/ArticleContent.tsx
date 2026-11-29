@@ -183,7 +183,7 @@ export default function ArticleContent({
 
       if (!currentSrc || !currentSrc.startsWith('data:video/')) {
         try {
-          const { fetchMediaVideoFromFirestore } = await import('@/lib/storage');
+          const { fetchMediaVideoFromFirestore } = await import('@/lib/mediaClient');
           const base64 = await fetchMediaVideoFromFirestore(mediaId);
           if (base64) {
             if (sourceEl) {
@@ -309,7 +309,7 @@ export default function ArticleContent({
       const currentSrc = imgEl.getAttribute('src');
       if (!currentSrc || !currentSrc.startsWith('data:image/')) {
         try {
-          const { fetchMediaImageFromFirestore } = await import('@/lib/storage');
+          const { fetchMediaImageFromFirestore } = await import('@/lib/mediaClient');
           const base64 = await fetchMediaImageFromFirestore(mediaId);
           if (base64) {
             imgEl.setAttribute('src', base64);

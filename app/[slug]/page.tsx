@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BlogPost } from '@/lib/types';
-import { getPublishedPostsServer } from '@/lib/serverPosts';
+import {
+  getPostBySlugServer,
+  getPublishedPostSummariesServer,
+} from '@/lib/serverPosts';
 import { getRelevantToolsForPost } from '@/lib/serverTools';
 import { toPostSummary } from '@/lib/postClean';
 import ArticleViewClient from '@/components/ArticleViewClient';
@@ -91,52 +94,43 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const published = getPublishedPostsServer();
+  const published = await getPublishedPostSummariesServer(20);
   const slugs = new Set<string>();
 
   for (const post of published) {
     if (post.slug) {
       slugs.add(post.slug.replace(/\/+$/, '').trim().toLowerCase());
     }
-    if (post.category) {
-      const catSlug = post.category
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '');
-      if (catSlug) slugs.add(catSlug);
-    }
+    if (slugs.size >= 20) break;
   }
 
   for (const staticSlug of Object.keys(STATIC_PAGES)) {
+    if (slugs.size >= 24) break;
     slugs.add(staticSlug);
   }
 
-  return Array.from(slugs).map((slug) => ({ slug }));
+  return Array.from(slugs).slice(0, 24).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const cleanSlug = decodeURIComponent(slug).toLowerCase().replace(/\/+$/, '').trim();
-  const posts = getPublishedPostsServer();
 
-  const post = posts.find((p) => {
-    const pSlug = (p.slug || '').replace(/\/+$/, '').trim().toLowerCase();
-    const pId = (p.id || '').replace(/^blog-/, '').trim().toLowerCase();
-    return (
-      pSlug === cleanSlug ||
-      pId === cleanSlug ||
-      p.id === cleanSlug ||
-      p.id === `blog-${cleanSlug}`
-    );
-  });
-
+  const post = await getPostBySlugServer(cleanSlug);
   if (post) {
     return {
       title: `${post.title} | Aitoolhindi.online`,
       description: post.metaDescription || post.excerpt || post.title,
+      alternates: {
+        canonical: `https://aitoolhindi.online/${post.slug}/`,
+      },
+      robots: post.noIndex
+        ? { index: false, follow: false }
+        : { index: true, follow: true },
       openGraph: {
         title: post.title,
         description: post.metaDescription || post.excerpt || post.title,
+        url: `https://aitoolhindi.online/${post.slug}/`,
         images: post.image ? [{ url: post.image, alt: post.imageAlt || post.title }] : undefined,
         type: 'article',
       },
@@ -154,10 +148,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: `${staticPage.title} | Aitoolhindi.online`,
       description: staticPage.excerpt,
+      alternates: {
+        canonical: `https://aitoolhindi.online/${cleanSlug}/`,
+      },
     };
   }
 
-  const foundCat = posts.find(
+  const summaries = await getPublishedPostSummariesServer();
+  const foundCat = summaries.find(
     (p) =>
       p.category &&
       p.category.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') === cleanSlug
@@ -167,6 +165,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: `${foundCat} Tutorials & Guides | Aitoolhindi.online`,
       description: `सभी ${foundCat} से संबंधित हिंदी AI ट्यूटोरियल और गाइड्स पढ़ें।`,
+      alternates: {
+        canonical: `https://aitoolhindi.online/${cleanSlug}/`,
+      },
     };
   }
 
@@ -178,25 +179,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const cleanSlug = decodeURIComponent(slug).toLowerCase().replace(/\/+$/, '').trim();
-  const publishedPosts = getPublishedPostsServer();
+
+  const [postBySlug, summaries] = await Promise.all([
+    getPostBySlugServer(cleanSlug),
+    getPublishedPostSummariesServer(),
+  ]);
+
+  let post: BlogPost | null = postBySlug;
+
   const categories = Array.from(
-    new Set(publishedPosts.map((p) => p.category).filter(Boolean))
+    new Set(summaries.map((p) => p.category).filter(Boolean))
   ) as string[];
 
-  let post: BlogPost | null =
-    publishedPosts.find((p) => {
-      const pSlug = (p.slug || '').replace(/\/+$/, '').trim().toLowerCase();
-      const pId = (p.id || '').replace(/^blog-/, '').trim().toLowerCase();
-      return (
-        pSlug === cleanSlug ||
-        pId === cleanSlug ||
-        p.id === cleanSlug ||
-        p.id === `blog-${cleanSlug}`
-      );
-    }) || null;
-
   const foundCat =
-    publishedPosts.find(
+    summaries.find(
       (p) =>
         p.category &&
         p.category.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') === cleanSlug
@@ -225,22 +221,21 @@ export default async function ArticlePage({ params }: PageProps) {
     notFound();
   }
 
-  // Only pass slim summaries for the sidebar (6 related posts) or matched category archive
   const lightInitialPosts = foundCat
-    ? publishedPosts
+    ? summaries
         .filter(
           (p) =>
             p.category &&
             p.category.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') === cleanSlug
         )
         .map(toPostSummary)
-    : publishedPosts
+    : summaries
         .filter((p) => p.id !== post?.id)
         .slice(0, 6)
         .map(toPostSummary);
 
   const relevantTools =
-    post && !post.id.startsWith('static-') ? getRelevantToolsForPost(post, 3) : [];
+    post && !post.id.startsWith('static-') ? await getRelevantToolsForPost(post, 3) : [];
 
   return (
     <ArticleViewClient

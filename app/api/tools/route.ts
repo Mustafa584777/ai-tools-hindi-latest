@@ -1,20 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { AiTool } from '@/lib/types';
 import { getAllToolsServer } from '@/lib/serverTools';
+import {
+  deleteToolFromFirestoreLite,
+  saveToolToFirestoreLite,
+} from '@/lib/firebaseServer';
 
 const TOOLS_FILE_PATH = path.join(process.cwd(), 'data', 'tools.json');
+const PUBLIC_TOOLS_FILE_PATH = path.join(process.cwd(), 'public', 'tools.json');
 
-function writeToolsFile(tools: AiTool[]) {
-  fs.writeFileSync(TOOLS_FILE_PATH, JSON.stringify(tools, null, 2), 'utf-8');
+function tryPersistToolsToLocalDisk(tools: AiTool[]) {
+  try {
+    const json = JSON.stringify(tools, null, 2);
+    fs.writeFileSync(TOOLS_FILE_PATH, json, 'utf-8');
+    fs.writeFileSync(PUBLIC_TOOLS_FILE_PATH, json, 'utf-8');
+  } catch {
+    // Expected on read-only Cloudflare Workers filesystem; Firestore Lite remains active
+  }
 }
 
 export async function GET(req: NextRequest) {
   try {
     const isAdmin = req.nextUrl.searchParams.get('admin') === '1';
-    const tools = getAllToolsServer();
+    const tools = await getAllToolsServer();
     return NextResponse.json(
       { tools },
       {
@@ -25,11 +36,9 @@ export async function GET(req: NextRequest) {
         },
       }
     );
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error?.message || 'Failed to load tools' },
-      { status: 500 }
-    );
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to load tools';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -76,7 +85,7 @@ export async function POST(req: NextRequest) {
       updatedAt: Date.now(),
     };
 
-    const existingTools = getAllToolsServer();
+    const existingTools = await getAllToolsServer();
     const idx = existingTools.findIndex(
       (t) => t.id === cleanTool.id || t.slug.toLowerCase() === cleanTool.slug.toLowerCase()
     );
@@ -87,7 +96,9 @@ export async function POST(req: NextRequest) {
       existingTools.unshift(cleanTool);
     }
 
-    writeToolsFile(existingTools);
+    await saveToolToFirestoreLite(cleanTool);
+    tryPersistToolsToLocalDisk(existingTools);
+
     try {
       revalidatePath('/tools');
       revalidatePath(`/tools/${cleanTool.slug}`);
@@ -95,11 +106,9 @@ export async function POST(req: NextRequest) {
     } catch {}
 
     return NextResponse.json({ tool: cleanTool, tools: existingTools });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error?.message || 'Failed to save tool' },
-      { status: 500 }
-    );
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to save tool';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -111,12 +120,14 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Tool id or slug is required.' }, { status: 400 });
     }
 
-    const existingTools = getAllToolsServer();
+    const existingTools = await getAllToolsServer();
     const filtered = existingTools.filter(
       (t) => t.id !== id && t.slug.toLowerCase() !== slug.toLowerCase()
     );
 
-    writeToolsFile(filtered);
+    await deleteToolFromFirestoreLite(id, slug);
+    tryPersistToolsToLocalDisk(filtered);
+
     try {
       revalidatePath('/tools');
       if (slug) revalidatePath(`/tools/${slug}`);
@@ -124,10 +135,8 @@ export async function DELETE(req: NextRequest) {
     } catch {}
 
     return NextResponse.json({ tools: filtered });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error?.message || 'Failed to delete tool' },
-      { status: 500 }
-    );
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to delete tool';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

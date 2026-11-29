@@ -17,7 +17,7 @@ import Footer from '@/components/Footer';
 import TopicChatbot from '@/components/TopicChatbot';
 import ToolLogo from '@/components/ToolLogo';
 import { getAllToolsServer, getToolBySlugServer } from '@/lib/serverTools';
-import { getPublishedPostsServer } from '@/lib/serverPosts';
+import { getPublishedPostSummariesServer } from '@/lib/serverPosts';
 
 export const revalidate = 604800; // 7 days ISR cache
 export const dynamicParams = true;
@@ -27,13 +27,13 @@ interface ToolPageProps {
 }
 
 export async function generateStaticParams() {
-  const tools = getAllToolsServer();
-  return tools.map((tool) => ({ slug: tool.slug }));
+  const tools = await getAllToolsServer();
+  return tools.slice(0, 24).map((tool) => ({ slug: tool.slug }));
 }
 
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const tool = getToolBySlugServer(slug);
+  const tool = await getToolBySlugServer(slug);
 
   if (!tool) {
     return {
@@ -68,14 +68,16 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
 
 export default async function ToolDetailPage({ params }: ToolPageProps) {
   const { slug } = await params;
-  const tool = getToolBySlugServer(slug);
+  const [tool, allTools, publishedPosts] = await Promise.all([
+    getToolBySlugServer(slug),
+    getAllToolsServer(),
+    getPublishedPostSummariesServer(),
+  ]);
 
   if (!tool) {
     notFound();
   }
 
-  const allTools = getAllToolsServer();
-  const publishedPosts = getPublishedPostsServer();
   const blogCategories = Array.from(
     new Set(publishedPosts.map((p) => p.category).filter(Boolean))
   ) as string[];

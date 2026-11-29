@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getAllToolsServer } from '@/lib/serverTools';
-import { getPublishedPostsServer } from '@/lib/serverPosts';
+import { getPublishedPostSummariesServer } from '@/lib/serverPosts';
 import ToolsDirectoryClient from '@/components/ToolsDirectoryClient';
 
 export const revalidate = 604800; // 7 days ISR cache
@@ -21,9 +21,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ToolsDirectoryPage() {
-  const tools = getAllToolsServer();
-  const publishedPosts = getPublishedPostsServer();
+export default async function ToolsDirectoryPage() {
+  const [tools, publishedPosts] = await Promise.all([
+    getAllToolsServer(),
+    getPublishedPostSummariesServer(),
+  ]);
   const blogCategories = Array.from(
     new Set(publishedPosts.map((p) => p.category).filter(Boolean))
   ) as string[];
