@@ -105,7 +105,9 @@ tr:hover {
   overflow-x: auto !important;
 }
 
-.prose img, .editor-content img, article img {
+.prose img:not([data-tool-logo="true"]),
+.editor-content img:not([data-tool-logo="true"]),
+article:not(.tool-directory-card) img:not([data-tool-logo="true"]) {
   max-width: 100% !important;
   height: auto !important;
   object-fit: cover;
@@ -121,13 +123,13 @@ tr:hover {
 }
 
 /* Added links orange highlight styling strictly inside articles / prose / editor */
-.prose a, .editor-content a, article a {
+.prose a, .editor-content a, article:not(.tool-directory-card) a {
   color: #ea580c !important; /* orange-600 */
   font-weight: 700 !important;
   text-decoration: underline !important;
 }
 
-.prose a:hover, .editor-content a:hover, article a:hover {
+.prose a:hover, .editor-content a:hover, article:not(.tool-directory-card) a:hover {
   color: #c2410c !important; /* orange-700 */
 }
 
@@ -142,7 +144,7 @@ article nav[aria-label="Table of Contents"] a:hover {
   color: #ea580c !important;
 }
 
-/* Inline AI tool box overrides inside articles */
+/* Inline AI tool box & ToolLogo overrides */
 article .article-tool-card a.tool-cta-btn,
 article .article-tool-card a.tool-cta-btn:hover,
 .prose .article-tool-card a.tool-cta-btn,
@@ -159,6 +161,7 @@ article .article-tool-card a.tool-title-link:hover,
 .prose .article-tool-card a.tool-title-link:hover {
   color: #ea580c !important;
 }
+img[data-tool-logo="true"],
 article .article-tool-card img,
 .prose .article-tool-card img {
   margin: 0 !important;
@@ -169,6 +172,7 @@ article .article-tool-card img,
   max-height: 100% !important;
   min-height: 0 !important;
   object-fit: contain !important;
+  object-position: center center !important;
   border-radius: 0.375rem !important;
 }
 

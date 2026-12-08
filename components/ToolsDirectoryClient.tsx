@@ -221,11 +221,11 @@ export default function ToolsDirectoryClient({
               {filteredTools.map((tool) => (
                 <article
                   key={tool.id}
-                  className="bg-white rounded-2xl border border-slate-200 hover:border-orange-300 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4"
+                  className="tool-directory-card bg-white rounded-2xl border border-slate-200 hover:border-orange-300 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3.5">
                     {/* Card Header */}
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-center gap-3.5">
                       <ToolLogo tool={tool} size="md" />
 
                       <div className="min-w-0 flex-1">
@@ -233,7 +233,7 @@ export default function ToolsDirectoryClient({
                           <Link
                             href={`/tools/${tool.slug}`}
                             rel="nofollow"
-                            className="font-extrabold text-lg text-slate-950 hover:text-orange-600 transition-colors truncate"
+                            className="font-extrabold text-lg text-slate-950 hover:text-orange-600 transition-colors truncate no-underline"
                           >
                             {tool.name}
                           </Link>
@@ -283,7 +283,7 @@ export default function ToolsDirectoryClient({
                     <Link
                       href={`/tools/${tool.slug}`}
                       rel="nofollow"
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-600 hover:text-orange-700 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-600 hover:text-orange-700 transition-colors whitespace-nowrap no-underline"
                     >
                       <span>Check this tool</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -293,7 +293,7 @@ export default function ToolsDirectoryClient({
                       href={tool.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-slate-800 hover:text-orange-700 text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-50 text-slate-800 hover:text-orange-700 text-xs font-bold transition-colors whitespace-nowrap shrink-0 no-underline"
                     >
                       <span>Visit</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
