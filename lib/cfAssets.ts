@@ -15,26 +15,7 @@ export async function readEdgeJsonAsset<T>(
     ? publicAssetPath
     : `/${publicAssetPath}`;
 
-  // 1. Try Cloudflare Workers ASSETS binding
-  try {
-    const cfModule = await import('@opennextjs/cloudflare');
-    if (typeof cfModule?.getCloudflareContext === 'function') {
-      const ctx = await cfModule.getCloudflareContext({ async: true });
-      const assetsFetcher = ctx?.env?.ASSETS;
-      if (assetsFetcher && typeof assetsFetcher.fetch === 'function') {
-        const res = await assetsFetcher.fetch(
-          new Request(`https://assets.local${normalizedAssetPath}`)
-        );
-        if (res.ok) {
-          return (await res.json()) as T;
-        }
-      }
-    }
-  } catch {
-    // Expected during `next build` or local Node dev when not running inside Workerd
-  }
-
-  // 2. Try read-only local disk (`public/...` then optional `data/...`)
+  // 1. Try read-only local disk (`public/...` then optional `data/...`)
   try {
     const publicFile = path.join(process.cwd(), 'public', normalizedAssetPath.slice(1));
     if (fs.existsSync(publicFile)) {
