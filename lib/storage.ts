@@ -280,6 +280,8 @@ export async function restoreBackupPosts(
     } catch {}
   }
 
+  if (!db) throw new Error('Firebase Firestore DB is not initialized');
+
   let completed = 0;
   for (const post of validPosts) {
     try {
@@ -426,6 +428,7 @@ const videoCache = new Map<string, string>();
 
 export async function saveMediaVideoToFirestore(mediaId: string, base64Data: string): Promise<void> {
   videoCache.set(mediaId, base64Data);
+  if (!db) return;
   const CHUNK_SIZE = 700 * 1024;
   const totalChunks = Math.ceil(base64Data.length / CHUNK_SIZE);
   try {
@@ -441,6 +444,7 @@ export async function saveMediaVideoToFirestore(mediaId: string, base64Data: str
 
 export async function fetchMediaVideoFromFirestore(mediaId: string): Promise<string | null> {
   if (videoCache.has(mediaId)) return videoCache.get(mediaId)!;
+  if (!db) return null;
   try {
     const metaDoc = await getDoc(doc(db, 'mediaVideos', mediaId));
     if (!metaDoc.exists()) return null;
@@ -454,7 +458,7 @@ export async function fetchMediaVideoFromFirestore(mediaId: string): Promise<str
     }
     if (fullData) videoCache.set(mediaId, fullData);
     return fullData;
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -464,6 +468,7 @@ const imageCache = new Map<string, string>();
 export async function saveMediaImageToFirestore(mediaId: string, base64Data: string, slug?: string): Promise<void> {
   imageCache.set(mediaId, base64Data);
   if (slug) imageCache.set(slug, base64Data);
+  if (!db) return;
   const CHUNK_SIZE = 700 * 1024;
   const totalChunks = Math.ceil(base64Data.length / CHUNK_SIZE);
   try {
@@ -479,6 +484,7 @@ export async function saveMediaImageToFirestore(mediaId: string, base64Data: str
 
 export async function fetchMediaImageBySlug(slug: string): Promise<string | null> {
   if (imageCache.has(slug)) return imageCache.get(slug)!;
+  if (!db) return null;
   try {
     const slugDoc = await getDoc(doc(db, 'mediaImageSlugs', slug));
     if (slugDoc.exists()) {
@@ -486,13 +492,14 @@ export async function fetchMediaImageBySlug(slug: string): Promise<string | null
       return await fetchMediaImageFromFirestore(mediaId);
     }
     return await fetchMediaImageFromFirestore(slug);
-  } catch (e) {
+  } catch {
     return null;
   }
 }
 
 export async function fetchMediaImageFromFirestore(mediaId: string): Promise<string | null> {
   if (imageCache.has(mediaId)) return imageCache.get(mediaId)!;
+  if (!db) return null;
   try {
     const metaDoc = await getDoc(doc(db, 'mediaImages', mediaId));
     if (!metaDoc.exists()) return null;
@@ -506,7 +513,7 @@ export async function fetchMediaImageFromFirestore(mediaId: string): Promise<str
     }
     if (fullData) imageCache.set(mediaId, fullData);
     return fullData;
-  } catch (e) {
+  } catch {
     return null;
   }
 }

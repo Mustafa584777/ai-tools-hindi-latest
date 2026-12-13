@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { fetchMediaImageBySlug } from '@/lib/storage';
+import { fetchMediaImageBySlugFromFirestoreLite } from '@/lib/firebaseServer';
 
 export async function GET(req: NextRequest, context: { params: Promise<{ slug: string }> }) {
   try {
@@ -12,9 +12,9 @@ export async function GET(req: NextRequest, context: { params: Promise<{ slug: s
     slug = decodeURIComponent(slug);
     const baseSlug = slug.replace(/\.[^/.]+$/, '');
 
-    let base64 = await fetchMediaImageBySlug(baseSlug);
+    let base64 = await fetchMediaImageBySlugFromFirestoreLite(baseSlug);
     if (!base64) {
-      base64 = await fetchMediaImageBySlug(slug);
+      base64 = await fetchMediaImageBySlugFromFirestoreLite(slug);
     }
 
     if (!base64) {

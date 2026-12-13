@@ -173,3 +173,34 @@ export async function deleteToolFromFirestoreLite(id: string, slug?: string): Pr
     return false;
   }
 }
+
+export async function fetchMediaImageBySlugFromFirestoreLite(slug: string): Promise<string | null> {
+  try {
+    const db = getLiteDb();
+    if (!db) return null;
+
+    let mediaId = slug;
+    try {
+      const slugDoc = await getDoc(doc(db, 'mediaImageSlugs', slug));
+      if (slugDoc.exists()) {
+        const data = slugDoc.data() as { mediaId?: string };
+        if (data?.mediaId) mediaId = data.mediaId;
+      }
+    } catch {}
+
+    const metaDoc = await getDoc(doc(db, 'mediaImages', mediaId));
+    if (!metaDoc.exists()) return null;
+    const { totalChunks } = metaDoc.data() as { totalChunks: number };
+    let fullData = '';
+    for (let i = 0; i < totalChunks; i++) {
+      const chunkDoc = await getDoc(doc(db, 'mediaImages', `${mediaId}_chunk_${i}`));
+      if (chunkDoc.exists()) {
+        fullData += (chunkDoc.data() as { data: string }).data;
+      }
+    }
+    return fullData || null;
+  } catch {
+    return null;
+  }
+}
+

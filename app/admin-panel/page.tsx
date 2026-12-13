@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import AdminPanelClient from '@/components/AdminPanelClient';
+import AdminPanelWrapper from '@/components/AdminPanelWrapper';
 
 export const metadata: Metadata = {
   title: 'Admin Panel – Aitoolhindi.online',
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPanelPage() {
-  return <AdminPanelClient />;
+  return <AdminPanelWrapper />;
 }
