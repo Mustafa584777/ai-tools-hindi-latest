@@ -68,8 +68,10 @@ function main() {
     if (Array.isArray(rawPosts)) {
       fs.mkdirSync(postsBySlugDir, { recursive: true });
       const summaries = [];
+      const normalizedPosts = [];
       for (const rawPost of rawPosts) {
         const post = normalizePost(rawPost, localFiles);
+        normalizedPosts.push(post);
         const cleanSlug = String(post.slug || '')
           .replace(/\/+$/, '')
           .trim()
@@ -99,8 +101,10 @@ function main() {
           noIndex: post.noIndex,
           recommendedTools: post.recommendedTools,
           createdAt: post.createdAt,
+          updatedAt: post.updatedAt,
         });
       }
+      fs.writeFileSync(path.join(publicDir, 'posts.json'), JSON.stringify(normalizedPosts), 'utf-8');
       fs.writeFileSync(path.join(publicDir, 'posts-summary.json'), JSON.stringify(summaries), 'utf-8');
     }
   }
@@ -110,7 +114,7 @@ function main() {
     fs.copyFileSync(toolsFile, path.join(publicDir, 'tools.json'));
   }
 
-  console.log('[prepare-cf-assets] Generated public/posts-summary.json, posts-by-slug/, tools.json, wp-files.json');
+  console.log('[prepare-cf-assets] Generated public/posts.json, posts-summary.json, posts-by-slug/, tools.json, wp-files.json');
 }
 
 main();

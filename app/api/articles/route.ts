@@ -14,15 +14,17 @@ import {
 } from '@/lib/firebaseServer';
 import { cleanPostForExport, toPostSummary } from '@/lib/postClean';
 
-export const revalidate = 604800; // 7 days
+export const dynamic = 'force-dynamic';
 
 const POSTS_FILE_PATH = path.join(process.cwd(), 'data', 'posts.json');
+const PUBLIC_POSTS_FILE_PATH = path.join(process.cwd(), 'public', 'posts.json');
 const SUMMARY_FILE_PATH = path.join(process.cwd(), 'public', 'posts-summary.json');
 const BY_SLUG_DIR = path.join(process.cwd(), 'public', 'posts-by-slug');
 
 function tryPersistArticlesToLocalDisk(posts: BlogPost[], updatedPost?: BlogPost) {
   try {
     fs.writeFileSync(POSTS_FILE_PATH, JSON.stringify(posts, null, 2), 'utf-8');
+    fs.writeFileSync(PUBLIC_POSTS_FILE_PATH, JSON.stringify(posts), 'utf-8');
     fs.writeFileSync(
       SUMMARY_FILE_PATH,
       JSON.stringify(posts.map(toPostSummary)),
@@ -51,7 +53,7 @@ export async function GET(req: NextRequest) {
         headers: {
           'Cache-Control': isAdmin
             ? 'no-store, must-revalidate'
-            : 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=604800',
+            : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
         },
       }
     );
@@ -98,6 +100,7 @@ export async function POST(req: NextRequest) {
           ? rawPost.recommendedTools.filter(Boolean)
           : undefined,
         createdAt: rawPost.createdAt || Date.now(),
+        updatedAt: Date.now(),
       })
     );
 

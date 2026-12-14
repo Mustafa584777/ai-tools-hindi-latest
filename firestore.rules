@@ -60,6 +60,23 @@ service cloud.firestore {
       allow delete: if isValidId(toolId);
     }
 
+    function isValidCategorySettings(data) {
+      return data.keys().hasAll(['customCategories', 'deletedCategories'])
+        && data.keys().hasOnly(['customCategories', 'deletedCategories', 'updatedAt'])
+        && data.customCategories is list
+        && data.customCategories.size() <= 100
+        && (data.customCategories.size() == 0 || data.customCategories[0] is string)
+        && data.deletedCategories is list
+        && data.deletedCategories.size() <= 100
+        && (data.deletedCategories.size() == 0 || data.deletedCategories[0] is string)
+        && (!('updatedAt' in data) || data.updatedAt is number);
+    }
+
+    match /settings/{docId} {
+      allow get: if docId == 'categories';
+      allow create, update: if docId == 'categories' && isValidCategorySettings(incoming());
+    }
+
     match /mediaVideos/{document=**} {
       // Allow storing chunked video media files
       allow read, write: if true;

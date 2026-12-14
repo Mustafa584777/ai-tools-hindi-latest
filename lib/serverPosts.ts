@@ -61,27 +61,53 @@ export function invalidatePostsCache() {
   cachedSummaries = null;
 }
 
+function getPostTimestamp(post: Pick<BlogPost, 'updatedAt' | 'createdAt'>): number {
+  return post.updatedAt || post.createdAt || 0;
+}
+
 /**
- * Fast cold-start path (<2ms CPU):
- * Reads lightweight `public/posts-summary.json` (~22 KB) instead of parsing 1.1 MB `data/posts.json`.
+ * Fast cold-start path:
+ * Reads lightweight `public/posts-summary.json` and merges live Firestore Lite updates
+ * so category edits and new posts immediately appear without parsing 1.1 MB `posts.json`.
  */
 export async function getAllPostSummariesServer(): Promise<BlogPost[]> {
   if (cachedSummaries && process.env.NODE_ENV === 'production') {
     return cachedSummaries;
   }
 
-  const summaries = await readEdgeJsonAsset<BlogPost[]>('/posts-summary.json');
-  if (Array.isArray(summaries) && summaries.length > 0) {
-    cachedSummaries = summaries;
-    return summaries;
+  const [summaries, fsPosts] = await Promise.all([
+    readEdgeJsonAsset<BlogPost[]>('/posts-summary.json'),
+    getPostsFromFirestoreLite(),
+  ]);
+
+  const map = new Map<string, BlogPost>();
+
+  if (Array.isArray(summaries)) {
+    for (const item of summaries) {
+      if (item?.slug) {
+        map.set(item.slug.toLowerCase(), item);
+      }
+    }
   }
 
-  // Fallback to Firestore Lite if summary asset isn't available yet
-  const fsPosts = await getPostsFromFirestoreLite();
-  if (fsPosts.length > 0) {
-    const slim = fsPosts.map(toPostSummary);
-    cachedSummaries = slim;
-    return slim;
+  if (Array.isArray(fsPosts)) {
+    for (const raw of fsPosts) {
+      const normalized = await normalizePostMediaUrlsAsync(cleanPostForExport(raw));
+      const slim = toPostSummary(normalized);
+      if (slim.slug) {
+        const key = slim.slug.toLowerCase();
+        const existing = map.get(key);
+        if (!existing || getPostTimestamp(slim) >= getPostTimestamp(existing)) {
+          map.set(key, slim);
+        }
+      }
+    }
+  }
+
+  if (map.size > 0) {
+    const merged = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    cachedSummaries = merged;
+    return merged;
   }
 
   // Last resort: full posts.json (e.g. if prepare script hasn't run yet)
@@ -105,25 +131,33 @@ export async function getPublishedPostSummariesServer(limit?: number): Promise<B
 
 /**
  * Fetches a single full post cleanly via pre-normalized per-slug JSON (`posts-by-slug/<slug>.json`)
- * or Firestore Lite, avoiding scanning 1.1 MB `posts.json` per page request.
+ * and Firestore Lite, returning whichever version is newer.
  */
 export async function getPostBySlugServer(slug: string): Promise<BlogPost | null> {
   const cleanSlug = decodeURIComponent(slug).toLowerCase().replace(/\/+$/, '').trim();
   if (!cleanSlug) return null;
 
-  // 1. Pre-built static per-slug JSON via ASSETS / public/posts-by-slug/
-  const single = await readEdgeJsonAsset<BlogPost>(`/posts-by-slug/${cleanSlug}.json`);
-  if (single && single.status !== 'draft') {
-    return single;
+  const [single, fsPostRaw] = await Promise.all([
+    readEdgeJsonAsset<BlogPost>(`/posts-by-slug/${cleanSlug}.json`),
+    getPostBySlugFromFirestoreLite(cleanSlug),
+  ]);
+
+  const fsPost = fsPostRaw ? await normalizePostMediaUrlsAsync(cleanPostForExport(fsPostRaw)) : null;
+
+  if (fsPost && single) {
+    const winner = getPostTimestamp(fsPost) >= getPostTimestamp(single) ? fsPost : single;
+    return winner.status !== 'draft' ? winner : null;
   }
 
-  // 2. Check Firestore Lite for newly created/edited posts on Workers
-  const fsPost = await getPostBySlugFromFirestoreLite(cleanSlug);
-  if (fsPost && fsPost.status !== 'draft') {
-    return normalizePostMediaUrlsAsync(cleanPostForExport(fsPost));
+  if (fsPost) {
+    return fsPost.status !== 'draft' ? fsPost : null;
   }
 
-  // 3. Fallback: resolve from full catalog if slug normalized differently
+  if (single) {
+    return single.status !== 'draft' ? single : null;
+  }
+
+  // Fallback: resolve from full catalog if slug normalized differently
   const allFull = await getAllPostsServer();
   const matched = allFull.find((p) => {
     if (p.status === 'draft') return false;
@@ -163,7 +197,7 @@ export async function getAllPostsServer(): Promise<BlogPost[]> {
       if (normalized.slug) {
         const key = normalized.slug.toLowerCase();
         const existing = map.get(key);
-        if (!existing || (normalized.createdAt || 0) >= (existing.createdAt || 0)) {
+        if (!existing || getPostTimestamp(normalized) >= getPostTimestamp(existing)) {
           map.set(key, normalized);
         }
       }

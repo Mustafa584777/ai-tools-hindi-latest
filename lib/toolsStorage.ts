@@ -21,7 +21,7 @@ export async function testFirestoreConnection(): Promise<boolean> {
 export async function fetchAdminTools(): Promise<AiTool[]> {
   let diskTools: AiTool[] = [];
   try {
-    const res = await fetch('/api/tools?admin=1', { cache: 'no-store' });
+    const res = await fetch('/api/tools/?admin=1', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.tools)) {
@@ -72,7 +72,7 @@ export async function fetchAdminTools(): Promise<AiTool[]> {
 }
 
 export async function saveAdminTool(tool: Partial<AiTool>): Promise<AiTool> {
-  const res = await fetch('/api/tools', {
+  const res = await fetch('/api/tools/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ tool }),
@@ -103,7 +103,7 @@ export async function saveAdminTool(tool: Partial<AiTool>): Promise<AiTool> {
 
 export async function deleteAdminTool(id: string, slug: string): Promise<void> {
   const res = await fetch(
-    `/api/tools?id=${encodeURIComponent(id)}&slug=${encodeURIComponent(slug)}`,
+    `/api/tools/?id=${encodeURIComponent(id)}&slug=${encodeURIComponent(slug)}`,
     { method: 'DELETE' }
   );
   if (!res.ok) {

@@ -187,9 +187,17 @@ export default async function ArticlePage({ params }: PageProps) {
 
   let post: BlogPost | null = postBySlug;
 
-  const categories = Array.from(
-    new Set(summaries.map((p) => p.category).filter(Boolean))
-  ) as string[];
+  const catMap = new Map<string, string>();
+  for (const p of summaries) {
+    const c = (p.category || '').trim();
+    if (!c) continue;
+    const key = c.toLowerCase();
+    const prev = catMap.get(key);
+    if (!prev || (c[0] === c[0].toUpperCase() && prev[0] !== prev[0].toUpperCase())) {
+      catMap.set(key, c);
+    }
+  }
+  const categories = Array.from(catMap.values());
 
   const foundCat =
     summaries.find(

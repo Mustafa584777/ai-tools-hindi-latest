@@ -20,6 +20,12 @@ import {
   Loader2,
   AlertTriangle,
   Star,
+  Folder,
+  FolderPlus,
+  ArrowRightLeft,
+  Eye,
+  EyeOff,
+  RefreshCw,
 } from 'lucide-react';
 import { AiTool, BlogPost, ToolPricing } from '@/lib/types';
 import {
@@ -35,7 +41,7 @@ import {
 } from '@/lib/storage';
 import ToolLogo from '@/components/ToolLogo';
 
-type SidebarSection = 'articles' | 'tools';
+type SidebarSection = 'articles' | 'categories' | 'tools';
 
 const TOOL_CATEGORIES = [
   'AI Chatbots',
@@ -85,8 +91,26 @@ export default function AdminPanelClient() {
   // Article filters & modal state
   const [articleSearch, setArticleSearch] = useState('');
   const [articleStatusFilter, setArticleStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
+  const [articleCategoryFilter, setArticleCategoryFilter] = useState<string>('ALL');
   const [editingArticle, setEditingArticle] = useState<Partial<BlogPost> | null>(null);
   const [isNewArticle, setIsNewArticle] = useState(false);
+  const [customArticleCategoryMode, setCustomArticleCategoryMode] = useState(false);
+
+  // Categories manager state
+  const [customCategories, setCustomCategories] = useState<string[]>([]);
+  const [deletedCategories, setDeletedCategories] = useState<string[]>([]);
+  const [categorySearch, setCategorySearch] = useState('');
+  const [newCategoryModalOpen, setNewCategoryModalOpen] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [renameCategoryModal, setRenameCategoryModal] = useState<{
+    from: string;
+    to: string;
+  } | null>(null);
+  const [deleteCategoryModal, setDeleteCategoryModal] = useState<{
+    category: string;
+    moveTo: string;
+    count: number;
+  } | null>(null);
 
   // Tool filters & modal state
   const [toolSearch, setToolSearch] = useState('');
@@ -119,12 +143,44 @@ export default function AdminPanelClient() {
     setNotice({ type, text });
   };
 
+  const refreshAdminArticles = async (silent = false) => {
+    try {
+      const [articlesRes, categoriesRes] = await Promise.all([
+        fetch('/api/articles/?admin=1', { cache: 'no-store' }),
+        fetch('/api/categories/', { cache: 'no-store' }),
+      ]);
+      if (articlesRes.ok) {
+        const data = await articlesRes.json();
+        if (Array.isArray(data.posts)) {
+          setPosts(data.posts);
+        }
+      }
+      if (categoriesRes.ok) {
+        const catData = await categoriesRes.json();
+        if (Array.isArray(catData.customCategories)) {
+          setCustomCategories(catData.customCategories);
+        }
+        if (Array.isArray(catData.deletedCategories)) {
+          setDeletedCategories(catData.deletedCategories);
+        }
+      }
+      if (!silent) {
+        showNotice('success', 'Refreshed latest articles and categories from server & Firestore.');
+      }
+    } catch (err) {
+      if (!silent) {
+        showNotice('error', (err as Error).message || 'Failed to refresh articles');
+      }
+    }
+  };
+
   useEffect(() => {
     let active = true;
     async function loadAll() {
       try {
-        const [articlesRes, loadedTools] = await Promise.all([
-          fetch('/api/articles?admin=1', { cache: 'no-store' }),
+        const [articlesRes, categoriesRes, loadedTools] = await Promise.all([
+          fetch('/api/articles/?admin=1', { cache: 'no-store' }),
+          fetch('/api/categories/', { cache: 'no-store' }),
           fetchAdminTools(),
         ]);
 
@@ -132,6 +188,17 @@ export default function AdminPanelClient() {
           const data = await articlesRes.json();
           if (active && Array.isArray(data.posts)) {
             setPosts(data.posts);
+          }
+        }
+        if (categoriesRes.ok) {
+          const catData = await categoriesRes.json();
+          if (active) {
+            if (Array.isArray(catData.customCategories)) {
+              setCustomCategories(catData.customCategories);
+            }
+            if (Array.isArray(catData.deletedCategories)) {
+              setDeletedCategories(catData.deletedCategories);
+            }
           }
         }
         if (active) {
@@ -151,10 +218,66 @@ export default function AdminPanelClient() {
     };
   }, []);
 
+  const categoryRows = useMemo(() => {
+    const statsMap = new Map<
+      string,
+      { name: string; slug: string; total: number; published: number; draft: number; hidden: boolean }
+    >();
+
+    const ensureRow = (rawName: string) => {
+      const name = rawName.trim();
+      if (!name) return null;
+      if (!statsMap.has(name)) {
+        statsMap.set(name, {
+          name,
+          slug: name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''),
+          total: 0,
+          published: 0,
+          draft: 0,
+          hidden: deletedCategories.includes(name),
+        });
+      }
+      return statsMap.get(name)!;
+    };
+
+    for (const c of customCategories) {
+      ensureRow(c);
+    }
+
+    for (const p of posts) {
+      const row = ensureRow(p.category || 'AI Guides');
+      if (row) {
+        row.total += 1;
+        if (p.status === 'draft') row.draft += 1;
+        else row.published += 1;
+      }
+    }
+
+    return Array.from(statsMap.values()).sort(
+      (a, b) => b.total - a.total || a.name.localeCompare(b.name)
+    );
+  }, [posts, customCategories, deletedCategories]);
+
+  const allCategoryNames = useMemo(
+    () => categoryRows.map((c) => c.name),
+    [categoryRows]
+  );
+
+  const filteredCategories = useMemo(() => {
+    const q = categorySearch.trim().toLowerCase();
+    if (!q) return categoryRows;
+    return categoryRows.filter(
+      (c) => c.name.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q)
+    );
+  }, [categoryRows, categorySearch]);
+
   const filteredPosts = useMemo(() => {
     const q = articleSearch.trim().toLowerCase();
     return posts.filter((p) => {
       if (articleStatusFilter !== 'all' && p.status !== articleStatusFilter) return false;
+      if (articleCategoryFilter !== 'ALL' && (p.category || '').trim() !== articleCategoryFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         (p.title || '').toLowerCase().includes(q) ||
@@ -162,7 +285,7 @@ export default function AdminPanelClient() {
         (p.category || '').toLowerCase().includes(q)
       );
     });
-  }, [posts, articleSearch, articleStatusFilter]);
+  }, [posts, articleSearch, articleStatusFilter, articleCategoryFilter]);
 
   const filteredTools = useMemo(() => {
     const q = toolSearch.trim().toLowerCase();
@@ -181,10 +304,14 @@ export default function AdminPanelClient() {
   // Article Handlers
   const openNewArticleModal = () => {
     setIsNewArticle(true);
+    setCustomArticleCategoryMode(false);
     setEditingArticle({
       title: '',
       slug: '',
-      category: 'AI Guides',
+      category:
+        articleCategoryFilter !== 'ALL'
+          ? articleCategoryFilter
+          : allCategoryNames[0] || 'AI Guides',
       author: 'Anwar',
       date: new Date().toLocaleDateString('hi-IN'),
       readTime: '5 min read',
@@ -201,6 +328,7 @@ export default function AdminPanelClient() {
 
   const openEditArticleModal = (post: BlogPost) => {
     setIsNewArticle(false);
+    setCustomArticleCategoryMode(false);
     setEditingArticle({
       ...post,
       recommendedTools: post.recommendedTools || [],
@@ -216,7 +344,7 @@ export default function AdminPanelClient() {
 
     setSaving(true);
     try {
-      const res = await fetch('/api/articles', {
+      const res = await fetch('/api/articles/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ post: editingArticle }),
@@ -369,7 +497,7 @@ export default function AdminPanelClient() {
     try {
       if (pendingDelete.kind === 'article') {
         const res = await fetch(
-          `/api/articles?id=${encodeURIComponent(pendingDelete.id)}&slug=${encodeURIComponent(pendingDelete.slug)}`,
+          `/api/articles/?id=${encodeURIComponent(pendingDelete.id)}&slug=${encodeURIComponent(pendingDelete.slug)}`,
           { method: 'DELETE' }
         );
         const data = await res.json();
@@ -389,6 +517,122 @@ export default function AdminPanelClient() {
       setPendingDelete(null);
     } catch (err) {
       showNotice('error', (err as Error).message || 'Delete failed.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCreateCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = newCategoryName.trim();
+    if (!trimmed) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/categories/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'create', name: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not create category');
+      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
+      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      setNewCategoryName('');
+      setNewCategoryModalOpen(false);
+      showNotice('success', `Category "${trimmed}" added.`);
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Could not create category.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleRenameCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!renameCategoryModal) return;
+    const from = renameCategoryModal.from.trim();
+    const to = renameCategoryModal.to.trim();
+    if (!from || !to) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/categories/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'rename', from, to }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not rename category');
+      if (Array.isArray(data.posts)) setPosts(data.posts);
+      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
+      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      if (articleCategoryFilter === from) setArticleCategoryFilter(to);
+      setRenameCategoryModal(null);
+      showNotice(
+        'success',
+        `Updated ${data.updatedCount || 0} article(s) from "${from}" to "${to}".`
+      );
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Could not rename category.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleToggleCategoryVisibility = async (category: string, currentlyHidden: boolean) => {
+    setSaving(true);
+    try {
+      const res = await fetch('/api/categories/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'toggleVisibility',
+          category,
+          hidden: !currentlyHidden,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not update category visibility');
+      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      showNotice(
+        'success',
+        `Category "${category}" is now ${!currentlyHidden ? 'hidden from sitemap' : 'visible in sitemap'}.`
+      );
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Visibility update failed.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConfirmDeleteCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!deleteCategoryModal) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/categories/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'delete',
+          category: deleteCategoryModal.category,
+          moveTo: deleteCategoryModal.moveTo,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not delete category');
+      if (Array.isArray(data.posts)) setPosts(data.posts);
+      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
+      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      if (articleCategoryFilter === deleteCategoryModal.category) {
+        setArticleCategoryFilter('ALL');
+      }
+      showNotice(
+        'success',
+        `Removed "${deleteCategoryModal.category}" and moved ${data.reassignedCount || 0} article(s) to "${deleteCategoryModal.moveTo}".`
+      );
+      setDeleteCategoryModal(null);
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Failed to delete category.');
     } finally {
       setSaving(false);
     }
@@ -505,6 +749,33 @@ export default function AdminPanelClient() {
             <button
               type="button"
               onClick={() => {
+                setActiveSection('categories');
+                setMobileSidebarOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                activeSection === 'categories'
+                  ? 'bg-orange-600 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-orange-50 hover:text-orange-700'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <Folder className="w-4 h-4" />
+                <span>Categories</span>
+              </span>
+              <span
+                className={`text-xs px-2 py-0.5 rounded-lg tabular-nums ${
+                  activeSection === 'categories'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {categoryRows.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
                 setActiveSection('tools');
                 setMobileSidebarOpen(false);
               }}
@@ -606,6 +877,14 @@ export default function AdminPanelClient() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
+                  onClick={() => refreshAdminArticles(false)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <RefreshCw className="w-4 h-4 text-orange-600" />
+                  <span>Refresh</span>
+                </button>
+                <button
+                  type="button"
                   onClick={handleExportPostsJson}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
                 >
@@ -624,7 +903,7 @@ export default function AdminPanelClient() {
             </div>
 
             {/* Filters */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
               <div className="relative flex-1 max-w-md">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -636,21 +915,37 @@ export default function AdminPanelClient() {
                 />
               </div>
 
-              <div className="flex items-center gap-1.5">
-                {(['all', 'published', 'draft'] as const).map((status) => (
-                  <button
-                    key={status}
-                    type="button"
-                    onClick={() => setArticleStatusFilter(status)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize cursor-pointer whitespace-nowrap ${
-                      articleStatusFilter === status
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {status}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filter articles by category"
+                  value={articleCategoryFilter}
+                  onChange={(e) => setArticleCategoryFilter(e.target.value)}
+                  className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 cursor-pointer"
+                >
+                  <option value="ALL">All Categories ({posts.length})</option>
+                  {categoryRows.map((c) => (
+                    <option key={c.name} value={c.name}>
+                      {c.name} ({c.total})
+                    </option>
+                  ))}
+                </select>
+
+                <div className="flex items-center gap-1.5">
+                  {(['all', 'published', 'draft'] as const).map((status) => (
+                    <button
+                      key={status}
+                      type="button"
+                      onClick={() => setArticleStatusFilter(status)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize cursor-pointer whitespace-nowrap ${
+                        articleStatusFilter === status
+                          ? 'bg-slate-900 text-white'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
+                    >
+                      {status}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -717,6 +1012,165 @@ export default function AdminPanelClient() {
                               }
                               className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                               title="Delete Article"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        ) : activeSection === 'categories' ? (
+          /* ================= CATEGORIES MANAGER ================= */
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 className="text-2xl font-extrabold text-slate-950 tracking-tight">
+                  Categories Manager
+                </h1>
+                <p className="text-sm text-slate-600 font-medium">
+                  यहाँ सभी blog categories देखें, नई category जोड़ें, rename/merge करें और sitemap visibility कंट्रोल करें।
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => refreshAdminArticles(false)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <RefreshCw className="w-4 h-4 text-orange-600" />
+                  <span>Refresh</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNewCategoryModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <FolderPlus className="w-4 h-4" />
+                  <span>Add Category</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="relative flex-1 max-w-md">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={categorySearch}
+                  onChange={(e) => setCategorySearch(e.target.value)}
+                  placeholder="Search categories by name or URL slug..."
+                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                />
+              </div>
+
+              <div className="text-xs font-bold text-slate-600">
+                Showing {filteredCategories.length} categories across {posts.length} articles
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                      <th className="py-3.5 px-4">Category</th>
+                      <th className="py-3.5 px-4">Archive URL</th>
+                      <th className="py-3.5 px-4">Articles</th>
+                      <th className="py-3.5 px-4">Sitemap</th>
+                      <th className="py-3.5 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-sm">
+                    {filteredCategories.map((cat) => (
+                      <tr key={cat.name} className="hover:bg-orange-50/30 transition-colors">
+                        <td className="py-3.5 px-4">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setArticleCategoryFilter(cat.name);
+                              setActiveSection('articles');
+                            }}
+                            className="inline-flex items-center gap-2 font-bold text-slate-950 hover:text-orange-600 cursor-pointer text-left"
+                          >
+                            <Folder className="w-4 h-4 text-orange-600 shrink-0" />
+                            <span>{cat.name}</span>
+                          </button>
+                        </td>
+                        <td className="py-3.5 px-4 text-xs font-mono text-slate-600 whitespace-nowrap">
+                          /{cat.slug}/
+                        </td>
+                        <td className="py-3.5 px-4 text-xs font-bold text-slate-800 whitespace-nowrap tabular-nums">
+                          <span>{cat.total} total</span>
+                          <span className="text-slate-400 font-medium">
+                            {' '}
+                            ({cat.published} pub{cat.draft > 0 ? `, ${cat.draft} draft` : ''})
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-xs font-bold whitespace-nowrap">
+                          <span className={cat.hidden ? 'text-amber-700' : 'text-emerald-700'}>
+                            {cat.hidden ? 'Hidden' : 'Visible'}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setArticleCategoryFilter(cat.name);
+                                setActiveSection('articles');
+                              }}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-700 text-xs font-bold transition-colors cursor-pointer"
+                            >
+                              View Articles
+                            </button>
+                            <Link
+                              href={`/${cat.slug}`}
+                              target="_blank"
+                              className="p-2 rounded-lg text-slate-500 hover:text-orange-600 hover:bg-orange-50 transition-colors"
+                              title="Open Category Archive"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRenameCategoryModal({ from: cat.name, to: cat.name })
+                              }
+                              className="p-2 rounded-lg text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors cursor-pointer"
+                              title="Rename or Merge Category"
+                            >
+                              <ArrowRightLeft className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleCategoryVisibility(cat.name, cat.hidden)}
+                              className="p-2 rounded-lg text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors cursor-pointer"
+                              title={cat.hidden ? 'Show in Sitemap' : 'Hide from Sitemap'}
+                            >
+                              {cat.hidden ? (
+                                <EyeOff className="w-4 h-4 text-amber-600" />
+                              ) : (
+                                <Eye className="w-4 h-4" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDeleteCategoryModal({
+                                  category: cat.name,
+                                  moveTo:
+                                    allCategoryNames.find((n) => n !== cat.name) || 'AI Guides',
+                                  count: cat.total,
+                                })
+                              }
+                              className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                              title="Delete Category"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -953,14 +1407,50 @@ export default function AdminPanelClient() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Category</label>
-                  <input
-                    type="text"
-                    value={editingArticle.category || ''}
-                    onChange={(e) =>
-                      setEditingArticle((prev) => ({ ...prev, category: e.target.value }))
-                    }
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
-                  />
+                  {customArticleCategoryMode ? (
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={editingArticle.category || ''}
+                        onChange={(e) =>
+                          setEditingArticle((prev) => ({ ...prev, category: e.target.value }))
+                        }
+                        placeholder="Enter new category name"
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setCustomArticleCategoryMode(false)}
+                        className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer shrink-0"
+                      >
+                        List
+                      </button>
+                    </div>
+                  ) : (
+                    <select
+                      value={editingArticle.category || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === '__custom__') {
+                          setCustomArticleCategoryMode(true);
+                          return;
+                        }
+                        setEditingArticle((prev) => ({ ...prev, category: val }));
+                      }}
+                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium bg-white"
+                    >
+                      {Array.from(
+                        new Set(
+                          [editingArticle.category || '', ...allCategoryNames].filter(Boolean)
+                        )
+                      ).map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                      <option value="__custom__">+ New Custom Category...</option>
+                    </select>
+                  )}
                 </div>
 
                 <div>
@@ -1416,6 +1906,201 @@ export default function AdminPanelClient() {
               </div>
             </form>
           </div>
+        </div>
+      )}
+
+      {/* ================= ADD CATEGORY MODAL ================= */}
+      {newCategoryModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <form
+            onSubmit={handleCreateCategory}
+            className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-extrabold text-slate-950">Add New Category</h3>
+              <button
+                type="button"
+                onClick={() => setNewCategoryModalOpen(false)}
+                className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Category Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+                placeholder="e.g., Video Tutorials"
+                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setNewCategoryModalOpen(false)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-50"
+              >
+                {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                <span>Create Category</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* ================= RENAME / MERGE CATEGORY MODAL ================= */}
+      {renameCategoryModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <form
+            onSubmit={handleRenameCategory}
+            className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-extrabold text-slate-950">Rename / Merge Category</h3>
+              <button
+                type="button"
+                onClick={() => setRenameCategoryModal(null)}
+                className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Current Category
+              </label>
+              <input
+                type="text"
+                readOnly
+                value={renameCategoryModal.from}
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                New or Target Category Name *
+              </label>
+              <input
+                type="text"
+                required
+                list="existing-category-names"
+                value={renameCategoryModal.to}
+                onChange={(e) =>
+                  setRenameCategoryModal((prev) =>
+                    prev ? { ...prev, to: e.target.value } : null
+                  )
+                }
+                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
+              />
+              <datalist id="existing-category-names">
+                {allCategoryNames.map((c) => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
+            </div>
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setRenameCategoryModal(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-50"
+              >
+                {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                <span>Update Articles</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* ================= DELETE CATEGORY MODAL ================= */}
+      {deleteCategoryModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <form
+            onSubmit={handleConfirmDeleteCategory}
+            className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4"
+          >
+            <div className="flex items-center gap-3 text-red-600">
+              <AlertTriangle className="w-6 h-6 shrink-0" />
+              <h3 className="text-lg font-extrabold text-slate-950">Delete Category</h3>
+            </div>
+            <p className="text-sm text-slate-700 font-medium leading-relaxed">
+              Category <strong className="text-slate-950">{deleteCategoryModal.category}</strong> में{' '}
+              {deleteCategoryModal.count} article(s) हैं। इन्हें किस category में move करना है?
+            </p>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Move Articles To
+              </label>
+              <select
+                value={deleteCategoryModal.moveTo}
+                onChange={(e) =>
+                  setDeleteCategoryModal((prev) =>
+                    prev ? { ...prev, moveTo: e.target.value } : null
+                  )
+                }
+                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium bg-white"
+              >
+                {allCategoryNames
+                  .filter((n) => n !== deleteCategoryModal.category)
+                  .map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                {!allCategoryNames.some((n) => n !== deleteCategoryModal.category) && (
+                  <option value="AI Guides">AI Guides</option>
+                )}
+              </select>
+            </div>
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeleteCategoryModal(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-50"
+              >
+                {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                <span>Delete Category</span>
+              </button>
+            </div>
+          </form>
         </div>
       )}
 

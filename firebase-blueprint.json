@@ -43,6 +43,17 @@
         "updatedAt": { "type": "number" }
       },
       "required": ["id", "slug", "name", "category", "pricing", "description", "websiteUrl"]
+    },
+    "CategorySettings": {
+      "title": "Category Settings Entity",
+      "description": "Custom and hidden blog categories configuration",
+      "type": "object",
+      "properties": {
+        "customCategories": { "type": "array" },
+        "deletedCategories": { "type": "array" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["customCategories", "deletedCategories"]
     }
   },
   "firestore": {
@@ -53,6 +64,10 @@
     "/aiTools/{toolId}": {
       "schema": "AiTool",
       "description": "Collection of all AI tools managed in the Admin Panel and displayed in /tools"
+    },
+    "/settings/{docId}": {
+      "schema": "CategorySettings",
+      "description": "Site-wide category configuration document (/settings/categories)"
     }
   }
 }

@@ -17,6 +17,7 @@ export interface BlogPost {
   faqs?: { question: string; answer: string; }[];
   recommendedTools?: string[]; // Optional list of tool slugs to highlight inside the article
   createdAt?: number;
+  updatedAt?: number;
 }
 
 export type ToolPricing = 'Free' | 'Freemium' | 'Paid' | 'Open Source';

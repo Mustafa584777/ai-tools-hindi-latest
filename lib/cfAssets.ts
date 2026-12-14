@@ -15,23 +15,25 @@ export async function readEdgeJsonAsset<T>(
     ? publicAssetPath
     : `/${publicAssetPath}`;
 
-  // 1. Try Cloudflare Workers ASSETS binding
-  try {
-    const cfModule = await import('@opennextjs/cloudflare');
-    if (typeof cfModule?.getCloudflareContext === 'function') {
-      const ctx = await cfModule.getCloudflareContext({ async: true });
-      const assetsFetcher = ctx?.env?.ASSETS;
-      if (assetsFetcher && typeof assetsFetcher.fetch === 'function') {
-        const res = await assetsFetcher.fetch(
-          new Request(`https://assets.local${normalizedAssetPath}`)
-        );
-        if (res.ok) {
-          return (await res.json()) as T;
+  // 1. Try Cloudflare Workers ASSETS binding (skip during `next build` to avoid spawning workerd)
+  if (process.env.NEXT_PHASE !== 'phase-production-build') {
+    try {
+      const cfModule = await import('@opennextjs/cloudflare');
+      if (typeof cfModule?.getCloudflareContext === 'function') {
+        const ctx = await cfModule.getCloudflareContext({ async: true });
+        const assetsFetcher = ctx?.env?.ASSETS;
+        if (assetsFetcher && typeof assetsFetcher.fetch === 'function') {
+          const res = await assetsFetcher.fetch(
+            new Request(`https://assets.local${normalizedAssetPath}`)
+          );
+          if (res.ok) {
+            return (await res.json()) as T;
+          }
         }
       }
+    } catch {
+      // Expected during local Node dev when not running inside Workerd
     }
-  } catch {
-    // Expected during `next build` or local Node dev when not running inside Workerd
   }
 
   // 2. Try read-only local disk (`public/...` then optional `data/...`)

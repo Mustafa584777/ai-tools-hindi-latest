@@ -45,7 +45,9 @@ export async function getPostsFromFirestoreLite(): Promise<BlogPost[]> {
         createdAt: data.createdAt || Date.now(),
       };
       const existing = slugMap.get(cleanSlug);
-      if (!existing || (normalized.createdAt || 0) >= (existing.createdAt || 0)) {
+      const normTs = normalized.updatedAt || normalized.createdAt || 0;
+      const existTs = existing ? (existing.updatedAt || existing.createdAt || 0) : -1;
+      if (!existing || normTs >= existTs) {
         slugMap.set(cleanSlug, normalized);
       }
     });
@@ -112,21 +114,59 @@ export async function deletePostFromFirestoreLite(id: string, slug?: string): Pr
   }
 }
 
-export async function getDeletedCategoriesFromFirestoreLite(): Promise<string[]> {
+export interface CategorySettings {
+  customCategories: string[];
+  deletedCategories: string[];
+  updatedAt?: number;
+}
+
+export async function getCategorySettingsFromFirestoreLite(): Promise<CategorySettings> {
   try {
     const db = getLiteDb();
-    if (!db) return [];
+    if (!db) return { customCategories: [], deletedCategories: [] };
     const catDoc = await getDoc(doc(db, 'settings', 'categories'));
     if (catDoc.exists()) {
-      const data = catDoc.data() as { deletedCategories?: unknown };
-      if (Array.isArray(data?.deletedCategories)) {
-        return data.deletedCategories.filter((c): c is string => typeof c === 'string');
-      }
+      const data = catDoc.data() as {
+        customCategories?: unknown;
+        deletedCategories?: unknown;
+        updatedAt?: number;
+      };
+      return {
+        customCategories: Array.isArray(data?.customCategories)
+          ? data.customCategories.filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
+          : [],
+        deletedCategories: Array.isArray(data?.deletedCategories)
+          ? data.deletedCategories.filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
+          : [],
+        updatedAt: typeof data?.updatedAt === 'number' ? data.updatedAt : undefined,
+      };
     }
-    return [];
+    return { customCategories: [], deletedCategories: [] };
   } catch {
-    return [];
+    return { customCategories: [], deletedCategories: [] };
   }
+}
+
+export async function saveCategorySettingsToFirestoreLite(
+  settings: CategorySettings
+): Promise<boolean> {
+  try {
+    const db = getLiteDb();
+    if (!db) return false;
+    await setDoc(doc(db, 'settings', 'categories'), {
+      customCategories: Array.from(new Set(settings.customCategories.map((c) => c.trim()).filter(Boolean))),
+      deletedCategories: Array.from(new Set(settings.deletedCategories.map((c) => c.trim()).filter(Boolean))),
+      updatedAt: Date.now(),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function getDeletedCategoriesFromFirestoreLite(): Promise<string[]> {
+  const settings = await getCategorySettingsFromFirestoreLite();
+  return settings.deletedCategories;
 }
 
 export async function getToolsFromFirestoreLite(): Promise<AiTool[]> {

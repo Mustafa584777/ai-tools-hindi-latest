@@ -161,6 +161,8 @@ export function toPostSummary(post: BlogPost): BlogPost {
     imageSlug: post.imageSlug,
     status: post.status,
     noIndex: post.noIndex,
+    recommendedTools: post.recommendedTools,
     createdAt: post.createdAt,
+    updatedAt: post.updatedAt,
   };
 }

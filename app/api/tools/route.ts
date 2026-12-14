@@ -9,6 +9,8 @@ import {
   saveToolToFirestoreLite,
 } from '@/lib/firebaseServer';
 
+export const dynamic = 'force-dynamic';
+
 const TOOLS_FILE_PATH = path.join(process.cwd(), 'data', 'tools.json');
 const PUBLIC_TOOLS_FILE_PATH = path.join(process.cwd(), 'public', 'tools.json');
 
