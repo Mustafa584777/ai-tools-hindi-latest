@@ -80,6 +80,15 @@ export async function POST(req: NextRequest) {
     const cleanSlug = rawSlug || `post-${Date.now()}`;
     const canonicalId = rawPost.id?.trim() || `blog-${cleanSlug}`;
 
+    const sanitizedFaqs = Array.isArray(rawPost.faqs)
+      ? rawPost.faqs
+          .map((item) => ({
+            question: String(item?.question || '').trim(),
+            answer: String(item?.answer || '').trim(),
+          }))
+          .filter((item) => item.question.length > 0 && item.answer.length > 0)
+      : undefined;
+
     const postObj = await normalizePostMediaUrlsAsync(
       cleanPostForExport({
         id: canonicalId,
@@ -94,8 +103,10 @@ export async function POST(req: NextRequest) {
         readTime: rawPost.readTime || '5 min read',
         image: rawPost.image || '',
         imageAlt: rawPost.imageAlt || rawPost.title.trim(),
+        imageSlug: rawPost.imageSlug ? rawPost.imageSlug.trim() : undefined,
         status: rawPost.status || 'published',
         noIndex: Boolean(rawPost.noIndex),
+        faqs: sanitizedFaqs && sanitizedFaqs.length > 0 ? sanitizedFaqs : undefined,
         recommendedTools: Array.isArray(rawPost.recommendedTools)
           ? rawPost.recommendedTools.filter(Boolean)
           : undefined,

@@ -40,6 +40,7 @@ import {
   deleteBlogPostFromFirestore,
 } from '@/lib/storage';
 import ToolLogo from '@/components/ToolLogo';
+import WordPressArticleEditor from '@/components/WordPressArticleEditor';
 
 type SidebarSection = 'articles' | 'categories' | 'tools';
 
@@ -94,7 +95,6 @@ export default function AdminPanelClient() {
   const [articleCategoryFilter, setArticleCategoryFilter] = useState<string>('ALL');
   const [editingArticle, setEditingArticle] = useState<Partial<BlogPost> | null>(null);
   const [isNewArticle, setIsNewArticle] = useState(false);
-  const [customArticleCategoryMode, setCustomArticleCategoryMode] = useState(false);
 
   // Categories manager state
   const [customCategories, setCustomCategories] = useState<string[]>([]);
@@ -304,7 +304,6 @@ export default function AdminPanelClient() {
   // Article Handlers
   const openNewArticleModal = () => {
     setIsNewArticle(true);
-    setCustomArticleCategoryMode(false);
     setEditingArticle({
       title: '',
       slug: '',
@@ -317,27 +316,35 @@ export default function AdminPanelClient() {
       readTime: '5 min read',
       image: '',
       imageAlt: '',
+      imageSlug: '',
       excerpt: '',
       metaDescription: '',
       content: '<p>यहाँ अपना आर्टिकल लिखें...</p>',
       status: 'published',
       noIndex: false,
+      faqs: [],
       recommendedTools: [],
     });
   };
 
   const openEditArticleModal = (post: BlogPost) => {
     setIsNewArticle(false);
-    setCustomArticleCategoryMode(false);
     setEditingArticle({
       ...post,
+      faqs: post.faqs || [],
       recommendedTools: post.recommendedTools || [],
     });
   };
 
-  const handleSaveArticle = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingArticle?.title?.trim()) {
+  const handleSaveArticleFromEditor = async (
+    targetStatus?: 'published' | 'draft',
+    overridePost?: Partial<BlogPost>
+  ) => {
+    const postPayload = {
+      ...(overridePost || editingArticle),
+      status: targetStatus || overridePost?.status || editingArticle?.status || 'published',
+    };
+    if (!postPayload?.title?.trim()) {
       showNotice('error', 'Article title is required.');
       return;
     }
@@ -347,7 +354,7 @@ export default function AdminPanelClient() {
       const res = await fetch('/api/articles/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ post: editingArticle }),
+        body: JSON.stringify({ post: postPayload }),
       });
       const data = await res.json();
       if (!res.ok || !data.post) {
@@ -367,11 +374,33 @@ export default function AdminPanelClient() {
       }
 
       setEditingArticle(null);
-      showNotice('success', `Article "${savedPost.title}" saved successfully.`);
+      showNotice(
+        'success',
+        `Article "${savedPost.title}" ${savedPost.status === 'draft' ? 'saved as draft' : 'published'} successfully.`
+      );
     } catch (err) {
       showNotice('error', (err as Error).message || 'Could not save article.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleCreateCategoryInline = async (name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    try {
+      const res = await fetch('/api/categories/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'create', name: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not create category');
+      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
+      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      showNotice('success', `Category "${trimmed}" added.`);
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Could not create category.');
     }
   };
 
@@ -653,15 +682,44 @@ export default function AdminPanelClient() {
     }
   };
 
-  const toggleRecommendedToolSlug = (slug: string) => {
-    if (!editingArticle) return;
-    const current = editingArticle.recommendedTools || [];
-    const exists = current.includes(slug);
-    setEditingArticle({
-      ...editingArticle,
-      recommendedTools: exists ? current.filter((s) => s !== slug) : [...current, slug],
-    });
-  };
+  if (editingArticle) {
+    return (
+      <div className="min-h-screen bg-slate-100">
+        {notice && (
+          <div
+            role="status"
+            className={`fixed bottom-4 right-4 z-50 max-w-md px-4 py-3 rounded-2xl border shadow-lg flex items-center justify-between gap-3 text-sm font-semibold ${
+              notice.type === 'success'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                : 'bg-red-50 border-red-200 text-red-900'
+            }`}
+          >
+            <span>{notice.text}</span>
+            <button
+              type="button"
+              onClick={() => setNotice(null)}
+              className="p-1 rounded-lg hover:bg-black/5 cursor-pointer"
+              aria-label="Dismiss message"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+        <WordPressArticleEditor
+          article={editingArticle}
+          isNew={isNewArticle}
+          categories={allCategoryNames}
+          tools={tools}
+          saving={saving}
+          onChange={setEditingArticle}
+          onSave={handleSaveArticleFromEditor}
+          onCancel={() => setEditingArticle(null)}
+          onCreateCategory={handleCreateCategoryInline}
+          onNotice={showNotice}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
@@ -1351,219 +1409,6 @@ export default function AdminPanelClient() {
           </section>
         )}
       </main>
-
-      {/* ================= ARTICLE CREATE / EDIT MODAL ================= */}
-      {editingArticle && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
-        >
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-slate-950">
-                {isNewArticle ? 'Add New Article' : 'Edit Article'}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setEditingArticle(null)}
-                className="p-2 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveArticle} className="p-6 overflow-y-auto space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Title *</label>
-                  <input
-                    type="text"
-                    required
-                    value={editingArticle.title || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setEditingArticle((prev) => ({
-                        ...prev,
-                        title: val,
-                        slug: isNewArticle ? slugifyText(val) : prev?.slug,
-                      }));
-                    }}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Slug</label>
-                  <input
-                    type="text"
-                    value={editingArticle.slug || ''}
-                    onChange={(e) =>
-                      setEditingArticle((prev) => ({ ...prev, slug: e.target.value }))
-                    }
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-mono"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Category</label>
-                  {customArticleCategoryMode ? (
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={editingArticle.category || ''}
-                        onChange={(e) =>
-                          setEditingArticle((prev) => ({ ...prev, category: e.target.value }))
-                        }
-                        placeholder="Enter new category name"
-                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setCustomArticleCategoryMode(false)}
-                        className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer shrink-0"
-                      >
-                        List
-                      </button>
-                    </div>
-                  ) : (
-                    <select
-                      value={editingArticle.category || ''}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        if (val === '__custom__') {
-                          setCustomArticleCategoryMode(true);
-                          return;
-                        }
-                        setEditingArticle((prev) => ({ ...prev, category: val }));
-                      }}
-                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium bg-white"
-                    >
-                      {Array.from(
-                        new Set(
-                          [editingArticle.category || '', ...allCategoryNames].filter(Boolean)
-                        )
-                      ).map((cat) => (
-                        <option key={cat} value={cat}>
-                          {cat}
-                        </option>
-                      ))}
-                      <option value="__custom__">+ New Custom Category...</option>
-                    </select>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Status</label>
-                  <select
-                    value={editingArticle.status || 'published'}
-                    onChange={(e) =>
-                      setEditingArticle((prev) => ({
-                        ...prev,
-                        status: e.target.value as 'published' | 'draft',
-                      }))
-                    }
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium bg-white"
-                  >
-                    <option value="published">Published</option>
-                    <option value="draft">Draft</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Featured Image URL
-                  </label>
-                  <input
-                    type="text"
-                    value={editingArticle.image || ''}
-                    onChange={(e) =>
-                      setEditingArticle((prev) => ({ ...prev, image: e.target.value }))
-                    }
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Excerpt / Meta Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={editingArticle.excerpt || ''}
-                  onChange={(e) =>
-                    setEditingArticle((prev) => ({
-                      ...prev,
-                      excerpt: e.target.value,
-                      metaDescription: e.target.value,
-                    }))
-                  }
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  HTML Content *
-                </label>
-                <textarea
-                  rows={7}
-                  value={editingArticle.content || ''}
-                  onChange={(e) =>
-                    setEditingArticle((prev) => ({ ...prev, content: e.target.value }))
-                  }
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs font-mono"
-                />
-              </div>
-
-              {/* Recommended Tools Override */}
-              <div className="space-y-2 pt-1">
-                <label className="block text-xs font-bold text-slate-700">
-                  Recommended AI Tools Box (Optional — auto-matches if empty)
-                </label>
-                <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-3 bg-slate-50 border border-slate-200 rounded-xl">
-                  {tools.map((t) => {
-                    const selected = (editingArticle.recommendedTools || []).includes(t.slug);
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => toggleRecommendedToolSlug(t.slug)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
-                          selected
-                            ? 'bg-orange-600 text-white'
-                            : 'bg-white text-slate-700 border border-slate-200 hover:border-orange-300'
-                        }`}
-                      >
-                        {t.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setEditingArticle(null)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-xs disabled:opacity-50 cursor-pointer"
-                >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-                  <span>Save Article</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ================= AI TOOL CREATE / EDIT MODAL ================= */}
       {editingTool && (

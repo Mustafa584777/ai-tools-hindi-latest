@@ -124,18 +124,21 @@ export function cleanPostForExport(post: BlogPost): BlogPost {
     }
   );
 
-  const { image, imageAlt, imageSlug } = extractFirstImageAndAlt(
+  const extracted = extractFirstImageAndAlt(
     content,
     img,
     post.imageAlt,
     post.title
   );
 
+  const hasExplicitImage =
+    Boolean(img.trim()) && !img.includes('picsum.photos/seed/aitoolhindi');
+
   return {
     ...post,
-    image,
-    imageAlt,
-    imageSlug,
+    image: hasExplicitImage ? img.trim() : extracted.image,
+    imageAlt: (post.imageAlt && post.imageAlt.trim()) || extracted.imageAlt,
+    imageSlug: (post.imageSlug && post.imageSlug.trim()) || extracted.imageSlug,
     content,
   };
 }
