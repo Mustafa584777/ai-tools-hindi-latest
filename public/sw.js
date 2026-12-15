@@ -138,3 +138,11 @@ self.addEventListener('fetch', (event) => {
     })()
   );
 });
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'CLEAR_FRONTEND_CACHE') {
+    event.waitUntil(
+      Promise.all([caches.delete(CACHE_NAME), caches.delete(META_CACHE_NAME)])
+    );
+  }
+});

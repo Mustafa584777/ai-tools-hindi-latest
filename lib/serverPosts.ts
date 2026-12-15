@@ -6,7 +6,7 @@ let cachedWpFiles: Set<string> | null = null;
 let cachedSummaries: BlogPost[] | null = null;
 
 async function getLocalWpFiles(): Promise<Set<string>> {
-  if (cachedWpFiles) return cachedWpFiles;
+  if (cachedWpFiles && process.env.NODE_ENV === 'production') return cachedWpFiles;
   const manifest = await readEdgeJsonAsset<string[]>('/wp-files.json');
   const files = new Set<string>(Array.isArray(manifest) ? manifest : []);
   cachedWpFiles = files;
@@ -22,7 +22,7 @@ function resolveWpMediaPath(rawUrl: string, localFiles: Set<string>): string {
   if (!match || !match[1]) return rawUrl;
 
   const localRelPath = match[1].split('?')[0];
-  if (localFiles.has(localRelPath)) {
+  if (localFiles.has(localRelPath) || trimmed.startsWith('/wp-content/')) {
     return localRelPath;
   }
   return `https://aitoolhindi.online${localRelPath}`;
@@ -36,9 +36,9 @@ export async function normalizePostMediaUrlsAsync(post: BlogPost): Promise<BlogP
   if (content) {
     content = content.replace(
       /(?:https?:\/\/(?:www\.)?aitoolhindi\.online)?(\/wp-content\/[^\s"'<>,]+)/gi,
-      (_full, wpPath: string) => {
+      (full, wpPath: string) => {
         const cleanPath = wpPath.split('?')[0];
-        if (localFiles.has(cleanPath)) {
+        if (localFiles.has(cleanPath) || full.startsWith('/wp-content/')) {
           return cleanPath;
         }
         return `https://aitoolhindi.online${cleanPath}`;
@@ -55,6 +55,7 @@ export async function normalizePostMediaUrlsAsync(post: BlogPost): Promise<BlogP
 
 export function invalidatePostsCache() {
   cachedSummaries = null;
+  cachedWpFiles = null;
 }
 
 /**

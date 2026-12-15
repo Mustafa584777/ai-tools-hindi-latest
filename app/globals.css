@@ -337,10 +337,11 @@ article .article-tool-card img,
 }
 
 .img-skeleton-loading {
-  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%) !important;
+  background: linear-gradient(90deg, #e2e8f0 20%, #fff7ed 50%, #e2e8f0 80%) !important;
   background-size: 200% 100% !important;
-  animation: aitoolSkeletonShimmer 1.4s ease-in-out infinite;
-  min-height: 180px;
+  animation: aitoolSkeletonShimmer 1.3s ease-in-out infinite;
+  min-height: 220px;
+  border-radius: 0.75rem;
 }
 
 .img-skeleton-loaded {

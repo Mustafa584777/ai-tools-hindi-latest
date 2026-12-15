@@ -506,21 +506,38 @@ export default function WordPressArticleEditor({
     const imgs = rootEl.querySelectorAll<HTMLImageElement>('img');
     imgs.forEach((imgEl) => {
       const src = imgEl.getAttribute('src') || '';
+      if (!imgEl.complete || imgEl.naturalWidth === 0) {
+        imgEl.classList.add('img-skeleton-loading');
+        imgEl.addEventListener(
+          'load',
+          () => {
+            imgEl.classList.remove('img-skeleton-loading');
+            imgEl.classList.add('img-skeleton-loaded');
+          },
+          { once: true }
+        );
+      }
+
       if (!src.includes('/wp-content/') || imgEl.dataset.idbBound === '1') return;
       imgEl.dataset.idbBound = '1';
-      imgEl.addEventListener(
-        'error',
-        async () => {
-          const origSrc = imgEl.getAttribute('data-wp-src') || imgEl.getAttribute('src') || '';
-          if (!origSrc.includes('/wp-content/')) return;
+
+      const tryRecoverIdb = async () => {
+        const origSrc = imgEl.getAttribute('data-wp-src') || imgEl.getAttribute('src') || '';
+        if (!origSrc.includes('/wp-content/')) return;
+        try {
           const localDataUrl = await getIdbImage(origSrc);
           if (localDataUrl) {
             imgEl.setAttribute('data-wp-src', origSrc);
             imgEl.setAttribute('src', localDataUrl);
           }
-        },
-        { once: true }
-      );
+        } catch {}
+      };
+
+      if (imgEl.complete && imgEl.naturalWidth === 0) {
+        void tryRecoverIdb();
+      } else {
+        imgEl.addEventListener('error', tryRecoverIdb, { once: true });
+      }
     });
   }, []);
 
@@ -869,20 +886,16 @@ export default function WordPressArticleEditor({
       });
       const compressed = await compressImageBase64(rawBase64, 1200, 0.82);
       const baseName = slugifyText(file.name.replace(/\.[^/.]+$/, '')) || 'article-img';
-      const ext = compressed.startsWith('data:image/webp')
-        ? 'webp'
-        : compressed.startsWith('data:image/png')
-        ? 'png'
-        : 'jpg';
       const now = new Date();
       const yyyy = String(now.getFullYear());
       const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const fileName = `${baseName}-${Date.now().toString(36)}.${ext}`;
-      const relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
-      const repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      const fileName = `${baseName}-${Date.now().toString(36)}.webp`;
+      let relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      let repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      let finalBase64 = compressed;
 
       try {
-        await fetch('/api/upload-image/', {
+        const upRes = await fetch('/api/upload-image/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -892,16 +905,22 @@ export default function WordPressArticleEditor({
             preserveFileName: true,
           }),
         });
+        if (upRes.ok) {
+          const upData = await upRes.json();
+          if (upData?.url) relativeUrl = upData.url;
+          if (upData?.repoPath) repoPath = upData.repoPath;
+          if (upData?.base64) finalBase64 = upData.base64;
+        }
       } catch {}
 
       try {
-        await saveIdbImage(repoPath, compressed);
+        await saveIdbImage(repoPath, finalBase64);
       } catch {}
 
-      setPendingImages((prev) => [...prev, { path: repoPath, base64: compressed }]);
+      setPendingImages((prev) => [...prev, { path: repoPath, base64: finalBase64 }]);
 
       const altText = insertImgAlt.trim() || article.title || baseName;
-      const imgTag = `<img src="${relativeUrl}" alt="${escapeHtmlAttr(altText)}" />`;
+      const imgTag = `<img src="${relativeUrl}" alt="${escapeHtmlAttr(altText)}" loading="lazy" />`;
       const snippet = insertImgCaption.trim()
         ? `<figure>${imgTag}<figcaption>${escapeHtmlAttr(insertImgCaption.trim())}</figcaption></figure><p></p>`
         : `<p>${imgTag}</p>`;
@@ -910,7 +929,7 @@ export default function WordPressArticleEditor({
       setInsertImgAlt('');
       setInsertImgCaption('');
       setActiveInsertTool(null);
-      onNotice?.('success', 'Image uploaded to /wp-content/uploads/ and ready for GitHub sync.');
+      onNotice?.('success', 'Image converted to WebP and uploaded to /wp-content/uploads/.');
     } catch (err) {
       onNotice?.('error', (err as Error).message || 'Image upload failed');
     } finally {
@@ -925,7 +944,7 @@ export default function WordPressArticleEditor({
       return;
     }
     const altText = insertImgAlt.trim() || article.title || 'AI Tutorial Image';
-    const imgTag = `<img src="${escapeHtmlAttr(src)}" alt="${escapeHtmlAttr(altText)}" />`;
+    const imgTag = `<img src="${escapeHtmlAttr(src)}" alt="${escapeHtmlAttr(altText)}" loading="lazy" />`;
     const snippet = insertImgCaption.trim()
       ? `<figure>${imgTag}<figcaption>${escapeHtmlAttr(insertImgCaption.trim())}</figcaption></figure><p></p>`
       : `<p>${imgTag}</p>`;
@@ -948,20 +967,16 @@ export default function WordPressArticleEditor({
       });
       const compressed = await compressImageBase64(rawBase64, 1200, 0.82);
       const baseSlug = slugifyText(article.slug || file.name.replace(/\.[^/.]+$/, '')) || 'featured';
-      const ext = compressed.startsWith('data:image/webp')
-        ? 'webp'
-        : compressed.startsWith('data:image/png')
-        ? 'png'
-        : 'jpg';
       const now = new Date();
       const yyyy = String(now.getFullYear());
       const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const fileName = `${baseSlug}-${Date.now().toString(36)}.${ext}`;
-      const relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
-      const repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      const fileName = `${baseSlug}-${Date.now().toString(36)}.webp`;
+      let relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      let repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      let finalBase64 = compressed;
 
       try {
-        await fetch('/api/upload-image/', {
+        const upRes = await fetch('/api/upload-image/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -971,13 +986,19 @@ export default function WordPressArticleEditor({
             preserveFileName: true,
           }),
         });
+        if (upRes.ok) {
+          const upData = await upRes.json();
+          if (upData?.url) relativeUrl = upData.url;
+          if (upData?.repoPath) repoPath = upData.repoPath;
+          if (upData?.base64) finalBase64 = upData.base64;
+        }
       } catch {}
 
       try {
-        await saveIdbImage(repoPath, compressed);
+        await saveIdbImage(repoPath, finalBase64);
       } catch {}
 
-      setPendingImages((prev) => [...prev, { path: repoPath, base64: compressed }]);
+      setPendingImages((prev) => [...prev, { path: repoPath, base64: finalBase64 }]);
 
       onChange({
         ...article,
@@ -985,7 +1006,7 @@ export default function WordPressArticleEditor({
         imageSlug: baseSlug,
         imageAlt: article.imageAlt || article.title || baseSlug,
       });
-      onNotice?.('success', 'Featured image uploaded to /wp-content/uploads/ and ready for GitHub sync.');
+      onNotice?.('success', 'Featured image converted to WebP and uploaded to /wp-content/uploads/.');
     } catch (err) {
       onNotice?.('error', (err as Error).message || 'Featured image upload failed');
     } finally {

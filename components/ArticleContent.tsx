@@ -236,15 +236,8 @@ export default function ArticleContent({
         imgEl.classList.add('img-skeleton-loaded');
       };
 
-      if (imgEl.complete && imgEl.naturalWidth > 0) {
-        markLoaded();
-      } else {
-        imgEl.classList.add('img-skeleton-loading');
-        imgEl.addEventListener('load', markLoaded, { once: true });
-      }
-
       let attempts = 0;
-      imgEl.onerror = async () => {
+      const handleImgError = async () => {
         attempts++;
         const currentSrc = imgEl.getAttribute('src') || '';
 
@@ -276,28 +269,36 @@ export default function ArticleContent({
         }
 
         if (attempts === 2 && currentSrc.startsWith('http')) {
-          fetch(`/api/fetch-image?url=${encodeURIComponent(currentSrc)}`)
-            .then(res => res.json())
-            .then(data => {
-              if (data.dataUrl) {
-                imgEl.src = data.dataUrl;
-              } else {
-                imgEl.src = `https://picsum.photos/seed/${encodeURIComponent(imgEl.alt || 'aitoolhindi')}/800/450`;
-              }
-            })
-            .catch(() => {
-              imgEl.src = `https://picsum.photos/seed/${encodeURIComponent(imgEl.alt || 'aitoolhindi')}/800/450`;
-            });
-          return;
+          try {
+            const res = await fetch(`/api/fetch-image?url=${encodeURIComponent(currentSrc)}`);
+            const data = await res.json();
+            if (data?.dataUrl) {
+              imgEl.src = data.dataUrl;
+              return;
+            }
+          } catch {}
         }
 
+        markLoaded();
         if (!imgEl.src.includes('picsum.photos')) {
           imgEl.src = `https://picsum.photos/seed/${encodeURIComponent(imgEl.alt || 'aitoolhindi')}/800/450`;
           imgEl.classList.add('opacity-90');
-        } else {
-          markLoaded();
         }
       };
+
+      imgEl.onerror = handleImgError;
+      imgEl.addEventListener('load', markLoaded, { once: true });
+
+      if (imgEl.complete) {
+        if (imgEl.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          imgEl.classList.add('img-skeleton-loading');
+          void handleImgError();
+        }
+      } else {
+        imgEl.classList.add('img-skeleton-loading');
+      }
     });
 
     const iframes = container.querySelectorAll('iframe');

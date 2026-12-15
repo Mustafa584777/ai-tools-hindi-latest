@@ -400,6 +400,77 @@ export function clearClientCache(): void {
   }
 }
 
+export async function clearFrontendCacheOnly(): Promise<{
+  localKeysCleared: number;
+  swCachesCleared: number;
+  serverCleared: boolean;
+}> {
+  let localKeysCleared = 0;
+  let swCachesCleared = 0;
+  let serverCleared = false;
+
+  if (typeof window !== 'undefined') {
+    // 1. Clear strictly frontend localStorage caches (never touch Admin Panel keys or IndexedDB)
+    const exactFrontendKeys = [
+      PUBLIC_CACHE_KEY,
+      PUBLIC_CACHE_TS_KEY,
+      'aitoolhindi_tools_public_v1',
+      'aitoolhindi_tools_public_ts_v1',
+    ];
+    for (const k of exactFrontendKeys) {
+      try {
+        if (localStorage.getItem(k) !== null) {
+          localStorage.removeItem(k);
+          localKeysCleared++;
+        }
+      } catch {}
+    }
+    try {
+      const toRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('ai_sum_v3_')) {
+          toRemove.push(key);
+        }
+      }
+      for (const key of toRemove) {
+        localStorage.removeItem(key);
+        localKeysCleared++;
+      }
+    } catch {}
+
+    // 2. Clear Service Worker / Browser Cache Storage for frontend pages & assets
+    try {
+      if ('caches' in window) {
+        const names = await window.caches.keys();
+        await Promise.all(
+          names.map(async (name) => {
+            if (await window.caches.delete(name)) {
+              swCachesCleared++;
+            }
+          })
+        );
+      }
+    } catch {}
+
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        reg?.active?.postMessage({ type: 'CLEAR_FRONTEND_CACHE' });
+        await reg?.update().catch(() => {});
+      }
+    } catch {}
+
+    // 3. Purge server-side summary/wp-files cache & revalidate public Next.js routes
+    try {
+      const res = await fetch('/api/cache/clear/', { method: 'POST' });
+      serverCleared = res.ok;
+    } catch {}
+  }
+
+  return { localKeysCleared, swCachesCleared, serverCleared };
+}
+
 // =========================================================================
 // 3. MEDIA & IMAGE HELPERS (WordPress Folder Structure):
 // =========================================================================
@@ -432,7 +503,6 @@ export async function compressImageBase64(
         return;
       }
       ctx.drawImage(img, 0, 0, width, height);
-      // Prefer WebP for smaller size; fall back to JPEG if unsupported
       const webp = canvas.toDataURL('image/webp', quality);
       if (webp.startsWith('data:image/webp')) {
         resolve(webp);

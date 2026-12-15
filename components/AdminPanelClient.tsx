@@ -33,6 +33,7 @@ import {
   Settings,
   Key,
   CheckCircle2,
+  Eraser,
 } from 'lucide-react';
 import { AiTool, BlogPost, ToolPricing } from '@/lib/types';
 import {
@@ -54,6 +55,7 @@ import {
   downloadPostsJsonFile,
   addPendingPostSlugs,
   getPendingPostSlugs,
+  clearFrontendCacheOnly,
 } from '@/lib/storage';
 import { GitHubConfig } from '@/lib/githubSync';
 import { getAllPendingImages, saveIdbImage } from '@/lib/idb';
@@ -133,6 +135,7 @@ export default function AdminPanelClient() {
   const [showTokenInput, setShowTokenInput] = useState(false);
   const [testingGitHub, setTestingGitHub] = useState(false);
   const [pushingToGitHub, setPushingToGitHub] = useState(false);
+  const [clearingFrontendCache, setClearingFrontendCache] = useState(false);
   const [lastCommitSha, setLastCommitSha] = useState<string | null>(null);
   const [lastCommitUrl, setLastCommitUrl] = useState<string | null>(null);
   const [pendingPushCount, setPendingPushCount] = useState<number>(() =>
@@ -256,6 +259,21 @@ export default function AdminPanelClient() {
       try {
         localStorage.setItem('aitoolhindi_github_config', JSON.stringify(newCfg));
       } catch {}
+    }
+  };
+
+  const handleClearFrontendCache = async () => {
+    setClearingFrontendCache(true);
+    try {
+      const result = await clearFrontendCacheOnly();
+      showNotice(
+        'success',
+        `Frontend cache cleared! Public pages, Service Worker (${result.swCachesCleared}) & server cache refreshed — Admin Panel drafts safe hain.`
+      );
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Failed to clear frontend cache');
+    } finally {
+      setClearingFrontendCache(false);
     }
   };
 
@@ -1334,6 +1352,20 @@ export default function AdminPanelClient() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleClearFrontendCache}
+              disabled={clearingFrontendCache}
+              title="Clear public website pages, Service Worker & image cache (Admin Panel local changes untouched)"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+            >
+              {clearingFrontendCache ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-400" />
+              ) : (
+                <Eraser className="w-3.5 h-3.5 text-orange-400" />
+              )}
+              <span>{clearingFrontendCache ? 'Clearing...' : 'Clear Frontend Cache'}</span>
+            </button>
             <button
               type="button"
               onClick={() => setGithubModalOpen(true)}

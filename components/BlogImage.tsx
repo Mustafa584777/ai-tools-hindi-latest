@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { resolveDisplayImageUrl } from '@/lib/utils';
 
@@ -16,8 +16,8 @@ interface BlogImageProps {
   fallbackSrc?: string;
 }
 
-export default function BlogImage({
-  src,
+function BlogImageInner({
+  resolved,
   alt,
   fill = false,
   width,
@@ -26,8 +26,7 @@ export default function BlogImage({
   sizes = '(max-width: 768px) 100vw, 400px',
   priority = false,
   fallbackSrc = 'https://picsum.photos/seed/articledefault/800/450',
-}: BlogImageProps) {
-  const resolved = resolveDisplayImageUrl(src);
+}: Omit<BlogImageProps, 'src'> & { resolved: string }) {
   const [overrideSrc, setOverrideSrc] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -36,14 +35,7 @@ export default function BlogImage({
   const currentSrc = overrideSrc || resolved;
   const isDataUrl = currentSrc.startsWith('data:') || currentSrc.startsWith('blob:');
 
-  useEffect(() => {
-    const el = imgRef.current;
-    if (el && el.complete && el.naturalWidth > 0) {
-      setIsLoaded(true);
-    }
-  }, [currentSrc]);
-
-  const handleError = async () => {
+  const handleError = useCallback(async () => {
     if (retryCount === 0) {
       setRetryCount(1);
       if (currentSrc.includes('/wp-content/')) {
@@ -74,7 +66,31 @@ export default function BlogImage({
     } else {
       setIsLoaded(true);
     }
-  };
+  }, [currentSrc, fallbackSrc, retryCount]);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el) return;
+    let rafId: number | null = null;
+    if (el.complete) {
+      if (el.naturalWidth > 0) {
+        rafId = requestAnimationFrame(() => setIsLoaded(true));
+      } else {
+        rafId = requestAnimationFrame(() => {
+          void handleError();
+        });
+      }
+    }
+    const safetyTimer = setTimeout(() => {
+      if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+        setIsLoaded(true);
+      }
+    }, 1200);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      clearTimeout(safetyTimer);
+    };
+  }, [currentSrc, handleError]);
 
   const imageElement = (
     <Image
@@ -84,13 +100,13 @@ export default function BlogImage({
       fill={fill}
       width={!fill ? width : undefined}
       height={!fill ? height : undefined}
-      className={`${className} transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+      className={`${className} transition-opacity duration-200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
       sizes={sizes}
       priority={priority}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'low'}
       decoding="async"
-      unoptimized={isDataUrl}
+      unoptimized={isDataUrl || currentSrc.startsWith('/wp-content/')}
       referrerPolicy="no-referrer"
       onLoad={() => setIsLoaded(true)}
       onError={handleError}
@@ -103,7 +119,7 @@ export default function BlogImage({
         {!isLoaded && (
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 animate-pulse pointer-events-none"
+            className="absolute inset-0 img-skeleton-loading pointer-events-none"
           />
         )}
         {imageElement}
@@ -112,14 +128,19 @@ export default function BlogImage({
   }
 
   return (
-    <span className="relative inline-block overflow-hidden">
+    <span className="relative block w-full overflow-hidden rounded-xl">
       {!isLoaded && (
         <span
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 animate-pulse pointer-events-none"
+          className="absolute inset-0 img-skeleton-loading pointer-events-none"
         />
       )}
       {imageElement}
     </span>
   );
+}
+
+export default function BlogImage(props: BlogImageProps) {
+  const resolved = resolveDisplayImageUrl(props.src);
+  return <BlogImageInner key={resolved} {...props} resolved={resolved} />;
 }
