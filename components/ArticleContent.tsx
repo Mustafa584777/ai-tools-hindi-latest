@@ -172,35 +172,6 @@ export default function ArticleContent({
       handlers.push({ el: embed, handler });
     });
 
-    const mediaVideoContainers = container.querySelectorAll('[data-media-video-id]');
-    mediaVideoContainers.forEach(async (el) => {
-      const mediaId = el.getAttribute('data-media-video-id');
-      if (!mediaId) return;
-
-      const videoEl = el.tagName === 'VIDEO' ? (el as HTMLVideoElement) : el.querySelector('video');
-      const sourceEl = el.querySelector('source');
-      const currentSrc = sourceEl?.getAttribute('src') || videoEl?.getAttribute('src');
-
-      if (!currentSrc || !currentSrc.startsWith('data:video/')) {
-        try {
-          const { fetchMediaVideoFromFirestore } = await import('@/lib/mediaClient');
-          const base64 = await fetchMediaVideoFromFirestore(mediaId);
-          if (base64) {
-            if (sourceEl) {
-              sourceEl.setAttribute('src', base64);
-            } else if (videoEl) {
-              videoEl.setAttribute('src', base64);
-            }
-            if (videoEl) {
-              videoEl.load();
-            }
-          }
-        } catch (e) {
-          console.warn('Failed to load video chunk from Firestore:', mediaId, e);
-        }
-      }
-    });
-
     const allImages = container.querySelectorAll<HTMLImageElement>('img:not([data-tool-logo="true"])');
     allImages.forEach((imgEl, idx) => {
       imgEl.setAttribute('referrerpolicy', 'no-referrer');
@@ -229,7 +200,7 @@ export default function ArticleContent({
       }
 
       let attempts = 0;
-      imgEl.onerror = () => {
+      imgEl.onerror = async () => {
         attempts++;
         const currentSrc = imgEl.getAttribute('src') || '';
 
@@ -237,6 +208,16 @@ export default function ArticleContent({
         imgEl.removeAttribute('sizes');
 
         if (attempts === 1) {
+          if (currentSrc.includes('/wp-content/')) {
+            try {
+              const { getIdbImage } = await import('@/lib/idb');
+              const localDataUrl = await getIdbImage(currentSrc);
+              if (localDataUrl) {
+                imgEl.src = localDataUrl;
+                return;
+              }
+            } catch {}
+          }
           if (currentSrc.startsWith('/wp-content/')) {
             imgEl.src = `https://aitoolhindi.online${currentSrc}`;
             return;
@@ -300,24 +281,6 @@ export default function ArticleContent({
     const pres = container.querySelectorAll('pre');
     pres.forEach((pre) => {
       pre.classList.add('max-w-full', 'overflow-x-auto', 'whitespace-pre-wrap', 'break-words');
-    });
-
-    const mediaImages = container.querySelectorAll('img[data-media-image-id]');
-    mediaImages.forEach(async (imgEl) => {
-      const mediaId = imgEl.getAttribute('data-media-image-id');
-      if (!mediaId) return;
-      const currentSrc = imgEl.getAttribute('src');
-      if (!currentSrc || !currentSrc.startsWith('data:image/')) {
-        try {
-          const { fetchMediaImageFromFirestore } = await import('@/lib/mediaClient');
-          const base64 = await fetchMediaImageFromFirestore(mediaId);
-          if (base64) {
-            imgEl.setAttribute('src', base64);
-          }
-        } catch (e) {
-          console.warn('Failed to load image chunk from Firestore:', mediaId, e);
-        }
-      }
     });
 
     return () => {

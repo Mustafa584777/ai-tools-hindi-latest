@@ -8,10 +8,6 @@ import {
   invalidatePostsCache,
   normalizePostMediaUrlsAsync,
 } from '@/lib/serverPosts';
-import {
-  deletePostFromFirestoreLite,
-  savePostToFirestoreLite,
-} from '@/lib/firebaseServer';
 import { cleanPostForExport, toPostSummary } from '@/lib/postClean';
 
 export const dynamic = 'force-dynamic';
@@ -33,13 +29,13 @@ function tryPersistArticlesToLocalDisk(posts: BlogPost[], updatedPost?: BlogPost
     if (updatedPost && updatedPost.slug) {
       fs.mkdirSync(BY_SLUG_DIR, { recursive: true });
       fs.writeFileSync(
-        path.join(BY_SLUG_DIR, `${updatedPost.slug.toLowerCase()}.json`),
+        path.join(BY_SLUG_DIR, `${updatedPost.slug.toLowerCase().replace(/\/+$/, '')}.json`),
         JSON.stringify(updatedPost),
         'utf-8'
       );
     }
   } catch {
-    // Expected on read-only Cloudflare Workers filesystem; Firestore Lite remains authoritative
+    // Expected on read-only environments
   }
 }
 
@@ -125,7 +121,6 @@ export async function POST(req: NextRequest) {
       posts.unshift(postObj);
     }
 
-    await savePostToFirestoreLite(postObj);
     tryPersistArticlesToLocalDisk(posts, postObj);
     invalidatePostsCache();
 
@@ -154,7 +149,6 @@ export async function DELETE(req: NextRequest) {
       (p) => p.id !== id && p.slug.toLowerCase() !== slug.toLowerCase()
     );
 
-    await deletePostFromFirestoreLite(id, slug);
     tryPersistArticlesToLocalDisk(filtered);
     invalidatePostsCache();
 

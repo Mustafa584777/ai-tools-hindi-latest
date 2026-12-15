@@ -4,11 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BlogPost } from '@/lib/types';
 import { getAllPostsServer, invalidatePostsCache } from '@/lib/serverPosts';
-import {
-  getCategorySettingsFromFirestoreLite,
-  saveCategorySettingsToFirestoreLite,
-  savePostToFirestoreLite,
-} from '@/lib/firebaseServer';
 import { toPostSummary } from '@/lib/postClean';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +12,53 @@ const POSTS_FILE_PATH = path.join(process.cwd(), 'data', 'posts.json');
 const PUBLIC_POSTS_FILE_PATH = path.join(process.cwd(), 'public', 'posts.json');
 const SUMMARY_FILE_PATH = path.join(process.cwd(), 'public', 'posts-summary.json');
 const BY_SLUG_DIR = path.join(process.cwd(), 'public', 'posts-by-slug');
+
+const CATEGORIES_DATA_PATH = path.join(process.cwd(), 'data', 'categories.json');
+const CATEGORIES_PUBLIC_PATH = path.join(process.cwd(), 'public', 'categories.json');
+
+interface CategorySettings {
+  customCategories: string[];
+  deletedCategories: string[];
+}
+
+function getLocalCategorySettings(): CategorySettings {
+  try {
+    for (const filePath of [CATEGORIES_DATA_PATH, CATEGORIES_PUBLIC_PATH]) {
+      if (fs.existsSync(filePath)) {
+        const raw = fs.readFileSync(filePath, 'utf-8');
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.customCategories)) {
+          return {
+            customCategories: parsed.customCategories,
+            deletedCategories: Array.isArray(parsed.deletedCategories) ? parsed.deletedCategories : [],
+          };
+        }
+      }
+    }
+  } catch {}
+  return {
+    customCategories: [
+      'Image Tutorials',
+      'AI Guides',
+      'Coding Tutorials',
+      'Audio Tutorials',
+      'Video Tutorials',
+      'App Tutorials',
+      'Earn with AI Tutorials',
+      'Best AI Tools',
+      'LLM Tutorials',
+    ],
+    deletedCategories: [],
+  };
+}
+
+function persistCategorySettings(settings: CategorySettings) {
+  try {
+    const jsonStr = JSON.stringify(settings, null, 2);
+    fs.writeFileSync(CATEGORIES_DATA_PATH, jsonStr, 'utf-8');
+    fs.writeFileSync(CATEGORIES_PUBLIC_PATH, jsonStr, 'utf-8');
+  } catch {}
+}
 
 function tryPersistPostsToDisk(posts: BlogPost[], updatedPosts: BlogPost[]) {
   try {
@@ -27,14 +69,14 @@ function tryPersistPostsToDisk(posts: BlogPost[], updatedPosts: BlogPost[]) {
     for (const post of updatedPosts) {
       if (post.slug) {
         fs.writeFileSync(
-          path.join(BY_SLUG_DIR, `${post.slug.toLowerCase()}.json`),
+          path.join(BY_SLUG_DIR, `${post.slug.toLowerCase().replace(/\/+$/, '')}.json`),
           JSON.stringify(post),
           'utf-8'
         );
       }
     }
   } catch {
-    // Expected on read-only Cloudflare Workers filesystem
+    // Expected on read-only environments
   }
 }
 
@@ -42,7 +84,7 @@ export async function GET() {
   try {
     const [posts, settings] = await Promise.all([
       getAllPostsServer(),
-      getCategorySettingsFromFirestoreLite(),
+      Promise.resolve(getLocalCategorySettings()),
     ]);
     return NextResponse.json(
       {
@@ -57,6 +99,7 @@ export async function GET() {
       }
     );
   } catch (error: unknown) {
+    console.error('Failed to load categories:', error);
     const message = error instanceof Error ? error.message : 'Failed to load categories';
     return NextResponse.json({ error: message }, { status: 500 });
   }
@@ -69,7 +112,7 @@ export async function POST(req: NextRequest) {
 
     const [posts, settings] = await Promise.all([
       getAllPostsServer(),
-      getCategorySettingsFromFirestoreLite(),
+      Promise.resolve(getLocalCategorySettings()),
     ]);
 
     if (action === 'create') {
@@ -81,13 +124,13 @@ export async function POST(req: NextRequest) {
       const nextDeleted = settings.deletedCategories.filter(
         (c) => c.toLowerCase() !== name.toLowerCase()
       );
-      await saveCategorySettingsToFirestoreLite({
+      const nextSettings = {
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
-      });
+      };
+      persistCategorySettings(nextSettings);
       return NextResponse.json({
-        customCategories: nextCustom,
-        deletedCategories: nextDeleted,
+        ...nextSettings,
         posts,
       });
     }
@@ -116,7 +159,6 @@ export async function POST(req: NextRequest) {
         return nextPost;
       });
 
-      await Promise.all(updatedPosts.map((p) => savePostToFirestoreLite(p)));
       const nextCustom = Array.from(
         new Set([
           ...settings.customCategories.filter((c) => c !== from),
@@ -124,10 +166,11 @@ export async function POST(req: NextRequest) {
         ])
       );
       const nextDeleted = settings.deletedCategories.filter((c) => c !== from);
-      await saveCategorySettingsToFirestoreLite({
+      const nextSettings = {
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
-      });
+      };
+      persistCategorySettings(nextSettings);
       tryPersistPostsToDisk(nextPosts, updatedPosts);
       invalidatePostsCache();
 
@@ -138,8 +181,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         updatedCount: updatedPosts.length,
         posts: nextPosts,
-        customCategories: nextCustom,
-        deletedCategories: nextDeleted,
+        ...nextSettings,
       });
     }
 
@@ -152,13 +194,13 @@ export async function POST(req: NextRequest) {
       const nextDeleted = hidden
         ? Array.from(new Set([...settings.deletedCategories, category]))
         : settings.deletedCategories.filter((c) => c !== category);
-      await saveCategorySettingsToFirestoreLite({
+      const nextSettings = {
         customCategories: settings.customCategories,
         deletedCategories: nextDeleted,
-      });
+      };
+      persistCategorySettings(nextSettings);
       return NextResponse.json({
-        customCategories: settings.customCategories,
-        deletedCategories: nextDeleted,
+        ...nextSettings,
         posts,
       });
     }
@@ -185,13 +227,13 @@ export async function POST(req: NextRequest) {
         return nextPost;
       });
 
-      await Promise.all(updatedPosts.map((p) => savePostToFirestoreLite(p)));
       const nextCustom = settings.customCategories.filter((c) => c !== category);
       const nextDeleted = settings.deletedCategories.filter((c) => c !== category);
-      await saveCategorySettingsToFirestoreLite({
+      const nextSettings = {
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
-      });
+      };
+      persistCategorySettings(nextSettings);
       tryPersistPostsToDisk(nextPosts, updatedPosts);
       invalidatePostsCache();
 
@@ -202,8 +244,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         reassignedCount: updatedPosts.length,
         posts: nextPosts,
-        customCategories: nextCustom,
-        deletedCategories: nextDeleted,
+        ...nextSettings,
       });
     }
 

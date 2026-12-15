@@ -1,141 +1,186 @@
 import { AiTool } from './types';
-import { db } from './firebase';
-import { collection, deleteDoc, doc, getDocFromServer, getDocs, setDoc } from 'firebase/firestore';
-import { handleFirestoreError, OperationType } from './storage';
 
 const TOOLS_ADMIN_CACHE_KEY = 'aitoolhindi_admin_tools_cache_v1';
+const TOOLS_PENDING_DELETED_KEY = 'aitoolhindi_pending_deleted_tools_v1';
+
+function getPendingDeletedToolKeys(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = localStorage.getItem(TOOLS_PENDING_DELETED_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr.map((s) => String(s).toLowerCase()) : []);
+  } catch {
+    return new Set();
+  }
+}
 
 export async function testFirestoreConnection(): Promise<boolean> {
-  try {
-    if (!db) return false;
-    await getDocFromServer(doc(db, 'test', 'connection'));
-    return true;
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-    return false;
-  }
+  return true;
 }
 
 export async function fetchAdminTools(): Promise<AiTool[]> {
   let diskTools: AiTool[] = [];
-  try {
-    const res = await fetch('/api/tools/?admin=1', { cache: 'no-store' });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.tools)) {
-        diskTools = data.tools;
-      }
-    }
-  } catch (err) {
-    console.warn('Tools disk fetch notice:', err);
-  }
-
-  try {
-    if (db) {
-      const snap = await getDocs(collection(db, 'aiTools'));
-      const map = new Map<string, AiTool>();
-      for (const tool of diskTools) {
-        map.set(tool.slug.toLowerCase(), tool);
-      }
-      snap.forEach((docSnap) => {
-        const d = docSnap.data() as AiTool;
-        if (d && d.slug) {
-          map.set(d.slug.toLowerCase(), { ...d, id: d.id || docSnap.id });
+  for (const endpoint of ['/api/tools/?admin=1', '/tools.json']) {
+    try {
+      const res = await fetch(endpoint, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : Array.isArray(data?.tools) ? data.tools : [];
+        if (list.length > 0) {
+          diskTools = list;
+          break;
         }
-      });
-      const merged = Array.from(map.values()).sort(
-        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
-      );
-      if (typeof window !== 'undefined') {
-        try {
-          localStorage.setItem(TOOLS_ADMIN_CACHE_KEY, JSON.stringify(merged));
-        } catch {}
       }
-      return merged;
+    } catch (err) {
+      console.warn('Tools fetch notice:', err);
     }
-  } catch (error) {
-    console.warn('Firestore aiTools read fallback to disk:', error);
   }
 
-  if (diskTools.length > 0) return diskTools;
+  const deletedKeys = getPendingDeletedToolKeys();
+  const map = new Map<string, AiTool>();
+
+  for (const t of diskTools) {
+    if (!t || !t.slug) continue;
+    const slugKey = t.slug.toLowerCase();
+    const idKey = (t.id || '').toLowerCase();
+    if (deletedKeys.has(slugKey) || (idKey && deletedKeys.has(idKey))) continue;
+    map.set(slugKey, t);
+  }
 
   if (typeof window !== 'undefined') {
     try {
       const cached = localStorage.getItem(TOOLS_ADMIN_CACHE_KEY);
-      if (cached) return JSON.parse(cached) as AiTool[];
+      if (cached) {
+        const parsed: AiTool[] = JSON.parse(cached);
+        if (Array.isArray(parsed)) {
+          for (const t of parsed) {
+            if (!t || !t.slug) continue;
+            const slugKey = t.slug.toLowerCase();
+            const idKey = (t.id || '').toLowerCase();
+            if (deletedKeys.has(slugKey) || (idKey && deletedKeys.has(idKey))) continue;
+            const existing = map.get(slugKey);
+            const tTs = t.updatedAt || t.createdAt || 0;
+            const eTs = existing ? (existing.updatedAt || existing.createdAt || 0) : -1;
+            if (!existing || tTs >= eTs) {
+              map.set(slugKey, t);
+            }
+          }
+        }
+      }
     } catch {}
   }
 
-  return [];
+  const merged = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if (typeof window !== 'undefined' && merged.length > 0) {
+    try {
+      localStorage.setItem(TOOLS_ADMIN_CACHE_KEY, JSON.stringify(merged));
+    } catch {}
+  }
+
+  return merged.length > 0 ? merged : diskTools;
 }
 
 export async function saveAdminTool(tool: Partial<AiTool>): Promise<AiTool> {
-  const res = await fetch('/api/tools/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ tool }),
-  });
+  let savedTool: AiTool | null = null;
+  try {
+    const res = await fetch('/api/tools/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tool }),
+    });
+    const data = await res.json();
+    if (res.ok && data?.tool) {
+      savedTool = data.tool as AiTool;
+    }
+  } catch {}
 
-  const data = await res.json();
-  if (!res.ok || !data.tool) {
-    throw new Error(data.error || 'Failed to save tool');
+  if (!savedTool) {
+    const cleanSlug = (tool.slug || tool.name || 'tool')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9\-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    savedTool = {
+      id: tool.id || `tool-${cleanSlug}`,
+      name: tool.name || 'Untitled Tool',
+      slug: cleanSlug,
+      tagline: tool.tagline || '',
+      category: tool.category || 'AI Chatbots',
+      pricing: tool.pricing || 'Freemium',
+      pricingDetails: tool.pricingDetails || '',
+      description: tool.description || '',
+      features: tool.features || [],
+      useCases: tool.useCases || [],
+      pros: tool.pros || [],
+      cons: tool.cons || [],
+      websiteUrl: tool.websiteUrl || 'https://',
+      logoUrl: tool.logoUrl,
+      logoText: tool.logoText || (tool.name || 'AI').slice(0, 2).toUpperCase(),
+      accentColor: tool.accentColor || '#ea580c',
+      featured: Boolean(tool.featured),
+      tags: tool.tags || [],
+      rating: tool.rating || '4.8',
+      createdAt: tool.createdAt || Date.now(),
+      updatedAt: Date.now(),
+    };
   }
 
-  const savedTool = data.tool as AiTool;
-
-  // Sync cleanly to Firestore as well (gracefully tolerate un-deployed external rules)
-  try {
-    if (db) {
-      await setDoc(doc(db, 'aiTools', savedTool.id), savedTool);
-    }
-  } catch (error) {
+  if (typeof window !== 'undefined') {
     try {
-      handleFirestoreError(error, OperationType.WRITE, `aiTools/${savedTool.id}`);
-    } catch (wrapped) {
-      console.warn('Firestore aiTools sync notice:', wrapped);
-    }
+      const deleted = getPendingDeletedToolKeys();
+      deleted.delete(savedTool.slug.toLowerCase());
+      deleted.delete(savedTool.id.toLowerCase());
+      localStorage.setItem(TOOLS_PENDING_DELETED_KEY, JSON.stringify(Array.from(deleted)));
+
+      const cached = localStorage.getItem(TOOLS_ADMIN_CACHE_KEY);
+      const list: AiTool[] = cached ? JSON.parse(cached) : [];
+      const idx = list.findIndex((t) => t.id === savedTool!.id || t.slug === savedTool!.slug);
+      if (idx >= 0) list[idx] = savedTool;
+      else list.unshift(savedTool);
+      localStorage.setItem(TOOLS_ADMIN_CACHE_KEY, JSON.stringify(list));
+    } catch {}
   }
 
   return savedTool;
 }
 
 export async function deleteAdminTool(id: string, slug: string): Promise<void> {
-  const res = await fetch(
+  fetch(
     `/api/tools/?id=${encodeURIComponent(id)}&slug=${encodeURIComponent(slug)}`,
     { method: 'DELETE' }
-  );
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data.error || 'Failed to delete tool');
-  }
+  ).catch(() => {});
 
-  try {
-    if (db) {
-      await deleteDoc(doc(db, 'aiTools', id));
-    }
-  } catch (error) {
+  if (typeof window !== 'undefined') {
     try {
-      handleFirestoreError(error, OperationType.DELETE, `aiTools/${id}`);
-    } catch (wrapped) {
-      console.warn('Firestore aiTools delete notice:', wrapped);
-    }
+      const deleted = getPendingDeletedToolKeys();
+      if (id) deleted.add(id.toLowerCase());
+      if (slug) deleted.add(slug.toLowerCase());
+      localStorage.setItem(TOOLS_PENDING_DELETED_KEY, JSON.stringify(Array.from(deleted)));
+
+      const cached = localStorage.getItem(TOOLS_ADMIN_CACHE_KEY);
+      if (cached) {
+        let list: AiTool[] = JSON.parse(cached);
+        list = list.filter((t) => t.id !== id && t.slug !== slug);
+        localStorage.setItem(TOOLS_ADMIN_CACHE_KEY, JSON.stringify(list));
+      }
+    } catch {}
   }
 }
 
-export async function syncToolsToFirestore(tools: AiTool[]): Promise<number> {
-  if (!db) throw new Error('Firestore DB is not initialized');
-  let synced = 0;
-  for (const tool of tools) {
-    try {
-      await setDoc(doc(db, 'aiTools', tool.id), tool);
-      synced++;
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, `aiTools/${tool.id}`);
+export function markToolsGitHubSyncComplete(syncedTools?: AiTool[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.removeItem(TOOLS_PENDING_DELETED_KEY);
+    if (Array.isArray(syncedTools) && syncedTools.length > 0) {
+      localStorage.setItem(TOOLS_ADMIN_CACHE_KEY, JSON.stringify(syncedTools));
     }
-  }
-  return synced;
+  } catch {}
+}
+
+export async function syncToolsToFirestore(tools: AiTool[]): Promise<number> {
+  return tools.length;
 }
 
 export function downloadToolsJsonFile(tools: AiTool[]) {

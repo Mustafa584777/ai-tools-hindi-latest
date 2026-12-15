@@ -26,19 +26,35 @@ import {
   Eye,
   EyeOff,
   RefreshCw,
+  Github,
+  GitBranch,
+  GitCommit,
+  UploadCloud,
+  Settings,
+  Key,
+  CheckCircle2,
 } from 'lucide-react';
 import { AiTool, BlogPost, ToolPricing } from '@/lib/types';
 import {
   fetchAdminTools,
   saveAdminTool,
   deleteAdminTool,
-  syncToolsToFirestore,
   downloadToolsJsonFile,
+  markToolsGitHubSyncComplete,
 } from '@/lib/toolsStorage';
 import {
-  saveBlogPostToFirestore,
-  deleteBlogPostFromFirestore,
+  fetchAdminBlogPosts,
+  saveAllBlogPostsLocal,
+  deleteBlogPostLocal,
+  getStoredPendingPushCount,
+  setStoredPendingPushCount,
+  markGitHubSyncComplete,
+  savePendingCategoriesLocal,
+  getPendingCategoriesLocal,
+  downloadPostsJsonFile,
 } from '@/lib/storage';
+import { GitHubConfig } from '@/lib/githubSync';
+import { getAllPendingImages } from '@/lib/idb';
 import ToolLogo from '@/components/ToolLogo';
 import WordPressArticleEditor from '@/components/WordPressArticleEditor';
 
@@ -85,7 +101,41 @@ export default function AdminPanelClient() {
   const [tools, setTools] = useState<AiTool[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [syncingFirestore, setSyncingFirestore] = useState(false);
+  // GitHub Sync & Automation state
+  const [githubConfig, setGithubConfig] = useState<GitHubConfig>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('aitoolhindi_github_config');
+        if (saved) {
+          return {
+            token: '',
+            owner: '',
+            repo: '',
+            branch: 'main',
+            autoPush: true,
+            ...JSON.parse(saved),
+          };
+        }
+      } catch {}
+    }
+    return {
+      token: '',
+      owner: '',
+      repo: '',
+      branch: 'main',
+      autoPush: true,
+    };
+  });
+  const [githubModalOpen, setGithubModalOpen] = useState(false);
+  const [serverHasToken, setServerHasToken] = useState(false);
+  const [showTokenInput, setShowTokenInput] = useState(false);
+  const [testingGitHub, setTestingGitHub] = useState(false);
+  const [pushingToGitHub, setPushingToGitHub] = useState(false);
+  const [lastCommitSha, setLastCommitSha] = useState<string | null>(null);
+  const [lastCommitUrl, setLastCommitUrl] = useState<string | null>(null);
+  const [pendingPushCount, setPendingPushCount] = useState<number>(() =>
+    getStoredPendingPushCount()
+  );
   const [notice, setNotice] = useState<NoticeState | null>(null);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
 
@@ -143,19 +193,44 @@ export default function AdminPanelClient() {
     setNotice({ type, text });
   };
 
+  const isGitHubReady = Boolean(
+    (githubConfig.token || serverHasToken) && githubConfig.owner && githubConfig.repo
+  );
+  const isAutoPushEnabled = isGitHubReady && githubConfig.autoPush !== false;
+
+  const bumpPendingPushCount = (delta = 1) => {
+    setPendingPushCount((prev) => {
+      const next = Math.max(0, prev + delta);
+      setStoredPendingPushCount(next);
+      return next;
+    });
+  };
+
+  const buildCategoriesExtraFiles = (customCats: string[], deletedCats: string[]) => {
+    const json = JSON.stringify(
+      { customCategories: customCats, deletedCategories: deletedCats },
+      null,
+      2
+    );
+    return [
+      { path: 'public/categories.json', content: json },
+      { path: 'data/categories.json', content: json },
+    ];
+  };
+
   const refreshAdminArticles = async (silent = false) => {
     try {
-      const [articlesRes, categoriesRes] = await Promise.all([
-        fetch('/api/articles/?admin=1', { cache: 'no-store' }),
+      const [loadedPosts, categoriesRes] = await Promise.all([
+        fetchAdminBlogPosts(false),
         fetch('/api/categories/', { cache: 'no-store' }),
       ]);
-      if (articlesRes.ok) {
-        const data = await articlesRes.json();
-        if (Array.isArray(data.posts)) {
-          setPosts(data.posts);
-        }
-      }
-      if (categoriesRes.ok) {
+      setPosts(loadedPosts);
+
+      const localCats = getPendingCategoriesLocal();
+      if (localCats) {
+        setCustomCategories(localCats.customCategories);
+        setDeletedCategories(localCats.deletedCategories);
+      } else if (categoriesRes.ok) {
         const catData = await categoriesRes.json();
         if (Array.isArray(catData.customCategories)) {
           setCustomCategories(catData.customCategories);
@@ -165,7 +240,7 @@ export default function AdminPanelClient() {
         }
       }
       if (!silent) {
-        showNotice('success', 'Refreshed latest articles and categories from server & Firestore.');
+        showNotice('success', 'Refreshed articles (posts.json + local browser changes).');
       }
     } catch (err) {
       if (!silent) {
@@ -174,23 +249,134 @@ export default function AdminPanelClient() {
     }
   };
 
+  const saveGithubConfig = (newCfg: GitHubConfig) => {
+    setGithubConfig(newCfg);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('aitoolhindi_github_config', JSON.stringify(newCfg));
+      } catch {}
+    }
+  };
+
+  const handleTestGitHub = async () => {
+    setTestingGitHub(true);
+    try {
+      const res = await fetch('/api/github/sync/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'test', config: githubConfig }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        saveGithubConfig(githubConfig);
+        showNotice(
+          'success',
+          `GitHub Connected: ${data.repoName} (Default Branch: ${data.defaultBranch || githubConfig.branch || 'main'})`
+        );
+      } else {
+        showNotice('error', data.error || 'Failed to connect to GitHub');
+      }
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'Connection test failed');
+    } finally {
+      setTestingGitHub(false);
+    }
+  };
+
+  const handlePushAllToGitHub = async () => {
+    if (!isGitHubReady) {
+      setGithubModalOpen(true);
+      showNotice('error', 'Please configure your GitHub Token and Repository first.');
+      return;
+    }
+    setPushingToGitHub(true);
+    try {
+      const pendingImages = await getAllPendingImages();
+      const extraFiles = [
+        ...buildCategoriesExtraFiles(customCategories, deletedCategories),
+        ...(tools.length > 0
+          ? [
+              { path: 'public/tools.json', content: JSON.stringify(tools, null, 2) },
+              { path: 'data/tools.json', content: JSON.stringify(tools, null, 2) },
+            ]
+          : []),
+      ];
+      const res = await fetch('/api/github/sync/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'push',
+          config: githubConfig,
+          posts,
+          images: pendingImages,
+          extraFiles,
+          commitMessage: `Sync ${posts.length} articles and ${pendingImages.length} media files from Admin Panel`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to push to GitHub');
+      }
+      await markGitHubSyncComplete(posts);
+      markToolsGitHubSyncComplete(tools);
+      setPendingPushCount(0);
+      setLastCommitSha(data.commitSha || null);
+      setLastCommitUrl(data.commitUrl || null);
+      showNotice(
+        'success',
+        `Successfully pushed ${data.pushedFiles?.length || 0} files to GitHub (${data.commitSha?.slice(0, 7)})! Cloudflare deployment triggered.`
+      );
+    } catch (err) {
+      showNotice('error', (err as Error).message || 'GitHub push failed');
+    } finally {
+      setPushingToGitHub(false);
+    }
+  };
+
   useEffect(() => {
     let active = true;
+
+    // Check server for any env-configured GitHub defaults
+    fetch('/api/github/sync/')
+      .then((r) => r.json())
+      .then((serverCfg) => {
+        if (!active) return;
+        if (serverCfg?.hasToken) {
+          setServerHasToken(true);
+        }
+        if (serverCfg?.owner || serverCfg?.repo) {
+          setGithubConfig((prev) => ({
+            ...prev,
+            owner: prev.owner || serverCfg.owner || '',
+            repo: prev.repo || serverCfg.repo || '',
+            branch: prev.branch || serverCfg.branch || 'main',
+          }));
+        }
+      })
+      .catch(() => {});
+
     async function loadAll() {
       try {
-        const [articlesRes, categoriesRes, loadedTools] = await Promise.all([
-          fetch('/api/articles/?admin=1', { cache: 'no-store' }),
+        const [loadedPosts, categoriesRes, loadedTools, pendingImgs] = await Promise.all([
+          fetchAdminBlogPosts(false),
           fetch('/api/categories/', { cache: 'no-store' }),
           fetchAdminTools(),
+          getAllPendingImages(),
         ]);
 
-        if (articlesRes.ok) {
-          const data = await articlesRes.json();
-          if (active && Array.isArray(data.posts)) {
-            setPosts(data.posts);
+        if (active) {
+          setPosts(loadedPosts);
+          const storedCount = getStoredPendingPushCount();
+          if (pendingImgs.length > storedCount) {
+            setStoredPendingPushCount(pendingImgs.length);
+            setPendingPushCount(pendingImgs.length);
           }
         }
-        if (categoriesRes.ok) {
+        const localCats = getPendingCategoriesLocal();
+        if (active && localCats) {
+          setCustomCategories(localCats.customCategories);
+          setDeletedCategories(localCats.deletedCategories);
+        } else if (categoriesRes.ok) {
           const catData = await categoriesRes.json();
           if (active) {
             if (Array.isArray(catData.customCategories)) {
@@ -338,7 +524,8 @@ export default function AdminPanelClient() {
 
   const handleSaveArticleFromEditor = async (
     targetStatus?: 'published' | 'draft',
-    overridePost?: Partial<BlogPost>
+    overridePost?: Partial<BlogPost>,
+    pendingImages?: Array<{ path: string; base64: string }>
   ) => {
     const postPayload = {
       ...(overridePost || editingArticle),
@@ -362,21 +549,92 @@ export default function AdminPanelClient() {
       }
 
       const savedPost = data.post as BlogPost;
-      if (Array.isArray(data.posts)) {
-        setPosts(data.posts);
+
+      // Merge savedPost into existing client posts state (preserves earlier browser-local edits)
+      const baseList = posts.length > 0 ? posts : Array.isArray(data.posts) ? (data.posts as BlogPost[]) : [];
+      const existingIdx = baseList.findIndex(
+        (p) => p.id === savedPost.id || p.slug.toLowerCase() === savedPost.slug.toLowerCase()
+      );
+      const mergedPosts = [...baseList];
+      if (existingIdx >= 0) {
+        mergedPosts[existingIdx] = savedPost;
+      } else {
+        mergedPosts.unshift(savedPost);
+      }
+      mergedPosts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      setPosts(mergedPosts);
+
+      // 1. Save full updated catalog locally in browser IndexedDB & localStorage
+      await saveAllBlogPostsLocal(mergedPosts);
+
+      // 2. Gather all unpushed images (current editor + IndexedDB pending_images)
+      const idbImages = await getAllPendingImages();
+      const imageMap = new Map<string, { path: string; base64: string }>();
+      for (const img of [...idbImages, ...(pendingImages || [])]) {
+        if (img?.path && img?.base64) {
+          imageMap.set(img.path.replace(/^\/+/, ''), {
+            path: img.path.replace(/^\/+/, ''),
+            base64: img.base64,
+          });
+        }
+      }
+      const allImages = Array.from(imageMap.values());
+
+      // 3. If GitHub sync configured and autoPush enabled, push automatically!
+      if (isAutoPushEnabled) {
+        try {
+          const pushRes = await fetch('/api/github/sync/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'push',
+              config: githubConfig,
+              posts: mergedPosts,
+              updatedPost: savedPost,
+              images: allImages,
+              extraFiles: buildCategoriesExtraFiles(customCategories, deletedCategories),
+              commitMessage: `Publish article: "${savedPost.title}" [Admin Panel]`,
+            }),
+          });
+          const pushData = await pushRes.json();
+          if (pushData.success && pushData.commitSha) {
+            await markGitHubSyncComplete(mergedPosts);
+            setLastCommitSha(pushData.commitSha);
+            setLastCommitUrl(pushData.commitUrl || null);
+            setPendingPushCount(0);
+            setEditingArticle(null);
+            showNotice(
+              'success',
+              `Article "${savedPost.title}" saved and pushed to GitHub (${pushData.commitSha.slice(0, 7)})! Live site deployment triggered.`
+            );
+            return;
+          }
+          if (pushData?.error) {
+            showNotice(
+              'error',
+              `Saved in browser, but GitHub push failed: ${pushData.error}. Click "Push to GitHub" to retry.`
+            );
+            bumpPendingPushCount(1);
+            setEditingArticle(null);
+            return;
+          }
+        } catch (pushErr) {
+          console.warn('Auto push notice:', pushErr);
+        }
       }
 
-      // Best-effort Firestore sync
-      try {
-        await saveBlogPostToFirestore(savedPost);
-      } catch {
-        // Disk API succeeded; ignore external Firestore rule restrictions
-      }
-
+      bumpPendingPushCount(1);
       setEditingArticle(null);
       showNotice(
         'success',
-        `Article "${savedPost.title}" ${savedPost.status === 'draft' ? 'saved as draft' : 'published'} successfully.`
+        `Article "${savedPost.title}" ${
+          savedPost.status === 'draft' ? 'saved as draft' : 'published'
+        } locally in browser. ${
+          isGitHubReady
+            ? 'Click "Push to GitHub" to publish live.'
+            : 'Configure GitHub in Settings to auto-push live.'
+        }`
       );
     } catch (err) {
       showNotice('error', (err as Error).message || 'Could not save article.');
@@ -389,32 +647,52 @@ export default function AdminPanelClient() {
     const trimmed = name.trim();
     if (!trimmed) return;
     try {
-      const res = await fetch('/api/categories/', {
+      const nextCustom = Array.from(new Set([...customCategories, trimmed]));
+      const nextDeleted = deletedCategories.filter(
+        (c) => c.toLowerCase() !== trimmed.toLowerCase()
+      );
+      setCustomCategories(nextCustom);
+      setDeletedCategories(nextDeleted);
+      savePendingCategoriesLocal({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
+
+      fetch('/api/categories/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'create', name: trimmed }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not create category');
-      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
-      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
-      showNotice('success', `Category "${trimmed}" added.`);
+      }).catch(() => {});
+
+      if (isAutoPushEnabled) {
+        const pushRes = await fetch('/api/github/sync/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'push',
+            config: githubConfig,
+            extraFiles: buildCategoriesExtraFiles(nextCustom, nextDeleted),
+            commitMessage: `Add category: "${trimmed}" [Admin Panel]`,
+          }),
+        });
+        const pushData = await pushRes.json().catch(() => ({}));
+        if (pushData?.success && pushData?.commitSha) {
+          setLastCommitSha(pushData.commitSha);
+          setLastCommitUrl(pushData.commitUrl || null);
+          showNotice('success', `Category "${trimmed}" added and synced to GitHub.`);
+          return;
+        }
+      }
+
+      bumpPendingPushCount(1);
+      showNotice('success', `Category "${trimmed}" added locally in browser.`);
     } catch (err) {
       showNotice('error', (err as Error).message || 'Could not create category.');
     }
   };
 
-  const handleExportPostsJson = () => {
-    const jsonStr = JSON.stringify(posts, null, 2);
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'posts.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+  const handleExportPostsJson = async () => {
+    await downloadPostsJsonFile(posts);
   };
 
   // Tool Handlers
@@ -509,10 +787,49 @@ export default function AdminPanelClient() {
         createdAt: editingTool.createdAt,
       });
 
-      const refreshed = await fetchAdminTools();
-      setTools(refreshed);
+      const existingToolIdx = tools.findIndex(
+        (t) => t.id === saved.id || t.slug.toLowerCase() === saved.slug.toLowerCase()
+      );
+      const nextTools = [...tools];
+      if (existingToolIdx >= 0) {
+        nextTools[existingToolIdx] = saved;
+      } else {
+        nextTools.unshift(saved);
+      }
+      setTools(nextTools);
       setEditingTool(null);
-      showNotice('success', `AI Tool "${saved.name}" saved at /tools/${saved.slug}/`);
+
+      if (isAutoPushEnabled) {
+        try {
+          const pushRes = await fetch('/api/github/sync/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'push',
+              config: githubConfig,
+              extraFiles: [
+                { path: 'public/tools.json', content: JSON.stringify(nextTools, null, 2) },
+                { path: 'data/tools.json', content: JSON.stringify(nextTools, null, 2) },
+              ],
+              commitMessage: `Save AI Tool: "${saved.name}" [Admin Panel]`,
+            }),
+          });
+          const pushData = await pushRes.json().catch(() => ({}));
+          if (pushData?.success && pushData?.commitSha) {
+            markToolsGitHubSyncComplete(nextTools);
+            setLastCommitSha(pushData.commitSha);
+            setLastCommitUrl(pushData.commitUrl || null);
+            showNotice(
+              'success',
+              `AI Tool "${saved.name}" saved & synced to GitHub (${pushData.commitSha.slice(0, 7)})!`
+            );
+            return;
+          }
+        } catch {}
+      }
+
+      bumpPendingPushCount(1);
+      showNotice('success', `AI Tool "${saved.name}" saved locally at /tools/${saved.slug}/`);
     } catch (err) {
       showNotice('error', (err as Error).message || 'Could not save AI tool.');
     } finally {
@@ -525,22 +842,82 @@ export default function AdminPanelClient() {
     setSaving(true);
     try {
       if (pendingDelete.kind === 'article') {
-        const res = await fetch(
+        const nextPosts = posts.filter(
+          (p) =>
+            p.id !== pendingDelete.id &&
+            (p.slug || '').toLowerCase() !== pendingDelete.slug.toLowerCase()
+        );
+        setPosts(nextPosts);
+
+        await deleteBlogPostLocal(pendingDelete.id, pendingDelete.slug);
+        await saveAllBlogPostsLocal(nextPosts);
+
+        fetch(
           `/api/articles/?id=${encodeURIComponent(pendingDelete.id)}&slug=${encodeURIComponent(pendingDelete.slug)}`,
           { method: 'DELETE' }
-        );
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Failed to delete article');
-        if (Array.isArray(data.posts)) {
-          setPosts(data.posts);
+        ).catch(() => {});
+
+        if (isAutoPushEnabled) {
+          try {
+            const pendingImages = await getAllPendingImages();
+            const pushRes = await fetch('/api/github/sync/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'push',
+                config: githubConfig,
+                posts: nextPosts,
+                images: pendingImages,
+                extraFiles: buildCategoriesExtraFiles(customCategories, deletedCategories),
+                commitMessage: `Delete article: "${pendingDelete.name}" [Admin Panel]`,
+              }),
+            });
+            const pushData = await pushRes.json().catch(() => ({}));
+            if (pushData?.success && pushData?.commitSha) {
+              await markGitHubSyncComplete(nextPosts);
+              setPendingPushCount(0);
+              setLastCommitSha(pushData.commitSha);
+              setLastCommitUrl(pushData.commitUrl || null);
+              showNotice(
+                'success',
+                `Deleted "${pendingDelete.name}" and pushed update to GitHub (${pushData.commitSha.slice(0, 7)}).`
+              );
+              setPendingDelete(null);
+              return;
+            }
+          } catch {}
         }
-        try {
-          await deleteBlogPostFromFirestore(pendingDelete.id, pendingDelete.slug);
-        } catch {}
-        showNotice('success', `Deleted article "${pendingDelete.name}".`);
+
+        bumpPendingPushCount(1);
+        showNotice('success', `Deleted article "${pendingDelete.name}" locally. Push to GitHub to update live site.`);
       } else {
         await deleteAdminTool(pendingDelete.id, pendingDelete.slug);
-        setTools((prev) => prev.filter((t) => t.id !== pendingDelete.id && t.slug !== pendingDelete.slug));
+        const nextTools = tools.filter(
+          (t) => t.id !== pendingDelete.id && t.slug !== pendingDelete.slug
+        );
+        setTools(nextTools);
+        if (isAutoPushEnabled) {
+          try {
+            const pushRes = await fetch('/api/github/sync/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'push',
+                config: githubConfig,
+                extraFiles: [
+                  { path: 'public/tools.json', content: JSON.stringify(nextTools, null, 2) },
+                  { path: 'data/tools.json', content: JSON.stringify(nextTools, null, 2) },
+                ],
+                commitMessage: `Delete AI Tool: "${pendingDelete.name}" [Admin Panel]`,
+              }),
+            });
+            const pushData = await pushRes.json().catch(() => ({}));
+            if (pushData?.success && pushData?.commitSha) {
+              setLastCommitSha(pushData.commitSha);
+              setLastCommitUrl(pushData.commitUrl || null);
+            }
+          } catch {}
+        }
         showNotice('success', `Deleted AI Tool "${pendingDelete.name}".`);
       }
       setPendingDelete(null);
@@ -557,18 +934,48 @@ export default function AdminPanelClient() {
     if (!trimmed) return;
     setSaving(true);
     try {
-      const res = await fetch('/api/categories/', {
+      const nextCustom = Array.from(new Set([...customCategories, trimmed]));
+      const nextDeleted = deletedCategories.filter(
+        (c) => c.toLowerCase() !== trimmed.toLowerCase()
+      );
+      setCustomCategories(nextCustom);
+      setDeletedCategories(nextDeleted);
+      savePendingCategoriesLocal({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
+
+      fetch('/api/categories/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'create', name: trimmed }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not create category');
-      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
-      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      }).catch(() => {});
+
       setNewCategoryName('');
       setNewCategoryModalOpen(false);
-      showNotice('success', `Category "${trimmed}" added.`);
+
+      if (isAutoPushEnabled) {
+        const pushRes = await fetch('/api/github/sync/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'push',
+            config: githubConfig,
+            extraFiles: buildCategoriesExtraFiles(nextCustom, nextDeleted),
+            commitMessage: `Add category: "${trimmed}" [Admin Panel]`,
+          }),
+        });
+        const pushData = await pushRes.json().catch(() => ({}));
+        if (pushData?.success && pushData?.commitSha) {
+          setLastCommitSha(pushData.commitSha);
+          setLastCommitUrl(pushData.commitUrl || null);
+          showNotice('success', `Category "${trimmed}" added and synced to GitHub.`);
+          return;
+        }
+      }
+
+      bumpPendingPushCount(1);
+      showNotice('success', `Category "${trimmed}" added locally.`);
     } catch (err) {
       showNotice('error', (err as Error).message || 'Could not create category.');
     } finally {
@@ -584,21 +991,68 @@ export default function AdminPanelClient() {
     if (!from || !to) return;
     setSaving(true);
     try {
-      const res = await fetch('/api/categories/', {
+      const now = Date.now();
+      let updatedCount = 0;
+      const nextPosts = posts.map((post) => {
+        if ((post.category || '').trim() !== from) return post;
+        updatedCount += 1;
+        return { ...post, category: to, updatedAt: now };
+      });
+      const nextCustom = Array.from(
+        new Set([...customCategories.filter((c) => c !== from), to])
+      );
+      const nextDeleted = deletedCategories.filter((c) => c !== from);
+
+      setPosts(nextPosts);
+      setCustomCategories(nextCustom);
+      setDeletedCategories(nextDeleted);
+      await saveAllBlogPostsLocal(nextPosts);
+      savePendingCategoriesLocal({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
+
+      fetch('/api/categories/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'rename', from, to }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not rename category');
-      if (Array.isArray(data.posts)) setPosts(data.posts);
-      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
-      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      }).catch(() => {});
+
       if (articleCategoryFilter === from) setArticleCategoryFilter(to);
       setRenameCategoryModal(null);
+
+      if (isAutoPushEnabled) {
+        const pendingImages = await getAllPendingImages();
+        const pushRes = await fetch('/api/github/sync/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'push',
+            config: githubConfig,
+            posts: nextPosts,
+            images: pendingImages,
+            extraFiles: buildCategoriesExtraFiles(nextCustom, nextDeleted),
+            commitMessage: `Rename category "${from}" -> "${to}" (${updatedCount} articles) [Admin Panel]`,
+          }),
+        });
+        const pushData = await pushRes.json().catch(() => ({}));
+        if (pushData?.success && pushData?.commitSha) {
+          await markGitHubSyncComplete(nextPosts);
+          setPendingPushCount(0);
+          setLastCommitSha(pushData.commitSha);
+          setLastCommitUrl(pushData.commitUrl || null);
+          showNotice(
+            'success',
+            `Updated ${updatedCount} article(s) from "${from}" to "${to}" and synced to GitHub.`
+          );
+          return;
+        }
+      }
+
+      bumpPendingPushCount(1);
       showNotice(
         'success',
-        `Updated ${data.updatedCount || 0} article(s) from "${from}" to "${to}".`
+        `Updated ${updatedCount} article(s) from "${from}" to "${to}" locally.`
       );
     } catch (err) {
       showNotice('error', (err as Error).message || 'Could not rename category.');
@@ -610,21 +1064,53 @@ export default function AdminPanelClient() {
   const handleToggleCategoryVisibility = async (category: string, currentlyHidden: boolean) => {
     setSaving(true);
     try {
-      const res = await fetch('/api/categories/', {
+      const nextHidden = !currentlyHidden;
+      const nextDeleted = nextHidden
+        ? Array.from(new Set([...deletedCategories, category]))
+        : deletedCategories.filter((c) => c !== category);
+      setDeletedCategories(nextDeleted);
+      savePendingCategoriesLocal({
+        customCategories,
+        deletedCategories: nextDeleted,
+      });
+
+      fetch('/api/categories/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'toggleVisibility',
           category,
-          hidden: !currentlyHidden,
+          hidden: nextHidden,
         }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not update category visibility');
-      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
+      }).catch(() => {});
+
+      if (isAutoPushEnabled) {
+        const pushRes = await fetch('/api/github/sync/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'push',
+            config: githubConfig,
+            extraFiles: buildCategoriesExtraFiles(customCategories, nextDeleted),
+            commitMessage: `${nextHidden ? 'Hide' : 'Show'} category "${category}" in sitemap [Admin Panel]`,
+          }),
+        });
+        const pushData = await pushRes.json().catch(() => ({}));
+        if (pushData?.success && pushData?.commitSha) {
+          setLastCommitSha(pushData.commitSha);
+          setLastCommitUrl(pushData.commitUrl || null);
+          showNotice(
+            'success',
+            `Category "${category}" is now ${nextHidden ? 'hidden from sitemap' : 'visible in sitemap'} (synced to GitHub).`
+          );
+          return;
+        }
+      }
+
+      bumpPendingPushCount(1);
       showNotice(
         'success',
-        `Category "${category}" is now ${!currentlyHidden ? 'hidden from sitemap' : 'visible in sitemap'}.`
+        `Category "${category}" is now ${nextHidden ? 'hidden from sitemap' : 'visible in sitemap'} (saved locally).`
       );
     } catch (err) {
       showNotice('error', (err as Error).message || 'Visibility update failed.');
@@ -638,28 +1124,75 @@ export default function AdminPanelClient() {
     if (!deleteCategoryModal) return;
     setSaving(true);
     try {
-      const res = await fetch('/api/categories/', {
+      const category = deleteCategoryModal.category;
+      const moveTo = deleteCategoryModal.moveTo || 'AI Guides';
+      const now = Date.now();
+      let reassignedCount = 0;
+      const nextPosts = posts.map((post) => {
+        if ((post.category || '').trim() !== category) return post;
+        reassignedCount += 1;
+        return { ...post, category: moveTo, updatedAt: now };
+      });
+      const nextCustom = customCategories.filter((c) => c !== category);
+      const nextDeleted = deletedCategories.filter((c) => c !== category);
+
+      setPosts(nextPosts);
+      setCustomCategories(nextCustom);
+      setDeletedCategories(nextDeleted);
+      await saveAllBlogPostsLocal(nextPosts);
+      savePendingCategoriesLocal({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
+
+      fetch('/api/categories/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'delete',
-          category: deleteCategoryModal.category,
-          moveTo: deleteCategoryModal.moveTo,
+          category,
+          moveTo,
         }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not delete category');
-      if (Array.isArray(data.posts)) setPosts(data.posts);
-      if (Array.isArray(data.customCategories)) setCustomCategories(data.customCategories);
-      if (Array.isArray(data.deletedCategories)) setDeletedCategories(data.deletedCategories);
-      if (articleCategoryFilter === deleteCategoryModal.category) {
+      }).catch(() => {});
+
+      if (articleCategoryFilter === category) {
         setArticleCategoryFilter('ALL');
       }
+      setDeleteCategoryModal(null);
+
+      if (isAutoPushEnabled) {
+        const pendingImages = await getAllPendingImages();
+        const pushRes = await fetch('/api/github/sync/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'push',
+            config: githubConfig,
+            posts: nextPosts,
+            images: pendingImages,
+            extraFiles: buildCategoriesExtraFiles(nextCustom, nextDeleted),
+            commitMessage: `Delete category "${category}" -> "${moveTo}" [Admin Panel]`,
+          }),
+        });
+        const pushData = await pushRes.json().catch(() => ({}));
+        if (pushData?.success && pushData?.commitSha) {
+          await markGitHubSyncComplete(nextPosts);
+          setPendingPushCount(0);
+          setLastCommitSha(pushData.commitSha);
+          setLastCommitUrl(pushData.commitUrl || null);
+          showNotice(
+            'success',
+            `Removed "${category}", moved ${reassignedCount} article(s) to "${moveTo}", and synced to GitHub.`
+          );
+          return;
+        }
+      }
+
+      bumpPendingPushCount(1);
       showNotice(
         'success',
-        `Removed "${deleteCategoryModal.category}" and moved ${data.reassignedCount || 0} article(s) to "${deleteCategoryModal.moveTo}".`
+        `Removed "${category}" and moved ${reassignedCount} article(s) to "${moveTo}" locally.`
       );
-      setDeleteCategoryModal(null);
     } catch (err) {
       showNotice('error', (err as Error).message || 'Failed to delete category.');
     } finally {
@@ -667,18 +1200,38 @@ export default function AdminPanelClient() {
     }
   };
 
-  const handleSyncToolsFirestore = async () => {
-    setSyncingFirestore(true);
+  const handleSyncToolsGitHub = async () => {
+    if (!isGitHubReady) {
+      setGithubModalOpen(true);
+      showNotice('error', 'Please configure your GitHub Token and Repository first.');
+      return;
+    }
+    setPushingToGitHub(true);
     try {
-      const count = await syncToolsToFirestore(tools);
-      showNotice('success', `Synced ${count} tools to Firestore.`);
+      const res = await fetch('/api/github/sync/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'push',
+          config: githubConfig,
+          extraFiles: [
+            { path: 'public/tools.json', content: JSON.stringify(tools, null, 2) },
+            { path: 'data/tools.json', content: JSON.stringify(tools, null, 2) },
+          ],
+          commitMessage: `Update AI Tools (${tools.length} tools) [Admin Panel]`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to push tools to GitHub');
+      }
+      setLastCommitSha(data.commitSha || null);
+      setLastCommitUrl(data.commitUrl || null);
+      showNotice('success', `Synced ${tools.length} AI Tools to GitHub (${data.commitSha?.slice(0, 7)})!`);
     } catch (err) {
-      showNotice(
-        'error',
-        `Firestore sync notice: ${((err as Error).message || '').slice(0, 120)}. Local tools.json remains active.`
-      );
+      showNotice('error', (err as Error).message || 'Failed to sync tools to GitHub');
     } finally {
-      setSyncingFirestore(false);
+      setPushingToGitHub(false);
     }
   };
 
@@ -724,33 +1277,50 @@ export default function AdminPanelClient() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-40 bg-white border-b border-slate-200 px-4 h-14 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+      <header className="lg:hidden sticky top-0 z-40 bg-white border-b border-slate-200 px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setMobileSidebarOpen((v) => !v)}
             aria-label="Toggle Admin Sidebar"
-            className="p-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer"
+            className="p-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer shrink-0"
           >
             {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-          <span className="font-extrabold text-base text-slate-950">AI Tool Hindi Admin</span>
+          <span className="font-extrabold text-sm sm:text-base text-slate-950 truncate">
+            AI Tool Hindi Admin
+          </span>
         </div>
 
-        <Link
-          href="/tools"
-          rel="nofollow"
-          className="text-xs font-bold text-orange-600 hover:text-orange-700 whitespace-nowrap"
-        >
-          Tools Directory
-        </Link>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setGithubModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-900 text-white text-[11px] font-bold rounded-lg cursor-pointer whitespace-nowrap"
+          >
+            <Github className="w-3.5 h-3.5 text-orange-400" />
+            <span>GitHub Settings</span>
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                isGitHubReady ? 'bg-emerald-400' : 'bg-amber-400'
+              }`}
+            />
+          </button>
+          <Link
+            href="/tools"
+            rel="nofollow"
+            className="text-xs font-bold text-orange-600 hover:text-orange-700 whitespace-nowrap hidden sm:inline"
+          >
+            Tools
+          </Link>
+        </div>
       </header>
 
       {/* Left Sidebar Navigation */}
       <aside
         className={`${
           mobileSidebarOpen ? 'fixed inset-y-0 left-0 z-50 flex' : 'hidden'
-        } lg:sticky lg:top-0 lg:flex lg:h-screen w-64 shrink-0 bg-white border-r border-slate-200 flex-col justify-between p-4`}
+        } lg:sticky lg:top-0 lg:flex lg:h-screen w-64 shrink-0 bg-white border-r border-slate-200 flex-col justify-between gap-4 p-4 overflow-y-auto`}
       >
         <div className="space-y-6">
           {/* Sidebar Header */}
@@ -880,6 +1450,53 @@ export default function AdminPanelClient() {
               <span>Tools Directory</span>
             </Link>
           </div>
+
+          {/* GitHub Sync Status Card */}
+          <div className="pt-2 border-t border-slate-100">
+            <div className="px-3.5 py-3 bg-slate-900 text-white rounded-2xl text-xs space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-bold">
+                  <Github className="w-3.5 h-3.5 text-orange-400" />
+                  <span>GitHub Sync</span>
+                </span>
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    isGitHubReady ? 'bg-emerald-400' : 'bg-amber-400'
+                  }`}
+                  title={isGitHubReady ? 'Connected' : 'Setup needed'}
+                />
+              </div>
+              <p className="text-[11px] text-slate-300 leading-snug">
+                {githubConfig.owner && githubConfig.repo
+                  ? `${githubConfig.owner}/${githubConfig.repo} (${githubConfig.branch || 'main'})`
+                  : 'GitHub connect karein taaki updates automatically Cloudflare per deploy ho sakein.'}
+              </p>
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileSidebarOpen(false);
+                    setGithubModalOpen(true);
+                  }}
+                  className="flex-1 px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-bold text-center cursor-pointer transition-colors"
+                >
+                  Settings
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileSidebarOpen(false);
+                    handlePushAllToGitHub();
+                  }}
+                  disabled={pushingToGitHub}
+                  className="px-2.5 py-1.5 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-[11px] font-extrabold cursor-pointer transition-colors disabled:opacity-50"
+                  title="Push all posts and images to GitHub"
+                >
+                  {pushingToGitHub ? <Loader2 className="w-3 h-3 animate-spin" /> : 'Push'}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="px-3 py-3 bg-orange-50/70 border border-orange-100 rounded-2xl text-xs text-slate-700 space-y-1">
@@ -914,6 +1531,68 @@ export default function AdminPanelClient() {
           </div>
         )}
 
+        {/* Always-Visible GitHub Sync & Settings Box */}
+        <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Github className="w-4 h-4 text-orange-400 shrink-0" />
+              <span className="font-extrabold text-sm tracking-tight">
+                GitHub Sync &amp; Image Delivery
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                  isGitHubReady
+                    ? 'bg-emerald-500/20 text-emerald-300'
+                    : 'bg-amber-500/20 text-amber-300'
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    isGitHubReady ? 'bg-emerald-400' : 'bg-amber-400'
+                  }`}
+                />
+                {isGitHubReady ? 'Connected' : 'Setup Needed'}
+              </span>
+              {pendingPushCount > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-orange-600 text-[11px] font-extrabold text-white">
+                  {pendingPushCount} pending local change{pendingPushCount === 1 ? '' : 's'}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {isGitHubReady
+                ? `Repo: ${githubConfig.owner}/${githubConfig.repo} (${githubConfig.branch || 'main'}) · Auto-push ${
+                    githubConfig.autoPush !== false ? 'ON' : 'OFF'
+                  }`
+                : 'GitHub PAT Token aur Repo configure karein taaki posts.json aur /wp-content/uploads/ images automatically GitHub per push ho sakein.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setGithubModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>GitHub Settings</span>
+            </button>
+            <button
+              type="button"
+              onClick={handlePushAllToGitHub}
+              disabled={pushingToGitHub}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold rounded-xl transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+            >
+              {pushingToGitHub ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <UploadCloud className="w-3.5 h-3.5" />
+              )}
+              <span>Push to GitHub</span>
+            </button>
+          </div>
+        </div>
+
         {loading ? (
           <div className="bg-white border border-slate-200 rounded-3xl p-12 flex items-center justify-center gap-3 text-slate-600 font-bold">
             <Loader2 className="w-5 h-5 animate-spin text-orange-600" />
@@ -933,6 +1612,39 @@ export default function AdminPanelClient() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handlePushAllToGitHub}
+                  disabled={pushingToGitHub}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+                  title="Push posts.json and images to GitHub repo"
+                >
+                  {pushingToGitHub ? (
+                    <Loader2 className="w-4 h-4 animate-spin text-orange-400" />
+                  ) : (
+                    <Github className="w-4 h-4" />
+                  )}
+                  <span>Push to GitHub</span>
+                  {pendingPushCount > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-orange-500 text-[10px] font-extrabold text-white">
+                      {pendingPushCount}
+                    </span>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGithubModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+                  title="Configure GitHub Token, Repository, and Auto-Push"
+                >
+                  <Settings className="w-4 h-4 text-slate-600" />
+                  <span>GitHub Settings</span>
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      isGitHubReady ? 'bg-emerald-500' : 'bg-amber-400'
+                    }`}
+                  />
+                </button>
                 <button
                   type="button"
                   onClick={() => refreshAdminArticles(false)}
@@ -1257,16 +1969,17 @@ export default function AdminPanelClient() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={handleSyncToolsFirestore}
-                  disabled={syncingFirestore}
+                  onClick={handleSyncToolsGitHub}
+                  disabled={pushingToGitHub}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                  title="Push tools.json to GitHub repository"
                 >
-                  {syncingFirestore ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                  {pushingToGitHub ? (
+                    <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
                   ) : (
-                    <CloudUpload className="w-4 h-4 text-orange-600" />
+                    <Github className="w-4 h-4 text-slate-800" />
                   )}
-                  <span>Sync Firestore</span>
+                  <span>Push tools to GitHub</span>
                 </button>
                 <button
                   type="button"
@@ -1982,6 +2695,192 @@ export default function AdminPanelClient() {
                 <span>Delete Permanently</span>
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= GITHUB SETTINGS MODAL ================= */}
+      {githubModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 space-y-5 my-8">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+                  <Github className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-extrabold text-slate-950">GitHub Sync &amp; Deployment</h3>
+                  <p className="text-xs text-slate-500 font-medium">Auto-push posts.json &amp; /wp-content/uploads/ to GitHub</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGithubModalOpen(false)}
+                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-3.5 bg-orange-50/80 border border-orange-100 rounded-2xl text-xs text-slate-700 space-y-1">
+              <div className="font-extrabold text-orange-900 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-orange-600" />
+                <span>Zero-Cloudinary Direct Delivery</span>
+              </div>
+              <p className="leading-relaxed text-[11px] text-slate-600">
+                Sari uploaded images WordPress folder structure (<code className="font-mono text-orange-800">public/wp-content/uploads/YYYY/MM/</code>) me save hoti hain. GitHub me push hote hi Cloudflare CDN se 100% free deliver hongi bina kisi bandwidth limit ke.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                saveGithubConfig(githubConfig);
+                showNotice('success', 'GitHub configuration saved in browser.');
+                setGithubModalOpen(false);
+              }}
+              className="space-y-4 text-xs font-semibold"
+            >
+              <div>
+                <label className="block text-slate-700 mb-1 font-bold">
+                  GitHub Personal Access Token (PAT) {serverHasToken ? '(Optional — Server Env Configured)' : '*'}
+                </label>
+                <div className="relative">
+                  <input
+                    type={showTokenInput ? 'text' : 'password'}
+                    value={githubConfig.token}
+                    onChange={(e) =>
+                      setGithubConfig((prev) => ({ ...prev, token: e.target.value.trim() }))
+                    }
+                    placeholder={
+                      serverHasToken
+                        ? 'Using server GITHUB_TOKEN (or paste PAT to override)'
+                        : 'ghp_xxxxxxxxxxxxxxxxxxxx or github_pat_...'
+                    }
+                    className="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    required={!serverHasToken}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowTokenInput((v) => !v)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    {showTokenInput ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <p className="text-[11px] text-slate-400 font-normal mt-1">
+                  GitHub &rarr; Settings &rarr; Developer Settings &rarr; Personal Access Tokens (&apos;repo&apos; scope required).
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-700 mb-1 font-bold">Repository Owner / Username *</label>
+                  <input
+                    type="text"
+                    value={githubConfig.owner}
+                    onChange={(e) =>
+                      setGithubConfig((prev) => ({ ...prev, owner: e.target.value.trim() }))
+                    }
+                    placeholder="e.g. iphone15cover"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-slate-700 mb-1 font-bold">Repository Name *</label>
+                  <input
+                    type="text"
+                    value={githubConfig.repo}
+                    onChange={(e) =>
+                      setGithubConfig((prev) => ({ ...prev, repo: e.target.value.trim() }))
+                    }
+                    placeholder="e.g. aitoolhindi"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-slate-700 mb-1 font-bold">Target Branch</label>
+                <input
+                  type="text"
+                  value={githubConfig.branch || 'main'}
+                  onChange={(e) =>
+                    setGithubConfig((prev) => ({ ...prev, branch: e.target.value.trim() }))
+                  }
+                  placeholder="main"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                />
+              </div>
+
+              <div className="pt-1">
+                <label className="flex items-center gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={githubConfig.autoPush !== false}
+                    onChange={(e) =>
+                      setGithubConfig((prev) => ({ ...prev, autoPush: e.target.checked }))
+                    }
+                    className="w-4 h-4 text-orange-600 rounded border-slate-300 focus:ring-orange-500 cursor-pointer"
+                  />
+                  <span className="text-xs text-slate-800 font-bold">
+                    Automatically push to GitHub on article publish or update
+                  </span>
+                </label>
+              </div>
+
+              {lastCommitSha && (
+                <div className="p-2.5 bg-slate-100 rounded-xl text-[11px] text-slate-600 flex items-center justify-between">
+                  <span>Last commit: <code className="font-mono font-bold text-slate-900">{lastCommitSha.slice(0, 7)}</code></span>
+                  {lastCommitUrl && (
+                    <a
+                      href={lastCommitUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-orange-600 font-bold hover:underline"
+                    >
+                      <span>View on GitHub</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={handleTestGitHub}
+                  disabled={testingGitHub || (!githubConfig.token && !serverHasToken) || !githubConfig.owner || !githubConfig.repo}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer disabled:opacity-50"
+                >
+                  {testingGitHub ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Key className="w-3.5 h-3.5" />}
+                  <span>Test Connection</span>
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setGithubModalOpen(false)}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold cursor-pointer shadow-xs"
+                  >
+                    Save Settings
+                  </button>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
       )}

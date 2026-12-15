@@ -4,10 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AiTool } from '@/lib/types';
 import { getAllToolsServer } from '@/lib/serverTools';
-import {
-  deleteToolFromFirestoreLite,
-  saveToolToFirestoreLite,
-} from '@/lib/firebaseServer';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +16,7 @@ function tryPersistToolsToLocalDisk(tools: AiTool[]) {
     fs.writeFileSync(TOOLS_FILE_PATH, json, 'utf-8');
     fs.writeFileSync(PUBLIC_TOOLS_FILE_PATH, json, 'utf-8');
   } catch {
-    // Expected on read-only Cloudflare Workers filesystem; Firestore Lite remains active
+    // Expected on read-only environments
   }
 }
 
@@ -98,7 +94,6 @@ export async function POST(req: NextRequest) {
       existingTools.unshift(cleanTool);
     }
 
-    await saveToolToFirestoreLite(cleanTool);
     tryPersistToolsToLocalDisk(existingTools);
 
     try {
@@ -127,7 +122,6 @@ export async function DELETE(req: NextRequest) {
       (t) => t.id !== id && t.slug.toLowerCase() !== slug.toLowerCase()
     );
 
-    await deleteToolFromFirestoreLite(id, slug);
     tryPersistToolsToLocalDisk(filtered);
 
     try {

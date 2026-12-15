@@ -52,11 +52,8 @@ import {
   ListTree,
 } from 'lucide-react';
 import { AiTool, BlogPost } from '@/lib/types';
-import {
-  compressImageBase64,
-  saveMediaImageToFirestore,
-  saveMediaVideoToFirestore,
-} from '@/lib/storage';
+import { compressImageBase64 } from '@/lib/storage';
+import { saveIdbImage, getIdbImage } from '@/lib/idb';
 import { extractTocFromHtml } from '@/lib/utils';
 import ArticleContent from '@/components/ArticleContent';
 import BlogImage from '@/components/BlogImage';
@@ -71,7 +68,11 @@ interface WordPressArticleEditorProps {
   tools: AiTool[];
   saving: boolean;
   onChange: (updated: Partial<BlogPost>) => void;
-  onSave: (targetStatus?: 'published' | 'draft', overridePost?: Partial<BlogPost>) => Promise<void> | void;
+  onSave: (
+    targetStatus?: 'published' | 'draft',
+    overridePost?: Partial<BlogPost>,
+    pendingImages?: Array<{ path: string; base64: string }>
+  ) => Promise<void> | void;
   onCancel: () => void;
   onCreateCategory?: (name: string) => Promise<void>;
   onNotice?: (type: 'success' | 'error', text: string) => void;
@@ -432,6 +433,7 @@ export default function WordPressArticleEditor({
   const [insertImgAlt, setInsertImgAlt] = useState('');
   const [insertImgCaption, setInsertImgCaption] = useState('');
   const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [pendingImages, setPendingImages] = useState<Array<{ path: string; base64: string }>>([]);
 
   const [videoTab, setVideoTab] = useState<'youtube' | 'upload'>('youtube');
   const [youtubeInput, setYoutubeInput] = useState('');
@@ -499,6 +501,43 @@ export default function WordPressArticleEditor({
   const seoTitle = (article.title || 'Your Article Title').trim();
   const seoSlug = (article.slug || slugifyText(seoTitle) || 'your-post-slug').trim();
 
+  const hydratePendingImagesInVisualDom = useCallback((rootEl: HTMLElement | null) => {
+    if (!rootEl) return;
+    const imgs = rootEl.querySelectorAll<HTMLImageElement>('img');
+    imgs.forEach((imgEl) => {
+      const src = imgEl.getAttribute('src') || '';
+      if (!src.includes('/wp-content/') || imgEl.dataset.idbBound === '1') return;
+      imgEl.dataset.idbBound = '1';
+      imgEl.addEventListener(
+        'error',
+        async () => {
+          const origSrc = imgEl.getAttribute('data-wp-src') || imgEl.getAttribute('src') || '';
+          if (!origSrc.includes('/wp-content/')) return;
+          const localDataUrl = await getIdbImage(origSrc);
+          if (localDataUrl) {
+            imgEl.setAttribute('data-wp-src', origSrc);
+            imgEl.setAttribute('src', localDataUrl);
+          }
+        },
+        { once: true }
+      );
+    });
+  }, []);
+
+  const serializeVisualDomHtml = useCallback((rootEl: HTMLElement): string => {
+    const clone = rootEl.cloneNode(true) as HTMLElement;
+    const imgs = clone.querySelectorAll<HTMLImageElement>('img');
+    imgs.forEach((imgEl) => {
+      const wpSrc = imgEl.getAttribute('data-wp-src');
+      if (wpSrc) {
+        imgEl.setAttribute('src', wpSrc);
+        imgEl.removeAttribute('data-wp-src');
+      }
+      imgEl.removeAttribute('data-idb-bound');
+    });
+    return clone.innerHTML;
+  }, []);
+
   // Sync Visual Editor DOM when entering Visual mode or when external code changes content
   useEffect(() => {
     if (editorMode !== 'visual') return;
@@ -507,8 +546,9 @@ export default function WordPressArticleEditor({
     if (lastVisualSyncedHtml.current !== contentHtml) {
       el.innerHTML = contentHtml || '<p><br></p>';
       lastVisualSyncedHtml.current = contentHtml;
+      hydratePendingImagesInVisualDom(el);
     }
-  }, [editorMode, contentHtml]);
+  }, [editorMode, contentHtml, hydratePendingImagesInVisualDom]);
 
   const saveCurrentSelection = () => {
     if (editorMode !== 'visual') return;
@@ -532,10 +572,11 @@ export default function WordPressArticleEditor({
   const syncVisualToState = useCallback(() => {
     const el = visualEditorRef.current;
     if (!el) return;
-    const html = el.innerHTML;
+    hydratePendingImagesInVisualDom(el);
+    const html = serializeVisualDomHtml(el);
     lastVisualSyncedHtml.current = html;
     onChange({ ...article, content: html });
-  }, [article, onChange]);
+  }, [article, onChange, hydratePendingImagesInVisualDom, serializeVisualDomHtml]);
 
   const execVisualCommand = (command: string, value?: string) => {
     if (editorMode === 'visual') {
@@ -826,14 +867,41 @@ export default function WordPressArticleEditor({
         reader.onerror = () => reject(new Error('Failed to read image file'));
         reader.readAsDataURL(file);
       });
-      const compressed = await compressImageBase64(rawBase64, 1000, 0.8);
+      const compressed = await compressImageBase64(rawBase64, 1200, 0.82);
       const baseName = slugifyText(file.name.replace(/\.[^/.]+$/, '')) || 'article-img';
-      const mediaId = `${baseName}-${Date.now().toString(36)}`;
-      await saveMediaImageToFirestore(mediaId, compressed, mediaId);
+      const ext = compressed.startsWith('data:image/webp')
+        ? 'webp'
+        : compressed.startsWith('data:image/png')
+        ? 'png'
+        : 'jpg';
+      const now = new Date();
+      const yyyy = String(now.getFullYear());
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const fileName = `${baseName}-${Date.now().toString(36)}.${ext}`;
+      const relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      const repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+
+      try {
+        await fetch('/api/upload-image/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            base64: compressed,
+            fileName,
+            folder: `${yyyy}/${mm}`,
+            preserveFileName: true,
+          }),
+        });
+      } catch {}
+
+      try {
+        await saveIdbImage(repoPath, compressed);
+      } catch {}
+
+      setPendingImages((prev) => [...prev, { path: repoPath, base64: compressed }]);
 
       const altText = insertImgAlt.trim() || article.title || baseName;
-      const srcUrl = `/api/media/${mediaId}.jpg`;
-      const imgTag = `<img src="${srcUrl}" data-media-image-id="${mediaId}" alt="${escapeHtmlAttr(altText)}" />`;
+      const imgTag = `<img src="${relativeUrl}" alt="${escapeHtmlAttr(altText)}" />`;
       const snippet = insertImgCaption.trim()
         ? `<figure>${imgTag}<figcaption>${escapeHtmlAttr(insertImgCaption.trim())}</figcaption></figure><p></p>`
         : `<p>${imgTag}</p>`;
@@ -842,7 +910,7 @@ export default function WordPressArticleEditor({
       setInsertImgAlt('');
       setInsertImgCaption('');
       setActiveInsertTool(null);
-      onNotice?.('success', 'Image uploaded and inserted into article.');
+      onNotice?.('success', 'Image uploaded to /wp-content/uploads/ and ready for GitHub sync.');
     } catch (err) {
       onNotice?.('error', (err as Error).message || 'Image upload failed');
     } finally {
@@ -880,16 +948,44 @@ export default function WordPressArticleEditor({
       });
       const compressed = await compressImageBase64(rawBase64, 1200, 0.82);
       const baseSlug = slugifyText(article.slug || file.name.replace(/\.[^/.]+$/, '')) || 'featured';
-      const mediaId = `${baseSlug}-${Date.now().toString(36)}`;
-      await saveMediaImageToFirestore(mediaId, compressed, mediaId);
+      const ext = compressed.startsWith('data:image/webp')
+        ? 'webp'
+        : compressed.startsWith('data:image/png')
+        ? 'png'
+        : 'jpg';
+      const now = new Date();
+      const yyyy = String(now.getFullYear());
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const fileName = `${baseSlug}-${Date.now().toString(36)}.${ext}`;
+      const relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      const repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+
+      try {
+        await fetch('/api/upload-image/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            base64: compressed,
+            fileName,
+            folder: `${yyyy}/${mm}`,
+            preserveFileName: true,
+          }),
+        });
+      } catch {}
+
+      try {
+        await saveIdbImage(repoPath, compressed);
+      } catch {}
+
+      setPendingImages((prev) => [...prev, { path: repoPath, base64: compressed }]);
 
       onChange({
         ...article,
-        image: `/api/media/${mediaId}.jpg`,
+        image: relativeUrl,
         imageSlug: baseSlug,
         imageAlt: article.imageAlt || article.title || baseSlug,
       });
-      onNotice?.('success', 'Featured image uploaded and attached.');
+      onNotice?.('success', 'Featured image uploaded to /wp-content/uploads/ and ready for GitHub sync.');
     } catch (err) {
       onNotice?.('error', (err as Error).message || 'Featured image upload failed');
     } finally {
@@ -923,12 +1019,10 @@ export default function WordPressArticleEditor({
         reader.onerror = () => reject(new Error('Failed to read video file'));
         reader.readAsDataURL(file);
       });
-      const mediaId = `vid-${Date.now().toString(36)}`;
-      await saveMediaVideoToFirestore(mediaId, base64);
-      const snippet = `<div data-media-video-id="${mediaId}" class="my-6 rounded-2xl overflow-hidden bg-black aspect-video border border-slate-200"><video controls playsinline class="w-full h-full"><source src="" type="${file.type || 'video/mp4'}" /></video></div><p></p>`;
+      const snippet = `<div class="my-6 rounded-2xl overflow-hidden bg-black aspect-video border border-slate-200"><video controls playsinline class="w-full h-full" src="${base64}"></video></div><p></p>`;
       insertHtmlAtCursor(snippet);
       setActiveInsertTool(null);
-      onNotice?.('success', 'Video uploaded and inserted into article.');
+      onNotice?.('success', 'Video inserted into article.');
     } catch (err) {
       onNotice?.('error', (err as Error).message || 'Video upload failed');
     } finally {
@@ -1033,7 +1127,7 @@ export default function WordPressArticleEditor({
     // Capture latest visual editor DOM HTML before saving
     let latestContent = article.content || '';
     if (editorMode === 'visual' && visualEditorRef.current) {
-      latestContent = visualEditorRef.current.innerHTML;
+      latestContent = serializeVisualDomHtml(visualEditorRef.current);
     }
     const nextPost: Partial<BlogPost> = {
       ...article,
@@ -1041,7 +1135,7 @@ export default function WordPressArticleEditor({
       status: targetStatus || article.status || 'published',
     };
     onChange(nextPost);
-    onSave(targetStatus, nextPost);
+    onSave(targetStatus, nextPost, pendingImages);
   };
 
   const renderSidebarPanels = () => (

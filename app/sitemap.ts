@@ -1,12 +1,26 @@
 import { MetadataRoute } from 'next';
 import { getPublishedPostSummariesServer } from '@/lib/serverPosts';
-import {
-  getDeletedCategoriesFromFirestoreLite,
-  getPostsFromFirestoreLite,
-} from '@/lib/firebaseServer';
-import type { BlogPost } from '@/lib/types';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export const dynamic = 'force-dynamic';
+
+function getLocalDeletedCategories(): string[] {
+  try {
+    for (const p of [
+      path.join(process.cwd(), 'data', 'categories.json'),
+      path.join(process.cwd(), 'public', 'categories.json'),
+    ]) {
+      if (fs.existsSync(p)) {
+        const parsed = JSON.parse(fs.readFileSync(p, 'utf-8'));
+        if (Array.isArray(parsed?.deletedCategories)) {
+          return parsed.deletedCategories;
+        }
+      }
+    }
+  } catch {}
+  return [];
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://aitoolhindi.online';
@@ -31,28 +45,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1.0 : 0.8,
   }));
 
-  const [assetSummaries, fsPosts, deletedCategories] = await Promise.all([
+  const [allSummaries, deletedCategories] = await Promise.all([
     getPublishedPostSummariesServer(),
-    getPostsFromFirestoreLite(),
-    getDeletedCategoriesFromFirestoreLite(),
+    Promise.resolve(getLocalDeletedCategories()),
   ]);
 
-  // Merge disk summaries + Firestore Lite posts, keeping newest per slug
-  const mergedMap = new Map<string, BlogPost>();
-  for (const p of assetSummaries) {
-    if (p?.slug) mergedMap.set(p.slug.toLowerCase(), p);
-  }
-  for (const p of fsPosts) {
-    if (p?.slug) {
-      const key = p.slug.toLowerCase();
-      const existing = mergedMap.get(key);
-      if (!existing || (p.createdAt || 0) >= (existing.createdAt || 0)) {
-        mergedMap.set(key, p);
-      }
-    }
-  }
-
-  const activePosts = Array.from(mergedMap.values()).filter(
+  const activePosts = allSummaries.filter(
     (p) =>
       p.status !== 'draft' &&
       !p.noIndex &&
@@ -60,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const categories = Array.from(
-    new Set(activePosts.map((p) => p.category).filter(Boolean))
+    new Set(activePosts.map((p) => p.category).filter(Boolean) as string[])
   ).filter((cat) => !deletedCategories.includes(cat));
 
   const categoryPages = categories.map((cat) => ({

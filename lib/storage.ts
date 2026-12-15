@@ -1,68 +1,122 @@
 import { BlogPost } from './types';
-import { db, auth } from './firebase';
-import { doc, setDoc, deleteDoc, getDoc, collection, getDocs } from 'firebase/firestore';
 import { stripTableOfContents } from './utils';
 import { extractFirstImageAndAlt, cleanPostForExport } from './postClean';
+import { getIdbPosts, saveIdbPost, deleteIdbPost, setIdbPosts, clearPendingImages } from './idb';
 export { extractFirstImageAndAlt, cleanPostForExport };
-
-export enum OperationType {
-  CREATE = 'create',
-  UPDATE = 'update',
-  DELETE = 'delete',
-  LIST = 'list',
-  GET = 'get',
-  WRITE = 'write',
-}
-
-export interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
-}
-
-export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth?.currentUser?.uid,
-      email: auth?.currentUser?.email,
-      emailVerified: auth?.currentUser?.emailVerified,
-      isAnonymous: auth?.currentUser?.isAnonymous,
-      tenantId: auth?.currentUser?.tenantId,
-      providerInfo: auth?.currentUser?.providerData?.map(provider => ({
-        providerId: provider.providerId,
-        email: provider.email,
-      })) || []
-    },
-    operationType,
-    path
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
-}
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [];
 
 const PUBLIC_CACHE_KEY = 'aitoolhindi_public_posts_v5';
 const ADMIN_CACHE_KEY = 'aitoolhindi_admin_posts_cache_v5';
+const PENDING_DELETED_KEY = 'aitoolhindi_pending_deleted_posts_v1';
+const PENDING_PUSH_COUNT_KEY = 'aitoolhindi_pending_push_count_v1';
+const PENDING_CATEGORIES_KEY = 'aitoolhindi_pending_categories_v1';
+const PUBLIC_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const PUBLIC_CACHE_TS_KEY = 'aitoolhindi_public_posts_ts_v5';
+
+export interface LocalCategorySettings {
+  customCategories: string[];
+  deletedCategories: string[];
+  updatedAt?: number;
+}
+
+export function getPendingDeletedPostKeys(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = localStorage.getItem(PENDING_DELETED_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr.map((s) => String(s).toLowerCase()) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function addPendingDeletedPostKeys(keys: string[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    const current = getPendingDeletedPostKeys();
+    for (const k of keys) {
+      if (k && k.trim()) current.add(k.trim().toLowerCase());
+    }
+    localStorage.setItem(PENDING_DELETED_KEY, JSON.stringify(Array.from(current)));
+  } catch {}
+}
+
+function removePendingDeletedPostKeys(keys: string[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    const current = getPendingDeletedPostKeys();
+    for (const k of keys) {
+      if (k && k.trim()) current.delete(k.trim().toLowerCase());
+    }
+    localStorage.setItem(PENDING_DELETED_KEY, JSON.stringify(Array.from(current)));
+  } catch {}
+}
+
+export function getStoredPendingPushCount(): number {
+  if (typeof window === 'undefined') return 0;
+  try {
+    const val = Number(localStorage.getItem(PENDING_PUSH_COUNT_KEY) || '0');
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function setStoredPendingPushCount(count: number): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(PENDING_PUSH_COUNT_KEY, String(Math.max(0, count)));
+  } catch {}
+}
+
+export function savePendingCategoriesLocal(settings: LocalCategorySettings): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(
+      PENDING_CATEGORIES_KEY,
+      JSON.stringify({ ...settings, updatedAt: Date.now() })
+    );
+  } catch {}
+}
+
+export function getPendingCategoriesLocal(): LocalCategorySettings | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(PENDING_CATEGORIES_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.customCategories)) {
+      return {
+        customCategories: parsed.customCategories,
+        deletedCategories: Array.isArray(parsed.deletedCategories) ? parsed.deletedCategories : [],
+        updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : undefined,
+      };
+    }
+  } catch {}
+  return null;
+}
+
+export async function markGitHubSyncComplete(syncedPosts?: BlogPost[]): Promise<void> {
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.removeItem(PENDING_DELETED_KEY);
+      localStorage.removeItem(PENDING_PUSH_COUNT_KEY);
+      localStorage.removeItem(PENDING_CATEGORIES_KEY);
+      if (Array.isArray(syncedPosts) && syncedPosts.length > 0) {
+        localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(syncedPosts));
+        await setIdbPosts(syncedPosts);
+      }
+    } catch {}
+  }
+  await clearPendingImages();
+}
 
 // =========================================================================
 // 1. PUBLIC SITE LOADERS:
 // Reads from lightweight static JSON or /api/articles, never embedding 1MB+ JSON into bundles.
 // =========================================================================
-const PUBLIC_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const PUBLIC_CACHE_TS_KEY = 'aitoolhindi_public_posts_ts_v5';
 
 export async function fetchBlogPostsFromDisk(): Promise<BlogPost[]> {
   if (typeof window !== 'undefined') {
@@ -123,112 +177,121 @@ export function getStoredBlogPostsSync(): BlogPost[] {
 
 // =========================================================================
 // 2. ADMIN PANEL OPERATIONS:
-// Directly connected to Firebase Firestore for real-time CRUD and export.
+// Loads posts from posts.json (/api/articles/?admin=1) and saves to browser
+// LocalStorage & IndexedDB until pushed to GitHub. Zero Firebase required.
 // =========================================================================
 
-// Fetch all posts directly from Firebase Firestore for Admin Panel
-export async function fetchAdminBlogPostsFromFirestore(forceRefresh = false): Promise<BlogPost[]> {
+export async function fetchAdminBlogPosts(forceRefresh = false): Promise<BlogPost[]> {
+  let diskPosts: BlogPost[] = [];
+
+  for (const endpoint of ['/api/articles/?admin=1', '/posts.json']) {
+    try {
+      const res = await fetch(endpoint, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : [];
+        if (list.length > 0) {
+          diskPosts = list;
+          break;
+        }
+      }
+    } catch (err) {
+      console.warn('Admin posts fetch notice:', endpoint, err);
+    }
+  }
+
+  const deletedKeys = forceRefresh ? new Set<string>() : getPendingDeletedPostKeys();
+  const map = new Map<string, BlogPost>();
+
+  for (const p of diskPosts) {
+    if (!p || !p.slug) continue;
+    const slugKey = p.slug.toLowerCase();
+    const idKey = (p.id || '').toLowerCase();
+    if (deletedKeys.has(slugKey) || (idKey && deletedKeys.has(idKey))) {
+      continue;
+    }
+    map.set(slugKey, p);
+  }
+
   if (typeof window !== 'undefined' && !forceRefresh) {
     try {
+      const idbList = await getIdbPosts();
+      for (const p of idbList) {
+        if (!p || !p.slug) continue;
+        const key = p.slug.toLowerCase();
+        const idKey = (p.id || '').toLowerCase();
+        if (deletedKeys.has(key) || (idKey && deletedKeys.has(idKey))) continue;
+        const existing = map.get(key);
+        const pTs = p.updatedAt || p.createdAt || 0;
+        const eTs = existing ? (existing.updatedAt || existing.createdAt || 0) : -1;
+        if (!existing || pTs >= eTs) {
+          map.set(key, p);
+        }
+      }
+
       const cached = localStorage.getItem(ADMIN_CACHE_KEY);
       if (cached) {
         const parsed: BlogPost[] = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+        if (Array.isArray(parsed)) {
+          for (const p of parsed) {
+            if (!p || !p.slug) continue;
+            const key = p.slug.toLowerCase();
+            const idKey = (p.id || '').toLowerCase();
+            if (deletedKeys.has(key) || (idKey && deletedKeys.has(idKey))) continue;
+            const existing = map.get(key);
+            const pTs = p.updatedAt || p.createdAt || 0;
+            const eTs = existing ? (existing.updatedAt || existing.createdAt || 0) : -1;
+            if (!existing || pTs >= eTs) {
+              map.set(key, p);
+            }
+          }
         }
       }
     } catch {}
   }
 
-  try {
-    if (!db) throw new Error('Firestore DB is not initialized');
-    const querySnapshot = await getDocs(collection(db, 'blogPosts'));
-    const slugMap = new Map<string, BlogPost>();
+  const merged = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-    querySnapshot.forEach((docSnap) => {
-      const data = docSnap.data() as BlogPost;
-      const rawSlug = (data.slug || docSnap.id.replace(/^blog-/, '')).trim();
-      if (!rawSlug) return;
-      const cleanSlug = rawSlug.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-+|-+$/g, '');
-      const canonicalId = 'blog-' + cleanSlug;
-
-      const normalized: BlogPost = {
-        ...data,
-        id: canonicalId,
-        slug: cleanSlug,
-        createdAt: data.createdAt || Date.now()
-      };
-
-      const existing = slugMap.get(cleanSlug);
-      if (!existing || (normalized.createdAt || 0) >= (existing.createdAt || 0)) {
-        slugMap.set(cleanSlug, normalized);
-      }
-    });
-
-    if (slugMap.size > 0) {
-      const posts = Array.from(slugMap.values());
-      posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      if (typeof window !== 'undefined') {
-        try {
-          localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(posts));
-        } catch {}
-      }
-      return posts;
-    }
-  } catch (error) {
-    console.error('Failed to fetch blog posts from Firestore:', error);
-    handleFirestoreError(error, OperationType.LIST, 'blogPosts');
+  if (typeof window !== 'undefined' && merged.length > 0) {
+    try {
+      localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(merged));
+    } catch {}
   }
 
-  return fetchBlogPostsFromDisk();
+  return merged.length > 0 ? merged : diskPosts;
 }
 
-
-
-// Save post directly to Firebase Firestore
-export async function saveBlogPostToFirestore(post: BlogPost): Promise<BlogPost> {
+export async function saveBlogPostLocal(post: BlogPost): Promise<BlogPost> {
   const cleaned = cleanPostForExport(post);
   const rawSlug = (cleaned.slug || cleaned.title).trim();
-  const cleanSlug = rawSlug.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-+|-+$/g, '') || ('post-' + Date.now());
+  const cleanSlug =
+    rawSlug
+      .toLowerCase()
+      .replace(/[^a-z0-9\-]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'post-' + Date.now();
   const canonicalId = 'blog-' + cleanSlug;
 
   const postWithTime: BlogPost = {
     ...cleaned,
     id: canonicalId,
     slug: cleanSlug,
-    createdAt: post.createdAt || Date.now()
+    createdAt: post.createdAt || Date.now(),
+    updatedAt: post.updatedAt || Date.now(),
   };
 
-  // 1. Save directly to Firebase Firestore
-  try {
-    if (!db) throw new Error('Firebase Firestore DB is not initialized');
-    await setDoc(doc(db, 'blogPosts', canonicalId), postWithTime);
-
-    // Clean up any legacy or duplicate document with old ID or bare slug
-    const oldIdsToClean = new Set<string>();
-    if (post.id && post.id !== canonicalId) oldIdsToClean.add(post.id);
-    if (cleanSlug !== canonicalId) oldIdsToClean.add(cleanSlug);
-    if (post.slug && post.slug !== cleanSlug) {
-      oldIdsToClean.add(post.slug);
-      oldIdsToClean.add('blog-' + post.slug);
-    }
-
-    for (const oldId of oldIdsToClean) {
-      try {
-        await deleteDoc(doc(db, 'blogPosts', oldId));
-      } catch {}
-    }
-  } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, `blogPosts/${canonicalId}`);
-  }
-
-  // 2. Update Admin localStorage cache so admin panel updates immediately
   if (typeof window !== 'undefined') {
+    removePendingDeletedPostKeys([canonicalId, cleanSlug]);
+
+    try {
+      await saveIdbPost(postWithTime);
+    } catch {}
+
     try {
       const cached = localStorage.getItem(ADMIN_CACHE_KEY);
       let adminPosts: BlogPost[] = cached ? JSON.parse(cached) : [];
-      const index = adminPosts.findIndex(p => p.id === canonicalId || p.slug === cleanSlug);
+      const index = adminPosts.findIndex(
+        (p) => p.id === canonicalId || p.slug.toLowerCase() === cleanSlug
+      );
       if (index >= 0) {
         adminPosts[index] = postWithTime;
       } else {
@@ -242,108 +305,36 @@ export async function saveBlogPostToFirestore(post: BlogPost): Promise<BlogPost>
   return postWithTime;
 }
 
-// Restore backup posts to Firebase Firestore
-export async function restoreBackupPosts(
-  importedPosts: any[],
-  onProgress?: (current: number, total: number) => void
-): Promise<number> {
-  const validPosts: BlogPost[] = importedPosts.map((p, idx) => {
-    const rawSlug = (p.slug || (p.title ? p.title.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-+|-+$/g, '') : ('imported-post-' + idx))).trim();
-    const cleanSlug = rawSlug.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-+|-+$/g, '');
-    const canonicalId = 'blog-' + cleanSlug;
-
-    const basePost: BlogPost = {
-      id: canonicalId,
-      slug: cleanSlug,
-      title: p.title || 'Untitled',
-      excerpt: p.excerpt || '',
-      metaDescription: p.metaDescription || '',
-      content: p.content || '',
-      category: p.category || 'AI Guides',
-      author: p.author || 'Anwar',
-      date: p.date || new Date().toLocaleDateString('hi-IN'),
-      readTime: p.readTime || '5 min read',
-      image: p.image || '',
-      imageAlt: p.imageAlt || '',
-      imageSlug: p.imageSlug || '',
-      status: p.status || 'published',
-      noIndex: p.noIndex || false,
-      createdAt: p.createdAt || Date.now()
-    };
-
-    return cleanPostForExport(basePost);
-  });
-
-  if (typeof window !== 'undefined') {
-    try {
-      localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(validPosts));
-    } catch {}
-  }
-
-  if (!db) throw new Error('Firebase Firestore DB is not initialized');
-
-  let completed = 0;
-  for (const post of validPosts) {
-    try {
-      await setDoc(doc(db, 'blogPosts', post.id), post);
-    } catch (e) {
-      console.warn('Restore doc notice:', post.id, e);
-    }
-    completed++;
-    if (onProgress) {
-      onProgress(completed, validPosts.length);
-    }
-  }
-
-  return validPosts.length;
+export async function saveAllBlogPostsLocal(posts: BlogPost[]): Promise<void> {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(posts));
+    await setIdbPosts(posts);
+  } catch {}
 }
 
-// Delete post permanently from Firebase Firestore
-export async function deleteBlogPostFromFirestore(id: string, targetSlug?: string): Promise<void> {
+export async function deleteBlogPostLocal(id: string, targetSlug?: string): Promise<void> {
   const cleanId = (id || '').trim();
   const slugFromId = cleanId.replace(/^blog-/, '');
-  const cleanSlug = (targetSlug || slugFromId || '').trim();
+  const cleanSlug = (targetSlug || slugFromId || '').trim().toLowerCase();
 
-  const keysToDelete = new Set([
-    cleanId,
-    cleanSlug,
-    'blog-' + cleanSlug,
-    cleanId.startsWith('blog-') ? cleanId : ('blog-' + cleanId),
-    cleanId.replace(/^blog-/, '')
-  ].filter(Boolean));
-
-  // 1. Delete from Firebase Firestore
-  try {
-    if (!db) throw new Error('Firebase Firestore DB is not initialized');
-    for (const docKey of keysToDelete) {
-      try {
-        await deleteDoc(doc(db, 'blogPosts', docKey));
-      } catch {}
-    }
-
-    // Scan Firestore collection to purge any matching documents
-    const snap = await getDocs(collection(db, 'blogPosts'));
-    for (const docSnap of snap.docs) {
-      const d = docSnap.data() as BlogPost;
-      const dSlug = (d?.slug || '').trim().toLowerCase();
-      if (dSlug === cleanSlug.toLowerCase() || keysToDelete.has(docSnap.id)) {
-        await deleteDoc(doc(db, 'blogPosts', docSnap.id)).catch(() => {});
-      }
-    }
-  } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, `blogPosts/${cleanId}`);
-  }
-
-  // 2. Remove from Admin localStorage cache
   if (typeof window !== 'undefined') {
+    addPendingDeletedPostKeys([cleanId, cleanSlug, `blog-${cleanSlug}`]);
+
+    try {
+      await deleteIdbPost(cleanId);
+      if (cleanSlug) await deleteIdbPost(cleanSlug);
+      if (cleanSlug) await deleteIdbPost(`blog-${cleanSlug}`);
+    } catch {}
+
     try {
       const cached = localStorage.getItem(ADMIN_CACHE_KEY);
       if (cached) {
         let adminPosts: BlogPost[] = JSON.parse(cached);
-        adminPosts = adminPosts.filter(p => {
+        adminPosts = adminPosts.filter((p) => {
           const pId = (p.id || '').trim();
-          const pSlug = (p.slug || '').trim();
-          return !keysToDelete.has(pId) && !keysToDelete.has(pSlug) && pSlug !== cleanSlug;
+          const pSlug = (p.slug || '').trim().toLowerCase();
+          return pId !== cleanId && pSlug !== cleanSlug && pId !== `blog-${cleanSlug}`;
         });
         localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(adminPosts));
       }
@@ -351,174 +342,46 @@ export async function deleteBlogPostFromFirestore(id: string, targetSlug?: strin
   }
 }
 
-// Export / Download posts.json directly from Firebase Firestore with latest updates
-export async function downloadPostsJsonFile(): Promise<number> {
-  try {
-    if (!db) throw new Error('Firebase Firestore DB is not initialized');
-    const querySnapshot = await getDocs(collection(db, 'blogPosts'));
-    const slugMap = new Map<string, BlogPost>();
+export async function downloadPostsJsonFile(currentPosts?: BlogPost[]): Promise<number> {
+  const posts = currentPosts && currentPosts.length > 0 ? currentPosts : await fetchAdminBlogPosts(false);
+  const cleanPosts = posts.map((p) => ({
+    ...p,
+    content: stripTableOfContents(p.content),
+  }));
 
-    querySnapshot.forEach((docSnap) => {
-      const data = docSnap.data() as BlogPost;
-      const rawSlug = (data.slug || docSnap.id.replace(/^blog-/, '')).trim();
-      if (!rawSlug) return;
-      const cleanSlug = rawSlug.toLowerCase().replace(/[^a-z0-9\-]+/g, '-').replace(/^-+|-+$/g, '');
-      const canonicalId = 'blog-' + cleanSlug;
+  const jsonStr = JSON.stringify(cleanPosts, null, 2);
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'posts.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 
-      const normalized: BlogPost = {
-        ...data,
-        id: canonicalId,
-        slug: cleanSlug,
-        createdAt: data.createdAt || Date.now()
-      };
-
-      const existing = slugMap.get(cleanSlug);
-      if (!existing || (normalized.createdAt || 0) >= (existing.createdAt || 0)) {
-        slugMap.set(cleanSlug, normalized);
-      }
-    });
-
-    let posts = Array.from(slugMap.values());
-    if (posts.length === 0) {
-      posts = INITIAL_BLOG_POSTS;
-    }
-
-    // Strip any hardcoded TOC markup so downloaded posts.json is completely pure and lean
-    posts = posts.map(p => ({
-      ...p,
-      content: stripTableOfContents(p.content)
-    }));
-
-    posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-    // Update Admin cache with verified Firestore state
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(posts));
-      } catch {}
-    }
-
-    const jsonStr = JSON.stringify(posts, null, 2);
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'posts.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    return posts.length;
-  } catch (error) {
-    console.error('Error downloading posts.json from Firebase:', error);
-    handleFirestoreError(error, OperationType.GET, 'blogPosts');
-  }
+  return cleanPosts.length;
 }
 
 export function clearClientCache(): void {
   if (typeof window !== 'undefined') {
     localStorage.removeItem(ADMIN_CACHE_KEY);
     localStorage.removeItem(PUBLIC_CACHE_KEY);
+    localStorage.removeItem(PENDING_DELETED_KEY);
+    localStorage.removeItem(PENDING_PUSH_COUNT_KEY);
+    localStorage.removeItem(PENDING_CATEGORIES_KEY);
   }
 }
 
-// Media storage helpers
-const videoCache = new Map<string, string>();
+// =========================================================================
+// 3. MEDIA & IMAGE HELPERS (WordPress Folder Structure):
+// =========================================================================
 
-export async function saveMediaVideoToFirestore(mediaId: string, base64Data: string): Promise<void> {
-  videoCache.set(mediaId, base64Data);
-  if (!db) return;
-  const CHUNK_SIZE = 700 * 1024;
-  const totalChunks = Math.ceil(base64Data.length / CHUNK_SIZE);
-  try {
-    await setDoc(doc(db, 'mediaVideos', mediaId), { id: mediaId, totalChunks, createdAt: Date.now() });
-    for (let i = 0; i < totalChunks; i++) {
-      const chunkData = base64Data.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-      await setDoc(doc(db, 'mediaVideos', `${mediaId}_chunk_${i}`), { mediaId, chunkIndex: i, data: chunkData });
-    }
-  } catch (e) {
-    console.warn('Media video storage notice:', e);
-  }
-}
-
-export async function fetchMediaVideoFromFirestore(mediaId: string): Promise<string | null> {
-  if (videoCache.has(mediaId)) return videoCache.get(mediaId)!;
-  if (!db) return null;
-  try {
-    const metaDoc = await getDoc(doc(db, 'mediaVideos', mediaId));
-    if (!metaDoc.exists()) return null;
-    const { totalChunks } = metaDoc.data() as { totalChunks: number };
-    let fullData = '';
-    for (let i = 0; i < totalChunks; i++) {
-      const chunkDoc = await getDoc(doc(db, 'mediaVideos', `${mediaId}_chunk_${i}`));
-      if (chunkDoc.exists()) {
-        fullData += (chunkDoc.data() as { data: string }).data;
-      }
-    }
-    if (fullData) videoCache.set(mediaId, fullData);
-    return fullData;
-  } catch {
-    return null;
-  }
-}
-
-const imageCache = new Map<string, string>();
-
-export async function saveMediaImageToFirestore(mediaId: string, base64Data: string, slug?: string): Promise<void> {
-  imageCache.set(mediaId, base64Data);
-  if (slug) imageCache.set(slug, base64Data);
-  if (!db) return;
-  const CHUNK_SIZE = 700 * 1024;
-  const totalChunks = Math.ceil(base64Data.length / CHUNK_SIZE);
-  try {
-    await setDoc(doc(db, 'mediaImages', mediaId), { id: mediaId, slug: slug || mediaId, totalChunks, createdAt: Date.now() });
-    for (let i = 0; i < totalChunks; i++) {
-      const chunkData = base64Data.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-      await setDoc(doc(db, 'mediaImages', `${mediaId}_chunk_${i}`), { mediaId, chunkIndex: i, data: chunkData });
-    }
-  } catch (e) {
-    console.warn('Media image storage notice:', e);
-  }
-}
-
-export async function fetchMediaImageBySlug(slug: string): Promise<string | null> {
-  if (imageCache.has(slug)) return imageCache.get(slug)!;
-  if (!db) return null;
-  try {
-    const slugDoc = await getDoc(doc(db, 'mediaImageSlugs', slug));
-    if (slugDoc.exists()) {
-      const { mediaId } = slugDoc.data() as { mediaId: string };
-      return await fetchMediaImageFromFirestore(mediaId);
-    }
-    return await fetchMediaImageFromFirestore(slug);
-  } catch {
-    return null;
-  }
-}
-
-export async function fetchMediaImageFromFirestore(mediaId: string): Promise<string | null> {
-  if (imageCache.has(mediaId)) return imageCache.get(mediaId)!;
-  if (!db) return null;
-  try {
-    const metaDoc = await getDoc(doc(db, 'mediaImages', mediaId));
-    if (!metaDoc.exists()) return null;
-    const { totalChunks } = metaDoc.data() as { totalChunks: number };
-    let fullData = '';
-    for (let i = 0; i < totalChunks; i++) {
-      const chunkDoc = await getDoc(doc(db, 'mediaImages', `${mediaId}_chunk_${i}`));
-      if (chunkDoc.exists()) {
-        fullData += (chunkDoc.data() as { data: string }).data;
-      }
-    }
-    if (fullData) imageCache.set(mediaId, fullData);
-    return fullData;
-  } catch {
-    return null;
-  }
-}
-
-export async function compressImageBase64(base64Str: string, maxWidth = 800, quality = 0.7): Promise<string> {
+export async function compressImageBase64(
+  base64Str: string,
+  maxWidth = 1200,
+  quality = 0.82
+): Promise<string> {
   return new Promise((resolve) => {
     if (typeof window === 'undefined' || !base64Str.startsWith('data:image/')) {
       resolve(base64Str);
@@ -542,6 +405,12 @@ export async function compressImageBase64(base64Str: string, maxWidth = 800, qua
         return;
       }
       ctx.drawImage(img, 0, 0, width, height);
+      // Prefer WebP for smaller size; fall back to JPEG if unsupported
+      const webp = canvas.toDataURL('image/webp', quality);
+      if (webp.startsWith('data:image/webp')) {
+        resolve(webp);
+        return;
+      }
       resolve(canvas.toDataURL('image/jpeg', quality));
     };
     img.onerror = () => resolve(base64Str);

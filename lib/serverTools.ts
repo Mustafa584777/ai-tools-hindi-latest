@@ -1,28 +1,13 @@
 import { AiTool, BlogPost } from './types';
 import { readEdgeJsonAsset } from './cfAssets';
-import { getToolsFromFirestoreLite } from './firebaseServer';
 
 async function readToolsCatalog(): Promise<AiTool[]> {
-  const [assetTools, fsTools] = await Promise.all([
-    readEdgeJsonAsset<AiTool[]>('/tools.json', 'data/tools.json'),
-    getToolsFromFirestoreLite(),
-  ]);
+  const assetTools = await readEdgeJsonAsset<AiTool[]>('/tools.json', 'data/tools.json');
 
   const map = new Map<string, AiTool>();
   if (Array.isArray(assetTools)) {
     for (const t of assetTools) {
       if (t && t.slug) map.set(t.slug.toLowerCase(), t);
-    }
-  }
-  if (Array.isArray(fsTools)) {
-    for (const t of fsTools) {
-      if (t && t.slug) {
-        const key = t.slug.toLowerCase();
-        const existing = map.get(key);
-        if (!existing || (t.updatedAt || t.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
-          map.set(key, t);
-        }
-      }
     }
   }
 

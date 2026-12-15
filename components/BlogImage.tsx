@@ -43,9 +43,19 @@ export default function BlogImage({
     }
   }, [currentSrc]);
 
-  const handleError = () => {
+  const handleError = async () => {
     if (retryCount === 0) {
       setRetryCount(1);
+      if (currentSrc.includes('/wp-content/')) {
+        try {
+          const { getIdbImage } = await import('@/lib/idb');
+          const localDataUrl = await getIdbImage(currentSrc);
+          if (localDataUrl) {
+            setOverrideSrc(localDataUrl);
+            return;
+          }
+        } catch {}
+      }
       if (currentSrc.startsWith('/wp-content/')) {
         setOverrideSrc(`https://aitoolhindi.online${currentSrc}`);
         return;
