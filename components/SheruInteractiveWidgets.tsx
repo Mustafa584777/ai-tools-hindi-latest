@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
 import {
   Copy,
   Check,
@@ -11,6 +12,8 @@ import {
   Wrench,
   CheckCircle2,
   RotateCcw,
+  RefreshCw,
+  ArrowRight,
 } from 'lucide-react';
 
 type ToolGoal = 'face-match' | 'mobile-speed' | 'free-unlimited' | 'reel-video';
@@ -313,8 +316,11 @@ export function SheruPromptBuilderWidget() {
   const [strictFaceLock, setStrictFaceLock] = useState(true);
   const [extraDetail, setExtraDetail] = useState('');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiOptimizedPrompt, setAiOptimizedPrompt] = useState<string | null>(null);
 
   const generatedPrompt = useMemo(() => {
+    if (aiOptimizedPrompt) return aiOptimizedPrompt;
     const sheruLook =
       sheruOutfit === 'white-suit'
         ? 'a charismatic anthropomorphic lion character ("Sheru Bhai") with a thick golden mane wearing a crisp tailored ivory-white three-piece suit, dark aviator sunglasses, and a subtle gold chain'
@@ -338,7 +344,7 @@ export function SheruPromptBuilderWidget() {
     const customLine = extraDetail.trim() ? ` Additional detail: ${extraDetail.trim()}.` : '';
 
     return `Create a photorealistic 35mm DSLR editorial photo of ${SUBJECT_PROMPTS[subject].desc} posing side-by-side with ${sheruLook}, ${SCENE_PROMPTS[scene].setting}. Composition: ${ratioText}, crisp focus, balanced warm burnt-orange and golden sunlight highlights.${customLine} ${faceLockDirective}`;
-  }, [scene, subject, sheruOutfit, ratio, strictFaceLock, extraDetail]);
+  }, [scene, subject, sheruOutfit, ratio, strictFaceLock, extraDetail, aiOptimizedPrompt]);
 
   const handleCopy = async () => {
     try {
@@ -348,177 +354,258 @@ export function SheruPromptBuilderWidget() {
     } catch {}
   };
 
+  const handleAiOptimize = async () => {
+    setAiLoading(true);
+    try {
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: `Enhance and optimize this AI photo prompt for maximum realism and face-lock accuracy: ${generatedPrompt}`,
+          mode: 'generate',
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) {
+        setAiOptimizedPrompt(data.prompt);
+      }
+    } catch {} finally {
+      setAiLoading(false);
+    }
+  };
+
   return (
-    <section
-      aria-label="Custom Sheru Bhai Prompt Generator"
-      data-widget-ui="true"
-      className="not-prose my-8 rounded-2xl border border-orange-200 bg-white shadow-xs overflow-hidden"
-    >
-      <div className="px-5 py-4 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0">
-            <Sparkles className="w-4 h-4" />
+    <div className="space-y-6">
+      <section
+        aria-label="Custom Sheru Bhai Prompt Generator"
+        data-widget-ui="true"
+        className="not-prose my-8 rounded-2xl border border-orange-200 bg-white shadow-xs overflow-hidden"
+      >
+        <div className="px-5 py-4 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white leading-snug !m-0">
+                Custom Sheru Bhai Prompt Builder &amp; Real-Time AI
+              </h3>
+              <p className="text-xs text-slate-300 !m-0">
+                Apna scene select karein aur AI se live prompt optimize karwayein
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-base sm:text-lg font-bold text-white leading-snug !m-0">
-              Custom Sheru Bhai Prompt Builder
-            </h3>
-            <p className="text-xs text-slate-300 !m-0">
-              Apna scene, outfit aur aspect ratio select karke ready-to-paste Face-Lock prompt banayein
+          <button
+            type="button"
+            onClick={() => {
+              setScene('mansion');
+              setSubject('boy-suit');
+              setSheruOutfit('white-suit');
+              setRatio('4:5');
+              setStrictFaceLock(true);
+              setExtraDetail('');
+              setAiOptimizedPrompt(null);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div className="p-5 sm:p-6 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label htmlFor="sheru-scene-select" className="block text-xs font-bold text-slate-700">
+                Background Scene
+              </label>
+              <select
+                id="sheru-scene-select"
+                value={scene}
+                onChange={(e) => {
+                  setScene(e.target.value as SceneId);
+                  setAiOptimizedPrompt(null);
+                }}
+                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-600/25 focus:border-orange-600"
+              >
+                {Object.entries(SCENE_PROMPTS).map(([id, item]) => (
+                  <option key={id} value={id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="sheru-subject-select" className="block text-xs font-bold text-slate-700">
+                Aapka Look &amp; Outfit
+              </label>
+              <select
+                id="sheru-subject-select"
+                value={subject}
+                onChange={(e) => {
+                  setSubject(e.target.value as SubjectStyle);
+                  setAiOptimizedPrompt(null);
+                }}
+                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-600/25 focus:border-orange-600"
+              >
+                {Object.entries(SUBJECT_PROMPTS).map(([id, item]) => (
+                  <option key={id} value={id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-xs font-bold text-slate-700">Sheru Bhai Outfit</div>
+              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                {(
+                  [
+                    { id: 'white-suit', label: 'White Suit' },
+                    { id: 'black-tux', label: 'Black Tux' },
+                    { id: 'royal-kurta', label: 'Royal Kurta' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setSheruOutfit(opt.id);
+                      setAiOptimizedPrompt(null);
+                    }}
+                    className={`min-h-[38px] px-2 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      sheruOutfit === opt.id
+                        ? 'bg-orange-600 text-white shadow-xs'
+                        : 'text-slate-700 hover:bg-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-xs font-bold text-slate-700">Aspect Ratio (Social Format)</div>
+              <div className="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                {(['4:5', '9:16', '1:1', '16:9'] as const).map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => {
+                      setRatio(r);
+                      setAiOptimizedPrompt(null);
+                    }}
+                    className={`min-h-[38px] px-2 py-1 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer ${
+                      ratio === r
+                        ? 'bg-slate-900 text-white shadow-xs'
+                        : 'text-slate-700 hover:bg-white'
+                    }`}
+                  >
+                    {r}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <label htmlFor="sheru-extra-input" className="block text-xs font-bold text-slate-700 mb-1.5">
+                Optional Custom Detail (Watch, City, Props)
+              </label>
+              <input
+                id="sheru-extra-input"
+                type="text"
+                value={extraDetail}
+                onChange={(e) => {
+                  setExtraDetail(e.target.value);
+                  setAiOptimizedPrompt(null);
+                }}
+                placeholder="Jaise: holding iced coffee, Marine Drive night lights..."
+                className="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-600/25 focus:border-orange-600"
+              />
+            </div>
+
+            <label className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer mt-2 sm:mt-5">
+              <input
+                type="checkbox"
+                checked={strictFaceLock}
+                onChange={(e) => {
+                  setStrictFaceLock(e.target.checked);
+                  setAiOptimizedPrompt(null);
+                }}
+                className="mt-0.5 w-4 h-4 accent-orange-600 cursor-pointer"
+              />
+              <span className="text-xs text-slate-800 leading-snug">
+                <strong className="block text-slate-950">Strict Face-Lock Guardrail ON</strong>
+                Face badalne aur extra ungliyan aane se rokne ke liye anti-distortion rules add karein
+              </span>
+            </label>
+          </div>
+
+          <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-orange-900 tabular-nums">
+                  Ready Prompt ({generatedPrompt.split(/\s+/).length} words)
+                </span>
+                {aiOptimizedPrompt && (
+                  <span className="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-extrabold rounded-full">
+                    AI Enhanced ✨
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={aiLoading}
+                  onClick={handleAiOptimize}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                >
+                  {aiLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-orange-400" />}
+                  <span>{aiLoading ? 'Optimizing...' : 'AI Enhance Prompt'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {copiedPrompt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedPrompt ? 'Copied Prompt!' : 'Copy Prompt'}</span>
+                </button>
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm font-mono leading-relaxed text-slate-900 bg-white border border-orange-200/80 rounded-lg p-3.5 !my-0 select-all">
+              {generatedPrompt}
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setScene('mansion');
-            setSubject('boy-suit');
-            setSheruOutfit('white-suit');
-            setRatio('4:5');
-            setStrictFaceLock(true);
-            setExtraDetail('');
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>Reset</span>
-        </button>
-      </div>
+      </section>
 
-      <div className="p-5 sm:p-6 space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label htmlFor="sheru-scene-select" className="block text-xs font-bold text-slate-700">
-              Background Scene
-            </label>
-            <select
-              id="sheru-scene-select"
-              value={scene}
-              onChange={(e) => setScene(e.target.value as SceneId)}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-600/25 focus:border-orange-600"
-            >
-              {Object.entries(SCENE_PROMPTS).map(([id, item]) => (
-                <option key={id} value={id}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
+      {/* CTA Box redirecting to Free Prompt Generator & Editor Tool */}
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-orange-600 to-amber-600 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="space-y-1 text-center sm:text-left">
+          <div className="text-xs font-extrabold uppercase tracking-wider text-orange-200">
+            Advanced Tool
           </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="sheru-subject-select" className="block text-xs font-bold text-slate-700">
-              Aapka Look &amp; Outfit
-            </label>
-            <select
-              id="sheru-subject-select"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value as SubjectStyle)}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-600/25 focus:border-orange-600"
-            >
-              {Object.entries(SUBJECT_PROMPTS).map(([id, item]) => (
-                <option key={id} value={id}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700">Sheru Bhai Outfit</div>
-            <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              {(
-                [
-                  { id: 'white-suit', label: 'White Suit' },
-                  { id: 'black-tux', label: 'Black Tux' },
-                  { id: 'royal-kurta', label: 'Royal Kurta' },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setSheruOutfit(opt.id)}
-                  className={`min-h-[38px] px-2 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                    sheruOutfit === opt.id
-                      ? 'bg-orange-600 text-white shadow-xs'
-                      : 'text-slate-700 hover:bg-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700">Aspect Ratio (Social Format)</div>
-            <div className="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              {(['4:5', '9:16', '1:1', '16:9'] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setRatio(r)}
-                  className={`min-h-[38px] px-2 py-1 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer ${
-                    ratio === r
-                      ? 'bg-slate-900 text-white shadow-xs'
-                      : 'text-slate-700 hover:bg-white'
-                  }`}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-          <div>
-            <label htmlFor="sheru-extra-input" className="block text-xs font-bold text-slate-700 mb-1.5">
-              Optional Custom Detail (Watch, City, Props)
-            </label>
-            <input
-              id="sheru-extra-input"
-              type="text"
-              value={extraDetail}
-              onChange={(e) => setExtraDetail(e.target.value)}
-              placeholder="Jaise: holding iced coffee, Marine Drive night lights..."
-              className="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-600/25 focus:border-orange-600"
-            />
-          </div>
-
-          <label className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer mt-2 sm:mt-5">
-            <input
-              type="checkbox"
-              checked={strictFaceLock}
-              onChange={(e) => setStrictFaceLock(e.target.checked)}
-              className="mt-0.5 w-4 h-4 accent-orange-600 cursor-pointer"
-            />
-            <span className="text-xs text-slate-800 leading-snug">
-              <strong className="block text-slate-950">Strict Face-Lock Guardrail ON</strong>
-              Face badalne aur extra ungliyan aane se rokne ke liye anti-distortion rules add karein
-            </span>
-          </label>
-        </div>
-
-        <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-orange-900 tabular-nums">
-              Ready Prompt ({generatedPrompt.split(/\s+/).length} words)
-            </span>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {copiedPrompt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedPrompt ? 'Copied Prompt!' : 'Copy Prompt'}</span>
-            </button>
-          </div>
-          <p className="text-xs sm:text-sm font-mono leading-relaxed text-slate-900 bg-white border border-orange-200/80 rounded-lg p-3.5 !my-0 select-all">
-            {generatedPrompt}
+          <h4 className="text-lg sm:text-xl font-extrabold text-white">
+            Need Custom Multi-Model Prompt Editing?
+          </h4>
+          <p className="text-xs sm:text-sm text-orange-100 max-w-xl">
+            Hamare dedicated <strong>Free Prompt Generator and Prompt Editor</strong> par jayein jahan aap apne kisi bhi AI idea ko generate aur refiner kar sakte hain.
           </p>
         </div>
+        <Link
+          href="/free-prompt-generator-online"
+          className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-orange-900 hover:bg-orange-50 font-extrabold rounded-2xl shadow-lg transition-colors whitespace-nowrap shrink-0 text-xs sm:text-sm"
+        >
+          <span>Open Prompt Editor</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </div>
-    </section>
+    </div>
   );
 }
 
