@@ -11,6 +11,7 @@ const ADMIN_CACHE_KEY = 'aitoolhindi_admin_posts_cache_v5';
 const PENDING_DELETED_KEY = 'aitoolhindi_pending_deleted_posts_v1';
 const PENDING_PUSH_COUNT_KEY = 'aitoolhindi_pending_push_count_v1';
 const PENDING_CATEGORIES_KEY = 'aitoolhindi_pending_categories_v1';
+const PENDING_SLUGS_KEY = 'aitoolhindi_pending_post_slugs_v1';
 const PUBLIC_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PUBLIC_CACHE_TS_KEY = 'aitoolhindi_public_posts_ts_v5';
 
@@ -98,12 +99,37 @@ export function getPendingCategoriesLocal(): LocalCategorySettings | null {
   return null;
 }
 
+export function addPendingPostSlugs(slugs: string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const current = new Set(getPendingPostSlugs());
+    for (const s of slugs) {
+      const clean = (s || '').trim().toLowerCase().replace(/\/+$/, '');
+      if (clean) current.add(clean);
+    }
+    localStorage.setItem(PENDING_SLUGS_KEY, JSON.stringify(Array.from(current)));
+  } catch {}
+}
+
+export function getPendingPostSlugs(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(PENDING_SLUGS_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.map((s) => String(s).trim().toLowerCase()).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function markGitHubSyncComplete(syncedPosts?: BlogPost[]): Promise<void> {
   if (typeof window !== 'undefined') {
     try {
       localStorage.removeItem(PENDING_DELETED_KEY);
       localStorage.removeItem(PENDING_PUSH_COUNT_KEY);
       localStorage.removeItem(PENDING_CATEGORIES_KEY);
+      localStorage.removeItem(PENDING_SLUGS_KEY);
       if (Array.isArray(syncedPosts) && syncedPosts.length > 0) {
         localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(syncedPosts));
         await setIdbPosts(syncedPosts);
@@ -370,6 +396,7 @@ export function clearClientCache(): void {
     localStorage.removeItem(PENDING_DELETED_KEY);
     localStorage.removeItem(PENDING_PUSH_COUNT_KEY);
     localStorage.removeItem(PENDING_CATEGORIES_KEY);
+    localStorage.removeItem(PENDING_SLUGS_KEY);
   }
 }
 

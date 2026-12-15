@@ -5,6 +5,50 @@ import { stripTableOfContents, injectHeadingIdsForToc, extractTocFromHtml, sanit
 import { AiTool } from '@/lib/types';
 import TableOfContents from '@/components/TableOfContents';
 import ArticleToolsBox from '@/components/ArticleToolsBox';
+import { renderSheruInteractiveWidget } from '@/components/SheruInteractiveWidgets';
+
+const WIDGET_TOKEN_REGEX = /<(?:p|div)\b[^>]*\bdata-widget=["']([a-z0-9-]+)["'][^>]*>[\s\S]*?<\/(?:p|div)>/gi;
+
+function renderHtmlWithWidgets(html: string, keyPrefix: string) {
+  if (!html) return null;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  WIDGET_TOKEN_REGEX.lastIndex = 0;
+  let partIdx = 0;
+
+  while ((match = WIDGET_TOKEN_REGEX.exec(html)) !== null) {
+    const beforeHtml = html.slice(lastIndex, match.index);
+    if (beforeHtml.trim()) {
+      parts.push(
+        <div
+          key={`${keyPrefix}-html-${partIdx++}`}
+          dangerouslySetInnerHTML={{ __html: beforeHtml }}
+        />
+      );
+    }
+    const widgetId = match[1];
+    const widgetNode = renderSheruInteractiveWidget(widgetId);
+    if (widgetNode) {
+      parts.push(
+        <div key={`${keyPrefix}-widget-${widgetId}-${partIdx++}`}>{widgetNode}</div>
+      );
+    }
+    lastIndex = WIDGET_TOKEN_REGEX.lastIndex;
+  }
+
+  const tailHtml = html.slice(lastIndex);
+  if (tailHtml.trim()) {
+    parts.push(
+      <div
+        key={`${keyPrefix}-html-${partIdx++}`}
+        dangerouslySetInnerHTML={{ __html: tailHtml }}
+      />
+    );
+  }
+
+  return <>{parts}</>;
+}
 
 function getProcessedContent(html: string): string {
   if (!html) return '';
@@ -295,13 +339,13 @@ export default function ArticleContent({
       ref={containerRef}
       className="prose prose-slate max-w-none text-black leading-relaxed space-y-4 text-base md:text-lg font-normal w-full max-w-full break-words [overflow-wrap:anywhere] overflow-hidden [&_p]:mb-[25px] [&_p]:font-normal [&>h1]:text-2xl [&>h1]:md:text-3xl [&>h1]:font-medium [&>h1]:text-black [&>h1]:pt-4 [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-medium [&_h2]:text-black [&_h2]:mt-8 [&_h2]:mb-4 [&>h3]:text-lg [&>h3]:font-bold [&>h3]:text-black [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_ol]:my-4 [&_li]:my-1 [&>blockquote]:border-l-4 [&>blockquote]:border-orange-600 [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-black [&>blockquote]:my-4 [&>blockquote]:bg-orange-50/50 [&>blockquote]:py-3 [&>blockquote]:rounded-r-xl"
     >
-      <div dangerouslySetInnerHTML={{ __html: firstPart }} />
+      {renderHtmlWithWidgets(firstPart, 'first')}
       <TableOfContents items={tocItems} />
       {relevantTools[0] && <ArticleToolsBox tool={relevantTools[0]} />}
 
       {bodySegments.map((segmentHtml, idx) => (
         <div key={idx}>
-          <div dangerouslySetInnerHTML={{ __html: segmentHtml }} />
+          {renderHtmlWithWidgets(segmentHtml, `seg-${idx}`)}
           {idx === 0 && relevantTools[1] && bodySegments.length > 1 && (
             <ArticleToolsBox tool={relevantTools[1]} />
           )}

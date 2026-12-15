@@ -20,6 +20,7 @@ export interface PushParams {
   commitMessage?: string;
   posts?: BlogPost[];
   updatedPost?: BlogPost;
+  updatedPosts?: BlogPost[];
   images?: Array<{ path: string; base64: string }>;
   extraFiles?: PushFilePayload[];
 }
@@ -102,7 +103,7 @@ export async function testGitHubConnection(config: GitHubConfig): Promise<{
  * Uploads images, updated posts.json, summaries, and slug JSON files in a single git commit.
  */
 export async function pushChangesToGitHub(params: PushParams): Promise<PushResult> {
-  const { config, commitMessage, posts, updatedPost, images, extraFiles } = params;
+  const { config, commitMessage, posts, updatedPost, updatedPosts, images, extraFiles } = params;
   const owner = config.owner?.trim();
   const repo = config.repo?.trim();
   const token = config.token?.trim();
@@ -227,10 +228,21 @@ export async function pushChangesToGitHub(params: PushParams): Promise<PushResul
       treeItems.push({ path: 'public/posts-summary.json', mode: '100644', type: 'blob', sha: summaryBlobSha });
       pushedFiles.push('public/posts-summary.json');
 
-      // If an individual post was updated, write its per-slug JSON
+      // Write per-slug JSON for any modified posts
+      const slugPostsToWrite = new Map<string, BlogPost>();
+      if (Array.isArray(updatedPosts)) {
+        for (const p of updatedPosts) {
+          if (p && p.slug) {
+            slugPostsToWrite.set(p.slug.toLowerCase().replace(/\/+$/, ''), p);
+          }
+        }
+      }
       if (updatedPost && updatedPost.slug) {
-        const slugFile = `public/posts-by-slug/${updatedPost.slug.toLowerCase().replace(/\/+$/, '')}.json`;
-        const slugJsonStr = JSON.stringify(updatedPost);
+        slugPostsToWrite.set(updatedPost.slug.toLowerCase().replace(/\/+$/, ''), updatedPost);
+      }
+      for (const [cleanSlug, postObj] of slugPostsToWrite.entries()) {
+        const slugFile = `public/posts-by-slug/${cleanSlug}.json`;
+        const slugJsonStr = JSON.stringify(postObj);
         const slugBlobSha = await createBlob(Buffer.from(slugJsonStr, 'utf-8').toString('base64'));
         treeItems.push({ path: slugFile, mode: '100644', type: 'blob', sha: slugBlobSha });
         pushedFiles.push(slugFile);

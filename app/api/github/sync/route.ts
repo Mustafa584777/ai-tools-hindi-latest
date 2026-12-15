@@ -18,7 +18,7 @@ function resolveConfig(bodyConfig?: Partial<GitHubConfig>): GitHubConfig {
     owner: (bodyConfig?.owner || process.env.GITHUB_OWNER || '').trim(),
     repo: (bodyConfig?.repo || process.env.GITHUB_REPO || '').trim(),
     branch: (bodyConfig?.branch || process.env.GITHUB_BRANCH || 'main').trim(),
-    autoPush: bodyConfig?.autoPush !== undefined ? Boolean(bodyConfig.autoPush) : true,
+    autoPush: bodyConfig?.autoPush !== undefined ? Boolean(bodyConfig.autoPush) : false,
   };
 }
 
@@ -26,7 +26,8 @@ function persistToDisk(
   posts?: BlogPost[],
   updatedPost?: BlogPost,
   images?: Array<{ path: string; base64: string }>,
-  extraFiles?: Array<{ path: string; content?: string; base64?: string }>
+  extraFiles?: Array<{ path: string; content?: string; base64?: string }>,
+  updatedPosts?: BlogPost[]
 ) {
   try {
     const cwd = process.cwd();
@@ -39,14 +40,19 @@ function persistToDisk(
         JSON.stringify(posts.map(toPostSummary)),
         'utf-8'
       );
-      if (updatedPost && updatedPost.slug) {
-        const slugDir = path.join(cwd, 'public', 'posts-by-slug');
+      const slugDir = path.join(cwd, 'public', 'posts-by-slug');
+      const toWrite = [...(Array.isArray(updatedPosts) ? updatedPosts : []), ...(updatedPost ? [updatedPost] : [])];
+      if (toWrite.length > 0) {
         fs.mkdirSync(slugDir, { recursive: true });
-        fs.writeFileSync(
-          path.join(slugDir, `${updatedPost.slug.toLowerCase().replace(/\/+$/, '')}.json`),
-          JSON.stringify(updatedPost),
-          'utf-8'
-        );
+        for (const p of toWrite) {
+          if (p && p.slug) {
+            fs.writeFileSync(
+              path.join(slugDir, `${p.slug.toLowerCase().replace(/\/+$/, '')}.json`),
+              JSON.stringify(p),
+              'utf-8'
+            );
+          }
+        }
       }
     }
 
@@ -120,11 +126,12 @@ export async function POST(req: NextRequest) {
     if (action === 'push') {
       const posts = body?.posts as BlogPost[] | undefined;
       const updatedPost = body?.updatedPost as BlogPost | undefined;
+      const updatedPosts = body?.updatedPosts as BlogPost[] | undefined;
       const images = body?.images as Array<{ path: string; base64: string }> | undefined;
       const commitMessage = body?.commitMessage as string | undefined;
 
       // Always save to local filesystem in dev first
-      persistToDisk(posts, updatedPost, images, body?.extraFiles);
+      persistToDisk(posts, updatedPost, images, body?.extraFiles, updatedPosts);
       invalidatePostsCache();
 
       // If GitHub credentials not configured, succeed with local save note
@@ -133,7 +140,7 @@ export async function POST(req: NextRequest) {
           success: true,
           savedLocally: true,
           warning:
-            'Saved locally. Configure GitHub Personal Access Token and Repository in Admin Settings to automatically push to live site.',
+            'Saved locally. Configure GitHub Personal Access Token and Repository in Admin Settings to push to live site.',
         });
       }
 
@@ -143,6 +150,7 @@ export async function POST(req: NextRequest) {
         commitMessage,
         posts,
         updatedPost,
+        updatedPosts,
         images,
         extraFiles: body?.extraFiles,
       });
