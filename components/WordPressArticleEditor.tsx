@@ -12,6 +12,7 @@ import {
   Quote,
   Code2,
   Link2,
+  Unlink,
   Image as ImageIcon,
   Video,
   Table2,
@@ -116,24 +117,50 @@ function escapeHtmlAttr(str: string): string {
     .replace(/>/g, '&gt;');
 }
 
+function applyInlineMarkdown(line: string): string {
+  return line
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="nofollow noopener noreferrer">$1</a>')
+    .replace(/\*\*\*([^*\n]+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<strong>$1</strong>')
+    .replace(/(^|[^*\\])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/(^|[\s(>])_([^_\n]+?)_(?=[\s).,!?:;<]|$)/g, '$1<em>$2</em>')
+    .replace(/~~([^~\n]+?)~~/g, '<s>$1</s>')
+    .replace(/`([^`\n]+?)`/g, '<code>$1</code>')
+    .replace(/\\([*#_\->`~\[\]()!])/g, '$1');
+}
+
+function escapeHtmlText(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function isMarkdownTableSeparator(line: string): boolean {
+  return /^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(line.trim());
+}
+
+function splitMarkdownTableRow(line: string): string[] {
+  const cleaned = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return cleaned.split('|').map((cell) => cell.trim());
+}
+
 function convertMarkdownSnippetsToHtml(raw: string): string {
   if (!raw) return '';
-  const trimmed = raw.trim();
+  const normalizedRaw = raw.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\r\n?/g, '\n').trim();
+  if (!normalizedRaw) return '';
 
-  const applyInlineMarkdown = (line: string) =>
-    line
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/__(.+?)__/g, '<strong>$1</strong>')
-      .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
-      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="nofollow">$1</a>');
-
-  // If already contains major HTML block structure, still clean stray **bold** inline syntax
-  if (/<(p|h[1-6]|ul|ol|table|blockquote|pre|div)\b/i.test(trimmed)) {
-    return applyInlineMarkdown(trimmed);
+  // If already contains structured HTML blocks, clean any stray markdown inline markers inside it
+  if (/<(p|h[1-6]|ul|ol|table|blockquote|pre|div)\b/i.test(normalizedRaw)) {
+    return normalizedRaw
+      .replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/gi, '<h2$1>$2</h2>')
+      .replace(/\*\*([^*\n<>]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\\([*#_\->`~])/g, '$1');
   }
 
-  const lines = trimmed.split(/\r?\n/);
+  const lines = normalizedRaw.split('\n');
   const output: string[] = [];
   let inUl = false;
   let inOl = false;
@@ -149,26 +176,98 @@ function convertMarkdownSnippetsToHtml(raw: string): string {
     }
   };
 
-  for (const rawLine of lines) {
+  const peekNextNonEmpty = (startIndex: number): string | null => {
+    for (let j = startIndex; j < lines.length; j++) {
+      const candidate = lines[j].trim();
+      if (candidate) return candidate;
+    }
+    return null;
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
     const line = rawLine.trim();
+
+    // Handle fenced code blocks ```...```
+    if (line.startsWith('```')) {
+      closeLists();
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      output.push(`<pre><code>${escapeHtmlText(codeLines.join('\n'))}</code></pre>`);
+      continue;
+    }
+
     if (!line) {
+      // Keep list open across a single blank line if the next item continues the same list type
+      const nextLine = peekNextNonEmpty(i + 1);
+      if (inOl && nextLine && /^\d+[.)]\s+/.test(nextLine)) {
+        continue;
+      }
+      if (inUl && nextLine && /^[-*+•]\s+/.test(nextLine)) {
+        continue;
+      }
       closeLists();
       continue;
     }
 
-    if (/^###\s+(.+)$/.test(line)) {
+    // Handle Markdown Tables
+    if (
+      line.includes('|') &&
+      i + 1 < lines.length &&
+      isMarkdownTableSeparator(lines[i + 1])
+    ) {
       closeLists();
-      output.push(`<h3>${applyInlineMarkdown(line.replace(/^###\s+/, ''))}</h3>`);
+      const headers = splitMarkdownTableRow(line);
+      let tableHtml = '<table><thead><tr>';
+      for (const h of headers) {
+        tableHtml += `<th>${applyInlineMarkdown(h)}</th>`;
+      }
+      tableHtml += '</tr></thead><tbody>';
+      i += 2;
+      while (i < lines.length && lines[i].trim().includes('|') && !isMarkdownTableSeparator(lines[i])) {
+        const cells = splitMarkdownTableRow(lines[i]);
+        tableHtml += '<tr>';
+        for (let c = 0; c < headers.length; c++) {
+          tableHtml += `<td>${applyInlineMarkdown(cells[c] || '')}</td>`;
+        }
+        tableHtml += '</tr>';
+        i++;
+      }
+      i--; // step back 1 because outer loop increments
+      tableHtml += '</tbody></table>';
+      output.push(tableHtml);
+      continue;
+    }
+
+    if (/^####\s+(.+)$/.test(line)) {
+      closeLists();
+      const inner = applyInlineMarkdown(line.replace(/^####\s+/, '')).replace(/^<strong>([\s\S]*)<\/strong>$/i, '$1');
+      output.push(`<h4>${inner}</h4>`);
+    } else if (/^###\s+(.+)$/.test(line)) {
+      closeLists();
+      const inner = applyInlineMarkdown(line.replace(/^###\s+/, '')).replace(/^<strong>([\s\S]*)<\/strong>$/i, '$1');
+      output.push(`<h3>${inner}</h3>`);
     } else if (/^##\s+(.+)$/.test(line)) {
       closeLists();
-      output.push(`<h2>${applyInlineMarkdown(line.replace(/^##\s+/, ''))}</h2>`);
+      const inner = applyInlineMarkdown(line.replace(/^##\s+/, '')).replace(/^<strong>([\s\S]*)<\/strong>$/i, '$1');
+      output.push(`<h2>${inner}</h2>`);
     } else if (/^#\s+(.+)$/.test(line)) {
       closeLists();
-      output.push(`<h2>${applyInlineMarkdown(line.replace(/^#\s+/, ''))}</h2>`);
-    } else if (/^>\s+(.+)$/.test(line)) {
+      const inner = applyInlineMarkdown(line.replace(/^#\s+/, '')).replace(/^<strong>([\s\S]*)<\/strong>$/i, '$1');
+      output.push(`<h2>${inner}</h2>`);
+    } else if (/^>\s*(.+)$/.test(line)) {
       closeLists();
-      output.push(`<blockquote><p>${applyInlineMarkdown(line.replace(/^>\s+/, ''))}</p></blockquote>`);
-    } else if (/^[-*•]\s+(.+)$/.test(line)) {
+      const quoteLines = [applyInlineMarkdown(line.replace(/^>\s*/, ''))];
+      while (i + 1 < lines.length && /^>\s*(.+)$/.test(lines[i + 1].trim())) {
+        i++;
+        quoteLines.push(applyInlineMarkdown(lines[i].trim().replace(/^>\s*/, '')));
+      }
+      output.push(`<blockquote><p>${quoteLines.join('<br />')}</p></blockquote>`);
+    } else if (/^[-*+•]\s+(.+)$/.test(line)) {
       if (inOl) {
         output.push('</ol>');
         inOl = false;
@@ -177,8 +276,8 @@ function convertMarkdownSnippetsToHtml(raw: string): string {
         output.push('<ul>');
         inUl = true;
       }
-      output.push(`<li>${applyInlineMarkdown(line.replace(/^[-*•]\s+/, ''))}</li>`);
-    } else if (/^\d+\.\s+(.+)$/.test(line)) {
+      output.push(`<li>${applyInlineMarkdown(line.replace(/^[-*+•]\s+/, ''))}</li>`);
+    } else if (/^\d+[.)]\s+(.+)$/.test(line)) {
       if (inUl) {
         output.push('</ul>');
         inUl = false;
@@ -187,8 +286,8 @@ function convertMarkdownSnippetsToHtml(raw: string): string {
         output.push('<ol>');
         inOl = true;
       }
-      output.push(`<li>${applyInlineMarkdown(line.replace(/^\d+\.\s+/, ''))}</li>`);
-    } else if (/^---+$/.test(line)) {
+      output.push(`<li>${applyInlineMarkdown(line.replace(/^\d+[.)]\s+/, ''))}</li>`);
+    } else if (/^(?:---+|___+|\*\*\*+)$/.test(line)) {
       closeLists();
       output.push('<hr />');
     } else {
@@ -199,6 +298,97 @@ function convertMarkdownSnippetsToHtml(raw: string): string {
 
   closeLists();
   return output.join('\n');
+}
+
+function cleanPastedRichHtml(rawHtml: string): string {
+  if (typeof document === 'undefined') return rawHtml;
+  const parser = document.createElement('div');
+  parser.innerHTML = rawHtml;
+
+  // Remove unsafe or noisy tags
+  parser.querySelectorAll('script, style, meta, link, title, button, svg').forEach((el) => el.remove());
+
+  // Clean attributes on all elements
+  const allowedAttrs: Record<string, string[]> = {
+    A: ['href', 'target', 'rel'],
+    IMG: ['src', 'alt', 'width', 'height'],
+    TD: ['colspan', 'rowspan'],
+    TH: ['colspan', 'rowspan'],
+  };
+
+  const walkAndClean = (root: HTMLElement) => {
+    const children = Array.from(root.children) as HTMLElement[];
+    for (const el of children) {
+      walkAndClean(el);
+
+      // Convert H1 -> H2, B -> STRONG, I -> EM
+      let targetTag = el.tagName;
+      if (targetTag === 'H1') targetTag = 'H2';
+      else if (targetTag === 'B') targetTag = 'STRONG';
+      else if (targetTag === 'I') targetTag = 'EM';
+
+      if (targetTag !== el.tagName) {
+        const replacement = document.createElement(targetTag.toLowerCase());
+        while (el.firstChild) replacement.appendChild(el.firstChild);
+        el.replaceWith(replacement);
+        continue;
+      }
+
+      // Unwrap decorative <span> or empty wrapper <div> without block significance
+      if (el.tagName === 'SPAN') {
+        el.replaceWith(...Array.from(el.childNodes));
+        continue;
+      }
+
+      const keep = allowedAttrs[el.tagName] || [];
+      for (const attr of Array.from(el.attributes)) {
+        if (!keep.includes(attr.name.toLowerCase())) {
+          el.removeAttribute(attr.name);
+        }
+      }
+
+      if (el.tagName === 'A') {
+        const href = el.getAttribute('href') || '';
+        if (href.startsWith('http://') || href.startsWith('https://')) {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'nofollow noopener noreferrer');
+        }
+      }
+    }
+  };
+
+  walkAndClean(parser);
+
+  // Convert any leftover **bold** markdown text inside text nodes
+  const walker = document.createTreeWalker(parser, NodeFilter.SHOW_TEXT);
+  const textNodes: Text[] = [];
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest('pre, code')) continue;
+    if (node.nodeValue && /\*\*|__|\\[*#_\->]/.test(node.nodeValue)) {
+      textNodes.push(node as Text);
+    }
+  }
+  for (const tNode of textNodes) {
+    const val = tNode.nodeValue || '';
+    const formatted = applyInlineMarkdown(val);
+    if (formatted !== val) {
+      const span = document.createElement('span');
+      span.innerHTML = formatted;
+      tNode.replaceWith(...Array.from(span.childNodes));
+    }
+  }
+
+  return parser.innerHTML.replace(/<p>\s*<\/p>/gi, '').trim();
+}
+
+function hasMarkdownSyntax(text: string): boolean {
+  return (
+    /(^|\n)\s{0,3}(?:#{1,4}\s+|[-*+•]\s+|\d+[.)]\s+|>\s+|```|---+|___+)/m.test(text) ||
+    /\*\*[^*\n]+\*\*/.test(text) ||
+    /\[[^\]]+\]\(https?:\/\/[^\s)]+\)/.test(text) ||
+    (/\|/.test(text) && isMarkdownTableSeparator(text.split('\n')[1] || ''))
+  );
 }
 
 function countWordsFromHtml(html: string): number {
@@ -274,7 +464,10 @@ export default function WordPressArticleEditor({
   const visualEditorRef = useRef<HTMLDivElement>(null);
   const htmlTextareaRef = useRef<HTMLTextAreaElement>(null);
   const savedRangeRef = useRef<Range | null>(null);
+  const htmlSelectionRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
+  const editingAnchorRef = useRef<HTMLAnchorElement | null>(null);
   const lastVisualSyncedHtml = useRef<string | null>(null);
+  const [isEditingExistingLink, setIsEditingExistingLink] = useState(false);
 
   const contentHtml = article.content || '<p></p>';
   const wordCount = useMemo(() => countWordsFromHtml(contentHtml), [contentHtml]);
@@ -437,11 +630,48 @@ export default function WordPressArticleEditor({
 
   const handleOpenInsertTool = (tool: ActiveInsertTool) => {
     saveCurrentSelection();
-    if (tool === 'link' && editorMode === 'visual') {
-      const sel = window.getSelection();
-      const selectedTxt = sel ? sel.toString().trim() : '';
-      if (selectedTxt) setLinkText(selectedTxt);
+
+    if (tool === 'link') {
+      editingAnchorRef.current = null;
+      setIsEditingExistingLink(false);
+
+      if (editorMode === 'visual') {
+        const sel = window.getSelection();
+        const anchorNode = sel?.anchorNode || null;
+        const parentEl =
+          anchorNode?.nodeType === Node.ELEMENT_NODE
+            ? (anchorNode as HTMLElement)
+            : anchorNode?.parentElement || null;
+        const existingAnchor = parentEl?.closest('a') as HTMLAnchorElement | null;
+
+        if (existingAnchor && visualEditorRef.current?.contains(existingAnchor)) {
+          editingAnchorRef.current = existingAnchor;
+          setIsEditingExistingLink(true);
+          setLinkUrl(existingAnchor.getAttribute('href') || '');
+          setLinkText(existingAnchor.textContent || '');
+          setLinkNewTab(existingAnchor.getAttribute('target') === '_blank');
+          setLinkNoFollow((existingAnchor.getAttribute('rel') || '').includes('nofollow'));
+        } else {
+          const selectedTxt = sel ? sel.toString().trim() : '';
+          setLinkUrl('');
+          setLinkText(selectedTxt);
+          setLinkNewTab(true);
+          setLinkNoFollow(true);
+        }
+      } else if (editorMode === 'html') {
+        const textarea = htmlTextareaRef.current;
+        const current = article.content || '';
+        const start = textarea?.selectionStart ?? current.length;
+        const end = textarea?.selectionEnd ?? current.length;
+        htmlSelectionRef.current = { start, end };
+        const selectedTxt = current.slice(start, end).trim();
+        setLinkUrl('');
+        setLinkText(selectedTxt);
+        setLinkNewTab(true);
+        setLinkNoFollow(true);
+      }
     }
+
     setActiveInsertTool((prev) => (prev === tool ? null : tool));
   };
 
@@ -455,7 +685,9 @@ export default function WordPressArticleEditor({
       rawUrl.startsWith('http://') ||
       rawUrl.startsWith('https://') ||
       rawUrl.startsWith('/') ||
-      rawUrl.startsWith('#')
+      rawUrl.startsWith('#') ||
+      rawUrl.startsWith('mailto:') ||
+      rawUrl.startsWith('tel:')
         ? rawUrl
         : `https://${rawUrl}`;
     const label = (linkText.trim() || normalizedUrl).trim();
@@ -465,10 +697,123 @@ export default function WordPressArticleEditor({
       .join(' ');
     const relAttr = relParts ? ` rel="${relParts}"` : '';
 
-    insertHtmlAtCursor(`<a href="${escapeHtmlAttr(normalizedUrl)}"${targetAttr}${relAttr}>${label}</a>`);
+    if (editorMode === 'visual' && editingAnchorRef.current) {
+      const anchor = editingAnchorRef.current;
+      anchor.setAttribute('href', normalizedUrl);
+      anchor.textContent = label;
+      if (linkNewTab) {
+        anchor.setAttribute('target', '_blank');
+      } else {
+        anchor.removeAttribute('target');
+      }
+      if (relParts) {
+        anchor.setAttribute('rel', relParts);
+      } else {
+        anchor.removeAttribute('rel');
+      }
+      syncVisualToState();
+      editingAnchorRef.current = null;
+      setIsEditingExistingLink(false);
+    } else if (editorMode === 'html' && htmlTextareaRef.current) {
+      const { start, end } = htmlSelectionRef.current;
+      const current = article.content || '';
+      const anchorHtml = `<a href="${escapeHtmlAttr(normalizedUrl)}"${targetAttr}${relAttr}>${label}</a>`;
+      const updated = current.slice(0, start) + anchorHtml + current.slice(end);
+      lastVisualSyncedHtml.current = null;
+      onChange({ ...article, content: updated });
+      requestAnimationFrame(() => {
+        const ta = htmlTextareaRef.current;
+        if (!ta) return;
+        ta.focus();
+        const pos = start + anchorHtml.length;
+        ta.setSelectionRange(pos, pos);
+      });
+    } else {
+      insertHtmlAtCursor(`<a href="${escapeHtmlAttr(normalizedUrl)}"${targetAttr}${relAttr}>${label}</a>`);
+    }
+
     setLinkUrl('');
     setLinkText('');
     setActiveInsertTool(null);
+  };
+
+  const handleRemoveLink = () => {
+    if (editorMode !== 'visual') return;
+    if (editingAnchorRef.current && visualEditorRef.current?.contains(editingAnchorRef.current)) {
+      const anchor = editingAnchorRef.current;
+      anchor.replaceWith(...Array.from(anchor.childNodes));
+      editingAnchorRef.current = null;
+      setIsEditingExistingLink(false);
+      setActiveInsertTool(null);
+      syncVisualToState();
+      return;
+    }
+    restoreSavedSelection();
+    const sel = window.getSelection();
+    const anchorNode = sel?.anchorNode || null;
+    const parentEl =
+      anchorNode?.nodeType === Node.ELEMENT_NODE
+        ? (anchorNode as HTMLElement)
+        : anchorNode?.parentElement || null;
+    const anchor = parentEl?.closest('a') as HTMLAnchorElement | null;
+    if (anchor && visualEditorRef.current?.contains(anchor)) {
+      anchor.replaceWith(...Array.from(anchor.childNodes));
+    } else {
+      document.execCommand('unlink', false);
+    }
+    setActiveInsertTool(null);
+    syncVisualToState();
+  };
+
+  const handleVisualPaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
+    const clipboard = e.clipboardData;
+    if (!clipboard) return;
+
+    const plain = clipboard.getData('text/plain') || '';
+    const html = clipboard.getData('text/html') || '';
+    if (!plain && !html) return;
+
+    e.preventDefault();
+    saveCurrentSelection();
+
+    let formattedHtml = '';
+    const plainHasMarkdown = hasMarkdownSyntax(plain);
+    const htmlHasStructuredBlocks =
+      Boolean(html) && /<(h[1-6]|ul|ol|table|blockquote|pre|p|li)\b/i.test(html);
+
+    if (plainHasMarkdown) {
+      // LLM outputs pasted with markdown punctuation (**bold**, ## heading, - list, tables, code)
+      formattedHtml = convertMarkdownSnippetsToHtml(plain);
+    } else if (htmlHasStructuredBlocks) {
+      // Rich HTML copied from LLM chat UI without markdown markers -> strip noisy styles/classes cleanly
+      formattedHtml = cleanPastedRichHtml(html);
+      if (!formattedHtml && plain) {
+        formattedHtml = convertMarkdownSnippetsToHtml(plain);
+      }
+    } else if (plain) {
+      // Multi-paragraph plain text -> clean paragraphs
+      formattedHtml = convertMarkdownSnippetsToHtml(plain);
+    }
+
+    if (formattedHtml) {
+      insertHtmlAtCursor(formattedHtml);
+    }
+  };
+
+  const handleHtmlTextareaPaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const clipboard = e.clipboardData;
+    if (!clipboard) return;
+    const plain = clipboard.getData('text/plain') || '';
+    if (!plain.trim()) return;
+
+    // If pasted text is NOT raw HTML blocks and either has Markdown syntax or multi-line plain paragraphs, auto-convert to clean HTML
+    const looksLikeHtmlCode = /<(p|div|h[1-6]|ul|ol|table|pre|iframe|img|section|blockquote)\b/i.test(plain);
+    if (!looksLikeHtmlCode && (hasMarkdownSyntax(plain) || plain.includes('\n'))) {
+      e.preventDefault();
+      const formatted = convertMarkdownSnippetsToHtml(plain);
+      insertSnippetInHtmlTextarea(formatted);
+      onNotice?.('success', 'LLM text pasted with clean HTML formatting.');
+    }
   };
 
   const handleUploadInlineImage = async (file: File) => {
@@ -1124,9 +1469,9 @@ export default function WordPressArticleEditor({
   );
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
-      {/* ================= STICKY WORDPRESS HEADER BAR ================= */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+    <div className="h-dvh overflow-hidden bg-slate-100 text-slate-900 flex flex-col">
+      {/* ================= FIXED WORDPRESS HEADER BAR ================= */}
+      <header className="shrink-0 z-40 bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -1252,818 +1597,884 @@ export default function WordPressArticleEditor({
       </header>
 
       {/* ================= MAIN WORKSPACE (CANVAS + RIGHT SETTINGS SIDEBAR) ================= */}
-      <div className="flex-1 flex min-w-0">
-        {/* Left Main Writing Area */}
-        <div className="flex-1 min-w-0 overflow-y-auto p-3 sm:p-6 lg:p-8">
-          <div className="max-w-4xl mx-auto space-y-5">
-            {/* Title + Permalink Card */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-3 shadow-xs">
-              <input
-                type="text"
-                value={article.title || ''}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  onChange({
-                    ...article,
-                    title: val,
-                    slug: isNew ? slugifyText(val) : article.slug,
-                  });
-                }}
-                placeholder="Add article title in Hinglish / Hindi..."
-                className="w-full text-xl sm:text-3xl font-extrabold text-slate-950 placeholder:text-slate-300 focus:outline-none bg-transparent"
-              />
+      <div className="flex-1 min-h-0 flex overflow-hidden">
+        {/* Left Main Writing Column */}
+        <div className="flex-1 min-w-0 flex flex-col min-h-0">
+          {/* FIXED FORMATTING TOOLBAR (Pinned above scrollable writing canvas) */}
+          {editorMode !== 'preview' && (
+            <div className="shrink-0 z-30 bg-slate-50 border-b border-slate-200 px-3 sm:px-5 py-2 space-y-2 shadow-xs">
+              <div className="max-w-4xl mx-auto flex flex-wrap items-center gap-1">
+                {/* Heading / Block Format */}
+                <select
+                  aria-label="Block format"
+                  value={blockFormat}
+                  onChange={(e) => handleBlockFormatChange(e.target.value)}
+                  className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-800 mr-1 cursor-pointer"
+                >
+                  <option value="p">Paragraph</option>
+                  <option value="h2">Heading 2</option>
+                  <option value="h3">Heading 3</option>
+                  <option value="h4">Heading 4</option>
+                  <option value="blockquote">Blockquote</option>
+                  <option value="pre">Prompt / Code</option>
+                </select>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
-                <span className="font-bold text-slate-500">Permalink:</span>
-                <span className="font-mono text-slate-600 truncate">
-                  https://aitoolhindi.online/
-                </span>
-                {editingSlugInline ? (
-                  <div className="inline-flex flex-wrap items-center gap-1.5">
-                    <input
-                      type="text"
-                      value={article.slug || ''}
-                      onChange={(e) => onChange({ ...article, slug: e.target.value })}
-                      placeholder="url-slug"
-                      className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg font-mono text-xs text-slate-900"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onChange({
-                          ...article,
-                          slug: slugifyText(article.slug || article.title || ''),
-                        });
-                        setEditingSlugInline(false);
-                      }}
-                      className="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold cursor-pointer"
-                    >
-                      OK
-                    </button>
-                  </div>
-                ) : (
+                <div className="h-5 w-px bg-slate-200 mx-1" />
+
+                {/* Inline Formatting */}
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('bold')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Bold"
+                >
+                  <Bold className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('italic')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Italic"
+                >
+                  <Italic className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('underline')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Underline"
+                >
+                  <Underline className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('strikeThrough')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Strikethrough"
+                >
+                  <Strikethrough className="w-4 h-4" />
+                </button>
+
+                <div className="h-5 w-px bg-slate-200 mx-1" />
+
+                {/* Lists & Quote */}
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('insertUnorderedList')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Bulleted List"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('insertOrderedList')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Numbered List"
+                >
+                  <ListOrdered className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleBlockFormatChange('blockquote')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Blockquote"
+                >
+                  <Quote className="w-4 h-4" />
+                </button>
+
+                <div className="h-5 w-px bg-slate-200 mx-1 hidden sm:block" />
+
+                {/* Alignment */}
+                {editorMode === 'visual' && (
                   <>
-                    <span className="font-mono font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md">
-                      {article.slug || slugifyText(article.title || '') || 'post-slug'}/
-                    </span>
                     <button
                       type="button"
-                      onClick={() => setEditingSlugInline(true)}
-                      className="px-2 py-0.5 rounded-md border border-slate-200 hover:bg-slate-50 font-bold text-slate-700 cursor-pointer"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => execVisualCommand('justifyLeft')}
+                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer hidden sm:inline-flex"
+                      title="Align Left"
                     >
-                      Edit Slug
+                      <AlignLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => execVisualCommand('justifyCenter')}
+                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer hidden sm:inline-flex"
+                      title="Align Center"
+                    >
+                      <AlignCenter className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => execVisualCommand('justifyRight')}
+                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer hidden sm:inline-flex"
+                      title="Align Right"
+                    >
+                      <AlignRight className="w-4 h-4" />
+                    </button>
+                    <div className="h-5 w-px bg-slate-200 mx-1 hidden sm:block" />
+                  </>
+                )}
+
+                {/* Hyperlink + Rich Block Inserts */}
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleOpenInsertTool('link')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    activeInsertTool === 'link'
+                      ? 'bg-orange-600 text-white'
+                      : 'text-slate-700 bg-white border border-slate-200/80 hover:border-orange-300 hover:text-orange-600'
+                  }`}
+                  title="Insert or Edit Hyperlink (Ctrl+K)"
+                >
+                  <Link2 className="w-4 h-4" />
+                  <span>Link</span>
+                </button>
+
+                {editorMode === 'visual' && (
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={handleRemoveLink}
+                    className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-red-600 cursor-pointer"
+                    title="Remove Hyperlink (Unlink)"
+                  >
+                    <Unlink className="w-4 h-4" />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleOpenInsertTool('image')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    activeInsertTool === 'image'
+                      ? 'bg-orange-600 text-white'
+                      : 'text-slate-700 hover:bg-white hover:text-orange-600'
+                  }`}
+                  title="Add Media Image"
+                >
+                  <ImageIcon className="w-4 h-4" />
+                  <span className="hidden md:inline">Image</span>
+                </button>
+
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleOpenInsertTool('video')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    activeInsertTool === 'video'
+                      ? 'bg-orange-600 text-white'
+                      : 'text-slate-700 hover:bg-white hover:text-orange-600'
+                  }`}
+                  title="Embed YouTube or Upload Video"
+                >
+                  <Video className="w-4 h-4" />
+                  <span className="hidden md:inline">Video</span>
+                </button>
+
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleOpenInsertTool('table')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    activeInsertTool === 'table'
+                      ? 'bg-orange-600 text-white'
+                      : 'text-slate-700 hover:bg-white hover:text-orange-600'
+                  }`}
+                  title="Insert Table"
+                >
+                  <Table2 className="w-4 h-4" />
+                  <span className="hidden md:inline">Table</span>
+                </button>
+
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={handleInsertPromptBox}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Insert Copyable AI Prompt Box"
+                >
+                  <Code2 className="w-4 h-4" />
+                  <span className="hidden md:inline">Prompt Box</span>
+                </button>
+
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => execVisualCommand('insertHorizontalRule')}
+                  className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
+                  title="Horizontal Divider"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+
+                <div className="h-5 w-px bg-slate-200 mx-1" />
+
+                <button
+                  type="button"
+                  onClick={handleConvertMarkdown}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 text-xs font-bold cursor-pointer"
+                  title="Convert **bold**, ## headings, lists & tables into clean HTML"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Format Markdown</span>
+                </button>
+
+                {editorMode === 'visual' && (
+                  <>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => execVisualCommand('removeFormat')}
+                      className="p-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer"
+                      title="Clear Formatting"
+                    >
+                      <RemoveFormatting className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => execVisualCommand('undo')}
+                      className="p-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer"
+                      title="Undo"
+                    >
+                      <Undo2 className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => execVisualCommand('redo')}
+                      className="p-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer"
+                      title="Redo"
+                    >
+                      <Redo2 className="w-4 h-4" />
                     </button>
                   </>
                 )}
               </div>
-            </div>
 
-            {/* Editor Surface */}
-            {editorMode !== 'preview' ? (
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-                {/* WordPress Formatting Toolbar */}
-                <div className="sticky top-0 z-20 bg-slate-50 border-b border-slate-200 px-3 py-2 space-y-2">
-                  <div className="flex flex-wrap items-center gap-1">
-                    {/* Heading / Block Format */}
-                    <select
-                      aria-label="Block format"
-                      value={blockFormat}
-                      onChange={(e) => handleBlockFormatChange(e.target.value)}
-                      className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-800 mr-1 cursor-pointer"
-                    >
-                      <option value="p">Paragraph</option>
-                      <option value="h2">Heading 2</option>
-                      <option value="h3">Heading 3</option>
-                      <option value="h4">Heading 4</option>
-                      <option value="blockquote">Blockquote</option>
-                      <option value="pre">Prompt / Code</option>
-                    </select>
-
-                    <div className="h-5 w-px bg-slate-200 mx-1" />
-
-                    {/* Inline Formatting */}
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('bold')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Bold"
-                    >
-                      <Bold className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('italic')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Italic"
-                    >
-                      <Italic className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('underline')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Underline"
-                    >
-                      <Underline className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('strikeThrough')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Strikethrough"
-                    >
-                      <Strikethrough className="w-4 h-4" />
-                    </button>
-
-                    <div className="h-5 w-px bg-slate-200 mx-1" />
-
-                    {/* Lists & Quote */}
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('insertUnorderedList')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Bulleted List"
-                    >
-                      <List className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('insertOrderedList')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Numbered List"
-                    >
-                      <ListOrdered className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleBlockFormatChange('blockquote')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Blockquote"
-                    >
-                      <Quote className="w-4 h-4" />
-                    </button>
-
-                    <div className="h-5 w-px bg-slate-200 mx-1 hidden sm:block" />
-
-                    {/* Alignment */}
-                    {editorMode === 'visual' && (
-                      <>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => execVisualCommand('justifyLeft')}
-                          className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer hidden sm:inline-flex"
-                          title="Align Left"
-                        >
-                          <AlignLeft className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => execVisualCommand('justifyCenter')}
-                          className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer hidden sm:inline-flex"
-                          title="Align Center"
-                        >
-                          <AlignCenter className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => execVisualCommand('justifyRight')}
-                          className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer hidden sm:inline-flex"
-                          title="Align Right"
-                        >
-                          <AlignRight className="w-4 h-4" />
-                        </button>
-                        <div className="h-5 w-px bg-slate-200 mx-1 hidden sm:block" />
-                      </>
-                    )}
-
-                    {/* Rich Block Inserts */}
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleOpenInsertTool('link')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        activeInsertTool === 'link'
-                          ? 'bg-orange-600 text-white'
-                          : 'text-slate-700 hover:bg-white hover:text-orange-600'
-                      }`}
-                      title="Insert Link"
-                    >
-                      <Link2 className="w-4 h-4" />
-                      <span className="hidden md:inline">Link</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleOpenInsertTool('image')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        activeInsertTool === 'image'
-                          ? 'bg-orange-600 text-white'
-                          : 'text-slate-700 hover:bg-white hover:text-orange-600'
-                      }`}
-                      title="Add Media Image"
-                    >
-                      <ImageIcon className="w-4 h-4" />
-                      <span className="hidden md:inline">Image</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleOpenInsertTool('video')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        activeInsertTool === 'video'
-                          ? 'bg-orange-600 text-white'
-                          : 'text-slate-700 hover:bg-white hover:text-orange-600'
-                      }`}
-                      title="Embed YouTube or Upload Video"
-                    >
-                      <Video className="w-4 h-4" />
-                      <span className="hidden md:inline">Video</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleOpenInsertTool('table')}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        activeInsertTool === 'table'
-                          ? 'bg-orange-600 text-white'
-                          : 'text-slate-700 hover:bg-white hover:text-orange-600'
-                      }`}
-                      title="Insert Table"
-                    >
-                      <Table2 className="w-4 h-4" />
-                      <span className="hidden md:inline">Table</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={handleInsertPromptBox}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Insert Copyable AI Prompt Box"
-                    >
-                      <Code2 className="w-4 h-4" />
-                      <span className="hidden md:inline">Prompt Box</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => execVisualCommand('insertHorizontalRule')}
-                      className="p-2 rounded-lg text-slate-700 hover:bg-white hover:text-orange-600 cursor-pointer"
-                      title="Horizontal Divider"
-                    >
-                      <Minus className="w-4 h-4" />
-                    </button>
-
-                    <div className="h-5 w-px bg-slate-200 mx-1" />
-
-                    <button
-                      type="button"
-                      onClick={handleConvertMarkdown}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 text-xs font-bold cursor-pointer"
-                      title="Convert **bold**, ## headings, and bullets into clean HTML"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Format Markdown</span>
-                    </button>
-
-                    {editorMode === 'visual' && (
-                      <>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => execVisualCommand('removeFormat')}
-                          className="p-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer"
-                          title="Clear Formatting"
-                        >
-                          <RemoveFormatting className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => execVisualCommand('undo')}
-                          className="p-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer"
-                          title="Undo"
-                        >
-                          <Undo2 className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => execVisualCommand('redo')}
-                          className="p-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer"
-                          title="Redo"
-                        >
-                          <Redo2 className="w-4 h-4" />
-                        </button>
-                      </>
-                    )}
+              {/* Interactive Insert Tool Panels (inside Fixed Bar) */}
+              {activeInsertTool === 'link' && (
+                <div className="max-w-4xl mx-auto p-3 bg-white rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 shadow-sm">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      Destination URL or Internal Path *
+                    </label>
+                    <input
+                      type="text"
+                      autoFocus
+                      value={linkUrl}
+                      onChange={(e) => setLinkUrl(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleInsertLink();
+                        }
+                      }}
+                      placeholder="https://example.com or /tools/chatgpt/"
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                    />
                   </div>
-
-                  {/* Interactive Insert Tool Panels */}
-                  {activeInsertTool === 'link' && (
-                    <div className="p-3 bg-white rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <input
-                        type="url"
-                        value={linkUrl}
-                        onChange={(e) => setLinkUrl(e.target.value)}
-                        placeholder="https://example.com"
-                        className="px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
-                      />
-                      <input
-                        type="text"
-                        value={linkText}
-                        onChange={(e) => setLinkText(e.target.value)}
-                        placeholder="Anchor / Link text"
-                        className="px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
-                      />
-                      <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700">
-                          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={linkNewTab}
-                              onChange={(e) => setLinkNewTab(e.target.checked)}
-                              className="accent-orange-600"
-                            />
-                            <span>Open in new tab</span>
-                          </label>
-                          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={linkNoFollow}
-                              onChange={(e) => setLinkNoFollow(e.target.checked)}
-                              className="accent-orange-600"
-                            />
-                            <span>rel=&quot;nofollow&quot;</span>
-                          </label>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setActiveInsertTool(null)}
-                            className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
-                          >
-                            Cancel
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleInsertLink}
-                            className="px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
-                          >
-                            Insert Link
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeInsertTool === 'image' && (
-                    <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <div className="inline-flex gap-1 bg-slate-100 p-1 rounded-lg">
-                          <button
-                            type="button"
-                            onClick={() => setImgTab('upload')}
-                            className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                              imgTab === 'upload' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
-                            }`}
-                          >
-                            Upload File
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setImgTab('url')}
-                            className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                              imgTab === 'url' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
-                            }`}
-                          >
-                            Image URL
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setActiveInsertTool(null)}
-                          className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      Anchor / Display Text
+                    </label>
+                    <input
+                      type="text"
+                      value={linkText}
+                      onChange={(e) => setLinkText(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleInsertLink();
+                        }
+                      }}
+                      placeholder="Click here / Tool name"
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                    />
+                  </div>
+                  <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700">
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer">
                         <input
-                          type="text"
-                          value={insertImgAlt}
-                          onChange={(e) => setInsertImgAlt(e.target.value)}
-                          placeholder="Alt text (SEO description)"
-                          className="px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                          type="checkbox"
+                          checked={linkNewTab}
+                          onChange={(e) => setLinkNewTab(e.target.checked)}
+                          className="accent-orange-600"
                         />
+                        <span>Open in new tab</span>
+                      </label>
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer">
                         <input
-                          type="text"
-                          value={insertImgCaption}
-                          onChange={(e) => setInsertImgCaption(e.target.value)}
-                          placeholder="Optional caption"
-                          className="px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                          type="checkbox"
+                          checked={linkNoFollow}
+                          onChange={(e) => setLinkNoFollow(e.target.checked)}
+                          className="accent-orange-600"
                         />
-                      </div>
-
-                      {imgTab === 'upload' ? (
-                        <label className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-slate-300 hover:border-orange-400 rounded-xl bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
-                          {uploadingMedia ? (
-                            <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
-                          ) : (
-                            <Upload className="w-4 h-4 text-orange-600" />
-                          )}
-                          <span>
-                            {uploadingMedia ? 'Uploading to media storage...' : 'Select Image to Upload & Insert'}
-                          </span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={(e) => {
-                              const file = e.target.files?.[0];
-                              if (file) handleUploadInlineImage(file);
-                              e.target.value = '';
-                            }}
-                          />
-                        </label>
-                      ) : (
-                        <div className="flex gap-2">
-                          <input
-                            type="text"
-                            value={insertImgUrl}
-                            onChange={(e) => setInsertImgUrl(e.target.value)}
-                            placeholder="https://... or /wp-content/..."
-                            className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono"
-                          />
-                          <button
-                            type="button"
-                            onClick={handleInsertImageByUrl}
-                            className="px-3.5 py-2 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
-                          >
-                            Insert
-                          </button>
-                        </div>
+                        <span>rel=&quot;nofollow&quot;</span>
+                      </label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {isEditingExistingLink && editorMode === 'visual' && (
+                        <button
+                          type="button"
+                          onClick={handleRemoveLink}
+                          className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-bold text-red-700 cursor-pointer"
+                        >
+                          Remove Link
+                        </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          editingAnchorRef.current = null;
+                          setIsEditingExistingLink(false);
+                          setActiveInsertTool(null);
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleInsertLink}
+                        className="px-3.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold cursor-pointer"
+                      >
+                        {isEditingExistingLink ? 'Update Link' : 'Insert Link'}
+                      </button>
                     </div>
-                  )}
-
-                  {activeInsertTool === 'video' && (
-                    <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-2.5">
-                      <div className="flex items-center justify-between">
-                        <div className="inline-flex gap-1 bg-slate-100 p-1 rounded-lg">
-                          <button
-                            type="button"
-                            onClick={() => setVideoTab('youtube')}
-                            className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                              videoTab === 'youtube' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
-                            }`}
-                          >
-                            <Youtube className="w-3.5 h-3.5 text-red-600" />
-                            <span>YouTube Embed</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setVideoTab('upload')}
-                            className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                              videoTab === 'upload' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
-                            }`}
-                          >
-                            <Upload className="w-3.5 h-3.5" />
-                            <span>Upload Video</span>
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setActiveInsertTool(null)}
-                          className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      {videoTab === 'youtube' ? (
-                        <div className="flex gap-2">
-                          <input
-                            type="text"
-                            value={youtubeInput}
-                            onChange={(e) => setYoutubeInput(e.target.value)}
-                            placeholder="https://youtube.com/watch?v=... or youtu.be/..."
-                            className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
-                          />
-                          <button
-                            type="button"
-                            onClick={handleInsertYouTube}
-                            className="px-3.5 py-2 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
-                          >
-                            Embed Video
-                          </button>
-                        </div>
-                      ) : (
-                        <label className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-slate-300 hover:border-orange-400 rounded-xl bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
-                          {uploadingMedia ? (
-                            <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
-                          ) : (
-                            <Upload className="w-4 h-4 text-orange-600" />
-                          )}
-                          <span>
-                            {uploadingMedia ? 'Uploading video chunks...' : 'Choose MP4 / WebM Video (< 12MB)'}
-                          </span>
-                          <input
-                            type="file"
-                            accept="video/*"
-                            className="hidden"
-                            onChange={(e) => {
-                              const file = e.target.files?.[0];
-                              if (file) handleUploadInlineVideo(file);
-                              e.target.value = '';
-                            }}
-                          />
-                        </label>
-                      )}
-                    </div>
-                  )}
-
-                  {activeInsertTool === 'table' && (
-                    <div className="p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
-                        <label className="inline-flex items-center gap-1.5">
-                          <span>Rows</span>
-                          <input
-                            type="number"
-                            min={1}
-                            max={20}
-                            value={tableRows}
-                            onChange={(e) => setTableRows(Number(e.target.value) || 2)}
-                            className="w-14 px-2 py-1 border border-slate-200 rounded-lg text-center"
-                          />
-                        </label>
-                        <label className="inline-flex items-center gap-1.5">
-                          <span>Columns</span>
-                          <input
-                            type="number"
-                            min={1}
-                            max={10}
-                            value={tableCols}
-                            onChange={(e) => setTableCols(Number(e.target.value) || 2)}
-                            className="w-14 px-2 py-1 border border-slate-200 rounded-lg text-center"
-                          />
-                        </label>
-                        <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={tableHeader}
-                            onChange={(e) => setTableHeader(e.target.checked)}
-                            className="accent-orange-600"
-                          />
-                          <span>Header row</span>
-                        </label>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setActiveInsertTool(null)}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleInsertTable}
-                          className="px-3.5 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
-                        >
-                          Insert Table
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Visual Rich Text Canvas OR HTML Code Editor */}
-                {editorMode === 'visual' ? (
-                  <div
-                    ref={visualEditorRef}
-                    contentEditable
-                    suppressContentEditableWarning
-                    onInput={syncVisualToState}
-                    onBlur={() => {
-                      saveCurrentSelection();
-                      syncVisualToState();
-                    }}
-                    onKeyUp={saveCurrentSelection}
-                    onMouseUp={saveCurrentSelection}
-                    className="min-h-[520px] p-5 sm:p-8 focus:outline-none text-slate-900 leading-relaxed text-base md:text-lg [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-7 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-5 [&_h3]:mb-2 [&_h4]:text-lg [&_h4]:font-bold [&_h4]:mt-4 [&_h4]:mb-2 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:pl-4 [&_blockquote]:py-2 [&_blockquote]:my-4 [&_blockquote]:bg-orange-50/50 [&_blockquote]:italic [&_a]:text-orange-600 [&_a]:underline [&_pre]:bg-slate-900 [&_pre]:text-slate-100 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:font-mono [&_pre]:text-sm [&_pre]:my-4 [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-slate-300 [&_th]:bg-slate-100 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-sm [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-2 [&_td]:text-sm [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:my-4 [&_hr]:my-6 [&_hr]:border-slate-200"
-                  />
-                ) : (
-                  <textarea
-                    ref={htmlTextareaRef}
-                    value={article.content || ''}
-                    onChange={(e) => {
-                      lastVisualSyncedHtml.current = null;
-                      onChange({ ...article, content: e.target.value });
-                    }}
-                    rows={24}
-                    spellCheck={false}
-                    placeholder="<p>यहाँ HTML आर्टिकल कोड लिखें या पेस्ट करें...</p>"
-                    className="w-full min-h-[520px] p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed text-slate-900 bg-slate-950/2 focus:outline-none resize-y"
-                  />
-                )}
-              </div>
-            ) : (
-              /* Live Blog Article Preview */
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 space-y-6 shadow-xs">
-                <div className="space-y-3 border-b border-slate-200 pb-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-orange-700">
-                    <span>{article.category || 'AI Guides'}</span>
-                    <span className="text-slate-300">·</span>
-                    <span className="text-slate-600">{article.author || 'Anwar'}</span>
-                    <span className="text-slate-300">·</span>
-                    <span className="text-slate-600">{article.date || 'Today'}</span>
-                    <span className="text-slate-300">·</span>
-                    <span className="text-slate-600">{article.readTime || `${estimatedReadMinutes} min read`}</span>
                   </div>
-                  <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-950 leading-tight">
-                    {article.title || 'Untitled Article'}
-                  </h1>
-                  {article.image && (
-                    <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-100 mt-4">
-                      <BlogImage
-                        key={article.image}
-                        src={article.image}
-                        alt={article.imageAlt || article.title || 'Featured image'}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 800px"
-                        priority
-                        className="object-cover"
+                </div>
+              )}
+
+              {activeInsertTool === 'image' && (
+                <div className="max-w-4xl mx-auto p-3 bg-white rounded-xl border border-slate-200 space-y-2.5 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <div className="inline-flex gap-1 bg-slate-100 p-1 rounded-lg">
+                      <button
+                        type="button"
+                        onClick={() => setImgTab('upload')}
+                        className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                          imgTab === 'upload' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                        }`}
+                      >
+                        Upload File
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setImgTab('url')}
+                        className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                          imgTab === 'url' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                        }`}
+                      >
+                        Image URL
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveInsertTool(null)}
+                      className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input
+                      type="text"
+                      value={insertImgAlt}
+                      onChange={(e) => setInsertImgAlt(e.target.value)}
+                      placeholder="Alt text (SEO description)"
+                      className="px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                    />
+                    <input
+                      type="text"
+                      value={insertImgCaption}
+                      onChange={(e) => setInsertImgCaption(e.target.value)}
+                      placeholder="Optional caption"
+                      className="px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                    />
+                  </div>
+
+                  {imgTab === 'upload' ? (
+                    <label className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-slate-300 hover:border-orange-400 rounded-xl bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+                      {uploadingMedia ? (
+                        <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
+                      ) : (
+                        <Upload className="w-4 h-4 text-orange-600" />
+                      )}
+                      <span>
+                        {uploadingMedia ? 'Uploading to media storage...' : 'Select Image to Upload & Insert'}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleUploadInlineImage(file);
+                          e.target.value = '';
+                        }}
                       />
-                    </div>
-                  )}
-                </div>
-
-                <ArticleContent content={contentHtml} relevantTools={matchedPreviewTools} />
-
-                {faqs.length > 0 && (
-                  <div className="pt-6 border-t border-slate-200 space-y-3">
-                    <h2 className="text-xl font-extrabold text-slate-950">
-                      Frequently Asked Questions (FAQs)
-                    </h2>
-                    <div className="space-y-3">
-                      {faqs.map((f, i) => (
-                        <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                          <div className="font-bold text-slate-950 text-sm">{f.question}</div>
-                          <div className="text-sm text-slate-700 mt-1 leading-relaxed">{f.answer}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* WordPress Meta Box: Table of Contents Structure */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-              <button
-                type="button"
-                onClick={() => setTocOpen((v) => !v)}
-                className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-bold text-slate-900 hover:bg-slate-50 cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <ListTree className="w-4 h-4 text-orange-600" />
-                  <span>Auto Table of Contents Outline ({tocItems.length} Headings)</span>
-                </span>
-                {tocOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-              </button>
-              {tocOpen && (
-                <div className="px-5 pb-4 border-t border-slate-100 pt-3">
-                  {tocItems.length === 0 ? (
-                    <p className="text-xs text-slate-500">
-                      Add Heading 2 (&lt;h2&gt;) or Heading 3 (&lt;h3&gt;) blocks to auto-generate the live article Table of Contents.
-                    </p>
+                    </label>
                   ) : (
-                    <ul className="space-y-1.5 text-xs">
-                      {tocItems.map((item) => (
-                        <li
-                          key={item.id}
-                          className={`font-medium text-slate-700 ${
-                            item.level === 3 ? 'pl-4 text-slate-500' : 'font-bold text-slate-900'
-                          }`}
-                        >
-                          H{item.level} · {item.text}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={insertImgUrl}
+                        onChange={(e) => setInsertImgUrl(e.target.value)}
+                        placeholder="https://... or /wp-content/..."
+                        className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-xs font-mono"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleInsertImageByUrl}
+                        className="px-3.5 py-2 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
+                      >
+                        Insert
+                      </button>
+                    </div>
                   )}
+                </div>
+              )}
+
+              {activeInsertTool === 'video' && (
+                <div className="max-w-4xl mx-auto p-3 bg-white rounded-xl border border-slate-200 space-y-2.5 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <div className="inline-flex gap-1 bg-slate-100 p-1 rounded-lg">
+                      <button
+                        type="button"
+                        onClick={() => setVideoTab('youtube')}
+                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                          videoTab === 'youtube' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                        }`}
+                      >
+                        <Youtube className="w-3.5 h-3.5 text-red-600" />
+                        <span>YouTube Embed</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVideoTab('upload')}
+                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                          videoTab === 'upload' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                        }`}
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Upload Video</span>
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveInsertTool(null)}
+                      className="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {videoTab === 'youtube' ? (
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={youtubeInput}
+                        onChange={(e) => setYoutubeInput(e.target.value)}
+                        placeholder="https://youtube.com/watch?v=... or youtu.be/..."
+                        className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-xs font-medium"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleInsertYouTube}
+                        className="px-3.5 py-2 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
+                      >
+                        Embed Video
+                      </button>
+                    </div>
+                  ) : (
+                    <label className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-slate-300 hover:border-orange-400 rounded-xl bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+                      {uploadingMedia ? (
+                        <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
+                      ) : (
+                        <Upload className="w-4 h-4 text-orange-600" />
+                      )}
+                      <span>
+                        {uploadingMedia ? 'Uploading video chunks...' : 'Choose MP4 / WebM Video (< 12MB)'}
+                      </span>
+                      <input
+                        type="file"
+                        accept="video/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleUploadInlineVideo(file);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  )}
+                </div>
+              )}
+
+              {activeInsertTool === 'table' && (
+                <div className="max-w-4xl mx-auto p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
+                    <label className="inline-flex items-center gap-1.5">
+                      <span>Rows</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={20}
+                        value={tableRows}
+                        onChange={(e) => setTableRows(Number(e.target.value) || 2)}
+                        className="w-14 px-2 py-1 border border-slate-200 rounded-lg text-center"
+                      />
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <span>Columns</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={10}
+                        value={tableCols}
+                        onChange={(e) => setTableCols(Number(e.target.value) || 2)}
+                        className="w-14 px-2 py-1 border border-slate-200 rounded-lg text-center"
+                      />
+                    </label>
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={tableHeader}
+                        onChange={(e) => setTableHeader(e.target.checked)}
+                        className="accent-orange-600"
+                      />
+                      <span>Header row</span>
+                    </label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveInsertTool(null)}
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleInsertTable}
+                      className="px-3.5 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold cursor-pointer"
+                    >
+                      Insert Table
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
+          )}
 
-            {/* WordPress Meta Box: FAQs Schema Builder */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-              <button
-                type="button"
-                onClick={() => setFaqsOpen((v) => !v)}
-                className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-bold text-slate-900 hover:bg-slate-50 cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-orange-600" />
-                  <span>Article FAQs Builder ({faqs.length})</span>
-                </span>
-                {faqsOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-              </button>
+          {/* SCROLLABLE WRITING CANVAS */}
+          <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-6 lg:p-8">
+            <div className="max-w-4xl mx-auto space-y-5">
+              {/* Title + Permalink Card */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-3 shadow-xs">
+                <input
+                  type="text"
+                  value={article.title || ''}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    onChange({
+                      ...article,
+                      title: val,
+                      slug: isNew ? slugifyText(val) : article.slug,
+                    });
+                  }}
+                  placeholder="Add article title in Hinglish / Hindi..."
+                  className="w-full text-xl sm:text-3xl font-extrabold text-slate-950 placeholder:text-slate-300 focus:outline-none bg-transparent"
+                />
 
-              {faqsOpen && (
-                <div className="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
-                  {faqs.length === 0 && (
-                    <p className="text-xs text-slate-500">
-                      Add common reader questions &amp; answers in Hinglish to boost rich search snippets.
-                    </p>
-                  )}
-
-                  {faqs.map((faq, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold text-slate-500">FAQ #{idx + 1}</span>
-                        <div className="inline-flex items-center gap-1">
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() => handleMoveFaq(idx, -1)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:bg-white disabled:opacity-30 cursor-pointer"
-                            title="Move up"
-                          >
-                            <ArrowUp className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === faqs.length - 1}
-                            onClick={() => handleMoveFaq(idx, 1)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:bg-white disabled:opacity-30 cursor-pointer"
-                            title="Move down"
-                          >
-                            <ArrowDown className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveFaq(idx)}
-                            className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 cursor-pointer"
-                            title="Remove FAQ"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
+                  <span className="font-bold text-slate-500">Permalink:</span>
+                  <span className="font-mono text-slate-600 truncate">
+                    https://aitoolhindi.online/
+                  </span>
+                  {editingSlugInline ? (
+                    <div className="inline-flex flex-wrap items-center gap-1.5">
                       <input
                         type="text"
-                        value={faq.question}
-                        onChange={(e) => handleUpdateFaq(idx, 'question', e.target.value)}
-                        placeholder="Question (e.g. Kya yeh AI tool bilkul free hai?)"
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-900"
+                        value={article.slug || ''}
+                        onChange={(e) => onChange({ ...article, slug: e.target.value })}
+                        placeholder="url-slug"
+                        className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg font-mono text-xs text-slate-900"
                       />
-                      <textarea
-                        rows={2}
-                        value={faq.answer}
-                        onChange={(e) => handleUpdateFaq(idx, 'answer', e.target.value)}
-                        placeholder="Answer..."
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onChange({
+                            ...article,
+                            slug: slugifyText(article.slug || article.title || ''),
+                          });
+                          setEditingSlugInline(false);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold cursor-pointer"
+                      >
+                        OK
+                      </button>
                     </div>
-                  ))}
+                  ) : (
+                    <>
+                      <span className="font-mono font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md">
+                        {article.slug || slugifyText(article.title || '') || 'post-slug'}/
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setEditingSlugInline(true)}
+                        className="px-2 py-0.5 rounded-md border border-slate-200 hover:bg-slate-50 font-bold text-slate-700 cursor-pointer"
+                      >
+                        Edit Slug
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
 
-                  <button
-                    type="button"
-                    onClick={handleAddFaq}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-orange-300 bg-white text-xs font-bold text-slate-800 cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5 text-orange-600" />
-                    <span>Add FAQ Question</span>
-                  </button>
+              {/* Editor Surface */}
+              {editorMode !== 'preview' ? (
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                  {editorMode === 'visual' ? (
+                    <div
+                      ref={visualEditorRef}
+                      contentEditable
+                      suppressContentEditableWarning
+                      onInput={syncVisualToState}
+                      onPaste={handleVisualPaste}
+                      onKeyDown={(e) => {
+                        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                          e.preventDefault();
+                          handleOpenInsertTool('link');
+                        }
+                      }}
+                      onBlur={() => {
+                        saveCurrentSelection();
+                        syncVisualToState();
+                      }}
+                      onKeyUp={saveCurrentSelection}
+                      onMouseUp={saveCurrentSelection}
+                      className="min-h-[520px] p-5 sm:p-8 focus:outline-none text-slate-900 leading-relaxed text-base md:text-lg [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-7 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-5 [&_h3]:mb-2 [&_h4]:text-lg [&_h4]:font-bold [&_h4]:mt-4 [&_h4]:mb-2 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-500 [&_blockquote]:pl-4 [&_blockquote]:py-2 [&_blockquote]:my-4 [&_blockquote]:bg-orange-50/50 [&_blockquote]:italic [&_a]:text-orange-600 [&_a]:underline [&_pre]:bg-slate-900 [&_pre]:text-slate-100 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:font-mono [&_pre]:text-sm [&_pre]:my-4 [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-slate-300 [&_th]:bg-slate-100 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-sm [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-2 [&_td]:text-sm [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:my-4 [&_hr]:my-6 [&_hr]:border-slate-200"
+                    />
+                  ) : (
+                    <textarea
+                      ref={htmlTextareaRef}
+                      value={article.content || ''}
+                      onChange={(e) => {
+                        lastVisualSyncedHtml.current = null;
+                        onChange({ ...article, content: e.target.value });
+                      }}
+                      onPaste={handleHtmlTextareaPaste}
+                      onKeyDown={(e) => {
+                        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                          e.preventDefault();
+                          handleOpenInsertTool('link');
+                        }
+                      }}
+                      rows={24}
+                      spellCheck={false}
+                      placeholder="<p>यहाँ HTML आर्टिकल कोड लिखें या LLM से copy किया content paste करें...</p>"
+                      className="w-full min-h-[520px] p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed text-slate-900 bg-slate-950/2 focus:outline-none resize-y"
+                    />
+                  )}
+                </div>
+              ) : (
+                /* Live Blog Article Preview */
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 space-y-6 shadow-xs">
+                  <div className="space-y-3 border-b border-slate-200 pb-5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-orange-700">
+                      <span>{article.category || 'AI Guides'}</span>
+                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-600">{article.author || 'Anwar'}</span>
+                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-600">{article.date || 'Today'}</span>
+                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-600">{article.readTime || `${estimatedReadMinutes} min read`}</span>
+                    </div>
+                    <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-950 leading-tight">
+                      {article.title || 'Untitled Article'}
+                    </h1>
+                    {article.image && (
+                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-100 mt-4">
+                        <BlogImage
+                          key={article.image}
+                          src={article.image}
+                          alt={article.imageAlt || article.title || 'Featured image'}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 800px"
+                          priority
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <ArticleContent content={contentHtml} relevantTools={matchedPreviewTools} />
+
+                  {faqs.length > 0 && (
+                    <div className="pt-6 border-t border-slate-200 space-y-3">
+                      <h2 className="text-xl font-extrabold text-slate-950">
+                        Frequently Asked Questions (FAQs)
+                      </h2>
+                      <div className="space-y-3">
+                        {faqs.map((f, i) => (
+                          <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div className="font-bold text-slate-950 text-sm">{f.question}</div>
+                            <div className="text-sm text-slate-700 mt-1 leading-relaxed">{f.answer}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
+
+              {/* WordPress Meta Box: Table of Contents Structure */}
+              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setTocOpen((v) => !v)}
+                  className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-bold text-slate-900 hover:bg-slate-50 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <ListTree className="w-4 h-4 text-orange-600" />
+                    <span>Auto Table of Contents Outline ({tocItems.length} Headings)</span>
+                  </span>
+                  {tocOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                </button>
+                {tocOpen && (
+                  <div className="px-5 pb-4 border-t border-slate-100 pt-3">
+                    {tocItems.length === 0 ? (
+                      <p className="text-xs text-slate-500">
+                        Add Heading 2 (&lt;h2&gt;) or Heading 3 (&lt;h3&gt;) blocks to auto-generate the live article Table of Contents.
+                      </p>
+                    ) : (
+                      <ul className="space-y-1.5 text-xs">
+                        {tocItems.map((item) => (
+                          <li
+                            key={item.id}
+                            className={`font-medium text-slate-700 ${
+                              item.level === 3 ? 'pl-4 text-slate-500' : 'font-bold text-slate-900'
+                            }`}
+                          >
+                            H{item.level} · {item.text}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* WordPress Meta Box: FAQs Schema Builder */}
+              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => setFaqsOpen((v) => !v)}
+                  className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-bold text-slate-900 hover:bg-slate-50 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4 text-orange-600" />
+                    <span>Article FAQs Builder ({faqs.length})</span>
+                  </span>
+                  {faqsOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                </button>
+
+                {faqsOpen && (
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+                    {faqs.length === 0 && (
+                      <p className="text-xs text-slate-500">
+                        Add common reader questions &amp; answers in Hinglish to boost rich search snippets.
+                      </p>
+                    )}
+
+                    {faqs.map((faq, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold text-slate-500">FAQ #{idx + 1}</span>
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => handleMoveFaq(idx, -1)}
+                              className="p-1.5 rounded-lg text-slate-500 hover:bg-white disabled:opacity-30 cursor-pointer"
+                              title="Move up"
+                            >
+                              <ArrowUp className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === faqs.length - 1}
+                              onClick={() => handleMoveFaq(idx, 1)}
+                              className="p-1.5 rounded-lg text-slate-500 hover:bg-white disabled:opacity-30 cursor-pointer"
+                              title="Move down"
+                            >
+                              <ArrowDown className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveFaq(idx)}
+                              className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 cursor-pointer"
+                              title="Remove FAQ"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <input
+                          type="text"
+                          value={faq.question}
+                          onChange={(e) => handleUpdateFaq(idx, 'question', e.target.value)}
+                          placeholder="Question (e.g. Kya yeh AI tool bilkul free hai?)"
+                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-900"
+                        />
+                        <textarea
+                          rows={2}
+                          value={faq.answer}
+                          onChange={(e) => handleUpdateFaq(idx, 'answer', e.target.value)}
+                          placeholder="Answer..."
+                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800"
+                        />
+                      </div>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={handleAddFaq}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-orange-300 bg-white text-xs font-bold text-slate-800 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5 text-orange-600" />
+                      <span>Add FAQ Question</span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
 
         {/* Desktop Right Settings Sidebar */}
         {sidebarOpen && (
-          <aside className="hidden lg:block w-[360px] xl:w-[380px] shrink-0 bg-white border-l border-slate-200 overflow-y-auto max-h-[calc(100vh-3.75rem)] sticky top-[3.75rem]">
+          <aside className="hidden lg:block w-[360px] xl:w-[380px] shrink-0 bg-white border-l border-slate-200 overflow-y-auto">
             <div className="px-5 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
                 Post Settings
