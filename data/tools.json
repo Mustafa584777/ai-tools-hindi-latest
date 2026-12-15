@@ -232,6 +232,51 @@
     "logoUrl": "/tool-logos/deepseek.png"
   },
   {
+    "id": "tool-perplexity-ai",
+    "slug": "perplexity-ai",
+    "name": "Perplexity AI",
+    "tagline": "AI पावर्ड रियल-टाइम सर्च इंजन जो हर जवाब के साथ वेरिफाइड सोर्स लिंक देता है",
+    "category": "Research & Search",
+    "pricing": "Freemium",
+    "pricingDetails": "Free unlimited quick search · Pro $20/mo",
+    "description": "Perplexity AI Google सर्च और ChatGPT का बेहतरीन मिश्रण है, जो इंटरनेट से ताज़ा जानकारी खोजकर सीधे सटीक जवाब और वेबसाइट रेफरेंस देता है।",
+    "features": [
+      "हर जवाब के साथ क्लिकेबल सोर्स Citations",
+      "Deep Research मोड से विस्तृत रिपोर्ट जनरेशन",
+      "Academic, YouTube और Reddit फोकस सर्च",
+      "मोबाइल ऐप और Chrome एक्सटेंशन उपलब्ध"
+    ],
+    "useCases": [
+      "ब्लॉग और यूट्यूब वीडियो के लिए फैक्ट-चेक्ड रिसर्च",
+      "पढ़ाई, करंट अफेयर्स और एग्जाम नोट्स बनाना",
+      "किसी भी AI टूल या प्रोडक्ट की तुलना करना"
+    ],
+    "pros": [
+      "बिना विज्ञापन के साफ और सीधा रिसर्च उत्तर",
+      "ताज़ा खबरों और आंकड़ों के लिए भरोसेमंद",
+      "फ्री प्लान में ही कई सर्च मोड्स"
+    ],
+    "cons": [
+      "क्रिएटिव स्टोरी या पोएट्री के लिए कम उपयुक्त",
+      "Pro सर्च की डेली लिमिट फ्री यूजर्स के लिए सीमित"
+    ],
+    "websiteUrl": "https://www.perplexity.ai",
+    "logoText": "PX",
+    "accentColor": "#0d9488",
+    "featured": false,
+    "tags": [
+      "perplexity",
+      "research",
+      "search",
+      "study",
+      "seo",
+      "fact-check"
+    ],
+    "rating": "4.8",
+    "createdAt": 1740000013000,
+    "logoUrl": "/tool-logos/perplexity-ai.png"
+  },
+  {
     "id": "tool-midjourney",
     "slug": "midjourney",
     "name": "Midjourney",
@@ -323,6 +368,52 @@
     "rating": "4.8",
     "createdAt": 1740000011000,
     "logoUrl": "/tool-logos/leonardo-ai.png"
+  },
+  {
+    "id": "tool-ideogram",
+    "slug": "ideogram",
+    "name": "Ideogram",
+    "tagline": "इमेज के अंदर बिल्कुल सही स्पेलिंग वाला टेक्स्ट, लोगो और पोस्टर बनाने का बेस्ट AI",
+    "category": "Image Generation",
+    "pricing": "Freemium",
+    "pricingDetails": "Free weekly credits · Basic $8/mo",
+    "description": "Ideogram खास तौर पर उन इमेजेज के लिए मशहूर है जिनमें साफ टाइपोग्राफी, ब्रांड लोगो, टी-शर्ट डिज़ाइन, थंबनेल और पोस्टर टेक्स्ट लिखना हो।",
+    "features": [
+      "फोटो में 99% सटीक इंग्लिश टेक्स्ट और फॉन्ट्स",
+      "Magic Prompt जो छोटे आइडिया को डिटेल्ड प्रॉम्प्ट में बदलता है",
+      "लोगो, स्टिकर और पोस्टर के लिए डेडिकेटेड स्टाइल्स",
+      "ट्रांसपेरेंट बैकग्राउंड और कलर पैलेट कंट्रोल"
+    ],
+    "useCases": [
+      "10 सेकंड में प्रोफेशनल ब्रांड लोगो बनाना",
+      "हाई-CTR यूट्यूब थंबनेल और सोशल मीडिया पोस्टर",
+      "प्रिंट-ऑन-डिमांड टी-शर्ट और मर्च डिज़ाइन"
+    ],
+    "pros": [
+      "टेक्स्ट-ऑन-इमेज के मामले में सबसे बेहतरीन",
+      "फ्री प्लान में बढ़िया क्वालिटी और साप्ताहिक क्रेडिट्स",
+      "तेज़ और क्लीन ब्राउज़र इंटरफ़ेस"
+    ],
+    "cons": [
+      "फ्री प्लान में बनाई गई इमेज पब्लिक गैलरी में दिखती हैं",
+      "रियलिस्टिक ह्यूमन फेस के लिए कभी-कभी दो बार जनरेट करना पड़ता है"
+    ],
+    "websiteUrl": "https://ideogram.ai",
+    "logoText": "ID",
+    "accentColor": "#ea580c",
+    "featured": false,
+    "tags": [
+      "ideogram",
+      "logo",
+      "thumbnail",
+      "poster",
+      "text",
+      "image",
+      "free"
+    ],
+    "rating": "4.7",
+    "createdAt": 1740000010000,
+    "logoUrl": "/tool-logos/ideogram.png"
   },
   {
     "id": "tool-canva-ai",
@@ -462,187 +553,6 @@
     "logoUrl": "/tool-logos/kling-ai.png"
   },
   {
-    "id": "tool-elevenlabs",
-    "slug": "elevenlabs",
-    "name": "ElevenLabs",
-    "tagline": "इंसान जैसी भावनाओं के साथ बेस्ट हिंदी/इंग्लिश AI वॉइसओवर और वॉइस क्लोनिंग टूल",
-    "category": "Audio & Voice",
-    "pricing": "Freemium",
-    "pricingDetails": "10,000 Free characters/mo · Starter $5/mo",
-    "description": "ElevenLabs दुनिया का सबसे रियलिस्टिक AI वॉइस जनरेटर है, जो YouTube वीडियो, स्टोरीटेलिंग, रील्स और पॉडकास्ट के लिए बिल्कुल नेचुरल हिंदी व इंग्लिश आवाजें तैयार करता है।",
-    "features": [
-      "Multilingual v2 मॉडल से शुद्ध हिंदी और Hinglish वॉइस",
-      "सिर्फ 1 मिनट की ऑडियो से अपनी आवाज की Voice Cloning",
-      "YouTube मोनेटाइजेशन फ्रेंडली हाई-क्वालिटी ऑडियो",
-      "Sound Effects और AI Dubbing स्टूडियो"
-    ],
-    "useCases": [
-      "YouTube फेसलेस चैनल के लिए मोनेटाइजेबल AI वॉइसओवर",
-      "इंस्टाग्राम रील्स, स्टोरी और ऑडियोबुक नरेटर बनाना",
-      "किसी भी वीडियो को हिंदी में ऑटो-डब करना"
-    ],
-    "pros": [
-      "आवाज बिल्कुल असली इंसान जैसी लगती है, रोबोटिक नहीं",
-      "शुरुआत करने के लिए हर महीने 10,000 फ्री कैरेक्टर्स",
-      "उच्चारण और इमोशन कंट्रोल बहुत शानदार"
-    ],
-    "cons": [
-      "कमर्शियल यूट्यूब उपयोग के लिए Starter ($5) प्लान बेहतर है",
-      "बहुत तेज़ स्लैंग हिंदी में कभी-कभी टोन एडजस्ट करना पड़ता है"
-    ],
-    "websiteUrl": "https://elevenlabs.io",
-    "logoText": "11",
-    "accentColor": "#0f172a",
-    "featured": true,
-    "tags": [
-      "elevenlabs",
-      "voice",
-      "audio",
-      "monetize",
-      "youtube",
-      "dubbing"
-    ],
-    "rating": "4.9",
-    "createdAt": 1740000005000,
-    "logoUrl": "/tool-logos/elevenlabs.ico"
-  },
-  {
-    "id": "tool-cursor",
-    "slug": "cursor",
-    "name": "Cursor AI",
-    "tagline": "डेवलपर्स और नॉन-कोडर्स का सबसे फेवरेट AI कोड एडिटर — मिनटों में वेबसाइट व ऐप बनाएं",
-    "category": "Coding & Dev",
-    "pricing": "Freemium",
-    "pricingDetails": "Free Hobby tier · Pro $20/mo",
-    "description": "Cursor AI एक VS Code आधारित AI कोड एडिटर है जो आपके पूरे प्रोजेक्ट को समझकर Agent मोड में खुद फाइलें लिखता है, बग्स फिक्स करता है और वेबसाइट या ऐप तैयार कर देता है।",
-    "features": [
-      "Composer / Agent मोड से पूरे प्रोजेक्ट का कोड एक साथ",
-      "Claude, GPT और Gemini जैसे टॉप मॉडल्स चुनने की आजादी",
-      "एक क्लिक में एरर डिबगिंग और कोड ऑटोकम्प्लीट",
-      "मौजूदा GitHub प्रोजेक्ट्स के साथ सीधा सिंक"
-    ],
-    "useCases": [
-      "AI की मदद से फुल-स्टैक वेबसाइट और SaaS बनाना",
-      "कोडिंग सीखना और पुराने कोड में एरर ठीक करना",
-      "मोबाइल और वेब ऐप प्रोटोटाइप्स जल्दी लॉन्च करना"
-    ],
-    "pros": [
-      "कोडिंग की स्पीड कई गुना बढ़ा देता है",
-      "बिगनर्स भी हिंदी/इंग्लिश में निर्देश देकर ऐप बना सकते हैं",
-      "VS Code एक्सटेंशंस के साथ 100% कम्पैटिबल"
-    ],
-    "cons": [
-      "डेस्कटॉप एप्लिकेशन डाउनलोड करना पड़ता है",
-      "फ्री टियर की तेज़ प्रीमियम रिक्वेस्ट्स सीमित होती हैं"
-    ],
-    "websiteUrl": "https://www.cursor.com",
-    "logoText": "CR",
-    "accentColor": "#0f172a",
-    "featured": true,
-    "tags": [
-      "cursor",
-      "coding",
-      "website",
-      "app",
-      "developer",
-      "ai coding"
-    ],
-    "rating": "4.9",
-    "createdAt": 1740000003000,
-    "logoUrl": "/tool-logos/cursor.png"
-  },
-  {
-    "id": "tool-perplexity-ai",
-    "slug": "perplexity-ai",
-    "name": "Perplexity AI",
-    "tagline": "AI पावर्ड रियल-टाइम सर्च इंजन जो हर जवाब के साथ वेरिफाइड सोर्स लिंक देता है",
-    "category": "Research & Search",
-    "pricing": "Freemium",
-    "pricingDetails": "Free unlimited quick search · Pro $20/mo",
-    "description": "Perplexity AI Google सर्च और ChatGPT का बेहतरीन मिश्रण है, जो इंटरनेट से ताज़ा जानकारी खोजकर सीधे सटीक जवाब और वेबसाइट रेफरेंस देता है।",
-    "features": [
-      "हर जवाब के साथ क्लिकेबल सोर्स Citations",
-      "Deep Research मोड से विस्तृत रिपोर्ट जनरेशन",
-      "Academic, YouTube और Reddit फोकस सर्च",
-      "मोबाइल ऐप और Chrome एक्सटेंशन उपलब्ध"
-    ],
-    "useCases": [
-      "ब्लॉग और यूट्यूब वीडियो के लिए फैक्ट-चेक्ड रिसर्च",
-      "पढ़ाई, करंट अफेयर्स और एग्जाम नोट्स बनाना",
-      "किसी भी AI टूल या प्रोडक्ट की तुलना करना"
-    ],
-    "pros": [
-      "बिना विज्ञापन के साफ और सीधा रिसर्च उत्तर",
-      "ताज़ा खबरों और आंकड़ों के लिए भरोसेमंद",
-      "फ्री प्लान में ही कई सर्च मोड्स"
-    ],
-    "cons": [
-      "क्रिएटिव स्टोरी या पोएट्री के लिए कम उपयुक्त",
-      "Pro सर्च की डेली लिमिट फ्री यूजर्स के लिए सीमित"
-    ],
-    "websiteUrl": "https://www.perplexity.ai",
-    "logoText": "PX",
-    "accentColor": "#0d9488",
-    "featured": false,
-    "tags": [
-      "perplexity",
-      "research",
-      "search",
-      "study",
-      "seo",
-      "fact-check"
-    ],
-    "rating": "4.8",
-    "createdAt": 1740000013000,
-    "logoUrl": "/tool-logos/perplexity-ai.png"
-  },
-  {
-    "id": "tool-ideogram",
-    "slug": "ideogram",
-    "name": "Ideogram",
-    "tagline": "इमेज के अंदर बिल्कुल सही स्पेलिंग वाला टेक्स्ट, लोगो और पोस्टर बनाने का बेस्ट AI",
-    "category": "Image Generation",
-    "pricing": "Freemium",
-    "pricingDetails": "Free weekly credits · Basic $8/mo",
-    "description": "Ideogram खास तौर पर उन इमेजेज के लिए मशहूर है जिनमें साफ टाइपोग्राफी, ब्रांड लोगो, टी-शर्ट डिज़ाइन, थंबनेल और पोस्टर टेक्स्ट लिखना हो।",
-    "features": [
-      "फोटो में 99% सटीक इंग्लिश टेक्स्ट और फॉन्ट्स",
-      "Magic Prompt जो छोटे आइडिया को डिटेल्ड प्रॉम्प्ट में बदलता है",
-      "लोगो, स्टिकर और पोस्टर के लिए डेडिकेटेड स्टाइल्स",
-      "ट्रांसपेरेंट बैकग्राउंड और कलर पैलेट कंट्रोल"
-    ],
-    "useCases": [
-      "10 सेकंड में प्रोफेशनल ब्रांड लोगो बनाना",
-      "हाई-CTR यूट्यूब थंबनेल और सोशल मीडिया पोस्टर",
-      "प्रिंट-ऑन-डिमांड टी-शर्ट और मर्च डिज़ाइन"
-    ],
-    "pros": [
-      "टेक्स्ट-ऑन-इमेज के मामले में सबसे बेहतरीन",
-      "फ्री प्लान में बढ़िया क्वालिटी और साप्ताहिक क्रेडिट्स",
-      "तेज़ और क्लीन ब्राउज़र इंटरफ़ेस"
-    ],
-    "cons": [
-      "फ्री प्लान में बनाई गई इमेज पब्लिक गैलरी में दिखती हैं",
-      "रियलिस्टिक ह्यूमन फेस के लिए कभी-कभी दो बार जनरेट करना पड़ता है"
-    ],
-    "websiteUrl": "https://ideogram.ai",
-    "logoText": "ID",
-    "accentColor": "#ea580c",
-    "featured": false,
-    "tags": [
-      "ideogram",
-      "logo",
-      "thumbnail",
-      "poster",
-      "text",
-      "image",
-      "free"
-    ],
-    "rating": "4.7",
-    "createdAt": 1740000010000,
-    "logoUrl": "/tool-logos/ideogram.png"
-  },
-  {
     "id": "tool-heygen",
     "slug": "heygen",
     "name": "HeyGen",
@@ -688,6 +598,51 @@
     "logoUrl": "/tool-logos/heygen.png"
   },
   {
+    "id": "tool-elevenlabs",
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "tagline": "इंसान जैसी भावनाओं के साथ बेस्ट हिंदी/इंग्लिश AI वॉइसओवर और वॉइस क्लोनिंग टूल",
+    "category": "Audio & Voice",
+    "pricing": "Freemium",
+    "pricingDetails": "10,000 Free characters/mo · Starter $5/mo",
+    "description": "ElevenLabs दुनिया का सबसे रियलिस्टिक AI वॉइस जनरेटर है, जो YouTube वीडियो, स्टोरीटेलिंग, रील्स और पॉडकास्ट के लिए बिल्कुल नेचुरल हिंदी व इंग्लिश आवाजें तैयार करता है।",
+    "features": [
+      "Multilingual v2 मॉडल से शुद्ध हिंदी और Hinglish वॉइस",
+      "सिर्फ 1 मिनट की ऑडियो से अपनी आवाज की Voice Cloning",
+      "YouTube मोनेटाइजेशन फ्रेंडली हाई-क्वालिटी ऑडियो",
+      "Sound Effects और AI Dubbing स्टूडियो"
+    ],
+    "useCases": [
+      "YouTube फेसलेस चैनल के लिए मोनेटाइजेबल AI वॉइसओवर",
+      "इंस्टाग्राम रील्स, स्टोरी और ऑडियोबुक नरेटर बनाना",
+      "किसी भी वीडियो को हिंदी में ऑटो-डब करना"
+    ],
+    "pros": [
+      "आवाज बिल्कुल असली इंसान जैसी लगती है, रोबोटिक नहीं",
+      "शुरुआत करने के लिए हर महीने 10,000 फ्री कैरेक्टर्स",
+      "उच्चारण और इमोशन कंट्रोल बहुत शानदार"
+    ],
+    "cons": [
+      "कमर्शियल यूट्यूब उपयोग के लिए Starter ($5) प्लान बेहतर है",
+      "बहुत तेज़ स्लैंग हिंदी में कभी-कभी टोन एडजस्ट करना पड़ता है"
+    ],
+    "websiteUrl": "https://elevenlabs.io",
+    "logoText": "11",
+    "accentColor": "#0f172a",
+    "featured": true,
+    "tags": [
+      "elevenlabs",
+      "voice",
+      "audio",
+      "monetize",
+      "youtube",
+      "dubbing"
+    ],
+    "rating": "4.9",
+    "createdAt": 1740000005000,
+    "logoUrl": "/tool-logos/elevenlabs.ico"
+  },
+  {
     "id": "tool-suno-ai",
     "slug": "suno-ai",
     "name": "Suno AI",
@@ -731,6 +686,51 @@
     "rating": "4.8",
     "createdAt": 1740000004000,
     "logoUrl": "/tool-logos/suno-ai.png"
+  },
+  {
+    "id": "tool-cursor",
+    "slug": "cursor",
+    "name": "Cursor AI",
+    "tagline": "डेवलपर्स और नॉन-कोडर्स का सबसे फेवरेट AI कोड एडिटर — मिनटों में वेबसाइट व ऐप बनाएं",
+    "category": "Coding & Dev",
+    "pricing": "Freemium",
+    "pricingDetails": "Free Hobby tier · Pro $20/mo",
+    "description": "Cursor AI एक VS Code आधारित AI कोड एडिटर है जो आपके पूरे प्रोजेक्ट को समझकर Agent मोड में खुद फाइलें लिखता है, बग्स फिक्स करता है और वेबसाइट या ऐप तैयार कर देता है।",
+    "features": [
+      "Composer / Agent मोड से पूरे प्रोजेक्ट का कोड एक साथ",
+      "Claude, GPT और Gemini जैसे टॉप मॉडल्स चुनने की आजादी",
+      "एक क्लिक में एरर डिबगिंग और कोड ऑटोकम्प्लीट",
+      "मौजूदा GitHub प्रोजेक्ट्स के साथ सीधा सिंक"
+    ],
+    "useCases": [
+      "AI की मदद से फुल-स्टैक वेबसाइट और SaaS बनाना",
+      "कोडिंग सीखना और पुराने कोड में एरर ठीक करना",
+      "मोबाइल और वेब ऐप प्रोटोटाइप्स जल्दी लॉन्च करना"
+    ],
+    "pros": [
+      "कोडिंग की स्पीड कई गुना बढ़ा देता है",
+      "बिगनर्स भी हिंदी/इंग्लिश में निर्देश देकर ऐप बना सकते हैं",
+      "VS Code एक्सटेंशंस के साथ 100% कम्पैटिबल"
+    ],
+    "cons": [
+      "डेस्कटॉप एप्लिकेशन डाउनलोड करना पड़ता है",
+      "फ्री टियर की तेज़ प्रीमियम रिक्वेस्ट्स सीमित होती हैं"
+    ],
+    "websiteUrl": "https://www.cursor.com",
+    "logoText": "CR",
+    "accentColor": "#0f172a",
+    "featured": true,
+    "tags": [
+      "cursor",
+      "coding",
+      "website",
+      "app",
+      "developer",
+      "ai coding"
+    ],
+    "rating": "4.9",
+    "createdAt": 1740000003000,
+    "logoUrl": "/tool-logos/cursor.png"
   },
   {
     "id": "tool-base44",

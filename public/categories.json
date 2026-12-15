@@ -1,14 +1,4 @@
 {
-  "customCategories": [
-    "Image Tutorials",
-    "AI Guides",
-    "Coding Tutorials",
-    "Audio Tutorials",
-    "Video Tutorials",
-    "App Tutorials",
-    "Earn with AI Tutorials",
-    "Best AI Tools",
-    "LLM Tutorials"
-  ],
+  "customCategories": [],
   "deletedCategories": []
 }
