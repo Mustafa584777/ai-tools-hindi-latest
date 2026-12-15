@@ -226,7 +226,16 @@ export default function ArticleContent({
         imgEl.setAttribute('loading', 'lazy');
         imgEl.setAttribute('decoding', 'async');
       }
-      imgEl.classList.add('max-w-full', 'w-full', 'h-auto', 'object-cover', 'rounded-xl', 'mt-4', 'mb-[10px]', 'mx-auto');
+      imgEl.classList.add('max-w-full', 'h-auto', 'object-cover', 'mt-4', 'mb-[10px]');
+      if (!imgEl.style.width) {
+        imgEl.classList.add('w-full');
+      }
+      if (!imgEl.style.marginLeft && !imgEl.style.marginRight) {
+        imgEl.classList.add('mx-auto');
+      }
+      if (!imgEl.style.borderRadius) {
+        imgEl.classList.add('rounded-xl');
+      }
       imgEl.style.maxWidth = '100%';
       imgEl.style.height = 'auto';
       imgEl.style.marginBottom = '10px';

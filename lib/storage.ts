@@ -11,6 +11,7 @@ const ADMIN_CACHE_KEY = 'aitoolhindi_admin_posts_cache_v5';
 const PENDING_DELETED_KEY = 'aitoolhindi_pending_deleted_posts_v1';
 const PENDING_PUSH_COUNT_KEY = 'aitoolhindi_pending_push_count_v1';
 const PENDING_CATEGORIES_KEY = 'aitoolhindi_pending_categories_v1';
+const ADMIN_CATEGORIES_CACHE_KEY = 'aitoolhindi_admin_categories_cache_v1';
 const PENDING_SLUGS_KEY = 'aitoolhindi_pending_post_slugs_v1';
 const PUBLIC_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PUBLIC_CACHE_TS_KEY = 'aitoolhindi_public_posts_ts_v5';
@@ -19,6 +20,76 @@ export interface LocalCategorySettings {
   customCategories: string[];
   deletedCategories: string[];
   updatedAt?: number;
+}
+
+function setAdminCacheSafe(posts: BlogPost[]): void {
+  if (typeof window === 'undefined') return;
+  const serialized = JSON.stringify(posts);
+  try {
+    localStorage.setItem(ADMIN_CACHE_KEY, serialized);
+  } catch {
+    try {
+      // Free space occupied by frontend caches only, keeping admin drafts untouched
+      localStorage.removeItem(PUBLIC_CACHE_KEY);
+      localStorage.removeItem(PUBLIC_CACHE_TS_KEY);
+      const keysToDrop: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('ai_sum_v3_')) keysToDrop.push(k);
+      }
+      for (const k of keysToDrop) localStorage.removeItem(k);
+      localStorage.setItem(ADMIN_CACHE_KEY, serialized);
+    } catch {}
+  }
+}
+
+export function getCachedAdminPostsSync(): BlogPost[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const cached = localStorage.getItem(ADMIN_CACHE_KEY);
+    if (!cached) return [];
+    const parsed: BlogPost[] = JSON.parse(cached);
+    if (!Array.isArray(parsed) || parsed.length === 0) return [];
+    const deletedKeys = getPendingDeletedPostKeys();
+    return parsed
+      .filter((p) => {
+        if (!p || !p.slug) return false;
+        const slugKey = p.slug.toLowerCase();
+        const idKey = (p.id || '').toLowerCase();
+        return !deletedKeys.has(slugKey) && (!idKey || !deletedKeys.has(idKey));
+      })
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  } catch {
+    return [];
+  }
+}
+
+export function getCachedAdminCategoriesSync(): LocalCategorySettings | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const pending = getPendingCategoriesLocal();
+    if (pending) return pending;
+    const raw = localStorage.getItem(ADMIN_CATEGORIES_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.customCategories)) {
+      return {
+        customCategories: parsed.customCategories,
+        deletedCategories: Array.isArray(parsed.deletedCategories) ? parsed.deletedCategories : [],
+      };
+    }
+  } catch {}
+  return null;
+}
+
+export function saveCachedAdminCategoriesSync(settings: {
+  customCategories: string[];
+  deletedCategories: string[];
+}): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(ADMIN_CATEGORIES_CACHE_KEY, JSON.stringify(settings));
+  } catch {}
 }
 
 export function getPendingDeletedPostKeys(): Set<string> {
@@ -131,7 +202,7 @@ export async function markGitHubSyncComplete(syncedPosts?: BlogPost[]): Promise<
       localStorage.removeItem(PENDING_CATEGORIES_KEY);
       localStorage.removeItem(PENDING_SLUGS_KEY);
       if (Array.isArray(syncedPosts) && syncedPosts.length > 0) {
-        localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(syncedPosts));
+        setAdminCacheSafe(syncedPosts);
         await setIdbPosts(syncedPosts);
       }
     } catch {}
@@ -279,9 +350,7 @@ export async function fetchAdminBlogPosts(forceRefresh = false): Promise<BlogPos
   const merged = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
   if (typeof window !== 'undefined' && merged.length > 0) {
-    try {
-      localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(merged));
-    } catch {}
+    setAdminCacheSafe(merged);
   }
 
   return merged.length > 0 ? merged : diskPosts;
@@ -324,7 +393,7 @@ export async function saveBlogPostLocal(post: BlogPost): Promise<BlogPost> {
         adminPosts.unshift(postWithTime);
       }
       adminPosts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(adminPosts));
+      setAdminCacheSafe(adminPosts);
     } catch {}
   }
 
@@ -333,8 +402,8 @@ export async function saveBlogPostLocal(post: BlogPost): Promise<BlogPost> {
 
 export async function saveAllBlogPostsLocal(posts: BlogPost[]): Promise<void> {
   if (typeof window === 'undefined') return;
+  setAdminCacheSafe(posts);
   try {
-    localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(posts));
     await setIdbPosts(posts);
   } catch {}
 }

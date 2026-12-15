@@ -50,6 +50,8 @@ import {
   ArrowUp,
   ArrowDown,
   ListTree,
+  GripVertical,
+  Star,
 } from 'lucide-react';
 import { AiTool, BlogPost } from '@/lib/types';
 import { compressImageBase64 } from '@/lib/storage';
@@ -60,6 +62,19 @@ import BlogImage from '@/components/BlogImage';
 
 type EditorMode = 'visual' | 'html' | 'preview';
 type ActiveInsertTool = 'link' | 'image' | 'video' | 'table' | null;
+
+interface SelectedImageMeta {
+  src: string;
+  alt: string;
+  caption: string;
+  width: string;
+  align: 'left' | 'center' | 'right';
+  radius: 'sharp' | 'rounded' | 'card';
+  canMoveUp: boolean;
+  canMoveDown: boolean;
+  blockIndex: number;
+  totalBlocks: number;
+}
 
 interface WordPressArticleEditorProps {
   article: Partial<BlogPost>;
@@ -471,6 +486,13 @@ export default function WordPressArticleEditor({
   const lastVisualSyncedHtml = useRef<string | null>(null);
   const [isEditingExistingLink, setIsEditingExistingLink] = useState(false);
 
+  // Visual Image Selection & Drag-and-Drop Repositioning
+  const selectedImgRef = useRef<HTMLImageElement | null>(null);
+  const draggedBlockRef = useRef<HTMLElement | null>(null);
+  const dropTargetRef = useRef<{ el: HTMLElement; pos: 'before' | 'after' } | null>(null);
+  const [selectedImageMeta, setSelectedImageMeta] = useState<SelectedImageMeta | null>(null);
+  const [replacingInlineImage, setReplacingInlineImage] = useState(false);
+
   const contentHtml = article.content || '<p></p>';
   const wordCount = useMemo(() => countWordsFromHtml(contentHtml), [contentHtml]);
   const estimatedReadMinutes = useMemo(() => Math.max(1, Math.ceil(wordCount / 180)), [wordCount]);
@@ -505,6 +527,10 @@ export default function WordPressArticleEditor({
     if (!rootEl) return;
     const imgs = rootEl.querySelectorAll<HTMLImageElement>('img');
     imgs.forEach((imgEl) => {
+      if (!imgEl.closest('.lite-youtube-embed')) {
+        imgEl.setAttribute('draggable', 'true');
+      }
+
       const src = imgEl.getAttribute('src') || '';
       if (!imgEl.complete || imgEl.naturalWidth === 0) {
         imgEl.classList.add('img-skeleton-loading');
@@ -543,6 +569,10 @@ export default function WordPressArticleEditor({
 
   const serializeVisualDomHtml = useCallback((rootEl: HTMLElement): string => {
     const clone = rootEl.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[data-drop-pos], [data-img-dragging]').forEach((el) => {
+      el.removeAttribute('data-drop-pos');
+      el.removeAttribute('data-img-dragging');
+    });
     const imgs = clone.querySelectorAll<HTMLImageElement>('img');
     imgs.forEach((imgEl) => {
       const wpSrc = imgEl.getAttribute('data-wp-src');
@@ -551,6 +581,12 @@ export default function WordPressArticleEditor({
         imgEl.removeAttribute('data-wp-src');
       }
       imgEl.removeAttribute('data-idb-bound');
+      imgEl.removeAttribute('data-img-selected');
+      imgEl.removeAttribute('draggable');
+      imgEl.classList.remove('img-skeleton-loading', 'img-skeleton-loaded');
+      if (imgEl.getAttribute('class') === '') {
+        imgEl.removeAttribute('class');
+      }
     });
     return clone.innerHTML;
   }, []);
@@ -594,6 +630,298 @@ export default function WordPressArticleEditor({
     lastVisualSyncedHtml.current = html;
     onChange({ ...article, content: html });
   }, [article, onChange, hydratePendingImagesInVisualDom, serializeVisualDomHtml]);
+
+  const getTopLevelBlock = useCallback((node: HTMLElement, rootEl: HTMLElement): HTMLElement | null => {
+    let curr: HTMLElement | null = node;
+    while (curr && curr.parentElement && curr.parentElement !== rootEl) {
+      curr = curr.parentElement;
+    }
+    if (curr && curr.parentElement === rootEl) return curr;
+    return null;
+  }, []);
+
+  const ensureMovableImageBlock = useCallback(
+    (imgEl: HTMLImageElement, rootEl: HTMLElement): HTMLElement | null => {
+      const topBlock = getTopLevelBlock(imgEl, rootEl);
+      if (!topBlock) return null;
+      if (topBlock === imgEl) {
+        const wrapper = document.createElement('p');
+        topBlock.replaceWith(wrapper);
+        wrapper.appendChild(imgEl);
+        return wrapper;
+      }
+      if (topBlock.tagName === 'P' && (topBlock.textContent || '').trim().length > 0) {
+        const wrapper = document.createElement('p');
+        topBlock.parentNode?.insertBefore(wrapper, topBlock.nextSibling);
+        wrapper.appendChild(imgEl);
+        return wrapper;
+      }
+      return topBlock;
+    },
+    [getTopLevelBlock]
+  );
+
+  const readImageMetaFromDom = useCallback(
+    (imgEl: HTMLImageElement, rootEl: HTMLElement): SelectedImageMeta => {
+      const figureEl = imgEl.closest('figure');
+      const figcaptionEl = figureEl ? figureEl.querySelector('figcaption') : null;
+      const ml = imgEl.style.marginLeft;
+      const mr = imgEl.style.marginRight;
+      let align: 'left' | 'center' | 'right' = 'center';
+      if ((ml === '0px' || ml === '0') && mr === 'auto') align = 'left';
+      else if (ml === 'auto' && (mr === '0px' || mr === '0')) align = 'right';
+
+      const br = imgEl.style.borderRadius;
+      let radius: 'sharp' | 'rounded' | 'card' = 'rounded';
+      if (br === '0px' || br === '0') radius = 'sharp';
+      else if (br === '20px') radius = 'card';
+
+      const topBlock = getTopLevelBlock(imgEl, rootEl);
+      const children = Array.from(rootEl.children) as HTMLElement[];
+      const blockIndex = topBlock ? children.indexOf(topBlock) : -1;
+
+      return {
+        src: imgEl.getAttribute('data-wp-src') || imgEl.getAttribute('src') || '',
+        alt: imgEl.getAttribute('alt') || '',
+        caption: figcaptionEl?.textContent || '',
+        width: imgEl.style.width || '100%',
+        align,
+        radius,
+        canMoveUp: blockIndex > 0,
+        canMoveDown: blockIndex >= 0 && blockIndex < children.length - 1,
+        blockIndex: blockIndex >= 0 ? blockIndex + 1 : 1,
+        totalBlocks: Math.max(1, children.length),
+      };
+    },
+    [getTopLevelBlock]
+  );
+
+  const selectImageInEditor = useCallback(
+    (imgEl: HTMLImageElement | null) => {
+      const rootEl = visualEditorRef.current;
+      if (rootEl) {
+        rootEl.querySelectorAll('img[data-img-selected]').forEach((node) => {
+          node.removeAttribute('data-img-selected');
+        });
+      }
+      if (!imgEl || !rootEl || !rootEl.contains(imgEl)) {
+        selectedImgRef.current = null;
+        setSelectedImageMeta(null);
+        return;
+      }
+      imgEl.setAttribute('data-img-selected', '1');
+      selectedImgRef.current = imgEl;
+      setSelectedImageMeta(readImageMetaFromDom(imgEl, rootEl));
+    },
+    [readImageMetaFromDom]
+  );
+
+  const updateSelectedImageAttrs = useCallback(
+    (updates: {
+      alt?: string;
+      caption?: string;
+      width?: string;
+      align?: 'left' | 'center' | 'right';
+      radius?: 'sharp' | 'rounded' | 'card';
+    }) => {
+      const rootEl = visualEditorRef.current;
+      let imgEl = selectedImgRef.current;
+      if (!rootEl || !imgEl || !rootEl.contains(imgEl)) return;
+
+      if (updates.alt !== undefined) {
+        imgEl.setAttribute('alt', updates.alt);
+      }
+
+      if (updates.width !== undefined) {
+        imgEl.style.width = updates.width;
+        imgEl.style.maxWidth = '100%';
+        imgEl.style.height = 'auto';
+      }
+
+      if (updates.align !== undefined) {
+        imgEl.style.display = 'block';
+        if (updates.align === 'left') {
+          imgEl.style.marginLeft = '0';
+          imgEl.style.marginRight = 'auto';
+        } else if (updates.align === 'right') {
+          imgEl.style.marginLeft = 'auto';
+          imgEl.style.marginRight = '0';
+        } else {
+          imgEl.style.marginLeft = 'auto';
+          imgEl.style.marginRight = 'auto';
+        }
+        const existingCap = imgEl.closest('figure')?.querySelector('figcaption');
+        if (existingCap) {
+          existingCap.style.textAlign = updates.align;
+        }
+      }
+
+      if (updates.radius !== undefined) {
+        imgEl.style.borderRadius =
+          updates.radius === 'sharp' ? '0px' : updates.radius === 'card' ? '20px' : '12px';
+      }
+
+      if (updates.caption !== undefined) {
+        const capText = updates.caption;
+        const currentFig = imgEl.closest('figure');
+        if (capText.trim().length > 0) {
+          if (currentFig) {
+            let capEl = currentFig.querySelector('figcaption');
+            if (!capEl) {
+              capEl = document.createElement('figcaption');
+              capEl.className = 'text-center text-xs sm:text-sm text-slate-500 mt-2 font-medium';
+              currentFig.appendChild(capEl);
+            }
+            capEl.textContent = capText;
+          } else {
+            const topBlock = getTopLevelBlock(imgEl, rootEl);
+            const newFig = document.createElement('figure');
+            if (topBlock && topBlock.tagName === 'P' && !(topBlock.textContent || '').trim()) {
+              topBlock.replaceWith(newFig);
+            } else if (imgEl.parentElement === rootEl) {
+              imgEl.replaceWith(newFig);
+            } else {
+              topBlock?.parentNode?.insertBefore(newFig, topBlock.nextSibling);
+            }
+            newFig.appendChild(imgEl);
+            const capEl = document.createElement('figcaption');
+            capEl.className = 'text-center text-xs sm:text-sm text-slate-500 mt-2 font-medium';
+            capEl.textContent = capText;
+            newFig.appendChild(capEl);
+            imgEl = newFig.querySelector('img') || imgEl;
+            selectedImgRef.current = imgEl;
+          }
+        } else if (currentFig) {
+          const capEl = currentFig.querySelector('figcaption');
+          capEl?.remove();
+          if (currentFig.parentElement === rootEl) {
+            const p = document.createElement('p');
+            currentFig.replaceWith(p);
+            p.appendChild(imgEl);
+          }
+        }
+      }
+
+      imgEl.setAttribute('data-img-selected', '1');
+      syncVisualToState();
+      setSelectedImageMeta(readImageMetaFromDom(imgEl, rootEl));
+    },
+    [getTopLevelBlock, readImageMetaFromDom, syncVisualToState]
+  );
+
+  const handleMoveSelectedImage = useCallback(
+    (direction: -1 | 1) => {
+      const rootEl = visualEditorRef.current;
+      const imgEl = selectedImgRef.current;
+      if (!rootEl || !imgEl || !rootEl.contains(imgEl)) return;
+      const block = ensureMovableImageBlock(imgEl, rootEl);
+      if (!block) return;
+
+      if (direction === -1 && block.previousElementSibling) {
+        rootEl.insertBefore(block, block.previousElementSibling);
+      } else if (direction === 1 && block.nextElementSibling) {
+        rootEl.insertBefore(block.nextElementSibling, block);
+      } else {
+        return;
+      }
+
+      syncVisualToState();
+      setSelectedImageMeta(readImageMetaFromDom(imgEl, rootEl));
+      block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    },
+    [ensureMovableImageBlock, readImageMetaFromDom, syncVisualToState]
+  );
+
+  const handleReplaceSelectedImage = async (file: File) => {
+    const rootEl = visualEditorRef.current;
+    const imgEl = selectedImgRef.current;
+    if (!file || !rootEl || !imgEl || !rootEl.contains(imgEl)) return;
+    setReplacingInlineImage(true);
+    try {
+      const reader = new FileReader();
+      const rawBase64 = await new Promise<string>((resolve, reject) => {
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Failed to read replacement image'));
+        reader.readAsDataURL(file);
+      });
+      const compressed = await compressImageBase64(rawBase64, 1200, 0.82);
+      const baseName = slugifyText(file.name.replace(/\.[^/.]+$/, '')) || 'article-img';
+      const now = new Date();
+      const yyyy = String(now.getFullYear());
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const fileName = `${baseName}-${Date.now().toString(36)}.webp`;
+      let relativeUrl = `/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      let repoPath = `public/wp-content/uploads/${yyyy}/${mm}/${fileName}`;
+      let finalBase64 = compressed;
+
+      try {
+        const upRes = await fetch('/api/upload-image/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            base64: compressed,
+            fileName,
+            folder: `${yyyy}/${mm}`,
+            preserveFileName: true,
+          }),
+        });
+        if (upRes.ok) {
+          const upData = await upRes.json();
+          if (upData?.url) relativeUrl = upData.url;
+          if (upData?.repoPath) repoPath = upData.repoPath;
+          if (upData?.base64) finalBase64 = upData.base64;
+        }
+      } catch {}
+
+      try {
+        await saveIdbImage(repoPath, finalBase64);
+      } catch {}
+
+      setPendingImages((prev) => [...prev, { path: repoPath, base64: finalBase64 }]);
+      imgEl.setAttribute('data-wp-src', relativeUrl);
+      imgEl.setAttribute('src', finalBase64);
+      imgEl.classList.remove('img-skeleton-loading');
+      imgEl.classList.add('img-skeleton-loaded');
+
+      syncVisualToState();
+      setSelectedImageMeta(readImageMetaFromDom(imgEl, rootEl));
+      onNotice?.('success', 'Image replaced & converted to WebP cleanly.');
+    } catch (err) {
+      onNotice?.('error', (err as Error).message || 'Image replacement failed');
+    } finally {
+      setReplacingInlineImage(false);
+    }
+  };
+
+  const handleSetSelectedAsFeatured = () => {
+    const imgEl = selectedImgRef.current;
+    if (!imgEl) return;
+    const cleanSrc = imgEl.getAttribute('data-wp-src') || imgEl.getAttribute('src') || '';
+    if (!cleanSrc) return;
+    onChange({
+      ...article,
+      image: cleanSrc,
+      imageAlt: imgEl.getAttribute('alt') || article.imageAlt || article.title || '',
+    });
+    onNotice?.('success', 'Selected article image set as Featured Thumbnail.');
+  };
+
+  const handleDeleteSelectedImage = () => {
+    const rootEl = visualEditorRef.current;
+    const imgEl = selectedImgRef.current;
+    if (!rootEl || !imgEl || !rootEl.contains(imgEl)) return;
+    const fig = imgEl.closest('figure');
+    const p = imgEl.closest('p');
+    if (fig && rootEl.contains(fig)) {
+      fig.remove();
+    } else if (p && rootEl.contains(p) && (p.textContent || '').trim().length === 0) {
+      p.remove();
+    } else {
+      imgEl.remove();
+    }
+    selectImageInEditor(null);
+    syncVisualToState();
+  };
 
   const execVisualCommand = (command: string, value?: string) => {
     if (editorMode === 'visual') {
@@ -1629,7 +1957,10 @@ export default function WordPressArticleEditor({
             </button>
             <button
               type="button"
-              onClick={() => setEditorMode('html')}
+              onClick={() => {
+                selectImageInEditor(null);
+                setEditorMode('html');
+              }}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                 editorMode === 'html'
                   ? 'bg-white text-slate-950 shadow-xs'
@@ -1641,7 +1972,10 @@ export default function WordPressArticleEditor({
             </button>
             <button
               type="button"
-              onClick={() => setEditorMode('preview')}
+              onClick={() => {
+                selectImageInEditor(null);
+                setEditorMode('preview');
+              }}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                 editorMode === 'preview'
                   ? 'bg-white text-slate-950 shadow-xs'
@@ -2294,6 +2628,192 @@ export default function WordPressArticleEditor({
                   </div>
                 </div>
               )}
+
+              {/* Contextual Selected Image Inspector (Pinned Toolbar Drawer) */}
+              {editorMode === 'visual' && selectedImageMeta && (
+                <div className="max-w-4xl mx-auto p-3 bg-orange-50/90 rounded-xl border border-orange-200 space-y-2.5 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-extrabold">
+                        <GripVertical className="w-3.5 h-3.5" />
+                        <span>Image Selected (Block #{selectedImageMeta.blockIndex}/{selectedImageMeta.totalBlocks})</span>
+                      </span>
+                      <span className="text-[11px] font-semibold text-orange-900 hidden sm:inline">
+                        Tip: Drag image up/down inside the article or use arrows
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={!selectedImageMeta.canMoveUp}
+                        onClick={() => handleMoveSelectedImage(-1)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-orange-200 hover:bg-orange-100 text-slate-800 text-xs font-bold cursor-pointer disabled:opacity-40"
+                        title="Move Image Up"
+                      >
+                        <ArrowUp className="w-3.5 h-3.5 text-orange-600" />
+                        <span>Up</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!selectedImageMeta.canMoveDown}
+                        onClick={() => handleMoveSelectedImage(1)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-orange-200 hover:bg-orange-100 text-slate-800 text-xs font-bold cursor-pointer disabled:opacity-40"
+                        title="Move Image Down"
+                      >
+                        <ArrowDown className="w-3.5 h-3.5 text-orange-600" />
+                        <span>Down</span>
+                      </button>
+
+                      <label
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-orange-200 hover:bg-orange-100 text-slate-800 text-xs font-bold cursor-pointer"
+                        title="Replace this image (auto-converted to WebP)"
+                      >
+                        {replacingInlineImage ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-600" />
+                        ) : (
+                          <Upload className="w-3.5 h-3.5 text-orange-600" />
+                        )}
+                        <span>{replacingInlineImage ? 'Replacing...' : 'Replace'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) handleReplaceSelectedImage(file);
+                            e.target.value = '';
+                          }}
+                        />
+                      </label>
+
+                      <button
+                        type="button"
+                        onClick={handleSetSelectedAsFeatured}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-orange-200 hover:bg-orange-100 text-slate-800 text-xs font-bold cursor-pointer"
+                        title="Set as Article Featured Thumbnail"
+                      >
+                        <Star className="w-3.5 h-3.5 text-amber-500" />
+                        <span className="hidden md:inline">Set Featured</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleDeleteSelectedImage}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer"
+                        title="Remove image from article"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Delete</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => selectImageInEditor(null)}
+                        className="p-1 rounded-lg text-slate-500 hover:bg-white cursor-pointer"
+                        title="Close Image Options"
+                        aria-label="Close Image Options"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Size, Alignment, Corners, Alt & Caption */}
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                    <div className="md:col-span-4 flex flex-wrap items-center gap-1">
+                      <span className="text-[11px] font-bold text-slate-600 mr-1">Width:</span>
+                      {(['25%', '50%', '75%', '100%'] as const).map((w) => (
+                        <button
+                          key={w}
+                          type="button"
+                          onClick={() => updateSelectedImageAttrs({ width: w })}
+                          className={`px-2 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                            selectedImageMeta.width === w
+                              ? 'bg-orange-600 text-white'
+                              : 'bg-white border border-slate-200 text-slate-700 hover:border-orange-300'
+                          }`}
+                        >
+                          {w}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="md:col-span-4 flex flex-wrap items-center gap-1">
+                      <span className="text-[11px] font-bold text-slate-600 mr-1">Align:</span>
+                      <button
+                        type="button"
+                        onClick={() => updateSelectedImageAttrs({ align: 'left' })}
+                        className={`p-1.5 rounded-md cursor-pointer ${
+                          selectedImageMeta.align === 'left'
+                            ? 'bg-orange-600 text-white'
+                            : 'bg-white border border-slate-200 text-slate-700'
+                        }`}
+                        title="Align Left"
+                      >
+                        <AlignLeft className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateSelectedImageAttrs({ align: 'center' })}
+                        className={`p-1.5 rounded-md cursor-pointer ${
+                          selectedImageMeta.align === 'center'
+                            ? 'bg-orange-600 text-white'
+                            : 'bg-white border border-slate-200 text-slate-700'
+                        }`}
+                        title="Align Center"
+                      >
+                        <AlignCenter className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateSelectedImageAttrs({ align: 'right' })}
+                        className={`p-1.5 rounded-md cursor-pointer ${
+                          selectedImageMeta.align === 'right'
+                            ? 'bg-orange-600 text-white'
+                            : 'bg-white border border-slate-200 text-slate-700'
+                        }`}
+                        title="Align Right"
+                      >
+                        <AlignRight className="w-3.5 h-3.5" />
+                      </button>
+
+                      <span className="text-[11px] font-bold text-slate-600 ml-2 mr-1">Frame:</span>
+                      {(['sharp', 'rounded', 'card'] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          onClick={() => updateSelectedImageAttrs({ radius: r })}
+                          className={`px-2 py-1 rounded-md text-[11px] font-bold capitalize cursor-pointer ${
+                            selectedImageMeta.radius === r
+                              ? 'bg-slate-900 text-white'
+                              : 'bg-white border border-slate-200 text-slate-700'
+                          }`}
+                        >
+                          {r}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="md:col-span-4 grid grid-cols-2 gap-1.5">
+                      <input
+                        type="text"
+                        value={selectedImageMeta.alt}
+                        onChange={(e) => updateSelectedImageAttrs({ alt: e.target.value })}
+                        placeholder="Alt text (SEO)..."
+                        className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                      />
+                      <input
+                        type="text"
+                        value={selectedImageMeta.caption}
+                        onChange={(e) => updateSelectedImageAttrs({ caption: e.target.value })}
+                        placeholder="Image caption..."
+                        className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -2372,6 +2892,130 @@ export default function WordPressArticleEditor({
                       suppressContentEditableWarning
                       onInput={syncVisualToState}
                       onPaste={handleVisualPaste}
+                      onClick={(e) => {
+                        const target = e.target as HTMLElement | null;
+                        const clickedImg = target?.closest('img') as HTMLImageElement | null;
+                        if (
+                          clickedImg &&
+                          visualEditorRef.current?.contains(clickedImg) &&
+                          !clickedImg.closest('.lite-youtube-embed')
+                        ) {
+                          selectImageInEditor(clickedImg);
+                        } else {
+                          selectImageInEditor(null);
+                        }
+                      }}
+                      onDragStart={(e) => {
+                        const rootEl = visualEditorRef.current;
+                        if (!rootEl) return;
+                        const target = e.target as HTMLElement | null;
+                        const dragImg =
+                          target?.tagName === 'IMG'
+                            ? (target as HTMLImageElement)
+                            : (target?.closest('img') as HTMLImageElement | null);
+                        if (!dragImg || !rootEl.contains(dragImg) || dragImg.closest('.lite-youtube-embed')) {
+                          return;
+                        }
+                        const block = ensureMovableImageBlock(dragImg, rootEl);
+                        if (!block) return;
+                        draggedBlockRef.current = block;
+                        block.setAttribute('data-img-dragging', '1');
+                        selectImageInEditor(dragImg);
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/aitoolhindi-img-drag', '1');
+                      }}
+                      onDragOver={(e) => {
+                        const rootEl = visualEditorRef.current;
+                        const draggedBlock = draggedBlockRef.current;
+                        if (!rootEl || !draggedBlock) return;
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+
+                        rootEl
+                          .querySelectorAll('[data-drop-pos]')
+                          .forEach((node) => node.removeAttribute('data-drop-pos'));
+                        dropTargetRef.current = null;
+
+                        const target = e.target as HTMLElement | null;
+                        let candidate = target ? getTopLevelBlock(target, rootEl) : null;
+                        if (!candidate || candidate === draggedBlock) {
+                          const children = Array.from(rootEl.children) as HTMLElement[];
+                          let bestDist = Infinity;
+                          for (const child of children) {
+                            if (child === draggedBlock) continue;
+                            const r = child.getBoundingClientRect();
+                            const dist = Math.abs(e.clientY - (r.top + r.height / 2));
+                            if (dist < bestDist) {
+                              bestDist = dist;
+                              candidate = child;
+                            }
+                          }
+                        }
+                        if (!candidate || candidate === draggedBlock) return;
+                        const rect = candidate.getBoundingClientRect();
+                        const pos: 'before' | 'after' =
+                          e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+                        candidate.setAttribute('data-drop-pos', pos);
+                        dropTargetRef.current = { el: candidate, pos };
+                      }}
+                      onDragLeave={(e) => {
+                        const rootEl = visualEditorRef.current;
+                        if (!rootEl || !draggedBlockRef.current) return;
+                        const related = e.relatedTarget as Node | null;
+                        if (!related || !rootEl.contains(related)) {
+                          rootEl
+                            .querySelectorAll('[data-drop-pos]')
+                            .forEach((node) => node.removeAttribute('data-drop-pos'));
+                          dropTargetRef.current = null;
+                        }
+                      }}
+                      onDrop={(e) => {
+                        const rootEl = visualEditorRef.current;
+                        const draggedBlock = draggedBlockRef.current;
+                        if (!rootEl || !draggedBlock) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        const dropTarget = dropTargetRef.current;
+                        if (
+                          dropTarget &&
+                          dropTarget.el !== draggedBlock &&
+                          rootEl.contains(dropTarget.el)
+                        ) {
+                          if (dropTarget.pos === 'before') {
+                            rootEl.insertBefore(draggedBlock, dropTarget.el);
+                          } else {
+                            rootEl.insertBefore(draggedBlock, dropTarget.el.nextSibling);
+                          }
+                        }
+                        rootEl
+                          .querySelectorAll('[data-drop-pos], [data-img-dragging]')
+                          .forEach((node) => {
+                            node.removeAttribute('data-drop-pos');
+                            node.removeAttribute('data-img-dragging');
+                          });
+                        draggedBlockRef.current = null;
+                        dropTargetRef.current = null;
+                        syncVisualToState();
+                        const movedImg =
+                          draggedBlock.tagName === 'IMG'
+                            ? (draggedBlock as HTMLImageElement)
+                            : draggedBlock.querySelector('img');
+                        if (movedImg) selectImageInEditor(movedImg);
+                      }}
+                      onDragEnd={() => {
+                        const rootEl = visualEditorRef.current;
+                        if (rootEl) {
+                          rootEl
+                            .querySelectorAll('[data-drop-pos], [data-img-dragging]')
+                            .forEach((node) => {
+                              node.removeAttribute('data-drop-pos');
+                              node.removeAttribute('data-img-dragging');
+                            });
+                        }
+                        draggedBlockRef.current = null;
+                        dropTargetRef.current = null;
+                      }}
                       onKeyDown={(e) => {
                         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                           e.preventDefault();

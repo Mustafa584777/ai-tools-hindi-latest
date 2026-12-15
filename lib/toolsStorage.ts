@@ -19,6 +19,27 @@ export async function testFirestoreConnection(): Promise<boolean> {
   return true;
 }
 
+export function getCachedAdminToolsSync(): AiTool[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const cached = localStorage.getItem(TOOLS_ADMIN_CACHE_KEY);
+    if (!cached) return [];
+    const parsed: AiTool[] = JSON.parse(cached);
+    if (!Array.isArray(parsed) || parsed.length === 0) return [];
+    const deletedKeys = getPendingDeletedToolKeys();
+    return parsed
+      .filter((t) => {
+        if (!t || !t.slug) return false;
+        const slugKey = t.slug.toLowerCase();
+        const idKey = (t.id || '').toLowerCase();
+        return !deletedKeys.has(slugKey) && (!idKey || !deletedKeys.has(idKey));
+      })
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchAdminTools(): Promise<AiTool[]> {
   let diskTools: AiTool[] = [];
   for (const endpoint of ['/api/tools/?admin=1', '/tools.json']) {

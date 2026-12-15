@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   FileText,
@@ -42,6 +43,7 @@ import {
   deleteAdminTool,
   downloadToolsJsonFile,
   markToolsGitHubSyncComplete,
+  getCachedAdminToolsSync,
 } from '@/lib/toolsStorage';
 import {
   fetchAdminBlogPosts,
@@ -56,11 +58,26 @@ import {
   addPendingPostSlugs,
   getPendingPostSlugs,
   clearFrontendCacheOnly,
+  getCachedAdminPostsSync,
+  getCachedAdminCategoriesSync,
+  saveCachedAdminCategoriesSync,
 } from '@/lib/storage';
 import { GitHubConfig } from '@/lib/githubSync';
-import { getAllPendingImages, saveIdbImage } from '@/lib/idb';
+import { getAllPendingImages, saveIdbImage, getIdbPosts } from '@/lib/idb';
 import ToolLogo from '@/components/ToolLogo';
-import WordPressArticleEditor from '@/components/WordPressArticleEditor';
+
+const WordPressArticleEditor = dynamic(
+  () => import('@/components/WordPressArticleEditor'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-dvh flex items-center justify-center bg-slate-100 text-slate-700 font-bold gap-2">
+        <Loader2 className="w-5 h-5 animate-spin text-orange-600" />
+        <span>Opening Article Editor...</span>
+      </div>
+    ),
+  }
+);
 
 type SidebarSection = 'articles' | 'categories' | 'tools';
 
@@ -101,9 +118,9 @@ export default function AdminPanelClient() {
   const [activeSection, setActiveSection] = useState<SidebarSection>('articles');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [tools, setTools] = useState<AiTool[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [posts, setPosts] = useState<BlogPost[]>(() => getCachedAdminPostsSync());
+  const [tools, setTools] = useState<AiTool[]>(() => getCachedAdminToolsSync());
+  const [loading, setLoading] = useState<boolean>(() => getCachedAdminPostsSync().length === 0);
   const [saving, setSaving] = useState(false);
   // GitHub Sync & Automation state
   const [githubConfig, setGithubConfig] = useState<GitHubConfig>(() => {
@@ -152,8 +169,12 @@ export default function AdminPanelClient() {
   const [isNewArticle, setIsNewArticle] = useState(false);
 
   // Categories manager state
-  const [customCategories, setCustomCategories] = useState<string[]>([]);
-  const [deletedCategories, setDeletedCategories] = useState<string[]>([]);
+  const [customCategories, setCustomCategories] = useState<string[]>(
+    () => getCachedAdminCategoriesSync()?.customCategories || []
+  );
+  const [deletedCategories, setDeletedCategories] = useState<string[]>(
+    () => getCachedAdminCategoriesSync()?.deletedCategories || []
+  );
   const [categorySearch, setCategorySearch] = useState('');
   const [newCategoryModalOpen, setNewCategoryModalOpen] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
@@ -234,14 +255,14 @@ export default function AdminPanelClient() {
       if (localCats) {
         setCustomCategories(localCats.customCategories);
         setDeletedCategories(localCats.deletedCategories);
+        saveCachedAdminCategoriesSync(localCats);
       } else if (categoriesRes.ok) {
         const catData = await categoriesRes.json();
-        if (Array.isArray(catData.customCategories)) {
-          setCustomCategories(catData.customCategories);
-        }
-        if (Array.isArray(catData.deletedCategories)) {
-          setDeletedCategories(catData.deletedCategories);
-        }
+        const nextCustom = Array.isArray(catData.customCategories) ? catData.customCategories : [];
+        const nextDeleted = Array.isArray(catData.deletedCategories) ? catData.deletedCategories : [];
+        setCustomCategories(nextCustom);
+        setDeletedCategories(nextDeleted);
+        saveCachedAdminCategoriesSync({ customCategories: nextCustom, deletedCategories: nextDeleted });
       }
       if (!silent) {
         showNotice('success', 'Refreshed articles (posts.json + local browser changes).');
@@ -381,6 +402,18 @@ export default function AdminPanelClient() {
 
     async function loadAll() {
       try {
+        // Tier 2: Fast IndexedDB pre-hydration if localStorage was empty (~10ms)
+        if (getCachedAdminPostsSync().length === 0) {
+          try {
+            const idbPosts = await getIdbPosts();
+            if (active && idbPosts.length > 0) {
+              setPosts(idbPosts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
+              setLoading(false);
+            }
+          } catch {}
+        }
+
+        // Tier 3: Background sync with disk posts.json, categories & tools without blocking UI
         const [loadedPosts, categoriesRes, loadedTools, pendingImgs] = await Promise.all([
           fetchAdminBlogPosts(false),
           fetch('/api/categories/', { cache: 'no-store' }),
@@ -400,22 +433,29 @@ export default function AdminPanelClient() {
         if (active && localCats) {
           setCustomCategories(localCats.customCategories);
           setDeletedCategories(localCats.deletedCategories);
+          saveCachedAdminCategoriesSync(localCats);
         } else if (categoriesRes.ok) {
           const catData = await categoriesRes.json();
           if (active) {
-            if (Array.isArray(catData.customCategories)) {
-              setCustomCategories(catData.customCategories);
-            }
-            if (Array.isArray(catData.deletedCategories)) {
-              setDeletedCategories(catData.deletedCategories);
-            }
+            const nextCustom = Array.isArray(catData.customCategories)
+              ? catData.customCategories
+              : [];
+            const nextDeleted = Array.isArray(catData.deletedCategories)
+              ? catData.deletedCategories
+              : [];
+            setCustomCategories(nextCustom);
+            setDeletedCategories(nextDeleted);
+            saveCachedAdminCategoriesSync({
+              customCategories: nextCustom,
+              deletedCategories: nextDeleted,
+            });
           }
         }
         if (active) {
           setTools(loadedTools);
         }
       } catch (err) {
-        if (active) {
+        if (active && getCachedAdminPostsSync().length === 0) {
           showNotice('error', (err as Error).message || 'Failed to load admin data');
         }
       } finally {
@@ -629,6 +669,10 @@ export default function AdminPanelClient() {
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
       });
+      saveCachedAdminCategoriesSync({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
 
       fetch('/api/categories/', {
         method: 'POST',
@@ -818,6 +862,10 @@ export default function AdminPanelClient() {
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
       });
+      saveCachedAdminCategoriesSync({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
 
       fetch('/api/categories/', {
         method: 'POST',
@@ -870,6 +918,10 @@ export default function AdminPanelClient() {
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
       });
+      saveCachedAdminCategoriesSync({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
 
       fetch('/api/categories/', {
         method: 'POST',
@@ -901,6 +953,10 @@ export default function AdminPanelClient() {
         : deletedCategories.filter((c) => c !== category);
       setDeletedCategories(nextDeleted);
       savePendingCategoriesLocal({
+        customCategories,
+        deletedCategories: nextDeleted,
+      });
+      saveCachedAdminCategoriesSync({
         customCategories,
         deletedCategories: nextDeleted,
       });
@@ -954,6 +1010,10 @@ export default function AdminPanelClient() {
         addPendingPostSlugs(modifiedSlugs);
       }
       savePendingCategoriesLocal({
+        customCategories: nextCustom,
+        deletedCategories: nextDeleted,
+      });
+      saveCachedAdminCategoriesSync({
         customCategories: nextCustom,
         deletedCategories: nextDeleted,
       });
