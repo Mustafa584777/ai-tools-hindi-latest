@@ -1,0 +1,21 @@
+{
+  "siteUrl": "https://aitoolhindi.online/",
+  "dateRange": {
+    "startDate": "2026-11-18",
+    "endDate": "2026-12-16"
+  },
+  "totalClicks": 12,
+  "totalImpressions": 140,
+  "averageCtr": 0.08571428571428572,
+  "averagePosition": 4.2,
+  "rows": [
+    {
+      "query": "sheru bhai ai photo editing",
+      "clicks": 12,
+      "impressions": 140,
+      "ctr": 0.085,
+      "position": 4.2
+    }
+  ],
+  "syncedAt": "2026-12-16T07:25:57.106Z"
+}
