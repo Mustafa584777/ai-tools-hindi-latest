@@ -35,8 +35,10 @@ import {
   Key,
   CheckCircle2,
   Eraser,
+  BarChart3,
 } from 'lucide-react';
 import { AiTool, BlogPost, ToolPricing } from '@/lib/types';
+import GscAnalyticsDashboard from '@/components/GscAnalyticsDashboard';
 import {
   fetchAdminTools,
   saveAdminTool,
@@ -79,7 +81,7 @@ const WordPressArticleEditor = dynamic(
   }
 );
 
-type SidebarSection = 'articles' | 'categories' | 'tools';
+type SidebarSection = 'articles' | 'categories' | 'tools' | 'analytics';
 
 const TOOL_CATEGORIES = [
   'AI Chatbots',
@@ -1272,6 +1274,33 @@ export default function AdminPanelClient() {
                 {tools.length}
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveSection('analytics');
+                setMobileSidebarOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                activeSection === 'analytics'
+                  ? 'bg-orange-600 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-orange-50 hover:text-orange-700'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <BarChart3 className="w-4 h-4" />
+                <span>Search Console</span>
+              </span>
+              <span
+                className={`text-xs px-2 py-0.5 rounded-lg tabular-nums ${
+                  activeSection === 'analytics'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-emerald-100 text-emerald-800 font-bold'
+                }`}
+              >
+                GSC
+              </span>
+            </button>
           </nav>
 
           {/* Quick Links */}
@@ -1455,6 +1484,8 @@ export default function AdminPanelClient() {
             <Loader2 className="w-5 h-5 animate-spin text-orange-600" />
             <span>Loading Admin Workspace...</span>
           </div>
+        ) : activeSection === 'analytics' ? (
+          <GscAnalyticsDashboard />
         ) : activeSection === 'articles' ? (
           /* ================= ARTICLES MANAGER ================= */
           <section className="space-y-5">
