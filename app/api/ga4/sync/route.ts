@@ -68,6 +68,8 @@ export interface Ga4SyncedRecord {
     sessions: number;
     pageViews: number;
     avgSessionDuration: number;
+    userEngagementDuration?: number;
+    avgEngagementTimePerUser?: number;
     engagementRate: number;
     bounceRate: number;
     engagedSessions: number;
@@ -131,6 +133,8 @@ export async function POST(req: NextRequest) {
         sessions: Number(totals?.sessions) || 0,
         pageViews: Number(totals?.pageViews) || 0,
         avgSessionDuration: Number(totals?.avgSessionDuration) || 0,
+        userEngagementDuration: Number(totals?.userEngagementDuration) || 0,
+        avgEngagementTimePerUser: Number(totals?.avgEngagementTimePerUser) || 0,
         engagementRate: Number(totals?.engagementRate) || 0,
         bounceRate: Number(totals?.bounceRate) || 0,
         engagedSessions: Number(totals?.engagedSessions) || 0,

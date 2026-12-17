@@ -244,6 +244,8 @@ interface Ga4Report {
     sessions: number;
     pageViews: number;
     avgSessionDuration: number;
+    userEngagementDuration?: number;
+    avgEngagementTimePerUser?: number;
     engagementRate: number;
     bounceRate: number;
     engagedSessions: number;
@@ -525,11 +527,15 @@ export default function GscAnalyticsDashboard() {
 
         setSelectedGa4Property(matchedProp.propertyId);
 
+        const ga4EndRelative = activePreset === '16m' ? 'today' : 'yesterday';
+        const ga4StartRelative = `${presetDays}daysAgo`;
+
         const endDateObj = new Date();
-        const startDateObj = new Date();
-        startDateObj.setDate(startDateObj.getDate() - presetDays);
-        const startDate = startDateObj.toISOString().split('T')[0];
-        const endDate = endDateObj.toISOString().split('T')[0];
+        if (activePreset !== '16m') endDateObj.setDate(endDateObj.getDate() - 1);
+        const startDateObj = new Date(endDateObj);
+        startDateObj.setDate(startDateObj.getDate() - (presetDays - 1));
+        const fallbackStartDate = startDateObj.toISOString().split('T')[0];
+        const fallbackEndDate = endDateObj.toISOString().split('T')[0];
 
         const runReportUrl = `https://analyticsdata.googleapis.com/v1beta/${matchedProp.propertyId}:runReport`;
         const realtimeUrl = `https://analyticsdata.googleapis.com/v1beta/${matchedProp.propertyId}:runRealtimeReport`;
@@ -537,7 +543,7 @@ export default function GscAnalyticsDashboard() {
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         };
-        const dateRanges = [{ startDate, endDate }];
+        const dateRanges = [{ startDate: ga4StartRelative, endDate: ga4EndRelative }];
 
         const [totalsRes, sourcesRes, pagesRes, countriesRes, devicesRes, datesRes, realtimeRes] =
           await Promise.all([
@@ -552,6 +558,7 @@ export default function GscAnalyticsDashboard() {
                   { name: 'sessions' },
                   { name: 'screenPageViews' },
                   { name: 'averageSessionDuration' },
+                  { name: 'userEngagementDuration' },
                   { name: 'engagementRate' },
                   { name: 'bounceRate' },
                   { name: 'engagedSessions' },
@@ -718,21 +725,31 @@ export default function GscAnalyticsDashboard() {
           };
         });
 
+        const activeUsersVal = Number(totalVals[0]?.value) || 0;
+        const userEngDurationVal = Number(totalVals[5]?.value) || 0;
+        const avgEngagementTimePerUser =
+          activeUsersVal > 0 ? userEngDurationVal / activeUsersVal : 0;
+
+        const minDate = dates.length > 0 ? dates[dates.length - 1].date : fallbackStartDate;
+        const maxDate = dates.length > 0 ? dates[0].date : fallbackEndDate;
+
         const nextGa4: Ga4Report = {
           propertyId: matchedProp.propertyId,
           propertyName: matchedProp.displayName,
           accountName: matchedProp.accountName,
           rangePreset: activePreset,
-          dateRange: { startDate, endDate },
+          dateRange: { startDate: minDate, endDate: maxDate },
           totals: {
-            activeUsers: Number(totalVals[0]?.value) || 0,
+            activeUsers: activeUsersVal,
             newUsers: Number(totalVals[1]?.value) || 0,
             sessions: Number(totalVals[2]?.value) || 0,
             pageViews: Number(totalVals[3]?.value) || 0,
             avgSessionDuration: Number(totalVals[4]?.value) || 0,
-            engagementRate: Number(totalVals[5]?.value) || 0,
-            bounceRate: Number(totalVals[6]?.value) || 0,
-            engagedSessions: Number(totalVals[7]?.value) || 0,
+            userEngagementDuration: userEngDurationVal,
+            avgEngagementTimePerUser,
+            engagementRate: Number(totalVals[6]?.value) || 0,
+            bounceRate: Number(totalVals[7]?.value) || 0,
+            engagedSessions: Number(totalVals[8]?.value) || 0,
             realtimeActiveUsers,
           },
           sources,
@@ -1553,6 +1570,7 @@ export default function GscAnalyticsDashboard() {
           sessions: ga4Report.totals.sessions,
           pageViews: ga4Report.totals.pageViews,
           avgSessionSec: Math.round(ga4Report.totals.avgSessionDuration),
+          avgEngagementTimeSec: Math.round(ga4Report.totals.avgEngagementTimePerUser || 0),
           engagementRatePercent: Number((ga4Report.totals.engagementRate * 100).toFixed(1)),
           bounceRatePercent: Number((ga4Report.totals.bounceRate * 100).toFixed(1)),
         },
@@ -2119,13 +2137,15 @@ export default function GscAnalyticsDashboard() {
 
                 <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
                   <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                    Avg Engagement Time
+                    Avg Engagement Time / User
                   </div>
                   <div className="text-2xl sm:text-3xl font-extrabold text-orange-600 tabular-nums">
-                    {formatDuration(ga4Report.totals.avgSessionDuration)}
+                    {formatDuration(
+                      ga4Report.totals.avgEngagementTimePerUser ?? ga4Report.totals.avgSessionDuration
+                    )}
                   </div>
                   <div className="text-[11px] text-slate-500 font-semibold">
-                    {ga4Report.totals.engagedSessions.toLocaleString()} Engaged Sessions
+                    Avg Session: {formatDuration(ga4Report.totals.avgSessionDuration)} · {ga4Report.totals.engagedSessions.toLocaleString()} engaged
                   </div>
                 </div>
               </div>
