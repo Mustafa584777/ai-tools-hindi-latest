@@ -5,39 +5,41 @@
   "rangePreset": "28d",
   "dateRange": {
     "startDate": "2026-11-19",
-    "endDate": "2026-12-17"
+    "endDate": "2026-12-16"
   },
   "totals": {
-    "activeUsers": 859,
-    "newUsers": 867,
-    "sessions": 888,
-    "pageViews": 1396,
-    "avgSessionDuration": 81.43212206081081,
-    "engagementRate": 0.5574324324324325,
-    "bounceRate": 0.44256756756756754,
-    "engagedSessions": 495,
-    "realtimeActiveUsers": 1
+    "activeUsers": 854,
+    "newUsers": 862,
+    "sessions": 883,
+    "pageViews": 1390,
+    "avgSessionDuration": 81.70146684824462,
+    "userEngagementDuration": 32584,
+    "avgEngagementTimePerUser": 38.15456674473068,
+    "engagementRate": 0.5571913929784824,
+    "bounceRate": 0.44280860702151753,
+    "engagedSessions": 492,
+    "realtimeActiveUsers": 2
   },
   "sources": [
     {
       "channel": "Organic Search",
       "sourceMedium": "google / organic",
-      "sessions": 685,
-      "activeUsers": 663,
-      "pageViews": 1115,
-      "engagementRate": 0.6613138686131387,
-      "avgSessionDuration": 92.63836639416058,
-      "bounceRate": 0.3386861313868613
+      "sessions": 682,
+      "activeUsers": 660,
+      "pageViews": 1111,
+      "engagementRate": 0.6598240469208211,
+      "avgSessionDuration": 92.79758330938417,
+      "bounceRate": 0.34017595307917886
     },
     {
       "channel": "Direct",
       "sourceMedium": "(direct) / (none)",
-      "sessions": 184,
-      "activeUsers": 179,
-      "pageViews": 242,
-      "engagementRate": 0.1956521739130435,
-      "avgSessionDuration": 34.67185485326087,
-      "bounceRate": 0.8043478260869565
+      "sessions": 182,
+      "activeUsers": 177,
+      "pageViews": 240,
+      "engagementRate": 0.1978021978021978,
+      "avgSessionDuration": 35.05286424725275,
+      "bounceRate": 0.8021978021978022
     },
     {
       "channel": "Organic Search",
@@ -48,16 +50,6 @@
       "engagementRate": 0.3076923076923077,
       "avgSessionDuration": 32.629468230769234,
       "bounceRate": 0.6923076923076923
-    },
-    {
-      "channel": "Unassigned",
-      "sourceMedium": "(not set)",
-      "sessions": 3,
-      "activeUsers": 3,
-      "pageViews": 6,
-      "engagementRate": 0,
-      "avgSessionDuration": 71.571446,
-      "bounceRate": 1
     },
     {
       "channel": "Organic Search",
@@ -80,6 +72,16 @@
       "bounceRate": 0.5
     },
     {
+      "channel": "Unassigned",
+      "sourceMedium": "(not set)",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 6,
+      "engagementRate": 0,
+      "avgSessionDuration": 107.357169,
+      "bounceRate": 1
+    },
+    {
       "channel": "Organic Social",
       "sourceMedium": "instagram.com / referral",
       "sessions": 1,
@@ -94,22 +96,22 @@
     {
       "path": "/",
       "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
-      "pageViews": 417,
-      "activeUsers": 348,
-      "sessions": 357,
-      "avgSessionDuration": 52.53138555182073,
-      "engagementRate": 0.47058823529411764,
-      "bounceRate": 0.5294117647058824
+      "pageViews": 415,
+      "activeUsers": 346,
+      "sessions": 355,
+      "avgSessionDuration": 52.784766169014084,
+      "engagementRate": 0.4704225352112676,
+      "bounceRate": 0.5295774647887324
     },
     {
       "path": "/ai-se-english-kaise-sikhe/",
       "title": "AI Se English Kaise Sikhe: Bina Coaching Ke English Fluency 30 Din Mein | Aitoolhindi.online",
-      "pageViews": 329,
-      "activeUsers": 223,
-      "sessions": 234,
-      "avgSessionDuration": 87.56662495726496,
-      "engagementRate": 0.7222222222222222,
-      "bounceRate": 0.2777777777777778
+      "pageViews": 326,
+      "activeUsers": 221,
+      "sessions": 232,
+      "avgSessionDuration": 87.65678331465519,
+      "engagementRate": 0.7198275862068966,
+      "bounceRate": 0.2801724137931034
     },
     {
       "path": "/ai-se-padhai-kaise-kare/",
@@ -382,16 +384,6 @@
       "bounceRate": 0.25
     },
     {
-      "path": "/sabse-best-ai-se-video-banane-wala-apps/",
-      "title": "10 Sabse Best AI Se Video Banane Wale Apps: 2026 ki Latest List | Aitoolhindi.online",
-      "pageViews": 4,
-      "activeUsers": 3,
-      "sessions": 3,
-      "avgSessionDuration": 92.23439766666667,
-      "engagementRate": 0.3333333333333333,
-      "bounceRate": 0.6666666666666666
-    },
-    {
       "path": "/tools/gamma-ai/",
       "title": "Gamma AI – Productivity AI Tool Review & Guide | Aitoolhindi.online",
       "pageViews": 4,
@@ -408,6 +400,16 @@
       "activeUsers": 2,
       "sessions": 2,
       "avgSessionDuration": 55.256127,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
+    },
+    {
+      "path": "/sabse-best-ai-se-video-banane-wala-apps/",
+      "title": "10 Sabse Best AI Se Video Banane Wale Apps: 2026 ki Latest List | Aitoolhindi.online",
+      "pageViews": 3,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 138.3515965,
       "engagementRate": 0.5,
       "bounceRate": 0.5
     },
@@ -825,10 +827,10 @@
   "countries": [
     {
       "country": "India",
-      "activeUsers": 708,
-      "sessions": 735,
-      "pageViews": 1231,
-      "engagementRate": 0.6462585034013606
+      "activeUsers": 704,
+      "sessions": 731,
+      "pageViews": 1226,
+      "engagementRate": 0.6456908344733242
     },
     {
       "country": "United States",
@@ -1055,13 +1057,6 @@
       "engagementRate": 0
     },
     {
-      "country": "Kuwait",
-      "activeUsers": 1,
-      "sessions": 1,
-      "pageViews": 1,
-      "engagementRate": 0
-    },
-    {
       "country": "Netherlands",
       "activeUsers": 1,
       "sessions": 1,
@@ -1142,19 +1137,19 @@
   "devices": [
     {
       "device": "mobile",
-      "activeUsers": 676,
-      "sessions": 699,
-      "pageViews": 1162,
-      "engagementRate": 0.6509298998569385,
-      "avgSessionDuration": 92.44433331759656
+      "activeUsers": 672,
+      "sessions": 695,
+      "pageViews": 1157,
+      "engagementRate": 0.6503597122302158,
+      "avgSessionDuration": 92.73274795107913
     },
     {
       "device": "desktop",
-      "activeUsers": 180,
-      "sessions": 186,
-      "pageViews": 231,
-      "engagementRate": 0.20967741935483872,
-      "avgSessionDuration": 41.130991967741934
+      "activeUsers": 179,
+      "sessions": 185,
+      "pageViews": 230,
+      "engagementRate": 0.21081081081081082,
+      "avgSessionDuration": 41.35332165405406
     },
     {
       "device": "tablet",
@@ -1166,12 +1161,6 @@
     }
   ],
   "dates": [
-    {
-      "date": "2026-12-17",
-      "activeUsers": 5,
-      "sessions": 5,
-      "pageViews": 6
-    },
     {
       "date": "2026-12-16",
       "activeUsers": 14,
@@ -1341,5 +1330,5 @@
       "pageViews": 27
     }
   ],
-  "syncedAt": "2026-12-17T07:28:03.980Z"
+  "syncedAt": "2026-12-17T09:23:54.280Z"
 }
