@@ -132,9 +132,40 @@ export default function GscAnalyticsDashboard() {
       }
       setLastSyncedAt(data.data.syncedAt);
       if (!silent) {
-        setSyncSuccessMsg(
-          `Data synced! (${targetReport.totalClicks} clicks, ${targetReport.totalImpressions.toLocaleString()} impressions, ${targetReport.rows.length} queries).`
-        );
+        let ghConfig: Record<string, unknown> | undefined;
+        try {
+          const savedGh = localStorage.getItem('aitoolhindi_github_config');
+          if (savedGh) ghConfig = JSON.parse(savedGh);
+        } catch {}
+
+        const jsonContent = JSON.stringify(data.data, null, 2);
+        const ghRes = await fetch('/api/github/sync/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'push',
+            config: ghConfig,
+            commitMessage: `Sync Google Search Console data (${targetReport.totalClicks} clicks) [Admin Panel]`,
+            extraFiles: [
+              { path: 'data/gsc-data.json', content: jsonContent },
+              { path: 'public/gsc-data.json', content: jsonContent },
+            ],
+          }),
+        });
+        const ghData = await ghRes.json().catch(() => ({}));
+        if (ghRes.ok && ghData?.success && ghData?.commitSha) {
+          setSyncSuccessMsg(
+            `Data synced & pushed to GitHub! (${targetReport.totalClicks} clicks, ${targetReport.totalImpressions.toLocaleString()} impressions · Commit ${String(ghData.commitSha).slice(0, 7)})`
+          );
+        } else if (ghRes.ok && ghData?.warning) {
+          setSyncSuccessMsg(
+            `Local data synced (${targetReport.totalClicks} clicks), lekin GitHub push ke liye Admin me GitHub Settings configure karein.`
+          );
+        } else {
+          setSyncSuccessMsg(
+            `Local data synced (${targetReport.totalClicks} clicks), lekin GitHub push failed: ${ghData?.error || 'Check GitHub Token/Repo'}`
+          );
+        }
       }
     } catch (err: unknown) {
       if (!silent) {
