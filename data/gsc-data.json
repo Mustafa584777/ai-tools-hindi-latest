@@ -1,21 +1,4125 @@
 {
-  "siteUrl": "https://aitoolhindi.online/",
+  "siteUrl": "sc-domain:aitoolhindi.online",
   "dateRange": {
-    "startDate": "2026-11-18",
-    "endDate": "2026-12-16"
+    "startDate": "2026-11-19",
+    "endDate": "2026-12-17"
   },
-  "totalClicks": 12,
-  "totalImpressions": 140,
-  "averageCtr": 0.08571428571428572,
-  "averagePosition": 4.2,
+  "totalClicks": 830,
+  "totalImpressions": 43630,
+  "averageCtr": 0.019023607609443043,
+  "averagePosition": 6.234723813889525,
   "rows": [
     {
-      "query": "sheru bhai ai photo editing",
-      "clicks": 12,
-      "impressions": 140,
-      "ctr": 0.085,
+      "query": "ai tool hindi",
+      "clicks": 170,
+      "impressions": 7790,
+      "ctr": 0.021822849807445442,
+      "position": 4.72413350449294
+    },
+    {
+      "query": "ai se english kaise sikhe",
+      "clicks": 136,
+      "impressions": 1739,
+      "ctr": 0.078205865439908,
+      "position": 4.584818861414606
+    },
+    {
+      "query": "ai se content kaise banaye",
+      "clicks": 33,
+      "impressions": 912,
+      "ctr": 0.03618421052631579,
+      "position": 5.332236842105263
+    },
+    {
+      "query": "ai se english kaise seekhein?",
+      "clicks": 19,
+      "impressions": 402,
+      "ctr": 0.0472636815920398,
+      "position": 4.781094527363184
+    },
+    {
+      "query": "ai se padhai kaise kare",
+      "clicks": 18,
+      "impressions": 277,
+      "ctr": 0.06498194945848375,
+      "position": 7.815884476534296
+    },
+    {
+      "query": "ai से पढ़ाई कैसे करें",
+      "clicks": 10,
+      "impressions": 106,
+      "ctr": 0.09433962264150944,
+      "position": 8.018867924528301
+    },
+    {
+      "query": "ai se english kaise sikhe free me",
+      "clicks": 8,
+      "impressions": 253,
+      "ctr": 0.03162055335968379,
+      "position": 4.624505928853755
+    },
+    {
+      "query": "ai tools hindi",
+      "clicks": 8,
+      "impressions": 411,
+      "ctr": 0.019464720194647202,
+      "position": 6.24330900243309
+    },
+    {
+      "query": "free ai se content kaise banaye",
+      "clicks": 8,
+      "impressions": 80,
+      "ctr": 0.1,
+      "position": 5.8125
+    },
+    {
+      "query": "ai se padhai kaise kare ai tool in hindi",
+      "clicks": 7,
+      "impressions": 181,
+      "ctr": 0.03867403314917127,
+      "position": 5.513812154696133
+    },
+    {
+      "query": "ai english kaise sikhe",
+      "clicks": 5,
+      "impressions": 99,
+      "ctr": 0.050505050505050504,
+      "position": 4.6767676767676765
+    },
+    {
+      "query": "ai hindi tool",
+      "clicks": 5,
+      "impressions": 228,
+      "ctr": 0.021929824561403508,
+      "position": 5.7894736842105265
+    },
+    {
+      "query": "ai tool hindi website",
+      "clicks": 5,
+      "impressions": 124,
+      "ctr": 0.04032258064516129,
+      "position": 3.096774193548387
+    },
+    {
+      "query": "ai hindi",
+      "clicks": 4,
+      "impressions": 886,
+      "ctr": 0.004514672686230248,
+      "position": 8.045146726862303
+    },
+    {
+      "query": "ai se english kaise sikhe?",
+      "clicks": 3,
+      "impressions": 22,
+      "ctr": 0.13636363636363635,
+      "position": 4.454545454545455
+    },
+    {
+      "query": "ai se padhaai kaise karen",
+      "clicks": 3,
+      "impressions": 46,
+      "ctr": 0.06521739130434782,
+      "position": 8.76086956521739
+    },
+    {
+      "query": "ai se padhai kaise kare online",
+      "clicks": 3,
+      "impressions": 36,
+      "ctr": 0.08333333333333333,
+      "position": 6.277777777777778
+    },
+    {
+      "query": "ai told hindi",
+      "clicks": 3,
+      "impressions": 80,
+      "ctr": 0.0375,
+      "position": 4.2375
+    },
+    {
+      "query": "ai content kaise banaye",
+      "clicks": 2,
+      "impressions": 276,
+      "ctr": 0.007246376811594203,
+      "position": 7.003623188405797
+    },
+    {
+      "query": "ai ki padhai kaise kare",
+      "clicks": 2,
+      "impressions": 65,
+      "ctr": 0.03076923076923077,
+      "position": 6.8307692307692305
+    },
+    {
+      "query": "ai se kaise padhai kare",
+      "clicks": 2,
+      "impressions": 39,
+      "ctr": 0.05128205128205128,
+      "position": 8.102564102564102
+    },
+    {
+      "query": "ai se kaise padhe",
+      "clicks": 2,
+      "impressions": 142,
+      "ctr": 0.014084507042253521,
+      "position": 7.908450704225352
+    },
+    {
+      "query": "ai se kaise padhe in hindi",
+      "clicks": 2,
+      "impressions": 29,
+      "ctr": 0.06896551724137931,
+      "position": 7.9655172413793105
+    },
+    {
+      "query": "ai se kundali kaise dekhe",
+      "clicks": 2,
+      "impressions": 79,
+      "ctr": 0.02531645569620253,
+      "position": 8.734177215189874
+    },
+    {
+      "query": "ai se photo banane ke liye kya likhe",
+      "clicks": 2,
+      "impressions": 169,
+      "ctr": 0.011834319526627219,
+      "position": 8.934911242603551
+    },
+    {
+      "query": "ai se photo kaise banaye",
+      "clicks": 2,
+      "impressions": 135,
+      "ctr": 0.014814814814814815,
+      "position": 9.962962962962964
+    },
+    {
+      "query": "ए टूल हिंदी",
+      "clicks": 2,
+      "impressions": 38,
+      "ctr": 0.05263157894736842,
+      "position": 3.4210526315789473
+    },
+    {
+      "query": "a i se english kaise sikhe",
+      "clicks": 1,
+      "impressions": 15,
+      "ctr": 0.06666666666666667,
+      "position": 4.666666666666666
+    },
+    {
+      "query": "ai ai se english kaise sikhe",
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 3.75
+    },
+    {
+      "query": "ai content kaise banaen",
+      "clicks": 1,
+      "impressions": 18,
+      "ctr": 0.05555555555555555,
+      "position": 7.666666666666667
+    },
+    {
+      "query": "ai hindi tool app",
+      "clicks": 1,
+      "impressions": 20,
+      "ctr": 0.05,
+      "position": 7.8
+    },
+    {
+      "query": "ai me photo banane ke liye kya likhe",
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 3
+    },
+    {
+      "query": "ai se english kaise sikhe ai tool",
+      "clicks": 1,
+      "impressions": 123,
+      "ctr": 0.008130081300813009,
+      "position": 6.186991869918699
+    },
+    {
+      "query": "ai se english kaise sikhe free",
+      "clicks": 1,
+      "impressions": 48,
+      "ctr": 0.020833333333333332,
+      "position": 4.375
+    },
+    {
+      "query": "ai se english kaise sikhein?",
+      "clicks": 1,
+      "impressions": 15,
+      "ctr": 0.06666666666666667,
+      "position": 4.133333333333333
+    },
+    {
+      "query": "ai se english speaking kaise sikhe",
+      "clicks": 1,
+      "impressions": 26,
+      "ctr": 0.038461538461538464,
+      "position": 5.5
+    },
+    {
+      "query": "ai se kaise padhaai karen",
+      "clicks": 1,
+      "impressions": 24,
+      "ctr": 0.041666666666666664,
+      "position": 8.333333333333332
+    },
+    {
+      "query": "ai se padhaai kaise karein?",
+      "clicks": 1,
+      "impressions": 84,
+      "ctr": 0.011904761904761904,
+      "position": 8.726190476190476
+    },
+    {
+      "query": "ai se photo kaise banaen",
+      "clicks": 1,
+      "impressions": 108,
+      "ctr": 0.009259259259259259,
+      "position": 10.055555555555555
+    },
+    {
+      "query": "ai se pic kaise banaye",
+      "clicks": 1,
+      "impressions": 24,
+      "ctr": 0.041666666666666664,
+      "position": 7.958333333333333
+    },
+    {
+      "query": "ai se pot kaise banaye",
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 6.25
+    },
+    {
+      "query": "ai se study kaise kare",
+      "clicks": 1,
+      "impressions": 25,
+      "ctr": 0.04,
+      "position": 7.92
+    },
+    {
+      "query": "ai se website kaise banaye",
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 18.25
+    },
+    {
+      "query": "ai.tool hindi",
+      "clicks": 1,
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 5.125
+    },
+    {
+      "query": "aic english kaise sikhe",
+      "clicks": 1,
+      "impressions": 21,
+      "ctr": 0.047619047619047616,
+      "position": 11.095238095238095
+    },
+    {
+      "query": "aitoolhindi",
+      "clicks": 1,
+      "impressions": 42,
+      "ctr": 0.023809523809523808,
+      "position": 2.571428571428571
+    },
+    {
+      "query": "best ai tool hindi",
+      "clicks": 1,
+      "impressions": 27,
+      "ctr": 0.037037037037037035,
+      "position": 6.555555555555555
+    },
+    {
+      "query": "content kaise banate hain",
+      "clicks": 1,
+      "impressions": 64,
+      "ctr": 0.015625,
+      "position": 7.25
+    },
+    {
+      "query": "google ai se english kaise sikhe",
+      "clicks": 1,
+      "impressions": 30,
+      "ctr": 0.03333333333333333,
+      "position": 5.966666666666667
+    },
+    {
+      "query": "hindi ai tool",
+      "clicks": 1,
+      "impressions": 33,
+      "ctr": 0.030303030303030304,
+      "position": 5.333333333333333
+    },
+    {
+      "query": "i told hindi",
+      "clicks": 1,
+      "impressions": 12,
+      "ctr": 0.08333333333333333,
+      "position": 5.583333333333333
+    },
+    {
+      "query": "photo kaise banaen",
+      "clicks": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 6.5
+    },
+    {
+      "query": "prompt kaise likhe english",
+      "clicks": 1,
+      "impressions": 19,
+      "ctr": 0.05263157894736842,
+      "position": 8.68421052631579
+    },
+    {
+      "query": "prompt se photo kaise banaen",
+      "clicks": 1,
+      "impressions": 15,
+      "ctr": 0.06666666666666667,
+      "position": 4.866666666666667
+    },
+    {
+      "query": "आई से इंग्लिश कैसे सीखे",
+      "clicks": 1,
+      "impressions": 47,
+      "ctr": 0.02127659574468085,
+      "position": 6.468085106382978
+    },
+    {
+      "query": "ए टूल्स",
+      "clicks": 1,
+      "impressions": 12,
+      "ctr": 0.08333333333333333,
+      "position": 7.75
+    },
+    {
+      "query": "एआई टूल",
+      "clicks": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 5
+    },
+    {
+      "query": "एआई टूल हिंदी",
+      "clicks": 1,
+      "impressions": 160,
+      "ctr": 0.00625,
+      "position": 3.3125
+    },
+    {
+      "query": "एआई से इंग्लिश कैसे सीखे",
+      "clicks": 1,
+      "impressions": 14,
+      "ctr": 0.07142857142857142,
+      "position": 7.857142857142857
+    },
+    {
+      "query": "ऐ कंटेंट कैसे बनाएं",
+      "clicks": 1,
+      "impressions": 23,
+      "ctr": 0.043478260869565216,
+      "position": 7.739130434782608
+    },
+    {
+      "query": "कंटेंट कैसे बनाएं",
+      "clicks": 1,
+      "impressions": 12,
+      "ctr": 0.08333333333333333,
+      "position": 9.25
+    },
+    {
+      "query": "a i content kaise banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "a i hindi",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "a i photo kaise banaye",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 8.625
+    },
+    {
+      "query": "a i se",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "a i se photo kaise banaye",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 9.545454545454545
+    },
+    {
+      "query": "a i tool hindi",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 4.083333333333334
+    },
+    {
+      "query": "a i से फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "a se photo kaise banaye",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 7.3125
+    },
+    {
+      "query": "acche se padhaai kaise karen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "acche se padhaai karna",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "acha content kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ae ai se photo kaise banaye",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai app hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai channel monetize hota hai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai contact kaise banaen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai content in hindi",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8.666666666666668
+    },
+    {
+      "query": "ai content ka matlab kya hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai content ka matlab kya hota hai",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai content kaise banaate hain?",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 6.818181818181818
+    },
+    {
+      "query": "ai content kaise banaayein?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai content kaise banate hain",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 6.421052631578948
+    },
+    {
+      "query": "ai content kaise banaye free me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai content kaise banayein?",
+      "clicks": 0,
+      "impressions": 62,
+      "ctr": 0,
+      "position": 7.258064516129032
+    },
+    {
+      "query": "ai content kivabe banabo",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.25
+    },
+    {
+      "query": "ai content photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai content video kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "ai creator in hindi",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.333333333333333
+    },
+    {
+      "query": "ai english kaise seekhein?",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 5.863636363636363
+    },
+    {
+      "query": "ai english mein",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.25
+    },
+    {
+      "query": "ai for hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai for hindi project",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 35
+    },
+    {
+      "query": "ai hindi mein",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.2
+    },
+    {
+      "query": "ai hindi tool website",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 3.9130434782608696
+    },
+    {
+      "query": "ai hindi tools",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 6.666666666666667
+    },
+    {
+      "query": "ai hindixxx",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.666666666666668
+    },
+    {
+      "query": "ai in hindi",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
       "position": 4.2
+    },
+    {
+      "query": "ai ka hindi",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai kaise banaata hai?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai kaise seekhe",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai kaise shikhe",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai kaise sikhe",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "ai kaise sikhe in hindi",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai ke bare mein english mein",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "ai ke photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai ki hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai ki madad se photo kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai ki padhaai kaise karen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai ki padhai kaise hoti hai",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.8
+    },
+    {
+      "query": "ai ki study kaise kare",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai kivabe sikhbo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai ko kholo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai kya hai english",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "ai kya hai photo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai load karne wala",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "ai m photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai mai photo kaise banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.333333333333332
+    },
+    {
+      "query": "ai me photo kaise banaye",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 8.866666666666667
+    },
+    {
+      "query": "ai me photo kaise banaye kya likhe",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 5.333333333333333
+    },
+    {
+      "query": "ai mein photo kaise banaen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai mein photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai meri help karo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai mujhe english sikhao",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 6.45
+    },
+    {
+      "query": "ai nal photo kaise banaye",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 6.7894736842105265
+    },
+    {
+      "query": "ai padhai",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai padhai kaise kare",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 8.764705882352942
+    },
+    {
+      "query": "ai par photo kaise banate hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "ai par photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10.142857142857142
+    },
+    {
+      "query": "ai pe photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai photo app kaun sa hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 88
+    },
+    {
+      "query": "ai photo banaane ka tareeka",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai photo banane ka tarika",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai photo banane ke liye kya likhna padta hai",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 10.35
+    },
+    {
+      "query": "ai photo banane ke liye prompt",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "ai photo banane wala",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 80
+    },
+    {
+      "query": "ai photo banane wala apps",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+    },
+    {
+      "query": "ai photo click karne wala",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "query": "ai photo kaise banaata hai?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai photo kaise banaayein?",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.8
+    },
+    {
+      "query": "ai photo kaise banaen",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai photo kaise banate hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai photo kaise banaye",
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 9.125
+    },
+    {
+      "query": "ai photo kaise banaye in hindi",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 8.11111111111111
+    },
+    {
+      "query": "ai photo kaise banaye online",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai photo kaise banaye?",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 9.2
+    },
+    {
+      "query": "ai photo kaise banayein",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 104,
+      "ctr": 0,
+      "position": 9.211538461538462
+    },
+    {
+      "query": "ai photo kaise banegi",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai photo kaise banenge",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai photo kaise bnaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai photo kese banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.666666666666666
+    },
+    {
+      "query": "ai photos kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai photos kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 42.666666666666664
+    },
+    {
+      "query": "ai prompt kaise likhe",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.714285714285715
+    },
+    {
+      "query": "ai s photo kaise banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai s ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai sa ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 31
+    },
+    {
+      "query": "ai se",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 10.1
+    },
+    {
+      "query": "ai se achi photo kaise banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.333333333333332
+    },
+    {
+      "query": "ai se apna bhavishya kaise jane",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai se apna photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se apna photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se apni kundali kaise dekhe",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.75
+    },
+    {
+      "query": "ai se apni kundli kaise dekhe",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 8.25
+    },
+    {
+      "query": "ai se app kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "query": "ai se app kaise banaye ai tool hindi download",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 25
+    },
+    {
+      "query": "ai se app kaise banaye ai tool hindi website",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 16.5
+    },
+    {
+      "query": "ai se app kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "query": "ai se astrology kaise kare",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai se banaya hua photo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "ai se contact kaise banaen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "ai se content kaise banaen",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 8.0625
+    },
+    {
+      "query": "ai se content kaise banaye free",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.857142857142857
+    },
+    {
+      "query": "ai se content kaise banaye, ai tool hindi",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "ai se content kaise banayein?",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 3.25
+    },
+    {
+      "query": "ai se english",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se english bolna kaise seekhein?",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 6.476190476190476
+    },
+    {
+      "query": "ai se english bolna kaise sikhe",
+      "clicks": 0,
+      "impressions": 52,
+      "ctr": 0,
+      "position": 6.653846153846154
+    },
+    {
+      "query": "ai se english bolna kaise sikhe free me",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6.4
+    },
+    {
+      "query": "ai se english kaise sikhate hain",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.428571428571429
+    },
+    {
+      "query": "ai se english kaise sikhe ai tool hindi",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 7.090909090909091
+    },
+    {
+      "query": "ai se english kaise sikhe english translation",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.666666666666666
+    },
+    {
+      "query": "ai se english kese sikhe",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 5.454545454545454
+    },
+    {
+      "query": "ai se english sikhe",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.8
+    },
+    {
+      "query": "ai se free me photo kaise banaye",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.75
+    },
+    {
+      "query": "ai se free photo kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se free website kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai se future kaise jane in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai se image kaise banaye",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "ai se kaise english sikhe",
+      "clicks": 0,
+      "impressions": 32,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai se kaise padhaai karein?",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 8.8
+    },
+    {
+      "query": "ai se kaise padhein?",
+      "clicks": 0,
+      "impressions": 33,
+      "ctr": 0,
+      "position": 7.878787878787879
+    },
+    {
+      "query": "ai se kaise photo banaate hain?",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.285714285714286
+    },
+    {
+      "query": "ai se kaise photo banaaya jaata hai?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se kaise photo banaayein?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se kaise photo banaen",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 9.68
+    },
+    {
+      "query": "ai se kaise photo banate hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se kaise photo banate hain?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai se kaise photo banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.666666666666666
+    },
+    {
+      "query": "ai se kaise photo banaye?",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.666666666666666
+    },
+    {
+      "query": "ai se kaise photo banayein?",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 9.153846153846153
+    },
+    {
+      "query": "ai se kaise photo banta hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 30
+    },
+    {
+      "query": "ai se kaise photo banta hai?",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.666666666666666
+    },
+    {
+      "query": "ai se kaise photo bante hain?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se kaise ppt banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+    },
+    {
+      "query": "ai se kapde kaise change kare",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 40.5
+    },
+    {
+      "query": "ai se kundli kaise dekhe",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se kundli kaise dekhen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai se kundli kaise dekhte hain",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 9.72
+    },
+    {
+      "query": "ai se p",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "ai se padhai kaise kare in hindi",
+      "clicks": 0,
+      "impressions": 60,
+      "ctr": 0,
+      "position": 8.433333333333334
+    },
+    {
+      "query": "ai se padhai kaise kare pdf",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se padhai kaise karen",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.916666666666668
+    },
+    {
+      "query": "ai se paise kaise kamaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "ai se photo banaane ka tareeka",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 9.555555555555555
+    },
+    {
+      "query": "ai se photo banaen kaise",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "ai se photo banana sikhao",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo banane ka tarika",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.666666666666666
+    },
+    {
+      "query": "ai se photo banane ke liye prompt",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 53.333333333333336
+    },
+    {
+      "query": "ai se photo banane wala app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 16
+    },
+    {
+      "query": "ai se photo banane wala prompt",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "query": "ai se photo banate hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai se photo banaye kaise",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai se photo banayein.",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.25
+    },
+    {
+      "query": "ai se photo kaise banaate hain?",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 10.545454545454545
+    },
+    {
+      "query": "ai se photo kaise banaaya jaata hai?",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.428571428571429
+    },
+    {
+      "query": "ai se photo kaise banaaye jaate hain?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banaayein?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se photo kaise banaen hindi mein",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "ai se photo kaise banaenge",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banate hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banate hain",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 10.642857142857142
+    },
+    {
+      "query": "ai se photo kaise banate hain?",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banaun?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banay",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai se photo kaise banaya jaaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banaye free",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 10.256410256410257
+    },
+    {
+      "query": "ai se photo kaise banaye free me",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.166666666666667
+    },
+    {
+      "query": "ai se photo kaise banaye in hindi",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 7.4375
+    },
+    {
+      "query": "ai se photo kaise banaye mobile se",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai se photo kaise banaye online",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 10.285714285714286
+    },
+    {
+      "query": "ai se photo kaise banaye online free",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "ai se photo kaise banaye?",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 114,
+      "ctr": 0,
+      "position": 9.166666666666666
+    },
+    {
+      "query": "ai se photo kaise banayenge?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai se photo kaise bane",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai se photo kaise bane?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai se photo kaise banega?",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai se photo kaise banegi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai se photo kaise banegi?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se photo kaise banenge",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se photo kaise banta hai?",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.75
+    },
+    {
+      "query": "ai se photo kaise bante hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai se photo kese banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se photos kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai se picture kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai se picture kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se ppt kaise banaen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 29.5
+    },
+    {
+      "query": "ai se ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 38.82608695652174
+    },
+    {
+      "query": "ai se ppt kaise banaye ai hindi tool",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai se ppt kaise banaye ai tool hindi",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 10.6
+    },
+    {
+      "query": "ai se ppt kaise banaye ai tool hindi pdf",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "ai se ppt kaise banaye free",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "query": "ai se ppt kaise banaye hindi",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 14.5
+    },
+    {
+      "query": "ai se ppt kaise banaye pdf",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai se ppt kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "query": "ai se ppt kese banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "ai se reels kaise banaye ai tool hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "query": "ai se video bana ke paise kaise kamaye",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "query": "ai se video banakar paise kaise kamaye",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.75
+    },
+    {
+      "query": "ai se website kaise banaye ai tool hindi",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "ai se website kaise banaye free",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "query": "ai se youtube thumbnail kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai teacher se english kaise sikhe",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 5.833333333333333
+    },
+    {
+      "query": "ai to hindi",
+      "clicks": 0,
+      "impressions": 74,
+      "ctr": 0,
+      "position": 9.04054054054054
+    },
+    {
+      "query": "ai tol hindi",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.666666666666666
+    },
+    {
+      "query": "ai told",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 4.571428571428571
+    },
+    {
+      "query": "ai toll hindi",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 4.647058823529411
+    },
+    {
+      "query": "ai too hindi",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.25
+    },
+    {
+      "query": "ai tool english",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai tool hind",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 5.368421052631579
+    },
+    {
+      "query": "ai tool hindi app",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 6.644444444444445
+    },
+    {
+      "query": "ai tool hindi app kaise banaye",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "ai tool hindi ppt",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 16.333333333333336
+    },
+    {
+      "query": "ai tool hindi ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.75
+    },
+    {
+      "query": "ai tool hindi video",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "query": "ai tool in hindi",
+      "clicks": 0,
+      "impressions": 47,
+      "ctr": 0,
+      "position": 6.0212765957446805
+    },
+    {
+      "query": "ai tool kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai tool kaise sikhe",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai tool kya hai in hindi",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai tool se",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai tool se ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai tools in hindi",
+      "clicks": 0,
+      "impressions": 90,
+      "ctr": 0,
+      "position": 7.633333333333334
+    },
+    {
+      "query": "ai tools kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ai tools kaise sikhe in hindi",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 6.956521739130435
+    },
+    {
+      "query": "ai tools kya hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 25
+    },
+    {
+      "query": "ai tools kya hai in hindi",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 1.25
+    },
+    {
+      "query": "ai tools meaning in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai tul hindi",
+      "clicks": 0,
+      "impressions": 33,
+      "ctr": 0,
+      "position": 3.727272727272727
+    },
+    {
+      "query": "ai tule",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "ai tutor hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai tutorial in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ai video bana ke paise kaise kamaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.666666666666666
+    },
+    {
+      "query": "ai video banakar paise kaise kamaye",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.428571428571429
+    },
+    {
+      "query": "ai video se earning kaise kare",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai video se paisa milta hai",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.571428571428571
+    },
+    {
+      "query": "ai video se paise kaise kamaye",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 6.125
+    },
+    {
+      "query": "ai video se paise kama sakte hai",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "ai website kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 40
+    },
+    {
+      "query": "ai work for hindi project",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ai xxxhindi",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 9.2
+    },
+    {
+      "query": "ai कंटेंट",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.142857142857142
+    },
+    {
+      "query": "ai कंटेंट कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 9.9
+    },
+    {
+      "query": "ai कांटेक्ट कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai की फ़ोटो कैसे बनाएं?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai टूल",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 6.470588235294118
+    },
+    {
+      "query": "ai टूल हिंदी",
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 4.911764705882353
+    },
+    {
+      "query": "ai टूल्स",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 13.166666666666666
+    },
+    {
+      "query": "ai पर फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai पे फ़ोटो कैसे बनाएं?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "ai में फ़ोटो कैसे बनाएं?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai वीडियो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai से अपनी फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai से इंग्लिश कैसे सीखें?",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 5.954545454545454
+    },
+    {
+      "query": "ai से कैसे फोटो बनाएं",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "query": "ai से फ़ोटो कैसे बनाए जाते हैं?",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai से फ़ोटो कैसे बनाएं?",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 9.363636363636363
+    },
+    {
+      "query": "ai से फ़ोटो कैसे बनाते हैं?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ai से फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10.857142857142858
+    },
+    {
+      "query": "ai से फोटो कैसे बनाएं?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ai से वीडियो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai, mujhe english seekhna hai.",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "query": "ai, mujhe english seekhni hai.",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "ai, mujhe english sikhao.",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 6.083333333333333
+    },
+    {
+      "query": "aic kaise photo banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "aise english kaise sikhe",
+      "clicks": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 5.566666666666666
+    },
+    {
+      "query": "aise ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "aitoolhindi.com",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 2.875
+    },
+    {
+      "query": "al in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "al se english kaise sikhe",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ao tool hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "apna content kaise banaye",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "apna khud ka ai kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "apna photo ai se kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "apni photo ai se kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "arena ai is free or paid",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "arena ai kya hai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "arena ai video",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 54
+    },
+    {
+      "query": "arena ai video generator",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "au tool hindi",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 2.833333333333333
+    },
+    {
+      "query": "aur padhai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "batao",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "best ai for english learning",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "best ai tool for learning english",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "best ai tools for digital marketing in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "chat gpt se english kaise sikhe",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 8.9
+    },
+    {
+      "query": "contact creation kaise sikhe",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "content creation kya hota hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "content creator kaise bane",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "content creator kya hota hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "content kaise banaate hain?",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 7.666666666666667
+    },
+    {
+      "query": "content kaise banaayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "content kaise banaen",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 6.125
+    },
+    {
+      "query": "content kaise banaya jata hai",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.375
+    },
+    {
+      "query": "content kaise banaye",
+      "clicks": 0,
+      "impressions": 121,
+      "ctr": 0,
+      "position": 7.867768595041323
+    },
+    {
+      "query": "content kaise banaye in hindi",
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 7.115384615384615
+    },
+    {
+      "query": "content kaise banayein?",
+      "clicks": 0,
+      "impressions": 68,
+      "ctr": 0,
+      "position": 7.852941176470588
+    },
+    {
+      "query": "content se",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "craiyon ia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 25
+    },
+    {
+      "query": "deepseek ai tool hindi",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 7.222222222222222
+    },
+    {
+      "query": "dmca kya hai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "query": "e aay se photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "e i se photo kese banaaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ei se english kaise sikhe",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "query": "english kaise",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "english kaise seekhein",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "english kaise seekhein?",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "english kaise seekhte hain?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "english kaise sikhate hain",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "english kaise sikhe ai se",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 4.285714285714286
+    },
+    {
+      "query": "english kese seekhe",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "english mein ai",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "english practice with ai free online",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "english sikhane wala app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "english sikhane wala app bina paise ka",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "english sikhne ke liye best app free",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 22.5
+    },
+    {
+      "query": "facebook par ai video dalkar paise kama sakte hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "free ai tool for english speaking practice",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "free me english sikhne wala app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "gemini ai photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "hey google, photo kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "hindi a i",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "hindi ai",
+      "clicks": 0,
+      "impressions": 81,
+      "ctr": 0,
+      "position": 11.185185185185185
+    },
+    {
+      "query": "hindi ai tools",
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "hindi ai tutor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "hindi me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "hindi me ai",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.666666666666666
+    },
+    {
+      "query": "hindi mein",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6.8
+    },
+    {
+      "query": "hindi mein ai",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.857142857142857
+    },
+    {
+      "query": "hindi mein photo kaise likhen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "hindi tool ai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 28.5
+    },
+    {
+      "query": "hindify ai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "hindixxx ai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "how can create with your content in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "how to learn english from ai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "i se photo kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "image prompt kaise likhe",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "query": "image se prompt kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "in hindi ai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5
+    },
+    {
+      "query": "is photo ko kaise banaen",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.6
+    },
+    {
+      "query": "is photo ko kaise banayein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "ismein photo kaise banaen",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.285714285714286
+    },
+    {
+      "query": "khud ka content kaise banaye",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.142857142857143
+    },
+    {
+      "query": "kiya ai video monetize hota hai",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "kundali kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "kundli apki dekh li hai ache se. aap dubara connect kare",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "kya aap humko english sikha sakte hain?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "kya ai channel monetize hota hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "kya ai video banakar paise kama sakte hain",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "kya ai voice monetize hoga",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.4
+    },
+    {
+      "query": "kya ai voice se channel monetize hota hai",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 5.3125
+    },
+    {
+      "query": "kya content banaye",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 6.2
+    },
+    {
+      "query": "kya youtube par ai voice monetize hota hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "query": "learning english with ai for free",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "main english kaise seekhoon?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "mi se photo kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "mujhe padhaai karni hai.",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "new content kaise banaye",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "or koi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "original content kaise banaen",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4.625
+    },
+    {
+      "query": "original content kaise banaye",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 7.6923076923076925
+    },
+    {
+      "query": "original content kaise banayein?",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "padai kaise kare",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "padhaai kaise karen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "padhaayi kaise karein?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "padhai ai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 35
+    },
+    {
+      "query": "photo ai se kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "photo banaane ke liye app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+    },
+    {
+      "query": "photo banane wala ai app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "photo banane wale",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "photo banane wale apps",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.666666666666667
+    },
+    {
+      "query": "photo kaise banaate hain?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "photo kaise banaen ai se",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "photo kaise banaye ai se",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.666666666666668
+    },
+    {
+      "query": "photo kaise banaye online",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.833333333333334
+    },
+    {
+      "query": "photo kaise banayein ai se?",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 9.125
+    },
+    {
+      "query": "photo kaise bnaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "photo ko high quality kaise banaye prompt",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ppt banane ke liye best app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "query": "ppt kaise banaye ai se",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 56
+    },
+    {
+      "query": "ppt kaise banaye ai tool hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ppt kaise banaye in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "prompt kaise likhe",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 7.3
+    },
+    {
+      "query": "prompt kaise likhe in hindi",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 10.238095238095237
+    },
+    {
+      "query": "prompt se image kaise banaye",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6.8
+    },
+    {
+      "query": "prompt seen kaise banaye",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "retool tutorial for beginners hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 39
+    },
+    {
+      "query": "retool tutorial in hindi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 39
+    },
+    {
+      "query": "spoken english sikhne ke liye best app",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "thumbnail click through rate in hindi",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "time table kaise banaen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "tool hindi",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.333333333333333
+    },
+    {
+      "query": "video arena",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 35
+    },
+    {
+      "query": "what is ai tools in hindi",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.333333333333334
+    },
+    {
+      "query": "ye photo kaise banaye",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "अपना कंटेंट कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.75
+    },
+    {
+      "query": "अरेना आई",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "अल से फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "आई फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "आई से कंटेंट कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "आई से फोटो बनाने के लिए क्या लिखे",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.5
+    },
+    {
+      "query": "आई से वीडियो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "इंग्लिश कैसे सीखें?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "ए आई से फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ए आय फोटो कैसे बनाये",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ए कंटेंट",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.333333333333333
+    },
+    {
+      "query": "ए टूल",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 8.083333333333332
+    },
+    {
+      "query": "ए से इंग्लिश कैसे सीखे",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "ए से कैसे फोटो बनाएं",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 25.75
+    },
+    {
+      "query": "ए से पढ़ाई कैसे करें",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 5.611111111111111
+    },
+    {
+      "query": "ए से पीटी कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.25
+    },
+    {
+      "query": "ए से फोटो कैसे बनाई जाती है",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ए से फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ए से फोटो कैसे बनाते हैं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "ए से फोटो कैसे बनेगा",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.333333333333334
+    },
+    {
+      "query": "एआई कंटेंट",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8.166666666666668
+    },
+    {
+      "query": "एआई कंटेंट कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 8.923076923076923
+    },
+    {
+      "query": "एआई टूल्स",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "एआई से इंग्लिश कैसे सीखें",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 6.9743589743589745
+    },
+    {
+      "query": "एआई से कैसे पढ़ें",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 7.875
+    },
+    {
+      "query": "एआई से फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "एआई हिंदी",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 11.6
+    },
+    {
+      "query": "एएसआई फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ऐ से फोटो कैसे बनाए online",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "ऐ से फोटो कैसे बनाए फ्री",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "ऐसे फोटो कैसे बनाएं",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "कंटेंट कैसे बनाते हैं",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
     }
   ],
-  "syncedAt": "2026-12-16T07:25:57.106Z"
+  "pages": [
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/",
+      "clicks": 270,
+      "impressions": 9470,
+      "ctr": 0.028511087645195353,
+      "position": 5.704329461457234
+    },
+    {
+      "page": "https://aitoolhindi.online/",
+      "clicks": 247,
+      "impressions": 12644,
+      "ctr": 0.019534957291996204,
+      "position": 5.251344511230624
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/",
+      "clicks": 77,
+      "impressions": 3527,
+      "ctr": 0.021831584916359514,
+      "position": 7.352424156506946
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/",
+      "clicks": 64,
+      "impressions": 3714,
+      "ctr": 0.01723209477652127,
+      "position": 6.255250403877222
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/",
+      "clicks": 58,
+      "impressions": 5643,
+      "ctr": 0.010278220804536595,
+      "position": 7.483785220627326
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/",
+      "clicks": 38,
+      "impressions": 2278,
+      "ctr": 0.016681299385425813,
+      "position": 7.331431079894644
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/",
+      "clicks": 21,
+      "impressions": 1357,
+      "ctr": 0.015475313190862197,
+      "position": 7.476787030213707
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-0-ai-ne-english-sikhna-asan-kaise-banaya",
+      "clicks": 11,
+      "impressions": 3999,
+      "ctr": 0.0027506876719179795,
+      "position": 6.018254563640911
+    },
+    {
+      "page": "https://aitoolhindi.online/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
+      "clicks": 10,
+      "impressions": 1496,
+      "ctr": 0.0066844919786096255,
+      "position": 5.651737967914438
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-time-table-kaise-banaye/",
+      "clicks": 9,
+      "impressions": 1034,
+      "ctr": 0.008704061895551257,
+      "position": 5.565764023210832
+    },
+    {
+      "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/",
+      "clicks": 8,
+      "impressions": 554,
+      "ctr": 0.01444043321299639,
+      "position": 7.101083032490974
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/",
+      "clicks": 4,
+      "impressions": 328,
+      "ctr": 0.012195121951219513,
+      "position": 11.271341463414634
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-website-kaise-banaye/",
+      "clicks": 4,
+      "impressions": 61,
+      "ctr": 0.06557377049180328,
+      "position": 10.229508196721312
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-3-best-ai-tools-for-english-learning-in-2026-comparison",
+      "clicks": 3,
+      "impressions": 3671,
+      "ctr": 0.0008172160174339417,
+      "position": 5.9354399346227185
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-video-se-paise-kaise-kamaye/",
+      "clicks": 3,
+      "impressions": 883,
+      "ctr": 0.0033975084937712344,
+      "position": 6.60475651189128
+    },
+    {
+      "page": "http://aitoolhindi.online/",
+      "clicks": 2,
+      "impressions": 14,
+      "ctr": 0.14285714285714285,
+      "position": 2.428571428571429
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-1-ai-%E0%A4%B8%E0%A5%87-english-%E0%A4%B8%E0%A5%80%E0%A4%96%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A5%87-5-%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF-%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%87",
+      "clicks": 2,
+      "impressions": 1827,
+      "ctr": 0.0010946907498631637,
+      "position": 7.129720853858785
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-4-top-ai-apps-jo-english-bolna-sikhate-hain",
+      "clicks": 2,
+      "impressions": 3897,
+      "ctr": 0.0005132152938157557,
+      "position": 6.0151398511675644
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-2-ai-se-custom-study-timetable-kaise-banwayein",
+      "clicks": 1,
+      "impressions": 1811,
+      "ctr": 0.0005521811154058532,
+      "position": 7.8663721700717835
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-6-pdf-aur-handwritten-notes-ko-ai-se-scan-karein",
+      "clicks": 1,
+      "impressions": 1062,
+      "ctr": 0.0009416195856873823,
+      "position": 8.329566854990585
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-thumbnail-kaise-banaye/",
+      "clicks": 1,
+      "impressions": 128,
+      "ctr": 0.0078125,
+      "position": 6.796875
+    },
+    {
+      "page": "https://aitoolhindi.online/arena-ai-se-video-kaise-banaye/",
+      "clicks": 1,
+      "impressions": 213,
+      "ctr": 0.004694835680751174,
+      "position": 8.732394366197184
+    },
+    {
+      "page": "https://aitoolhindi.online/about-us/",
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "position": 11.078947368421053
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-0-content-economy-mein-ai-ka-role",
+      "clicks": 0,
+      "impressions": 968,
+      "ctr": 0,
+      "position": 6.7097107438016526
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-1-kya-ai-content-sach-mein-rank-karta-hai",
+      "clicks": 0,
+      "impressions": 924,
+      "ctr": 0,
+      "position": 6.6482683982683985
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-3-step-by-step-workflow-zero-to-hero",
+      "clicks": 0,
+      "impressions": 922,
+      "ctr": 0,
+      "position": 6.645336225596529
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-4-platform-specific-strategies",
+      "clicks": 0,
+      "impressions": 922,
+      "ctr": 0,
+      "position": 6.645336225596529
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-5-top-ai-content-tools-2026-picks",
+      "clicks": 0,
+      "impressions": 970,
+      "ctr": 0,
+      "position": 6.712371134020619
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-10-ai-voice-mode-se-speaking-practice-kaise-karein",
+      "clicks": 0,
+      "impressions": 310,
+      "ctr": 0,
+      "position": 7.3
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-11-free-vs-paid-ai-tools-%E0%A4%B8%E0%A4%9A-%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE-%E0%A4%B9%E0%A5%88",
+      "clicks": 0,
+      "impressions": 275,
+      "ctr": 0,
+      "position": 7.3963636363636365
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-14-ai-se-apni-grammar-mistakes-turant-kaise-sudharein",
+      "clicks": 0,
+      "impressions": 2924,
+      "ctr": 0,
+      "position": 5.538987688098495
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-15-roleplay-strategy-interview-aur-office-english-ki-taiyari",
+      "clicks": 0,
+      "impressions": 114,
+      "ctr": 0,
+      "position": 7.771929824561403
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-16-ai-learning-ke-sath-human-touch-kyun-zaroori-hai",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 7.75
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-17-30-day-ai-english-learning-roadmap-actionable-plan",
+      "clicks": 0,
+      "impressions": 2654,
+      "ctr": 0,
+      "position": 5.596834966088922
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-2-chatgpt-aur-gemini-se-english-sikhne-ka-sahi-tarika",
+      "clicks": 0,
+      "impressions": 387,
+      "ctr": 0,
+      "position": 7.6537467700258395
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-5-chatgpt-%E0%A4%95%E0%A5%87-%E0%A4%B8%E0%A4%BE%E0%A4%A5-best-daily-english-practice-routine",
+      "clicks": 0,
+      "impressions": 120,
+      "ctr": 0,
+      "position": 7.433333333333334
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-6-30-days-ai-english-learning-plan-step-by-step",
+      "clicks": 0,
+      "impressions": 3765,
+      "ctr": 0,
+      "position": 6.0058432934926955
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-7-powerful-ai-prompts-for-english-practice",
+      "clicks": 0,
+      "impressions": 3124,
+      "ctr": 0,
+      "position": 5.693341869398208
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-8-job-interview-%E0%A4%95%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%8F-ai-practice-method",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 8.136363636363637
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kapde-kaise-change-kare/",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 34.4
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#AI_aur_Astrology_ka_mel_ek_chamatkar_ya_sirf_calculation",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#AI_ki_maryada_aur_savdhani",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#AI_se_kundali_dekhne_ke_fayde",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#Sahi_AI_astrology_prompts_ki_list",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#Step_by_step_guide_AI_se_kundali_kaise_analyze_karein",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#Top_AI_tools_jo_kundali_dekhne_mein_madad_karte_hain",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#toc-0-ai-aur-astrology-ka-mel-ek-chamatkar-ya-sirf-calculation",
+      "clicks": 0,
+      "impressions": 104,
+      "ctr": 0,
+      "position": 9.163461538461538
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#toc-1-ai-se-kundali-dekhne-ke-fayde",
+      "clicks": 0,
+      "impressions": 107,
+      "ctr": 0,
+      "position": 9.093457943925234
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#toc-2-top-ai-tools-jo-kundali-dekhne-mein-madad-karte-hain",
+      "clicks": 0,
+      "impressions": 105,
+      "ctr": 0,
+      "position": 9.123809523809523
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#toc-3-step-by-step-guide-ai-se-kundali-kaise-analyze-karein",
+      "clicks": 0,
+      "impressions": 106,
+      "ctr": 0,
+      "position": 9.132075471698114
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#toc-4-sahi-ai-astrology-prompts-ki-list",
+      "clicks": 0,
+      "impressions": 104,
+      "ctr": 0,
+      "position": 9.163461538461538
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#toc-5-ai-ki-maryada-aur-savdhani",
+      "clicks": 0,
+      "impressions": 104,
+      "ctr": 0,
+      "position": 9.163461538461538
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-0-ai-se-padhai-karne-ke-fayde",
+      "clicks": 0,
+      "impressions": 1802,
+      "ctr": 0,
+      "position": 7.869034406215317
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-1-chatgpt-aur-gemini-ko-personal-tutor-kaise-banayein",
+      "clicks": 0,
+      "impressions": 1779,
+      "ctr": 0,
+      "position": 7.855536818437324
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-3-subject-wise-ai-hacks",
+      "clicks": 0,
+      "impressions": 1798,
+      "ctr": 0,
+      "position": 7.8804226918798665
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-0-%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80-%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%86%E0%A4%A4-%E0%A4%95%E0%A5%88%E0%A4%B8%E0%A5%80-%E0%A4%B9%E0%A5%81%E0%A4%88-ai-photo-%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A5%80",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 7.4222222222222225
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-1-ai-se-photo-banane-ke-fayde",
+      "clicks": 0,
+      "impressions": 36,
+      "ctr": 0,
+      "position": 8.333333333333332
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-10-%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE-prompt-%E0%A4%95%E0%A5%88%E0%A4%B8%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A5%87%E0%A4%82-ai-photo-%E0%A4%95%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%8F",
+      "clicks": 0,
+      "impressions": 69,
+      "ctr": 0,
+      "position": 7.826086956521739
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-11-ai-se-behtar-photo-banane-ke-tips",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 7.7272727272727275
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-12-different-styles-mein-ai-se-photos-kaise-banaye",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-13-negative-prompt-kaise-use-kare-important",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-15-ai-se-photo-banakar-paise-kaise-kamaye",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-2-ai-se-photo-banane-ke-liye-kya-chahiye",
+      "clicks": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 7.921568627450981
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-3-2026-%E0%A4%AE%E0%A5%87%E0%A4%82-ai-%E0%A4%B8%E0%A5%87-photo-banane-ke-sabse-popular-aur-best-tarike",
+      "clicks": 0,
+      "impressions": 62,
+      "ctr": 0,
+      "position": 7.82258064516129
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-4-google-gemini-se-ai-photo-kaise-banaye-%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87-%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8-%E0%A4%94%E0%A4%B0-free-%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A4%BE",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 7.282051282051282
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-5-gemini-ai-se-photo-edit-kaise-kre",
+      "clicks": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 7.959183673469388
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-7-canva-ai-se-photo-banaye-design-%E0%A4%95%E0%A5%87-%E0%A4%B8%E0%A4%BE%E0%A4%A5-ready-photo",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 7.470588235294118
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/#2026_%E0%A4%AE%E0%A5%87%E0%A4%82_AI_%E0%A4%B8%E0%A5%87_PPT_%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A5%87_%E0%A4%95%E0%A5%87_%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87_%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8_%E0%A4%94%E0%A4%B0_%E0%A4%AA%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%AB%E0%A5%81%E0%A4%B2_%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%87",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/#AI_PPT_%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A5%87_%E0%A4%95%E0%A5%87_%E0%A4%B2%E0%A4%BF%E0%A4%8F_%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%89%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%8D%E0%A4%9F_%E0%A4%95%E0%A5%88%E0%A4%B8%E0%A5%87_%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A5%87%E0%A4%82",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/#Gamma_%E0%A4%B8%E0%A5%87_PPT_%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A4%BE_%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87_%E0%A4%A4%E0%A5%87%E0%A4%9C_%E0%A4%94%E0%A4%B0_%E0%A4%B8%E0%A4%B0%E0%A4%B2_%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A4%BE",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/#SlidesAI_%E0%A4%B8%E0%A5%87_Google_Slides_%E0%A4%AE%E0%A5%87%E0%A4%82_AI_PPT_%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A4%BE",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/#Tome_%E0%A4%B8%E0%A5%87_%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%8B%E0%A4%B0%E0%A5%80_%E0%A4%AC%E0%A5%87%E0%A4%B8%E0%A5%8D%E0%A4%A1_PPT_%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A4%BE",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/base44-se-app-kaise-banaye-apk-or-ios/",
+      "clicks": 0,
+      "impressions": 62,
+      "ctr": 0,
+      "position": 6.112903225806452
+    },
+    {
+      "page": "https://aitoolhindi.online/contact-us/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "page": "https://aitoolhindi.online/correction-policy/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://aitoolhindi.online/deepseek-kaise-use-kare/",
+      "clicks": 0,
+      "impressions": 37,
+      "ctr": 0,
+      "position": 7.45945945945946
+    },
+    {
+      "page": "https://aitoolhindi.online/dmca-policy/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "page": "https://aitoolhindi.online/dnpa-code-of-ethics/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "page": "https://aitoolhindi.online/fact-checking-policy/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.666666666666667
+    },
+    {
+      "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/#toc-0-perfect-ai-photo-prompt-ka-secret-formula-structure",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.166666666666666
+    },
+    {
+      "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/#toc-1-hindi-se-english-prompt-kaise-convert-karein",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.166666666666666
+    },
+    {
+      "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/#toc-2-photo-quality-badhane-wale-magic-keywords",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.166666666666666
+    },
+    {
+      "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/#toc-4-gemini-upload-image-feature-ka-use-kaise-karein",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.166666666666666
+    },
+    {
+      "page": "https://aitoolhindi.online/google-gemini-se-music-kaise-banaye/",
+      "clicks": 0,
+      "impressions": 191,
+      "ctr": 0,
+      "position": 6.858638743455497
+    },
+    {
+      "page": "https://aitoolhindi.online/page/2/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 6.142857142857143
+    },
+    {
+      "page": "https://aitoolhindi.online/page/4/",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 6.125
+    },
+    {
+      "page": "https://aitoolhindi.online/trending-sheru-bhai-ai-photo-tutorial-best-tools-prompts-in-hindi/",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.333333333333333
+    }
+  ],
+  "syncedAt": "2026-12-17T04:48:54.809Z"
 }
