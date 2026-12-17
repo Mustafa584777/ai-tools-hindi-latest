@@ -28,6 +28,10 @@ import {
   Activity,
   Radar,
   CalendarRange,
+  Upload,
+  Filter,
+  BarChart3,
+  Users,
 } from 'lucide-react';
 import {
   signInWithGoogleWorkspace,
@@ -39,6 +43,7 @@ import {
 } from '@/lib/firebaseAuth';
 
 const REPORT_CACHE_KEY = 'gsc_cached_report_v2';
+const GA4_CACHE_KEY = 'ga4_cached_report_v1';
 
 type RangePreset = '28d' | '3m' | '6m' | '16m';
 
@@ -175,9 +180,97 @@ interface SearchAnalyticsReport {
   fetchedAt: string;
 }
 
+interface Ga4PropertyOption {
+  propertyId: string;
+  displayName: string;
+  accountName?: string;
+}
+
+interface Ga4SourceRow {
+  channel: string;
+  sourceMedium: string;
+  sessions: number;
+  activeUsers: number;
+  pageViews: number;
+  engagementRate: number;
+  avgSessionDuration: number;
+  bounceRate: number;
+}
+
+interface Ga4PageRow {
+  path: string;
+  title: string;
+  pageViews: number;
+  activeUsers: number;
+  sessions: number;
+  avgSessionDuration: number;
+  engagementRate: number;
+  bounceRate: number;
+}
+
+interface Ga4CountryRow {
+  country: string;
+  activeUsers: number;
+  sessions: number;
+  pageViews: number;
+  engagementRate: number;
+}
+
+interface Ga4DeviceRow {
+  device: string;
+  activeUsers: number;
+  sessions: number;
+  pageViews: number;
+  engagementRate: number;
+  avgSessionDuration: number;
+}
+
+interface Ga4DateRow {
+  date: string;
+  activeUsers: number;
+  sessions: number;
+  pageViews: number;
+}
+
+interface Ga4Report {
+  propertyId: string;
+  propertyName: string;
+  accountName?: string;
+  rangePreset: RangePreset;
+  dateRange: { startDate: string; endDate: string };
+  totals: {
+    activeUsers: number;
+    newUsers: number;
+    sessions: number;
+    pageViews: number;
+    avgSessionDuration: number;
+    engagementRate: number;
+    bounceRate: number;
+    engagedSessions: number;
+    realtimeActiveUsers?: number;
+  };
+  sources: Ga4SourceRow[];
+  pages: Ga4PageRow[];
+  countries: Ga4CountryRow[];
+  devices: Ga4DeviceRow[];
+  dates: Ga4DateRow[];
+  fetchedAt: string;
+}
+
+function formatDuration(seconds: number): string {
+  const s = Math.round(Number(seconds) || 0);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}m ${rem}s`;
+}
+
 type DashboardTab = 'queries' | 'pages' | 'countries' | 'devices' | 'dates' | 'crawl';
+type Ga4Tab = 'sources' | 'pages' | 'countries' | 'devices' | 'dates';
+type PlatformView = 'gsc' | 'ga4';
 
 export default function GscAnalyticsDashboard() {
+  const [activePlatform, setActivePlatform] = useState<PlatformView>('gsc');
   const [token, setToken] = useState<string | null>(() => getCachedAccessToken());
   const [connectedEmail, setConnectedEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -190,9 +283,20 @@ export default function GscAnalyticsDashboard() {
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<DashboardTab>('queries');
 
+  // GA4 state
+  const [ga4Properties, setGa4Properties] = useState<Ga4PropertyOption[]>([]);
+  const [selectedGa4Property, setSelectedGa4Property] = useState<string>('');
+  const [ga4Report, setGa4Report] = useState<Ga4Report | null>(null);
+  const [ga4Loading, setGa4Loading] = useState(false);
+  const [ga4Error, setGa4Error] = useState<string | null>(null);
+  const [ga4ActiveTab, setGa4ActiveTab] = useState<Ga4Tab>('sources');
+
   // Crawl Audit state
   const [crawlLoading, setCrawlLoading] = useState(false);
   const [crawlProgress, setCrawlProgress] = useState<{ done: number; total: number } | null>(null);
+  const [selectedCoverageFilter, setSelectedCoverageFilter] = useState<string>('ALL');
+  const [customAuditUrls, setCustomAuditUrls] = useState<string>('');
+  const [showCustomAuditBox, setShowCustomAuditBox] = useState(false);
   const crawlAuditRef = useRef<CrawlAuditRow[]>([]);
 
   // Manual token input state
@@ -205,11 +309,456 @@ export default function GscAnalyticsDashboard() {
   const [copiedReport, setCopiedReport] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
 
+  const saveGa4Cache = useCallback((nextGa4: Ga4Report, nextProps?: Ga4PropertyOption[]) => {
+    try {
+      const compactGa4: Ga4Report = {
+        ...nextGa4,
+        pages: nextGa4.pages.slice(0, 200),
+      };
+      localStorage.setItem(
+        GA4_CACHE_KEY,
+        JSON.stringify({
+          report: compactGa4,
+          properties: nextProps || ga4Properties,
+        })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [ga4Properties]);
+
+  const syncGa4ToServer = useCallback(async (targetGa4: Ga4Report, silent = false) => {
+    try {
+      const res = await fetch('/api/ga4/sync/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(targetGa4),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        if (!silent) throw new Error(data.error || 'Failed to sync GA4 data');
+        return null;
+      }
+      return data.data;
+    } catch (err) {
+      if (!silent) throw err;
+      return null;
+    }
+  }, []);
+
+  // Sync GSC + GA4 to /api/gsc/sync/, /api/ga4/sync/ and push to GitHub
+  const syncReportToServer = useCallback(
+    async (targetReport: SearchAnalyticsReport | null, silent = false, targetGa4Override?: Ga4Report | null) => {
+      const activeGa4 = targetGa4Override !== undefined ? targetGa4Override : ga4Report;
+      if (!silent) {
+        setIsSyncing(true);
+        setSyncSuccessMsg(null);
+        setError(null);
+      }
+      try {
+        let gscSavedPayload: Record<string, unknown> | null = null;
+        let ga4SavedPayload: Record<string, unknown> | null = null;
+
+        if (targetReport) {
+          const res = await fetch('/api/gsc/sync/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              siteUrl: targetReport.siteUrl,
+              rangePreset: targetReport.rangePreset,
+              dateRange: targetReport.dateRange,
+              totalClicks: targetReport.totalClicks,
+              totalImpressions: targetReport.totalImpressions,
+              averageCtr: targetReport.averageCtr,
+              averagePosition: targetReport.averagePosition,
+              rows: targetReport.rows,
+              pages: targetReport.pages,
+              countries: targetReport.countries,
+              devices: targetReport.devices,
+              dates: targetReport.dates,
+              searchAppearance: targetReport.searchAppearance,
+              sitemaps: targetReport.sitemaps,
+              crawlAudit: targetReport.crawlAudit,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            if (!silent) throw new Error(data.error || 'Failed to sync GSC data');
+            return;
+          }
+          gscSavedPayload = data.data;
+          setLastSyncedAt(data.data.syncedAt);
+        }
+
+        if (activeGa4) {
+          ga4SavedPayload = await syncGa4ToServer(activeGa4, silent);
+          if (ga4SavedPayload && !gscSavedPayload) {
+            setLastSyncedAt(String((ga4SavedPayload as { syncedAt?: string }).syncedAt || new Date().toISOString()));
+          }
+        }
+
+        if (!silent) {
+          let ghConfig: Record<string, unknown> | undefined;
+          try {
+            const savedGh = localStorage.getItem('aitoolhindi_github_config');
+            if (savedGh) ghConfig = JSON.parse(savedGh);
+          } catch {}
+
+          const extraFiles: Array<{ path: string; content: string }> = [];
+          if (gscSavedPayload) {
+            const gscJson = JSON.stringify(gscSavedPayload, null, 2);
+            extraFiles.push(
+              { path: 'data/gsc-data.json', content: gscJson },
+              { path: 'public/gsc-data.json', content: gscJson }
+            );
+          }
+          if (ga4SavedPayload) {
+            const ga4Json = JSON.stringify(ga4SavedPayload, null, 2);
+            extraFiles.push(
+              { path: 'data/ga4-data.json', content: ga4Json },
+              { path: 'public/ga4-data.json', content: ga4Json }
+            );
+          }
+
+          if (extraFiles.length === 0) {
+            setSyncSuccessMsg('Sync karne ke liye koi GSC ya GA4 data load nahi hai.');
+            return;
+          }
+
+          const ghRes = await fetch('/api/github/sync/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'push',
+              config: ghConfig,
+              commitMessage: `Sync All-Time GSC${ga4SavedPayload ? ' + GA4 Analytics' : ''} data [Admin Panel]`,
+              extraFiles,
+            }),
+          });
+          const ghData = await ghRes.json().catch(() => ({}));
+          const summaryBits = [
+            targetReport ? `GSC (${targetReport.rows.length} queries, ${targetReport.crawlAudit?.length || 0} URLs)` : '',
+            activeGa4 ? `GA4 (${activeGa4.totals.activeUsers.toLocaleString()} users, ${activeGa4.totals.pageViews.toLocaleString()} views)` : '',
+          ]
+            .filter(Boolean)
+            .join(' + ');
+
+          if (ghRes.ok && ghData?.success && ghData?.commitSha) {
+            setSyncSuccessMsg(
+              `${summaryBits} synced & pushed to GitHub! (Commit ${String(ghData.commitSha).slice(0, 7)})`
+            );
+          } else if (ghRes.ok && ghData?.warning) {
+            setSyncSuccessMsg(
+              `Local data synced (${summaryBits}), GitHub push ke liye GitHub Settings configure karein.`
+            );
+          } else {
+            setSyncSuccessMsg(
+              `Local data synced (${summaryBits}), lekin GitHub push failed: ${ghData?.error || 'Check GitHub Token/Repo'}`
+            );
+          }
+        }
+      } catch (err: unknown) {
+        if (!silent) {
+          setError((err as Error).message || 'Sync failed');
+        }
+      } finally {
+        if (!silent) {
+          setIsSyncing(false);
+        }
+      }
+    },
+    [ga4Report, syncGa4ToServer]
+  );
+
+  // Fetch GA4 Properties and Analytics Data v1beta Reports
+  const fetchGa4Data = useCallback(
+    async (
+      accessToken: string,
+      presetOverride?: RangePreset,
+      preferredPropertyId?: string,
+      propertiesOverride?: Ga4PropertyOption[]
+    ) => {
+      if (!accessToken) return;
+      const activePreset = presetOverride || rangePreset;
+      const presetDays = RANGE_OPTIONS.find((o) => o.id === activePreset)?.days || 485;
+
+      setGa4Loading(true);
+      setGa4Error(null);
+      try {
+        let propList = propertiesOverride || ga4Properties;
+        if (!propList || propList.length === 0 || !preferredPropertyId) {
+          const adminRes = await fetch(
+            'https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200',
+            {
+              headers: { Authorization: `Bearer ${accessToken}` },
+            }
+          );
+          const adminData = await adminRes.json();
+          if (!adminRes.ok) {
+            throw new Error(adminData.error?.message || 'Failed to list Google Analytics properties');
+          }
+          const flattened: Ga4PropertyOption[] = [];
+          for (const acct of adminData.accountSummaries || []) {
+            for (const p of acct.propertySummaries || []) {
+              if (p.property) {
+                flattened.push({
+                  propertyId: p.property,
+                  displayName: p.displayName || p.property,
+                  accountName: acct.displayName || undefined,
+                });
+              }
+            }
+          }
+          propList = flattened;
+          setGa4Properties(flattened);
+        }
+
+        if (propList.length === 0) {
+          setGa4Error('Is Google account par koi GA4 property nahi mili.');
+          return;
+        }
+
+        const matchedProp =
+          (preferredPropertyId && propList.find((p) => p.propertyId === preferredPropertyId)) ||
+          propList.find((p) => p.displayName.toLowerCase().includes('aitoolhindi')) ||
+          propList[0];
+
+        setSelectedGa4Property(matchedProp.propertyId);
+
+        const endDateObj = new Date();
+        const startDateObj = new Date();
+        startDateObj.setDate(startDateObj.getDate() - presetDays);
+        const startDate = startDateObj.toISOString().split('T')[0];
+        const endDate = endDateObj.toISOString().split('T')[0];
+
+        const runReportUrl = `https://analyticsdata.googleapis.com/v1beta/${matchedProp.propertyId}:runReport`;
+        const realtimeUrl = `https://analyticsdata.googleapis.com/v1beta/${matchedProp.propertyId}:runRealtimeReport`;
+        const headers = {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        };
+        const dateRanges = [{ startDate, endDate }];
+
+        const [totalsRes, sourcesRes, pagesRes, countriesRes, devicesRes, datesRes, realtimeRes] =
+          await Promise.all([
+            fetch(runReportUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                dateRanges,
+                metrics: [
+                  { name: 'activeUsers' },
+                  { name: 'newUsers' },
+                  { name: 'sessions' },
+                  { name: 'screenPageViews' },
+                  { name: 'averageSessionDuration' },
+                  { name: 'engagementRate' },
+                  { name: 'bounceRate' },
+                  { name: 'engagedSessions' },
+                ],
+              }),
+            }),
+            fetch(runReportUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                dateRanges,
+                dimensions: [{ name: 'sessionDefaultChannelGroup' }, { name: 'sessionSourceMedium' }],
+                metrics: [
+                  { name: 'sessions' },
+                  { name: 'activeUsers' },
+                  { name: 'screenPageViews' },
+                  { name: 'engagementRate' },
+                  { name: 'averageSessionDuration' },
+                  { name: 'bounceRate' },
+                ],
+                orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+                limit: 100,
+              }),
+            }),
+            fetch(runReportUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                dateRanges,
+                dimensions: [{ name: 'pagePath' }, { name: 'pageTitle' }],
+                metrics: [
+                  { name: 'screenPageViews' },
+                  { name: 'activeUsers' },
+                  { name: 'sessions' },
+                  { name: 'averageSessionDuration' },
+                  { name: 'engagementRate' },
+                  { name: 'bounceRate' },
+                ],
+                orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
+                limit: 200,
+              }),
+            }),
+            fetch(runReportUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                dateRanges,
+                dimensions: [{ name: 'country' }],
+                metrics: [
+                  { name: 'activeUsers' },
+                  { name: 'sessions' },
+                  { name: 'screenPageViews' },
+                  { name: 'engagementRate' },
+                ],
+                orderBys: [{ metric: { metricName: 'activeUsers' }, desc: true }],
+                limit: 100,
+              }),
+            }),
+            fetch(runReportUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                dateRanges,
+                dimensions: [{ name: 'deviceCategory' }],
+                metrics: [
+                  { name: 'activeUsers' },
+                  { name: 'sessions' },
+                  { name: 'screenPageViews' },
+                  { name: 'engagementRate' },
+                  { name: 'averageSessionDuration' },
+                ],
+                orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+                limit: 10,
+              }),
+            }),
+            fetch(runReportUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                dateRanges,
+                dimensions: [{ name: 'date' }],
+                metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }],
+                orderBys: [{ dimension: { dimensionName: 'date' }, desc: true }],
+                limit: 500,
+              }),
+            }),
+            fetch(realtimeUrl, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ metrics: [{ name: 'activeUsers' }] }),
+            }).catch(() => null),
+          ]);
+
+        const [totalsData, sourcesData, pagesData, countriesData, devicesData, datesData, realtimeData] =
+          await Promise.all([
+            totalsRes.json(),
+            sourcesRes.json(),
+            pagesRes.json(),
+            countriesRes.json(),
+            devicesRes.json(),
+            datesRes.json(),
+            realtimeRes ? realtimeRes.json().catch(() => null) : Promise.resolve(null),
+          ]);
+
+        if (!totalsRes.ok) {
+          throw new Error(totalsData.error?.message || 'Failed to run GA4 report');
+        }
+
+        const totalVals = totalsData.rows?.[0]?.metricValues || [];
+        const realtimeActiveUsers = realtimeData?.rows?.[0]?.metricValues?.[0]?.value
+          ? Number(realtimeData.rows[0].metricValues[0].value)
+          : 0;
+
+        const sources: Ga4SourceRow[] = (sourcesData.rows || []).map((r: any) => ({
+          channel: r.dimensionValues?.[0]?.value || '(other)',
+          sourceMedium: r.dimensionValues?.[1]?.value || '(not set)',
+          sessions: Number(r.metricValues?.[0]?.value) || 0,
+          activeUsers: Number(r.metricValues?.[1]?.value) || 0,
+          pageViews: Number(r.metricValues?.[2]?.value) || 0,
+          engagementRate: Number(r.metricValues?.[3]?.value) || 0,
+          avgSessionDuration: Number(r.metricValues?.[4]?.value) || 0,
+          bounceRate: Number(r.metricValues?.[5]?.value) || 0,
+        }));
+
+        const pages: Ga4PageRow[] = (pagesData.rows || []).map((r: any) => ({
+          path: r.dimensionValues?.[0]?.value || '/',
+          title: r.dimensionValues?.[1]?.value || '',
+          pageViews: Number(r.metricValues?.[0]?.value) || 0,
+          activeUsers: Number(r.metricValues?.[1]?.value) || 0,
+          sessions: Number(r.metricValues?.[2]?.value) || 0,
+          avgSessionDuration: Number(r.metricValues?.[3]?.value) || 0,
+          engagementRate: Number(r.metricValues?.[4]?.value) || 0,
+          bounceRate: Number(r.metricValues?.[5]?.value) || 0,
+        }));
+
+        const countries: Ga4CountryRow[] = (countriesData.rows || []).map((r: any) => ({
+          country: r.dimensionValues?.[0]?.value || 'Unknown',
+          activeUsers: Number(r.metricValues?.[0]?.value) || 0,
+          sessions: Number(r.metricValues?.[1]?.value) || 0,
+          pageViews: Number(r.metricValues?.[2]?.value) || 0,
+          engagementRate: Number(r.metricValues?.[3]?.value) || 0,
+        }));
+
+        const devices: Ga4DeviceRow[] = (devicesData.rows || []).map((r: any) => ({
+          device: r.dimensionValues?.[0]?.value || 'unknown',
+          activeUsers: Number(r.metricValues?.[0]?.value) || 0,
+          sessions: Number(r.metricValues?.[1]?.value) || 0,
+          pageViews: Number(r.metricValues?.[2]?.value) || 0,
+          engagementRate: Number(r.metricValues?.[3]?.value) || 0,
+          avgSessionDuration: Number(r.metricValues?.[4]?.value) || 0,
+        }));
+
+        const dates: Ga4DateRow[] = (datesData.rows || []).map((r: any) => {
+          const rawDate = String(r.dimensionValues?.[0]?.value || '');
+          const formattedDate =
+            rawDate.length === 8
+              ? `${rawDate.slice(0, 4)}-${rawDate.slice(4, 6)}-${rawDate.slice(6, 8)}`
+              : rawDate;
+          return {
+            date: formattedDate,
+            activeUsers: Number(r.metricValues?.[0]?.value) || 0,
+            sessions: Number(r.metricValues?.[1]?.value) || 0,
+            pageViews: Number(r.metricValues?.[2]?.value) || 0,
+          };
+        });
+
+        const nextGa4: Ga4Report = {
+          propertyId: matchedProp.propertyId,
+          propertyName: matchedProp.displayName,
+          accountName: matchedProp.accountName,
+          rangePreset: activePreset,
+          dateRange: { startDate, endDate },
+          totals: {
+            activeUsers: Number(totalVals[0]?.value) || 0,
+            newUsers: Number(totalVals[1]?.value) || 0,
+            sessions: Number(totalVals[2]?.value) || 0,
+            pageViews: Number(totalVals[3]?.value) || 0,
+            avgSessionDuration: Number(totalVals[4]?.value) || 0,
+            engagementRate: Number(totalVals[5]?.value) || 0,
+            bounceRate: Number(totalVals[6]?.value) || 0,
+            engagedSessions: Number(totalVals[7]?.value) || 0,
+            realtimeActiveUsers,
+          },
+          sources,
+          pages,
+          countries,
+          devices,
+          dates,
+          fetchedAt: new Date().toISOString(),
+        };
+
+        setGa4Report(nextGa4);
+        saveGa4Cache(nextGa4, propList);
+        void syncGa4ToServer(nextGa4, true);
+      } catch (err: unknown) {
+        setGa4Error((err as Error).message || 'Failed to load Google Analytics (GA4) data');
+      } finally {
+        setGa4Loading(false);
+      }
+    },
+    [ga4Properties, rangePreset, saveGa4Cache, syncGa4ToServer]
+  );
+
   // Helper to persist non-secret analytics report locally across page refreshes
   const saveReportCache = useCallback(
     (nextReport: SearchAnalyticsReport, nextSites?: Array<{ siteUrl: string; permissionLevel: string }>) => {
       try {
-        // Keep localStorage compact (top 500 queries & pages) so browser storage quota is never exceeded
         const compactReport: SearchAnalyticsReport = {
           ...nextReport,
           rows: nextReport.rows.slice(0, 500),
@@ -228,88 +777,6 @@ export default function GscAnalyticsDashboard() {
     },
     [sites]
   );
-
-  // Sync to /api/gsc/sync/ and optionally push data/gsc-data.json + public/gsc-data.json to GitHub
-  const syncReportToServer = useCallback(async (targetReport: SearchAnalyticsReport, silent = false) => {
-    if (!silent) {
-      setIsSyncing(true);
-      setSyncSuccessMsg(null);
-      setError(null);
-    }
-    try {
-      const res = await fetch('/api/gsc/sync/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          siteUrl: targetReport.siteUrl,
-          rangePreset: targetReport.rangePreset,
-          dateRange: targetReport.dateRange,
-          totalClicks: targetReport.totalClicks,
-          totalImpressions: targetReport.totalImpressions,
-          averageCtr: targetReport.averageCtr,
-          averagePosition: targetReport.averagePosition,
-          rows: targetReport.rows,
-          pages: targetReport.pages,
-          countries: targetReport.countries,
-          devices: targetReport.devices,
-          dates: targetReport.dates,
-          searchAppearance: targetReport.searchAppearance,
-          sitemaps: targetReport.sitemaps,
-          crawlAudit: targetReport.crawlAudit,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        if (!silent) throw new Error(data.error || 'Failed to sync data');
-        return;
-      }
-      setLastSyncedAt(data.data.syncedAt);
-      if (!silent) {
-        let ghConfig: Record<string, unknown> | undefined;
-        try {
-          const savedGh = localStorage.getItem('aitoolhindi_github_config');
-          if (savedGh) ghConfig = JSON.parse(savedGh);
-        } catch {}
-
-        const jsonContent = JSON.stringify(data.data, null, 2);
-        const ghRes = await fetch('/api/github/sync/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'push',
-            config: ghConfig,
-            commitMessage: `Sync All-Time GSC data (${targetReport.totalClicks} clicks, ${targetReport.rows.length} queries) [Admin Panel]`,
-            extraFiles: [
-              { path: 'data/gsc-data.json', content: jsonContent },
-              { path: 'public/gsc-data.json', content: jsonContent },
-            ],
-          }),
-        });
-        const ghData = await ghRes.json().catch(() => ({}));
-        if (ghRes.ok && ghData?.success && ghData?.commitSha) {
-          setSyncSuccessMsg(
-            `All-Time GSC data synced & pushed to GitHub! (${targetReport.rows.length} queries, ${targetReport.pages.length} pages, ${targetReport.countries.length} countries · Commit ${String(ghData.commitSha).slice(0, 7)})`
-          );
-        } else if (ghRes.ok && ghData?.warning) {
-          setSyncSuccessMsg(
-            `Local data synced (${targetReport.totalClicks} clicks, ${targetReport.rows.length} queries), GitHub push ke liye GitHub Settings configure karein.`
-          );
-        } else {
-          setSyncSuccessMsg(
-            `Local data synced (${targetReport.totalClicks} clicks), lekin GitHub push failed: ${ghData?.error || 'Check GitHub Token/Repo'}`
-          );
-        }
-      }
-    } catch (err: unknown) {
-      if (!silent) {
-        setError((err as Error).message || 'Sync failed');
-      }
-    } finally {
-      if (!silent) {
-        setIsSyncing(false);
-      }
-    }
-  }, []);
 
   const fetchSearchAnalytics = useCallback(
     async (
@@ -531,8 +998,8 @@ export default function GscAnalyticsDashboard() {
     [rangePreset, saveReportCache, syncReportToServer]
   );
 
-  // Inspect all published site URLs via GSC URL Inspection API for Crawl & Indexing Report
-  const handleRunCrawlAudit = async () => {
+  // Inspect all published site URLs + sitemap + tool + custom/CSV URLs via GSC URL Inspection API
+  const handleRunCrawlAudit = async (extraUrlsOverride?: string[]) => {
     let activeToken = token;
     if (!activeToken && connectedEmail) {
       try {
@@ -552,8 +1019,31 @@ export default function GscAnalyticsDashboard() {
     setError(null);
 
     try {
-      // Collect canonical URLs: Homepage + Free Tools + Published articles from posts-summary.json
-      const urlsToInspect: string[] = ['https://aitoolhindi.online/'];
+      const urlsToInspect: string[] = [
+        'https://aitoolhindi.online/',
+        'https://aitoolhindi.online/free-tools/',
+        'https://aitoolhindi.online/free-prompt-generator-online/',
+        'https://aitoolhindi.online/tools/',
+        'https://aitoolhindi.online/privacy-policy/',
+        'https://aitoolhindi.online/terms-conditions/',
+        'https://aitoolhindi.online/about-us/',
+        'https://aitoolhindi.online/contact-us/',
+        'https://aitoolhindi.online/disclaimer/',
+      ];
+
+      // 1) Parse live /sitemap.xml URLs
+      try {
+        const smRes = await fetch('/sitemap.xml');
+        if (smRes.ok) {
+          const xml = await smRes.text();
+          const locMatches = xml.matchAll(/<loc>(.*?)<\/loc>/gi);
+          for (const m of locMatches) {
+            if (m[1]?.trim()) urlsToInspect.push(m[1].trim());
+          }
+        }
+      } catch {}
+
+      // 2) Add all published/noIndex post URLs from posts-summary.json
       try {
         const postsRes = await fetch('/posts-summary.json');
         if (postsRes.ok) {
@@ -567,19 +1057,30 @@ export default function GscAnalyticsDashboard() {
             }
           }
         }
-      } catch {
-        // Fallback to pages already found in report
-      }
+      } catch {}
 
+      // 3) Add all clean traffic URLs from GSC Pages report
       if (report?.pages) {
         for (const p of report.pages) {
-          if (p.page && !p.page.includes('#') && !urlsToInspect.includes(p.page) && urlsToInspect.length < 60) {
+          if (p.page && !p.page.includes('#')) {
             urlsToInspect.push(p.page);
           }
         }
       }
 
-      const uniqueUrls = Array.from(new Set(urlsToInspect)).slice(0, 50);
+      // 4) Add custom pasted / CSV-imported URLs if provided
+      const rawCustom =
+        extraUrlsOverride && extraUrlsOverride.length > 0
+          ? extraUrlsOverride
+          : customAuditUrls
+              .split(/[\r\n,\s]+/)
+              .map((u) => u.trim())
+              .filter((u) => /^https?:\/\//i.test(u));
+      for (const u of rawCustom) {
+        urlsToInspect.push(u);
+      }
+
+      const uniqueUrls = Array.from(new Set(urlsToInspect)).slice(0, 200);
       setCrawlProgress({ done: 0, total: uniqueUrls.length });
 
       const results: CrawlAuditRow[] = [];
@@ -645,17 +1146,25 @@ export default function GscAnalyticsDashboard() {
       }
 
       if (report) {
-        crawlAuditRef.current = results;
+        // Merge with existing results if extraUrlsOverride was run for custom CSV URLs
+        const mergedMap = new Map<string, CrawlAuditRow>();
+        if (extraUrlsOverride && extraUrlsOverride.length > 0 && Array.isArray(report.crawlAudit)) {
+          for (const prev of report.crawlAudit) mergedMap.set(prev.url, prev);
+        }
+        for (const r of results) mergedMap.set(r.url, r);
+        const finalResults = Array.from(mergedMap.values());
+
+        crawlAuditRef.current = finalResults;
         const updatedReport: SearchAnalyticsReport = {
           ...report,
-          crawlAudit: results,
+          crawlAudit: finalResults,
           fetchedAt: new Date().toISOString(),
         };
         setReport(updatedReport);
         saveReportCache(updatedReport);
         await syncReportToServer(updatedReport, true);
         setSyncSuccessMsg(
-          `Crawl & Indexing Audit complete! (${results.length} URLs inspected & synced for AI analysis)`
+          `Page Indexing Audit complete! (${finalResults.length} URLs inspected & synced for AI analysis)`
         );
       }
     } catch (err: unknown) {
@@ -663,6 +1172,28 @@ export default function GscAnalyticsDashboard() {
     } finally {
       setCrawlLoading(false);
       setCrawlProgress(null);
+    }
+  };
+
+  const handleGscCsvImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const extracted = Array.from(
+        new Set(text.match(/https?:\/\/(?:www\.)?aitoolhindi\.online[^\s,"'<>]*/gi) || [])
+      );
+      if (extracted.length === 0) {
+        setError('CSV file me aitoolhindi.online ka koi URL nahi mila. GSC Export CSV ("Table.csv") upload karein.');
+        return;
+      }
+      setCustomAuditUrls(extracted.join('\n'));
+      setShowCustomAuditBox(true);
+      await handleRunCrawlAudit(extracted);
+    } catch {
+      setError('CSV file read karne me error aaya.');
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -690,9 +1221,13 @@ export default function GscAnalyticsDashboard() {
               ? preferredSite
               : siteList[0].siteUrl;
           setSelectedSite(targetSite);
-          await fetchSearchAnalytics(accessToken, targetSite, presetOverride, siteList);
+          await Promise.all([
+            fetchSearchAnalytics(accessToken, targetSite, presetOverride, siteList),
+            fetchGa4Data(accessToken, presetOverride, selectedGa4Property || undefined),
+          ]);
         } else {
           setError('Google Search Console me koi verified website/property nahi mili.');
+          await fetchGa4Data(accessToken, presetOverride, selectedGa4Property || undefined);
         }
       } catch (err: unknown) {
         setError((err as Error).message || 'Failed to connect to Google Search Console');
@@ -700,7 +1235,7 @@ export default function GscAnalyticsDashboard() {
         setLoading(false);
       }
     },
-    [fetchSearchAnalytics]
+    [fetchSearchAnalytics, fetchGa4Data, selectedGa4Property]
   );
 
   // Restore cached dashboard report + server snapshot on mount, and load GIS SDK
@@ -732,7 +1267,24 @@ export default function GscAnalyticsDashboard() {
       }
 
       try {
-        const r = await fetch('/api/gsc/sync/');
+        const cachedGa4Raw = localStorage.getItem(GA4_CACHE_KEY);
+        if (cachedGa4Raw && active) {
+          const parsedGa4 = JSON.parse(cachedGa4Raw);
+          if (parsedGa4?.report) {
+            setGa4Report(parsedGa4.report);
+            setSelectedGa4Property(parsedGa4.report.propertyId || '');
+          }
+          if (Array.isArray(parsedGa4?.properties)) {
+            setGa4Properties(parsedGa4.properties);
+          }
+        }
+      } catch {}
+
+      try {
+        const [r, ga4R] = await Promise.all([
+          fetch('/api/gsc/sync/'),
+          fetch('/api/ga4/sync/').catch(() => null),
+        ]);
         const res = await r.json();
         if (active && res?.success && res.data) {
           setLastSyncedAt(res.data.syncedAt);
@@ -758,6 +1310,13 @@ export default function GscAnalyticsDashboard() {
             setReport(serverReport);
             setSelectedSite(res.data.siteUrl);
             if (res.data.rangePreset) setRangePreset(res.data.rangePreset);
+          }
+        }
+        if (ga4R && ga4R.ok && active) {
+          const ga4Res = await ga4R.json();
+          if (ga4Res?.success && ga4Res.data) {
+            setGa4Report((prev) => prev || { ...ga4Res.data, fetchedAt: ga4Res.data.syncedAt });
+            setSelectedGa4Property((prev) => prev || ga4Res.data.propertyId || '');
           }
         }
       } catch {
@@ -854,7 +1413,10 @@ export default function GscAnalyticsDashboard() {
   const handleRefreshClick = async (presetOverride?: RangePreset) => {
     const targetPreset = presetOverride || rangePreset;
     if (token && selectedSite) {
-      await fetchSearchAnalytics(token, selectedSite, targetPreset);
+      await Promise.all([
+        fetchSearchAnalytics(token, selectedSite, targetPreset),
+        fetchGa4Data(token, targetPreset, selectedGa4Property || undefined),
+      ]);
       return;
     }
     if (token && !selectedSite) {
@@ -870,7 +1432,10 @@ export default function GscAnalyticsDashboard() {
         });
         setToken(silentToken);
         if (selectedSite) {
-          await fetchSearchAnalytics(silentToken, selectedSite, targetPreset);
+          await Promise.all([
+            fetchSearchAnalytics(silentToken, selectedSite, targetPreset),
+            fetchGa4Data(silentToken, targetPreset, selectedGa4Property || undefined),
+          ]);
         } else {
           await fetchSites(silentToken, undefined, targetPreset);
         }
@@ -885,7 +1450,10 @@ export default function GscAnalyticsDashboard() {
   const handleRangeChange = async (nextPreset: RangePreset) => {
     setRangePreset(nextPreset);
     if (token && selectedSite) {
-      await fetchSearchAnalytics(token, selectedSite, nextPreset);
+      await Promise.all([
+        fetchSearchAnalytics(token, selectedSite, nextPreset),
+        fetchGa4Data(token, nextPreset, selectedGa4Property || undefined),
+      ]);
     }
   };
 
@@ -909,69 +1477,93 @@ export default function GscAnalyticsDashboard() {
     setSites([]);
     setSelectedSite('');
     setReport(null);
+    setGa4Properties([]);
+    setSelectedGa4Property('');
+    setGa4Report(null);
+    setGa4Error(null);
     setError(null);
     setSyncSuccessMsg(null);
     try {
       localStorage.removeItem(REPORT_CACHE_KEY);
+      localStorage.removeItem(GA4_CACHE_KEY);
     } catch {}
   };
 
   const handleCopyReportForAi = () => {
-    if (!report) return;
-    const topQueries = report.rows.slice(0, 60).map((r) => ({
-      q: r.query,
-      c: r.clicks,
-      i: r.impressions,
-      ctr: Number((r.ctr * 100).toFixed(1)),
-      pos: Number(r.position.toFixed(1)),
-    }));
-    const topPages = (report.pages || []).slice(0, 40).map((p) => ({
-      url: p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/',
-      c: p.clicks,
-      i: p.impressions,
-      ctr: Number((p.ctr * 100).toFixed(1)),
-      pos: Number(p.position.toFixed(1)),
-    }));
-    const countries = (report.countries || []).slice(0, 20).map((c) => ({
-      country: formatCountryName(c.country),
-      c: c.clicks,
-      i: c.impressions,
-      ctr: Number((c.ctr * 100).toFixed(1)),
-      pos: Number(c.position.toFixed(1)),
-    }));
-    const devices = (report.devices || []).map((d) => ({
-      device: d.device,
-      c: d.clicks,
-      i: d.impressions,
-      ctr: Number((d.ctr * 100).toFixed(1)),
-      pos: Number(d.position.toFixed(1)),
-    }));
-    const crawlIssues = (report.crawlAudit || []).map((a) => ({
-      url: a.url.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/',
-      verdict: a.verdict,
-      coverage: a.coverageState,
-      fetch: a.pageFetchState,
-      lastCrawl: a.lastCrawlTime,
-    }));
+    if (!report && !ga4Report) return;
 
-    const payload = {
-      site: report.siteUrl,
-      range: `${report.dateRange.startDate} to ${report.dateRange.endDate} (${report.rangePreset})`,
-      totals: {
-        clicks: report.totalClicks,
-        impressions: report.totalImpressions,
-        ctrPercent: Number((report.averageCtr * 100).toFixed(2)),
-        avgPosition: Number(report.averagePosition.toFixed(1)),
-      },
-      devices,
-      countries,
-      topQueries,
-      topPages,
-      sitemaps: report.sitemaps || [],
-      crawlAudit: crawlIssues,
-    };
+    const payload: Record<string, unknown> = {};
 
-    const promptText = `Yeh mera complete Google Search Console data hai (${report.dateRange.startDate} to ${report.dateRange.endDate}). Isko deeply analyse karke site ka complete skeleton, ranking strengths, indexing issues aur action plan batao:\n\`\`\`json\n${JSON.stringify(payload)}\n\`\`\``;
+    if (report) {
+      payload.gsc = {
+        site: report.siteUrl,
+        range: `${report.dateRange.startDate} to ${report.dateRange.endDate} (${report.rangePreset})`,
+        totals: {
+          clicks: report.totalClicks,
+          impressions: report.totalImpressions,
+          ctrPercent: Number((report.averageCtr * 100).toFixed(2)),
+          avgPosition: Number(report.averagePosition.toFixed(1)),
+        },
+        devices: (report.devices || []).map((d) => ({
+          device: d.device,
+          c: d.clicks,
+          i: d.impressions,
+          ctr: Number((d.ctr * 100).toFixed(1)),
+          pos: Number(d.position.toFixed(1)),
+        })),
+        countries: (report.countries || []).slice(0, 20).map((c) => ({
+          country: formatCountryName(c.country),
+          c: c.clicks,
+          i: c.impressions,
+          ctr: Number((c.ctr * 100).toFixed(1)),
+          pos: Number(c.position.toFixed(1)),
+        })),
+        topQueries: report.rows.slice(0, 60).map((r) => ({
+          q: r.query,
+          c: r.clicks,
+          i: r.impressions,
+          ctr: Number((r.ctr * 100).toFixed(1)),
+          pos: Number(r.position.toFixed(1)),
+        })),
+        topPages: (report.pages || []).slice(0, 40).map((p) => ({
+          url: p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/',
+          c: p.clicks,
+          i: p.impressions,
+          ctr: Number((p.ctr * 100).toFixed(1)),
+          pos: Number(p.position.toFixed(1)),
+        })),
+        sitemaps: report.sitemaps || [],
+        crawlAudit: (report.crawlAudit || []).map((a) => ({
+          url: a.url.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/',
+          verdict: a.verdict,
+          coverage: a.coverageState,
+          fetch: a.pageFetchState,
+          lastCrawl: a.lastCrawlTime,
+        })),
+      };
+    }
+
+    if (ga4Report) {
+      payload.ga4 = {
+        property: `${ga4Report.propertyName} (${ga4Report.propertyId})`,
+        range: `${ga4Report.dateRange.startDate} to ${ga4Report.dateRange.endDate}`,
+        totals: {
+          activeUsers: ga4Report.totals.activeUsers,
+          newUsers: ga4Report.totals.newUsers,
+          sessions: ga4Report.totals.sessions,
+          pageViews: ga4Report.totals.pageViews,
+          avgSessionSec: Math.round(ga4Report.totals.avgSessionDuration),
+          engagementRatePercent: Number((ga4Report.totals.engagementRate * 100).toFixed(1)),
+          bounceRatePercent: Number((ga4Report.totals.bounceRate * 100).toFixed(1)),
+        },
+        sources: ga4Report.sources.slice(0, 20),
+        topPages: ga4Report.pages.slice(0, 30),
+        devices: ga4Report.devices,
+        countries: ga4Report.countries.slice(0, 20),
+      };
+    }
+
+    const promptText = `Yeh mera complete Search Console + Google Analytics (GA4) data hai. Isko deeply analyse karke site ka complete skeleton, traffic sources, user behavior, indexing issues aur action plan batao:\n\`\`\`json\n${JSON.stringify(payload)}\n\`\`\``;
     navigator.clipboard.writeText(promptText);
     setCopiedReport(true);
     setTimeout(() => setCopiedReport(false), 3000);
@@ -983,15 +1575,15 @@ export default function GscAnalyticsDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-950 tracking-tight">
-            Google Search Console &amp; Full SEO Audit
+            Search Console &amp; Google Analytics (GA4)
           </h1>
           <p className="text-sm text-slate-600 font-medium">
-            All-Time Queries, Pages, Countries, Devices, Sitemaps aur URL Crawl Inspection.
+            All-Time SEO Queries, Indexing Audit, Real GA4 Users, Sessions, Traffic Sources &amp; Engagement.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {!token && !report ? (
+          {!token && !report && !ga4Report ? (
             <button
               type="button"
               onClick={handleGoogleLogin}
@@ -1006,7 +1598,7 @@ export default function GscAnalyticsDashboard() {
               ) : (
                 <>
                   <Search className="w-4 h-4" />
-                  <span>Connect Google Search Console</span>
+                  <span>Connect GSC &amp; GA4</span>
                 </>
               )}
             </button>
@@ -1015,10 +1607,10 @@ export default function GscAnalyticsDashboard() {
               <button
                 type="button"
                 onClick={() => handleRefreshClick()}
-                disabled={analyticsLoading || isLoggingIn || isSyncing}
+                disabled={analyticsLoading || ga4Loading || isLoggingIn || isSyncing}
                 className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl cursor-pointer transition-all disabled:opacity-50"
               >
-                {analyticsLoading || isLoggingIn ? (
+                {analyticsLoading || ga4Loading || isLoggingIn ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
                   <RefreshCw className="w-4 h-4 text-orange-400" />
@@ -1026,12 +1618,12 @@ export default function GscAnalyticsDashboard() {
                 <span>{token ? 'Refresh All-Time Data' : 'Fetch Fresh Live Data'}</span>
               </button>
 
-              {report && (
+              {(report || ga4Report) && (
                 <>
                   <button
                     type="button"
-                    onClick={() => syncReportToServer(report, false)}
-                    disabled={isSyncing || analyticsLoading}
+                    onClick={() => syncReportToServer(report, false, ga4Report)}
+                    disabled={isSyncing || analyticsLoading || ga4Loading}
                     className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-orange-600/20 cursor-pointer transition-all disabled:opacity-50"
                   >
                     {isSyncing ? (
@@ -1053,7 +1645,7 @@ export default function GscAnalyticsDashboard() {
                 </>
               )}
 
-              {(token || connectedEmail || report) && (
+              {(token || connectedEmail || report || ga4Report) && (
                 <button
                   type="button"
                   onClick={handleDisconnect}
@@ -1070,7 +1662,7 @@ export default function GscAnalyticsDashboard() {
       </div>
 
       {/* Status Bar */}
-      {(connectedEmail || report) && (
+      {(connectedEmail || report || ga4Report) && (
         <div className="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-3">
             {connectedEmail && (
@@ -1149,8 +1741,41 @@ export default function GscAnalyticsDashboard() {
         </div>
       )}
 
+      {/* Top Platform Switcher: GSC vs GA4 */}
+      {(token || report || ga4Report) && (
+        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-100 rounded-2xl w-fit border border-slate-200">
+          <button
+            type="button"
+            onClick={() => setActivePlatform('gsc')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+              activePlatform === 'gsc'
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-950'
+            }`}
+          >
+            <Search className="w-3.5 h-3.5 text-orange-400" />
+            <span>Search Console (SEO)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePlatform('ga4')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+              activePlatform === 'ga4'
+                ? 'bg-orange-600 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-950'
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5" />
+            <span>
+              Google Analytics (GA4)
+              {ga4Report ? ` · ${ga4Report.totals.activeUsers.toLocaleString()} Users` : ''}
+            </span>
+          </button>
+        </div>
+      )}
+
       {/* AI Chat Instruction Card */}
-      {report && (
+      {(report || ga4Report) && (
         <div className="bg-gradient-to-br from-orange-50/70 to-amber-50/50 border border-orange-200/80 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-600/20">
@@ -1159,7 +1784,7 @@ export default function GscAnalyticsDashboard() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-orange-700">
-                  Complete SEO Skeleton Ready ({RANGE_OPTIONS.find((o) => o.id === report.rangePreset)?.label || 'All-Time'})
+                  Complete SEO + Analytics Ready ({RANGE_OPTIONS.find((o) => o.id === (report?.rangePreset || ga4Report?.rangePreset || rangePreset))?.label || 'All-Time'})
                 </span>
                 {lastSyncedAt && (
                   <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">
@@ -1168,7 +1793,13 @@ export default function GscAnalyticsDashboard() {
                 )}
               </div>
               <p className="text-xs text-slate-700 font-medium mt-0.5">
-                {report.rows.length} Queries · {report.pages?.length || 0} Pages · {report.countries?.length || 0} Countries · {report.devices?.length || 0} Devices · {report.crawlAudit?.length || 0} URLs Inspected.
+                {report
+                  ? `GSC: ${report.rows.length} Queries · ${report.pages?.length || 0} Pages · ${report.crawlAudit?.length || 0} URLs Audited`
+                  : 'GSC pending'}
+                {' · '}
+                {ga4Report
+                  ? `GA4: ${ga4Report.totals.activeUsers.toLocaleString()} Users · ${ga4Report.totals.pageViews.toLocaleString()} Views`
+                  : 'GA4 ready to fetch'}
               </p>
               {lastSyncedAt && (
                 <p className="text-[11px] text-slate-500 font-medium mt-0.5 flex items-center gap-1.5">
@@ -1181,23 +1812,42 @@ export default function GscAnalyticsDashboard() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleRunCrawlAudit}
-            disabled={crawlLoading}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold rounded-xl shadow-sm cursor-pointer transition-all shrink-0 disabled:opacity-50"
-          >
-            {crawlLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-400" /> : <Radar className="w-3.5 h-3.5 text-orange-400" />}
-            <span>
-              {crawlProgress
-                ? `Inspecting ${crawlProgress.done}/${crawlProgress.total}...`
-                : 'Run Full Crawl & Index Audit'}
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {activePlatform === 'ga4' && (
+              <button
+                type="button"
+                onClick={async () => {
+                  if (token) {
+                    await fetchGa4Data(token, rangePreset, selectedGa4Property || undefined);
+                  } else {
+                    await handleGoogleLogin();
+                  }
+                }}
+                disabled={ga4Loading}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold rounded-xl shadow-sm cursor-pointer transition-all disabled:opacity-50"
+              >
+                {ga4Loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <BarChart3 className="w-3.5 h-3.5" />}
+                <span>{ga4Loading ? 'Fetching GA4...' : 'Fetch Live GA4 Data'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => handleRunCrawlAudit()}
+              disabled={crawlLoading}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold rounded-xl shadow-sm cursor-pointer transition-all disabled:opacity-50"
+            >
+              {crawlLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-400" /> : <Radar className="w-3.5 h-3.5 text-orange-400" />}
+              <span>
+                {crawlProgress
+                  ? `Inspecting ${crawlProgress.done}/${crawlProgress.total}...`
+                  : 'Run Full Crawl & Index Audit'}
+              </span>
+            </button>
+          </div>
         </div>
       )}
 
-      {!token && !report ? (
+      {!token && !report && !ga4Report ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center space-y-6 shadow-sm">
           <div className="w-14 h-14 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mx-auto">
             <TrendingUp className="w-7 h-7" />
@@ -1276,7 +1926,399 @@ export default function GscAnalyticsDashboard() {
       ) : loading ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-12 flex items-center justify-center gap-3 text-slate-600 font-bold">
           <Loader2 className="w-5 h-5 animate-spin text-orange-600" />
-          <span>Loading Search Console properties...</span>
+          <span>Loading Search Console &amp; Google Analytics properties...</span>
+        </div>
+      ) : activePlatform === 'ga4' ? (
+        /* ================= GOOGLE ANALYTICS (GA4) DASHBOARD ================= */
+        <div className="space-y-6">
+          {/* GA4 Error Banner with Direct Cloud Console Enable Links */}
+          {ga4Error && (
+            <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm font-medium space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <span className="leading-relaxed break-words">{ga4Error}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleGoogleLogin}
+                  className="px-3 py-1.5 bg-red-700 hover:bg-red-800 text-white text-xs font-bold rounded-lg shrink-0 cursor-pointer"
+                >
+                  Re-Sign in
+                </button>
+              </div>
+              {(ga4Error.includes('analyticsadmin.googleapis.com') ||
+                ga4Error.includes('analyticsdata.googleapis.com') ||
+                ga4Error.includes('827001002424') ||
+                ga4Error.toLowerCase().includes('disabled')) && (
+                <div className="pt-2 border-t border-red-200/70 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href="https://console.developers.google.com/apis/api/analyticsadmin.googleapis.com/overview?project=827001002424"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold rounded-xl"
+                    >
+                      <span>Enable Analytics Admin API</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href="https://console.developers.google.com/apis/api/analyticsdata.googleapis.com/overview?project=827001002424"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold rounded-xl"
+                    >
+                      <span>Enable Analytics Data API</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                  <p className="text-xs text-red-800 font-semibold">
+                    Important: Cloud Project <strong>827001002424</strong> aapke <strong>iphone15cover@gmail.com</strong> (bina &apos;s&apos;) account par bana hai. Agar aapne galti se <code>iphone15covers@gmail.com</code> par API enable ki thi, toh upar wale links <strong>iphone15cover@gmail.com</strong> se open karke Enable dabaye.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* GA4 Property & Date Range Selector */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-orange-600" />
+                <span className="text-xs font-bold text-slate-700">GA4 Property:</span>
+                {ga4Properties.length > 0 ? (
+                  <select
+                    value={selectedGa4Property}
+                    onChange={(e) => {
+                      setSelectedGa4Property(e.target.value);
+                      if (token) fetchGa4Data(token, rangePreset, e.target.value, ga4Properties);
+                    }}
+                    className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-orange-500/20"
+                  >
+                    {ga4Properties.map((p) => (
+                      <option key={p.propertyId} value={p.propertyId}>
+                        {p.displayName} ({p.propertyId.replace('properties/', '')})
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900">
+                    {ga4Report ? `${ga4Report.propertyName}` : 'Not connected yet'}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <CalendarRange className="w-3.5 h-3.5 text-slate-500 ml-1.5" />
+                {RANGE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleRangeChange(opt.id)}
+                    disabled={ga4Loading || analyticsLoading}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
+                      rangePreset === opt.id
+                        ? 'bg-orange-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 text-xs">
+              {ga4Report?.dateRange && (
+                <span className="text-slate-500 font-semibold">
+                  {ga4Report.dateRange.startDate} → {ga4Report.dateRange.endDate}
+                </span>
+              )}
+              <a
+                href="https://analytics.google.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-orange-600 hover:underline"
+              >
+                <span>Open GA4</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {!ga4Report && !ga4Loading ? (
+            <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto">
+                <Users className="w-6 h-6" />
+              </div>
+              <div className="space-y-1 max-w-md mx-auto">
+                <h3 className="text-base font-extrabold text-slate-950">Fetch Google Analytics (GA4) Data</h3>
+                <p className="text-xs text-slate-600">
+                  Real active users, pageviews, traffic sources (Google, Direct, Discover, Social), avg session time aur engagement metrics fetch karne ke liye neeche click karein.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  if (token) {
+                    await fetchGa4Data(token, rangePreset, selectedGa4Property || undefined);
+                  } else {
+                    await handleRefreshClick();
+                  }
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-orange-600/20 cursor-pointer"
+              >
+                <BarChart3 className="w-4 h-4" />
+                <span>Load GA4 Analytics Now</span>
+              </button>
+            </div>
+          ) : ga4Loading ? (
+            <div className="bg-white rounded-3xl border border-slate-200 p-12 flex items-center justify-center gap-3 text-slate-600 font-bold">
+              <Loader2 className="w-5 h-5 animate-spin text-orange-600" />
+              <span>Fetching All-Time Google Analytics (GA4) metrics...</span>
+            </div>
+          ) : ga4Report ? (
+            <>
+              {/* 4 GA4 Overview Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Active Users {typeof ga4Report.totals.realtimeActiveUsers === 'number' ? `(Live: ${ga4Report.totals.realtimeActiveUsers})` : ''}
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums">
+                    {ga4Report.totals.activeUsers.toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-semibold">
+                    {ga4Report.totals.newUsers.toLocaleString()} New Users
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Sessions &amp; Views
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-purple-600 tabular-nums">
+                    {ga4Report.totals.pageViews.toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-semibold">
+                    {ga4Report.totals.sessions.toLocaleString()} Total Sessions
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Engagement Rate
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums">
+                    {(ga4Report.totals.engagementRate * 100).toFixed(1)}%
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-semibold">
+                    Bounce Rate: {(ga4Report.totals.bounceRate * 100).toFixed(1)}%
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Avg Engagement Time
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-orange-600 tabular-nums">
+                    {formatDuration(ga4Report.totals.avgSessionDuration)}
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-semibold">
+                    {ga4Report.totals.engagedSessions.toLocaleString()} Engaged Sessions
+                  </div>
+                </div>
+              </div>
+
+              {/* GA4 Sub-Tabs */}
+              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+                <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setGa4ActiveTab('sources')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      ga4ActiveTab === 'sources'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>Traffic Sources ({ga4Report.sources.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGa4ActiveTab('pages')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      ga4ActiveTab === 'pages'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Top Pages ({ga4Report.pages.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGa4ActiveTab('countries')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      ga4ActiveTab === 'countries'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>Countries ({ga4Report.countries.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGa4ActiveTab('devices')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      ga4ActiveTab === 'devices'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <MonitorSmartphone className="w-3.5 h-3.5" />
+                    <span>Devices ({ga4Report.devices.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGa4ActiveTab('dates')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      ga4ActiveTab === 'dates'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    <Activity className="w-3.5 h-3.5" />
+                    <span>Daily Trend ({ga4Report.dates.length})</span>
+                  </button>
+                </div>
+
+                {ga4ActiveTab === 'sources' ? (
+                  <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead className="sticky top-0 bg-slate-50 z-10">
+                        <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                          <th className="py-3 px-4">Channel</th>
+                          <th className="py-3 px-4">Source / Medium</th>
+                          <th className="py-3 px-4 text-right">Sessions</th>
+                          <th className="py-3 px-4 text-right">Users</th>
+                          <th className="py-3 px-4 text-right">Views</th>
+                          <th className="py-3 px-4 text-right">Eng. Rate</th>
+                          <th className="py-3 px-4 text-right">Avg Time</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-medium">
+                        {ga4Report.sources.map((s, idx) => (
+                          <tr key={idx} className="hover:bg-orange-50/30">
+                            <td className="py-3 px-4 font-extrabold text-slate-950">{s.channel}</td>
+                            <td className="py-3 px-4 text-slate-600 font-mono text-[11px]">{s.sourceMedium}</td>
+                            <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">{s.sessions.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{s.activeUsers.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{s.pageViews.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{(s.engagementRate * 100).toFixed(1)}%</td>
+                            <td className="py-3 px-4 text-right tabular-nums text-slate-600">{formatDuration(s.avgSessionDuration)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : ga4ActiveTab === 'pages' ? (
+                  <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead className="sticky top-0 bg-slate-50 z-10">
+                        <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                          <th className="py-3 px-4">Page Path</th>
+                          <th className="py-3 px-4 text-right">Views</th>
+                          <th className="py-3 px-4 text-right">Users</th>
+                          <th className="py-3 px-4 text-right">Eng. Rate</th>
+                          <th className="py-3 px-4 text-right">Avg Time</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-medium">
+                        {ga4Report.pages.map((p, idx) => (
+                          <tr key={idx} className="hover:bg-orange-50/30">
+                            <td className="py-3 px-4 font-bold text-slate-900 max-w-md truncate" title={`${p.path} — ${p.title}`}>
+                              {p.path}
+                            </td>
+                            <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">{p.pageViews.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{p.activeUsers.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{(p.engagementRate * 100).toFixed(1)}%</td>
+                            <td className="py-3 px-4 text-right tabular-nums text-slate-600">{formatDuration(p.avgSessionDuration)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : ga4ActiveTab === 'countries' ? (
+                  <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead className="sticky top-0 bg-slate-50 z-10">
+                        <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                          <th className="py-3 px-4">Country</th>
+                          <th className="py-3 px-4 text-right">Users</th>
+                          <th className="py-3 px-4 text-right">Sessions</th>
+                          <th className="py-3 px-4 text-right">Views</th>
+                          <th className="py-3 px-4 text-right">Eng. Rate</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-medium">
+                        {ga4Report.countries.map((c, idx) => (
+                          <tr key={idx} className="hover:bg-orange-50/30">
+                            <td className="py-3 px-4 font-bold text-slate-950">{c.country}</td>
+                            <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">{c.activeUsers.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{c.sessions.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{c.pageViews.toLocaleString()}</td>
+                            <td className="py-3 px-4 text-right tabular-nums">{(c.engagementRate * 100).toFixed(1)}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : ga4ActiveTab === 'devices' ? (
+                  <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {ga4Report.devices.map((d, idx) => (
+                      <div key={idx} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-orange-600">{d.device}</div>
+                        <div className="flex items-baseline justify-between">
+                          <span className="text-2xl font-extrabold text-slate-950 tabular-nums">{d.activeUsers.toLocaleString()} users</span>
+                          <span className="text-xs font-bold text-emerald-700">{(d.engagementRate * 100).toFixed(1)}% eng</span>
+                        </div>
+                        <div className="text-[11px] text-slate-600 flex justify-between">
+                          <span>{d.pageViews.toLocaleString()} views</span>
+                          <span>Avg {formatDuration(d.avgSessionDuration)}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead className="sticky top-0 bg-slate-50 z-10">
+                        <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                          <th className="py-3 px-4">Date</th>
+                          <th className="py-3 px-4 text-right">Users</th>
+                          <th className="py-3 px-4 text-right">Sessions</th>
+                          <th className="py-3 px-4 text-right">Pageviews</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-medium">
+                        {ga4Report.dates.map((d, idx) => (
+                          <tr key={idx} className="hover:bg-orange-50/30">
+                            <td className="py-2.5 px-4 font-bold text-slate-950 font-mono">{d.date}</td>
+                            <td className="py-2.5 px-4 text-right tabular-nums text-emerald-700 font-bold">{d.activeUsers.toLocaleString()}</td>
+                            <td className="py-2.5 px-4 text-right tabular-nums">{d.sessions.toLocaleString()}</td>
+                            <td className="py-2.5 px-4 text-right tabular-nums">{d.pageViews.toLocaleString()}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : null}
         </div>
       ) : (
         <div className="space-y-6">
@@ -1698,26 +2740,71 @@ export default function GscAnalyticsDashboard() {
             ) : (
               /* Crawl & Index Tab */
               <div className="p-5 sm:p-6 space-y-6">
-                {/* Sitemaps Summary */}
+                {/* Sitemaps & Actions Header */}
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                      Sitemaps Status (Google Search Console)
+                      Indexing &gt; Pages Audit + Sitemaps Status
                     </h4>
-                    <button
-                      type="button"
-                      onClick={handleRunCrawlAudit}
-                      disabled={crawlLoading}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold rounded-xl cursor-pointer transition-all disabled:opacity-50"
-                    >
-                      {crawlLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Radar className="w-3.5 h-3.5" />}
-                      <span>
-                        {crawlProgress
-                          ? `Inspecting ${crawlProgress.done}/${crawlProgress.total}...`
-                          : 'Inspect All Published URLs (Crawl Audit)'}
-                      </span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl cursor-pointer transition-all">
+                        <Upload className="w-3.5 h-3.5 text-slate-600" />
+                        <span>Import GSC Export CSV</span>
+                        <input
+                          type="file"
+                          accept=".csv,.txt"
+                          onChange={handleGscCsvImport}
+                          className="hidden"
+                          disabled={crawlLoading}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setShowCustomAuditBox(!showCustomAuditBox)}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-all"
+                      >
+                        <span>{showCustomAuditBox ? 'Hide Custom URLs' : '+ Custom URLs'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRunCrawlAudit()}
+                        disabled={crawlLoading}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold rounded-xl cursor-pointer transition-all disabled:opacity-50"
+                      >
+                        {crawlLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Radar className="w-3.5 h-3.5" />}
+                        <span>
+                          {crawlProgress
+                            ? `Inspecting ${crawlProgress.done}/${crawlProgress.total}...`
+                            : 'Inspect All Site URLs (Full Audit)'}
+                        </span>
+                      </button>
+                    </div>
                   </div>
+
+                  {showCustomAuditBox && (
+                    <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                      <p className="text-[11px] text-slate-600 font-medium">
+                        GSC ke &quot;Indexing &gt; Pages&quot; screen me top-right <strong>EXPORT</strong> se download ki gayi CSV file upload karein ya extra 404/redirect URLs neeche paste karke Inspect karein:
+                      </p>
+                      <textarea
+                        rows={3}
+                        value={customAuditUrls}
+                        onChange={(e) => setCustomAuditUrls(e.target.value)}
+                        placeholder="https://aitoolhindi.online/old-page/&#10;https://aitoolhindi.online/page/4/"
+                        className="w-full p-2.5 text-xs font-mono bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-orange-500/20"
+                      />
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => handleRunCrawlAudit()}
+                          disabled={crawlLoading || !customAuditUrls.trim()}
+                          className="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer disabled:opacity-50"
+                        >
+                          Inspect Pasted URLs Now
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   {report?.sitemaps && report.sitemaps.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1749,73 +2836,171 @@ export default function GscAnalyticsDashboard() {
                   )}
                 </div>
 
-                {/* URL Inspection Crawl Audit Table */}
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                      Per-URL Crawl &amp; Indexing Inspection ({report?.crawlAudit?.length || 0} URLs)
-                    </h4>
-                    <span className="text-[11px] text-slate-500">
-                      Note: Google Search Console API provides URL Inspection &amp; Sitemaps telemetry (aggregate Settings &gt; Crawl Stats graph Google API me available nahi hota).
-                    </span>
-                  </div>
+                {/* Page Indexing Reasons Breakdown (like GSC Indexing > Pages) */}
+                {report?.crawlAudit && report.crawlAudit.length > 0 && (() => {
+                  const auditRows = report.crawlAudit;
+                  const indexedCount = auditRows.filter((r) => r.verdict === 'PASS').length;
+                  const notIndexedCount = auditRows.length - indexedCount;
+                  const reasonCounts = Object.entries(
+                    auditRows.reduce<Record<string, { count: number; isPass: boolean }>>((acc, item) => {
+                      const key = item.coverageState || item.verdict || 'Unknown';
+                      if (!acc[key]) acc[key] = { count: 0, isPass: item.verdict === 'PASS' };
+                      acc[key].count += 1;
+                      return acc;
+                    }, {})
+                  ).sort((a, b) => b[1].count - a[1].count);
 
-                  {report?.crawlAudit && report.crawlAudit.length > 0 ? (
-                    <div className="overflow-x-auto max-h-[460px] overflow-y-auto border border-slate-200 rounded-xl">
-                      <table className="w-full text-left border-collapse text-xs">
-                        <thead className="sticky top-0 bg-slate-50 z-10">
-                          <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
-                            <th className="py-2.5 px-4">URL</th>
-                            <th className="py-2.5 px-4">Verdict</th>
-                            <th className="py-2.5 px-4">Coverage / Index State</th>
-                            <th className="py-2.5 px-4">Fetch / Robots</th>
-                            <th className="py-2.5 px-4">Last Crawl</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 font-medium">
-                          {report.crawlAudit.map((item, idx) => (
-                            <tr key={idx} className="hover:bg-orange-50/20">
-                              <td className="py-2.5 px-4 font-bold text-slate-900 max-w-xs truncate" title={item.url}>
-                                {item.url.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/'}
-                              </td>
-                              <td className="py-2.5 px-4">
+                  const filteredRows =
+                    selectedCoverageFilter === 'ALL'
+                      ? auditRows
+                      : auditRows.filter((r) => (r.coverageState || r.verdict || 'Unknown') === selectedCoverageFilter);
+
+                  return (
+                    <div className="space-y-4">
+                      {/* Indexed vs Not Indexed Cards */}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                            Indexed (Inspected)
+                          </div>
+                          <div className="text-2xl font-extrabold text-emerald-900 tabular-nums mt-0.5">
+                            {indexedCount}
+                          </div>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                            Not Indexed / Issues
+                          </div>
+                          <div className="text-2xl font-extrabold text-amber-900 tabular-nums mt-0.5">
+                            {notIndexedCount}
+                          </div>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 col-span-2 sm:col-span-1">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                            Total Inspected URLs
+                          </div>
+                          <div className="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">
+                            {auditRows.length}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Grouped Coverage Reasons Table */}
+                      <div className="border border-slate-200 rounded-2xl overflow-hidden">
+                        <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                          <span className="text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                            <Filter className="w-3.5 h-3.5 text-orange-600" />
+                            <span>Coverage Status &amp; Indexing Reasons (Click to filter URLs)</span>
+                          </span>
+                          {selectedCoverageFilter !== 'ALL' && (
+                            <button
+                              type="button"
+                              onClick={() => setSelectedCoverageFilter('ALL')}
+                              className="text-[11px] font-bold text-orange-600 hover:underline cursor-pointer"
+                            >
+                              Show All ({auditRows.length})
+                            </button>
+                          )}
+                        </div>
+                        <div className="divide-y divide-slate-100">
+                          {reasonCounts.map(([reason, meta]) => (
+                            <button
+                              key={reason}
+                              type="button"
+                              onClick={() =>
+                                setSelectedCoverageFilter(selectedCoverageFilter === reason ? 'ALL' : reason)
+                              }
+                              className={`w-full px-4 py-2.5 flex items-center justify-between text-xs text-left transition-colors cursor-pointer ${
+                                selectedCoverageFilter === reason
+                                  ? 'bg-orange-50/80 font-extrabold text-orange-900'
+                                  : 'hover:bg-slate-50 font-semibold text-slate-800'
+                              }`}
+                            >
+                              <span className="flex items-center gap-2">
                                 <span
-                                  className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                                    item.verdict === 'PASS'
-                                      ? 'bg-emerald-100 text-emerald-800'
-                                      : item.verdict === 'ERROR'
-                                        ? 'bg-red-100 text-red-800'
-                                        : 'bg-amber-100 text-amber-800'
+                                  className={`w-2 h-2 rounded-full ${
+                                    meta.isPass ? 'bg-emerald-500' : 'bg-amber-500'
                                   }`}
-                                >
-                                  {item.verdict}
-                                </span>
-                              </td>
-                              <td className="py-2.5 px-4 text-slate-700">{item.coverageState}</td>
-                              <td className="py-2.5 px-4 text-slate-600">
-                                {item.pageFetchState} / {item.robotsTxtState}
-                              </td>
-                              <td className="py-2.5 px-4 text-slate-500 whitespace-nowrap">
-                                {item.lastCrawlTime
-                                  ? new Date(item.lastCrawlTime).toLocaleDateString('en-IN')
-                                  : 'Never'}
-                              </td>
-                            </tr>
+                                />
+                                <span>{reason}</span>
+                              </span>
+                              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 font-extrabold tabular-nums">
+                                {meta.count}
+                              </span>
+                            </button>
                           ))}
-                        </tbody>
-                      </table>
+                        </div>
+                      </div>
+
+                      {/* Filtered Per-URL Inspection Table */}
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                            Inspected URLs ({filteredRows.length})
+                          </h4>
+                          <span className="text-[11px] text-slate-500">
+                            Note: Google API direct bulk Indexing list export nahi deta—URL Inspection &amp; CSV import se exact status milta hai.
+                          </span>
+                        </div>
+                        <div className="overflow-x-auto max-h-[460px] overflow-y-auto border border-slate-200 rounded-xl">
+                          <table className="w-full text-left border-collapse text-xs">
+                            <thead className="sticky top-0 bg-slate-50 z-10">
+                              <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                                <th className="py-2.5 px-4">URL</th>
+                                <th className="py-2.5 px-4">Verdict</th>
+                                <th className="py-2.5 px-4">Coverage / Reason</th>
+                                <th className="py-2.5 px-4">Fetch / Robots</th>
+                                <th className="py-2.5 px-4">Last Crawl</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 font-medium">
+                              {filteredRows.map((item, idx) => (
+                                <tr key={idx} className="hover:bg-orange-50/20">
+                                  <td className="py-2.5 px-4 font-bold text-slate-900 max-w-xs truncate" title={item.url}>
+                                    {item.url.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/'}
+                                  </td>
+                                  <td className="py-2.5 px-4">
+                                    <span
+                                      className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                                        item.verdict === 'PASS'
+                                          ? 'bg-emerald-100 text-emerald-800'
+                                          : item.verdict === 'ERROR'
+                                            ? 'bg-red-100 text-red-800'
+                                            : 'bg-amber-100 text-amber-800'
+                                      }`}
+                                    >
+                                      {item.verdict}
+                                    </span>
+                                  </td>
+                                  <td className="py-2.5 px-4 text-slate-700">{item.coverageState}</td>
+                                  <td className="py-2.5 px-4 text-slate-600">
+                                    {item.pageFetchState} / {item.robotsTxtState}
+                                  </td>
+                                  <td className="py-2.5 px-4 text-slate-500 whitespace-nowrap">
+                                    {item.lastCrawlTime
+                                      ? new Date(item.lastCrawlTime).toLocaleDateString('en-IN')
+                                      : 'Never'}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
                     </div>
-                  ) : (
-                    <div className="p-8 text-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl space-y-2">
-                      <p className="text-xs font-bold text-slate-700">
-                        Abhi URL Crawl &amp; Index Inspection run nahi kiya gaya hai.
-                      </p>
-                      <p className="text-[11px] text-slate-500 max-w-md mx-auto">
-                        Upar diye &quot;Inspect All Published URLs (Crawl Audit)&quot; button par click karein taaki sabhi published pages ka live Googlebot crawl status aur coverage state fetch ho sake.
-                      </p>
-                    </div>
-                  )}
-                </div>
+                  );
+                })()}
+
+                {(!report?.crawlAudit || report.crawlAudit.length === 0) && (
+                  <div className="p-8 text-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl space-y-2">
+                    <p className="text-xs font-bold text-slate-700">
+                      Abhi URL Crawl &amp; Index Inspection run nahi kiya gaya hai.
+                    </p>
+                    <p className="text-[11px] text-slate-500 max-w-md mx-auto">
+                      Upar diye &quot;Inspect All Site URLs (Full Audit)&quot; button par click karein ya GSC ka Export CSV upload karein.
+                    </p>
+                  </div>
+                )}
               </div>
             )}
           </div>
