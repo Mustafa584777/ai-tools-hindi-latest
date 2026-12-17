@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Search,
   Globe,
@@ -23,6 +23,11 @@ import {
   LogOut,
   FileText,
   Clock,
+  MonitorSmartphone,
+  MapPin,
+  Activity,
+  Radar,
+  CalendarRange,
 } from 'lucide-react';
 import {
   signInWithGoogleWorkspace,
@@ -33,7 +38,51 @@ import {
   setCachedAccessToken,
 } from '@/lib/firebaseAuth';
 
-const REPORT_CACHE_KEY = 'gsc_cached_report_v1';
+const REPORT_CACHE_KEY = 'gsc_cached_report_v2';
+
+type RangePreset = '28d' | '3m' | '6m' | '16m';
+
+const RANGE_OPTIONS: Array<{ id: RangePreset; label: string; days: number }> = [
+  { id: '28d', label: 'Last 28 Days', days: 28 },
+  { id: '3m', label: '3 Months', days: 90 },
+  { id: '6m', label: '6 Months', days: 180 },
+  { id: '16m', label: 'All-Time (16 Mo)', days: 485 },
+];
+
+const ISO3_COUNTRIES: Record<string, string> = {
+  ind: 'India',
+  usa: 'United States',
+  pak: 'Pakistan',
+  bgd: 'Bangladesh',
+  npl: 'Nepal',
+  are: 'UAE',
+  sau: 'Saudi Arabia',
+  gbr: 'United Kingdom',
+  can: 'Canada',
+  aus: 'Australia',
+  deu: 'Germany',
+  sgp: 'Singapore',
+  mys: 'Malaysia',
+  qatar: 'Qatar',
+  qat: 'Qatar',
+  omn: 'Oman',
+  kwt: 'Kuwait',
+  bhr: 'Bahrain',
+  idn: 'Indonesia',
+  fra: 'France',
+  ita: 'Italy',
+  esp: 'Spain',
+  nld: 'Netherlands',
+  zaf: 'South Africa',
+  lka: 'Sri Lanka',
+  btn: 'Bhutan',
+  zzz: 'Unknown Region',
+};
+
+function formatCountryName(code: string): string {
+  const clean = (code || '').toLowerCase().trim();
+  return ISO3_COUNTRIES[clean] || clean.toUpperCase();
+}
 
 interface QueryRow {
   query: string;
@@ -51,8 +100,65 @@ interface PageRow {
   position: number;
 }
 
+interface CountryRow {
+  country: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface DeviceRow {
+  device: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface DateRow {
+  date: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface SearchAppearanceRow {
+  appearance: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface SitemapInfo {
+  path: string;
+  lastSubmitted?: string;
+  lastDownloaded?: string;
+  isPending?: boolean;
+  warnings?: string | number;
+  errors?: string | number;
+  contents?: Array<{ type?: string; submitted?: string | number; indexed?: string | number }>;
+}
+
+interface CrawlAuditRow {
+  url: string;
+  verdict: string;
+  coverageState: string;
+  indexingState: string;
+  robotsTxtState: string;
+  pageFetchState: string;
+  lastCrawlTime?: string;
+  crawledAs?: string;
+  googleCanonical?: string;
+  userCanonical?: string;
+  error?: string;
+}
+
 interface SearchAnalyticsReport {
   siteUrl: string;
+  rangePreset: RangePreset;
   dateRange: { startDate: string; endDate: string };
   totalClicks: number;
   totalImpressions: number;
@@ -60,8 +166,16 @@ interface SearchAnalyticsReport {
   averagePosition: number;
   rows: QueryRow[];
   pages: PageRow[];
+  countries: CountryRow[];
+  devices: DeviceRow[];
+  dates: DateRow[];
+  searchAppearance: SearchAppearanceRow[];
+  sitemaps: SitemapInfo[];
+  crawlAudit: CrawlAuditRow[];
   fetchedAt: string;
 }
+
+type DashboardTab = 'queries' | 'pages' | 'countries' | 'devices' | 'dates' | 'crawl';
 
 export default function GscAnalyticsDashboard() {
   const [token, setToken] = useState<string | null>(() => getCachedAccessToken());
@@ -71,9 +185,15 @@ export default function GscAnalyticsDashboard() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [sites, setSites] = useState<Array<{ siteUrl: string; permissionLevel: string }>>([]);
   const [selectedSite, setSelectedSite] = useState<string>('');
+  const [rangePreset, setRangePreset] = useState<RangePreset>('16m');
   const [report, setReport] = useState<SearchAnalyticsReport | null>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<'queries' | 'pages'>('queries');
+  const [activeTab, setActiveTab] = useState<DashboardTab>('queries');
+
+  // Crawl Audit state
+  const [crawlLoading, setCrawlLoading] = useState(false);
+  const [crawlProgress, setCrawlProgress] = useState<{ done: number; total: number } | null>(null);
+  const crawlAuditRef = useRef<CrawlAuditRow[]>([]);
 
   // Manual token input state
   const [showManualInput, setShowManualInput] = useState(false);
@@ -89,10 +209,16 @@ export default function GscAnalyticsDashboard() {
   const saveReportCache = useCallback(
     (nextReport: SearchAnalyticsReport, nextSites?: Array<{ siteUrl: string; permissionLevel: string }>) => {
       try {
+        // Keep localStorage compact (top 500 queries & pages) so browser storage quota is never exceeded
+        const compactReport: SearchAnalyticsReport = {
+          ...nextReport,
+          rows: nextReport.rows.slice(0, 500),
+          pages: nextReport.pages.slice(0, 300),
+        };
         localStorage.setItem(
           REPORT_CACHE_KEY,
           JSON.stringify({
-            report: nextReport,
+            report: compactReport,
             sites: nextSites || sites,
           })
         );
@@ -103,7 +229,7 @@ export default function GscAnalyticsDashboard() {
     [sites]
   );
 
-  // Auto-sync to backend (/api/gsc/sync/) so AI workspace has latest snapshot
+  // Sync to /api/gsc/sync/ and optionally push data/gsc-data.json + public/gsc-data.json to GitHub
   const syncReportToServer = useCallback(async (targetReport: SearchAnalyticsReport, silent = false) => {
     if (!silent) {
       setIsSyncing(true);
@@ -116,6 +242,7 @@ export default function GscAnalyticsDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           siteUrl: targetReport.siteUrl,
+          rangePreset: targetReport.rangePreset,
           dateRange: targetReport.dateRange,
           totalClicks: targetReport.totalClicks,
           totalImpressions: targetReport.totalImpressions,
@@ -123,6 +250,12 @@ export default function GscAnalyticsDashboard() {
           averagePosition: targetReport.averagePosition,
           rows: targetReport.rows,
           pages: targetReport.pages,
+          countries: targetReport.countries,
+          devices: targetReport.devices,
+          dates: targetReport.dates,
+          searchAppearance: targetReport.searchAppearance,
+          sitemaps: targetReport.sitemaps,
+          crawlAudit: targetReport.crawlAudit,
         }),
       });
       const data = await res.json();
@@ -145,7 +278,7 @@ export default function GscAnalyticsDashboard() {
           body: JSON.stringify({
             action: 'push',
             config: ghConfig,
-            commitMessage: `Sync Google Search Console data (${targetReport.totalClicks} clicks) [Admin Panel]`,
+            commitMessage: `Sync All-Time GSC data (${targetReport.totalClicks} clicks, ${targetReport.rows.length} queries) [Admin Panel]`,
             extraFiles: [
               { path: 'data/gsc-data.json', content: jsonContent },
               { path: 'public/gsc-data.json', content: jsonContent },
@@ -155,11 +288,11 @@ export default function GscAnalyticsDashboard() {
         const ghData = await ghRes.json().catch(() => ({}));
         if (ghRes.ok && ghData?.success && ghData?.commitSha) {
           setSyncSuccessMsg(
-            `Data synced & pushed to GitHub! (${targetReport.totalClicks} clicks, ${targetReport.totalImpressions.toLocaleString()} impressions · Commit ${String(ghData.commitSha).slice(0, 7)})`
+            `All-Time GSC data synced & pushed to GitHub! (${targetReport.rows.length} queries, ${targetReport.pages.length} pages, ${targetReport.countries.length} countries · Commit ${String(ghData.commitSha).slice(0, 7)})`
           );
         } else if (ghRes.ok && ghData?.warning) {
           setSyncSuccessMsg(
-            `Local data synced (${targetReport.totalClicks} clicks), lekin GitHub push ke liye Admin me GitHub Settings configure karein.`
+            `Local data synced (${targetReport.totalClicks} clicks, ${targetReport.rows.length} queries), GitHub push ke liye GitHub Settings configure karein.`
           );
         } else {
           setSyncSuccessMsg(
@@ -182,64 +315,100 @@ export default function GscAnalyticsDashboard() {
     async (
       accessToken: string,
       siteUrl: string,
-      siteListOverride?: Array<{ siteUrl: string; permissionLevel: string }>
+      presetOverride?: RangePreset,
+      siteListOverride?: Array<{ siteUrl: string; permissionLevel: string }>,
+      existingCrawlAudit?: CrawlAuditRow[]
     ) => {
       if (!accessToken || !siteUrl) return;
+      const activePreset = presetOverride || rangePreset;
+      const presetDays = RANGE_OPTIONS.find((o) => o.id === activePreset)?.days || 485;
+
       setAnalyticsLoading(true);
       setSyncSuccessMsg(null);
       setError(null);
       try {
         const endDateObj = new Date();
         const startDateObj = new Date();
-        startDateObj.setDate(startDateObj.getDate() - 28);
+        startDateObj.setDate(startDateObj.getDate() - presetDays);
         const startDate = startDateObj.toISOString().split('T')[0];
         const endDate = endDateObj.toISOString().split('T')[0];
 
         const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+        const sitemapsEndpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/sitemaps`;
         const headers = {
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         };
 
-        // Run 3 parallel calls with dataState: 'all' to match Google Search Console UI totals 1-to-1
-        const [totalsRes, queriesRes, pagesRes] = await Promise.all([
+        // Run 8 parallel GSC API calls for complete All-Time analytics + Sitemaps
+        const [
+          totalsRes,
+          queriesRes,
+          pagesRes,
+          countriesRes,
+          devicesRes,
+          appearanceRes,
+          datesRes,
+          sitemapsRes,
+        ] = await Promise.all([
           fetch(endpoint, {
             method: 'POST',
             headers,
-            body: JSON.stringify({
-              startDate,
-              endDate,
-              dataState: 'all',
-            }),
+            body: JSON.stringify({ startDate, endDate, dataState: 'all' }),
           }),
           fetch(endpoint, {
             method: 'POST',
             headers,
-            body: JSON.stringify({
-              startDate,
-              endDate,
-              dimensions: ['query'],
-              rowLimit: 500,
-              dataState: 'all',
-            }),
+            body: JSON.stringify({ startDate, endDate, dimensions: ['query'], rowLimit: 5000, dataState: 'all' }),
           }),
           fetch(endpoint, {
             method: 'POST',
             headers,
-            body: JSON.stringify({
-              startDate,
-              endDate,
-              dimensions: ['page'],
-              rowLimit: 100,
-              dataState: 'all',
-            }),
+            body: JSON.stringify({ startDate, endDate, dimensions: ['page'], rowLimit: 1000, dataState: 'all' }),
+          }),
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ startDate, endDate, dimensions: ['country'], rowLimit: 250, dataState: 'all' }),
+          }),
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ startDate, endDate, dimensions: ['device'], rowLimit: 10, dataState: 'all' }),
+          }),
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ startDate, endDate, dimensions: ['searchAppearance'], rowLimit: 50, dataState: 'all' }),
+          }),
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ startDate, endDate, dimensions: ['date'], rowLimit: 500, dataState: 'all' }),
+          }),
+          fetch(sitemapsEndpoint, {
+            headers: { Authorization: `Bearer ${accessToken}` },
           }),
         ]);
 
-        const [totalsData, queriesData, pagesData] = await Promise.all([
+        const [
+          totalsData,
+          queriesData,
+          pagesData,
+          countriesData,
+          devicesData,
+          appearanceData,
+          datesData,
+          sitemapsData,
+        ] = await Promise.all([
           totalsRes.json(),
           queriesRes.json(),
           pagesRes.json(),
+          countriesRes.json(),
+          devicesRes.json(),
+          appearanceRes.json(),
+          datesRes.json(),
+          sitemapsRes.json().catch(() => ({})),
         ]);
 
         if (!totalsRes.ok) {
@@ -270,7 +439,44 @@ export default function GscAnalyticsDashboard() {
           position: Number(p.position) || 0,
         }));
 
-        // Exact site-wide totals from the un-dimensioned GSC query
+        const countryRows: CountryRow[] = (countriesData.rows || []).map((c: any) => ({
+          country: Array.isArray(c.keys) ? c.keys[0] : c.country || '',
+          clicks: Number(c.clicks) || 0,
+          impressions: Number(c.impressions) || 0,
+          ctr: Number(c.ctr) || 0,
+          position: Number(c.position) || 0,
+        }));
+
+        const deviceRows: DeviceRow[] = (devicesData.rows || []).map((d: any) => ({
+          device: Array.isArray(d.keys) ? d.keys[0] : d.device || '',
+          clicks: Number(d.clicks) || 0,
+          impressions: Number(d.impressions) || 0,
+          ctr: Number(d.ctr) || 0,
+          position: Number(d.position) || 0,
+        }));
+
+        const appearanceRows: SearchAppearanceRow[] = (appearanceData.rows || []).map((a: any) => ({
+          appearance: Array.isArray(a.keys) ? a.keys[0] : a.appearance || '',
+          clicks: Number(a.clicks) || 0,
+          impressions: Number(a.impressions) || 0,
+          ctr: Number(a.ctr) || 0,
+          position: Number(a.position) || 0,
+        }));
+
+        const dateRows: DateRow[] = (datesData.rows || [])
+          .map((d: any) => ({
+            date: Array.isArray(d.keys) ? d.keys[0] : d.date || '',
+            clicks: Number(d.clicks) || 0,
+            impressions: Number(d.impressions) || 0,
+            ctr: Number(d.ctr) || 0,
+            position: Number(d.position) || 0,
+          }))
+          .sort((a: DateRow, b: DateRow) => b.date.localeCompare(a.date));
+
+        const sitemaps: SitemapInfo[] = Array.isArray(sitemapsData?.sitemap)
+          ? sitemapsData.sitemap
+          : [];
+
         const totalClicks =
           typeof totalRow?.clicks === 'number'
             ? totalRow.clicks
@@ -294,6 +500,7 @@ export default function GscAnalyticsDashboard() {
 
         const nextReport: SearchAnalyticsReport = {
           siteUrl,
+          rangePreset: activePreset,
           dateRange: { startDate, endDate },
           totalClicks,
           totalImpressions,
@@ -301,12 +508,19 @@ export default function GscAnalyticsDashboard() {
           averagePosition,
           rows: queryRows,
           pages: pageRows,
+          countries: countryRows,
+          devices: deviceRows,
+          dates: dateRows,
+          searchAppearance: appearanceRows,
+          sitemaps,
+          crawlAudit: existingCrawlAudit || crawlAuditRef.current,
           fetchedAt: new Date().toISOString(),
         };
 
+        crawlAuditRef.current = nextReport.crawlAudit;
         setReport(nextReport);
         saveReportCache(nextReport, siteListOverride);
-        // Background sync so /data/gsc-data.json is immediately up to date when running on dev workspace
+        // Background save to server /data/gsc-data.json
         void syncReportToServer(nextReport, true);
       } catch (err: unknown) {
         setError((err as Error).message || 'Failed to load search analytics');
@@ -314,11 +528,146 @@ export default function GscAnalyticsDashboard() {
         setAnalyticsLoading(false);
       }
     },
-    [saveReportCache, syncReportToServer]
+    [rangePreset, saveReportCache, syncReportToServer]
   );
 
+  // Inspect all published site URLs via GSC URL Inspection API for Crawl & Indexing Report
+  const handleRunCrawlAudit = async () => {
+    let activeToken = token;
+    if (!activeToken && connectedEmail) {
+      try {
+        activeToken = await requestGoogleTokenViaGis({ silent: true, loginHint: connectedEmail });
+        setToken(activeToken);
+      } catch {
+        activeToken = null;
+      }
+    }
+    if (!activeToken) {
+      setError('Live Crawl & Index Audit chalane ke liye pehle "Fetch Fresh Live Data" ya "Sign in with Google" par click karein.');
+      return;
+    }
+
+    const siteUrl = selectedSite || report?.siteUrl || 'sc-domain:aitoolhindi.online';
+    setCrawlLoading(true);
+    setError(null);
+
+    try {
+      // Collect canonical URLs: Homepage + Free Tools + Published articles from posts-summary.json
+      const urlsToInspect: string[] = ['https://aitoolhindi.online/'];
+      try {
+        const postsRes = await fetch('/posts-summary.json');
+        if (postsRes.ok) {
+          const summaries = await postsRes.json();
+          if (Array.isArray(summaries)) {
+            for (const post of summaries) {
+              if (post?.slug && post.status !== 'draft') {
+                const cleanSlug = String(post.slug).replace(/^\/+|\/+$/g, '');
+                urlsToInspect.push(`https://aitoolhindi.online/${cleanSlug}/`);
+              }
+            }
+          }
+        }
+      } catch {
+        // Fallback to pages already found in report
+      }
+
+      if (report?.pages) {
+        for (const p of report.pages) {
+          if (p.page && !p.page.includes('#') && !urlsToInspect.includes(p.page) && urlsToInspect.length < 60) {
+            urlsToInspect.push(p.page);
+          }
+        }
+      }
+
+      const uniqueUrls = Array.from(new Set(urlsToInspect)).slice(0, 50);
+      setCrawlProgress({ done: 0, total: uniqueUrls.length });
+
+      const results: CrawlAuditRow[] = [];
+      const batchSize = 5;
+
+      for (let i = 0; i < uniqueUrls.length; i += batchSize) {
+        const batch = uniqueUrls.slice(i, i + batchSize);
+        const batchResults = await Promise.all(
+          batch.map(async (targetUrl): Promise<CrawlAuditRow> => {
+            try {
+              const res = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${activeToken}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  inspectionUrl: targetUrl,
+                  siteUrl,
+                  languageCode: 'en-US',
+                }),
+              });
+              const data = await res.json();
+              if (!res.ok) {
+                return {
+                  url: targetUrl,
+                  verdict: 'ERROR',
+                  coverageState: data.error?.message || `HTTP ${res.status}`,
+                  indexingState: 'UNKNOWN',
+                  robotsTxtState: 'UNKNOWN',
+                  pageFetchState: 'UNKNOWN',
+                  error: data.error?.message || 'Inspection failed',
+                };
+              }
+              const idx = data.inspectionResult?.indexStatusResult || {};
+              return {
+                url: targetUrl,
+                verdict: idx.verdict || 'NEUTRAL',
+                coverageState: idx.coverageState || 'Unknown',
+                indexingState: idx.indexingState || 'UNKNOWN',
+                robotsTxtState: idx.robotsTxtState || 'UNKNOWN',
+                pageFetchState: idx.pageFetchState || 'UNKNOWN',
+                lastCrawlTime: idx.lastCrawlTime,
+                crawledAs: idx.crawledAs,
+                googleCanonical: idx.googleCanonical,
+                userCanonical: idx.userCanonical,
+              };
+            } catch (e: unknown) {
+              return {
+                url: targetUrl,
+                verdict: 'ERROR',
+                coverageState: (e as Error).message || 'Network error',
+                indexingState: 'UNKNOWN',
+                robotsTxtState: 'UNKNOWN',
+                pageFetchState: 'UNKNOWN',
+                error: (e as Error).message,
+              };
+            }
+          })
+        );
+        results.push(...batchResults);
+        setCrawlProgress({ done: results.length, total: uniqueUrls.length });
+      }
+
+      if (report) {
+        crawlAuditRef.current = results;
+        const updatedReport: SearchAnalyticsReport = {
+          ...report,
+          crawlAudit: results,
+          fetchedAt: new Date().toISOString(),
+        };
+        setReport(updatedReport);
+        saveReportCache(updatedReport);
+        await syncReportToServer(updatedReport, true);
+        setSyncSuccessMsg(
+          `Crawl & Indexing Audit complete! (${results.length} URLs inspected & synced for AI analysis)`
+        );
+      }
+    } catch (err: unknown) {
+      setError((err as Error).message || 'Crawl audit failed');
+    } finally {
+      setCrawlLoading(false);
+      setCrawlProgress(null);
+    }
+  };
+
   const fetchSites = useCallback(
-    async (accessToken: string, preferredSite?: string) => {
+    async (accessToken: string, preferredSite?: string, presetOverride?: RangePreset) => {
       setLoading(true);
       setError(null);
       try {
@@ -341,7 +690,7 @@ export default function GscAnalyticsDashboard() {
               ? preferredSite
               : siteList[0].siteUrl;
           setSelectedSite(targetSite);
-          await fetchSearchAnalytics(accessToken, targetSite, siteList);
+          await fetchSearchAnalytics(accessToken, targetSite, presetOverride, siteList);
         } else {
           setError('Google Search Console me koi verified website/property nahi mili.');
         }
@@ -358,7 +707,6 @@ export default function GscAnalyticsDashboard() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // 1. Restore cached report + server snapshot asynchronously so React avoids cascading synchronous render warnings
     let active = true;
     const restoreInitialReport = async () => {
       let restoredSite = '';
@@ -367,8 +715,12 @@ export default function GscAnalyticsDashboard() {
         if (cachedRaw && active) {
           const parsed = JSON.parse(cachedRaw);
           if (parsed?.report) {
+            if (Array.isArray(parsed.report.crawlAudit)) {
+              crawlAuditRef.current = parsed.report.crawlAudit;
+            }
             setReport(parsed.report);
             setSelectedSite(parsed.report.siteUrl || '');
+            if (parsed.report.rangePreset) setRangePreset(parsed.report.rangePreset);
             restoredSite = parsed.report.siteUrl || '';
           }
           if (Array.isArray(parsed?.sites) && parsed.sites.length > 0) {
@@ -387,6 +739,7 @@ export default function GscAnalyticsDashboard() {
           if (!restoredSite) {
             const serverReport: SearchAnalyticsReport = {
               siteUrl: res.data.siteUrl,
+              rangePreset: res.data.rangePreset || '16m',
               dateRange: res.data.dateRange,
               totalClicks: res.data.totalClicks || 0,
               totalImpressions: res.data.totalImpressions || 0,
@@ -394,10 +747,17 @@ export default function GscAnalyticsDashboard() {
               averagePosition: res.data.averagePosition || 0,
               rows: res.data.rows || [],
               pages: res.data.pages || [],
+              countries: res.data.countries || [],
+              devices: res.data.devices || [],
+              dates: res.data.dates || [],
+              searchAppearance: res.data.searchAppearance || [],
+              sitemaps: res.data.sitemaps || [],
+              crawlAudit: res.data.crawlAudit || [],
               fetchedAt: res.data.syncedAt,
             };
             setReport(serverReport);
             setSelectedSite(res.data.siteUrl);
+            if (res.data.rangePreset) setRangePreset(res.data.rangePreset);
           }
         }
       } catch {
@@ -406,7 +766,6 @@ export default function GscAnalyticsDashboard() {
     };
     void restoreInitialReport();
 
-    // 3. Load Google Identity Services script
     if (!(window as any).google) {
       const script = document.createElement('script');
       script.src = 'https://accounts.google.com/gsi/client';
@@ -415,7 +774,6 @@ export default function GscAnalyticsDashboard() {
       document.body.appendChild(script);
     }
 
-    // 4. Persist Firebase Auth user across refreshes and attempt silent token refresh
     const unsubscribe = subscribeAuthState((user) => {
       if (user) {
         setConnectedEmail(user.email || null);
@@ -423,14 +781,13 @@ export default function GscAnalyticsDashboard() {
         if (existingToken) {
           setToken(existingToken);
         } else {
-          // Try silent GIS token retrieval when script finishes loading (zero popup)
           setTimeout(() => {
             requestGoogleTokenViaGis({ silent: true, loginHint: user.email })
               .then((silentToken) => {
                 setToken(silentToken);
               })
               .catch(() => {
-                // Silent token blocked or expired - cached dashboard stays visible!
+                // Silent token blocked or expired - cached dashboard stays visible
               });
           }, 800);
         }
@@ -445,7 +802,6 @@ export default function GscAnalyticsDashboard() {
     };
   }, []);
 
-  // Primary Google Login via Firebase Auth with GIS fallback
   const handleGoogleLogin = async () => {
     setIsLoggingIn(true);
     setError(null);
@@ -454,7 +810,7 @@ export default function GscAnalyticsDashboard() {
       if (authResult?.accessToken) {
         setToken(authResult.accessToken);
         setConnectedEmail(authResult.user?.email || null);
-        await fetchSites(authResult.accessToken, selectedSite || undefined);
+        await fetchSites(authResult.accessToken, selectedSite || undefined, rangePreset);
         setIsLoggingIn(false);
         return;
       }
@@ -475,14 +831,13 @@ export default function GscAnalyticsDashboard() {
         return;
       }
 
-      // Fallback to GIS token client
       try {
         const gisToken = await requestGoogleTokenViaGis({
           silent: false,
           loginHint: connectedEmail,
         });
         setToken(gisToken);
-        await fetchSites(gisToken, selectedSite || undefined);
+        await fetchSites(gisToken, selectedSite || undefined, rangePreset);
         setIsLoggingIn(false);
         return;
       } catch (gisErr: unknown) {
@@ -496,17 +851,16 @@ export default function GscAnalyticsDashboard() {
     }
   };
 
-  // Refresh button handler: uses live token if available, otherwise prompts fast re-auth
-  const handleRefreshClick = async () => {
+  const handleRefreshClick = async (presetOverride?: RangePreset) => {
+    const targetPreset = presetOverride || rangePreset;
     if (token && selectedSite) {
-      await fetchSearchAnalytics(token, selectedSite);
+      await fetchSearchAnalytics(token, selectedSite, targetPreset);
       return;
     }
     if (token && !selectedSite) {
-      await fetchSites(token);
+      await fetchSites(token, undefined, targetPreset);
       return;
     }
-    // Try silent refresh first before falling back to popup
     if (connectedEmail) {
       setAnalyticsLoading(true);
       try {
@@ -516,9 +870,9 @@ export default function GscAnalyticsDashboard() {
         });
         setToken(silentToken);
         if (selectedSite) {
-          await fetchSearchAnalytics(silentToken, selectedSite);
+          await fetchSearchAnalytics(silentToken, selectedSite, targetPreset);
         } else {
-          await fetchSites(silentToken);
+          await fetchSites(silentToken, undefined, targetPreset);
         }
         return;
       } catch {
@@ -526,6 +880,13 @@ export default function GscAnalyticsDashboard() {
       }
     }
     await handleGoogleLogin();
+  };
+
+  const handleRangeChange = async (nextPreset: RangePreset) => {
+    setRangePreset(nextPreset);
+    if (token && selectedSite) {
+      await fetchSearchAnalytics(token, selectedSite, nextPreset);
+    }
   };
 
   const handleManualTokenSubmit = async (e: React.FormEvent) => {
@@ -538,7 +899,7 @@ export default function GscAnalyticsDashboard() {
     setToken(clean);
     setCachedAccessToken(clean);
     setConnectedEmail('Manual Token Session');
-    await fetchSites(clean, selectedSite || undefined);
+    await fetchSites(clean, selectedSite || undefined, rangePreset);
   };
 
   const handleDisconnect = async () => {
@@ -557,35 +918,60 @@ export default function GscAnalyticsDashboard() {
 
   const handleCopyReportForAi = () => {
     if (!report) return;
-    const topQueries = report.rows.slice(0, 40).map((r) => ({
+    const topQueries = report.rows.slice(0, 60).map((r) => ({
       q: r.query,
       c: r.clicks,
       i: r.impressions,
       ctr: Number((r.ctr * 100).toFixed(1)),
       pos: Number(r.position.toFixed(1)),
     }));
-    const topPages = (report.pages || []).slice(0, 20).map((p) => ({
-      url: p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, ''),
+    const topPages = (report.pages || []).slice(0, 40).map((p) => ({
+      url: p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/',
       c: p.clicks,
       i: p.impressions,
       ctr: Number((p.ctr * 100).toFixed(1)),
       pos: Number(p.position.toFixed(1)),
     }));
+    const countries = (report.countries || []).slice(0, 20).map((c) => ({
+      country: formatCountryName(c.country),
+      c: c.clicks,
+      i: c.impressions,
+      ctr: Number((c.ctr * 100).toFixed(1)),
+      pos: Number(c.position.toFixed(1)),
+    }));
+    const devices = (report.devices || []).map((d) => ({
+      device: d.device,
+      c: d.clicks,
+      i: d.impressions,
+      ctr: Number((d.ctr * 100).toFixed(1)),
+      pos: Number(d.position.toFixed(1)),
+    }));
+    const crawlIssues = (report.crawlAudit || []).map((a) => ({
+      url: a.url.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/',
+      verdict: a.verdict,
+      coverage: a.coverageState,
+      fetch: a.pageFetchState,
+      lastCrawl: a.lastCrawlTime,
+    }));
 
     const payload = {
       site: report.siteUrl,
-      range: `${report.dateRange.startDate} to ${report.dateRange.endDate}`,
+      range: `${report.dateRange.startDate} to ${report.dateRange.endDate} (${report.rangePreset})`,
       totals: {
         clicks: report.totalClicks,
         impressions: report.totalImpressions,
         ctrPercent: Number((report.averageCtr * 100).toFixed(2)),
         avgPosition: Number(report.averagePosition.toFixed(1)),
       },
+      devices,
+      countries,
       topQueries,
       topPages,
+      sitemaps: report.sitemaps || [],
+      crawlAudit: crawlIssues,
     };
 
-    const promptText = `Yeh mera Google Search Console data hai (last 28 days). Isko deeply analyse karke low-CTR opportunities, quick-win keywords, and ranking boost actions batao:\n\`\`\`json\n${JSON.stringify(payload)}\n\`\`\``;
+    const promptText = `Yeh mera complete Google Search Console data hai (${report.dateRange.startDate} to ${report.dateRange.endDate}). Isko deeply analyse karke site ka complete skeleton, ranking strengths, indexing issues aur action plan batao:\n\`\`\`json\n${JSON.stringify(payload)}\n\`\`\``;
     navigator.clipboard.writeText(promptText);
     setCopiedReport(true);
     setTimeout(() => setCopiedReport(false), 3000);
@@ -597,10 +983,10 @@ export default function GscAnalyticsDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-950 tracking-tight">
-            Google Search Console &amp; Analytics
+            Google Search Console &amp; Full SEO Audit
           </h1>
           <p className="text-sm text-slate-600 font-medium">
-            Exact site-wide clicks, impressions, CTR, queries, pages aur AI chat export.
+            All-Time Queries, Pages, Countries, Devices, Sitemaps aur URL Crawl Inspection.
           </p>
         </div>
 
@@ -628,7 +1014,7 @@ export default function GscAnalyticsDashboard() {
             <>
               <button
                 type="button"
-                onClick={handleRefreshClick}
+                onClick={() => handleRefreshClick()}
                 disabled={analyticsLoading || isLoggingIn || isSyncing}
                 className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl cursor-pointer transition-all disabled:opacity-50"
               >
@@ -637,7 +1023,7 @@ export default function GscAnalyticsDashboard() {
                 ) : (
                   <RefreshCw className="w-4 h-4 text-orange-400" />
                 )}
-                <span>{token ? 'Refresh Live Data' : 'Fetch Fresh Live Data'}</span>
+                <span>{token ? 'Refresh All-Time Data' : 'Fetch Fresh Live Data'}</span>
               </button>
 
               {report && (
@@ -662,7 +1048,7 @@ export default function GscAnalyticsDashboard() {
                     className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-sm cursor-pointer transition-all"
                   >
                     {copiedReport ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    <span>{copiedReport ? 'Copied Report!' : 'Copy Report for AI Chat'}</span>
+                    <span>{copiedReport ? 'Copied!' : 'Copy Report'}</span>
                   </button>
                 </>
               )}
@@ -672,7 +1058,7 @@ export default function GscAnalyticsDashboard() {
                   type="button"
                   onClick={handleDisconnect}
                   className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-all"
-                  title="Switch Google Account or Clear Cached Session"
+                  title="Switch Google Account"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Switch Account</span>
@@ -763,7 +1149,7 @@ export default function GscAnalyticsDashboard() {
         </div>
       )}
 
-      {/* AI Chat Instruction Card when report is present */}
+      {/* AI Chat Instruction Card */}
       {report && (
         <div className="bg-gradient-to-br from-orange-50/70 to-amber-50/50 border border-orange-200/80 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
@@ -773,7 +1159,7 @@ export default function GscAnalyticsDashboard() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-orange-700">
-                  AI Chat SEO Analysis
+                  Complete SEO Skeleton Ready ({RANGE_OPTIONS.find((o) => o.id === report.rangePreset)?.label || 'All-Time'})
                 </span>
                 {lastSyncedAt && (
                   <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">
@@ -782,8 +1168,7 @@ export default function GscAnalyticsDashboard() {
                 )}
               </div>
               <p className="text-xs text-slate-700 font-medium mt-0.5">
-                Live domain (<code className="font-mono text-orange-800">aitoolhindi.online</code>) se AI Chat me data bhejne ke liye{' '}
-                <strong className="text-slate-950">&quot;Copy Report for AI Chat&quot;</strong> click karke chat me paste karein (ya AI Studio Dev URL par Sync karein).
+                {report.rows.length} Queries · {report.pages?.length || 0} Pages · {report.countries?.length || 0} Countries · {report.devices?.length || 0} Devices · {report.crawlAudit?.length || 0} URLs Inspected.
               </p>
               {lastSyncedAt && (
                 <p className="text-[11px] text-slate-500 font-medium mt-0.5 flex items-center gap-1.5">
@@ -798,11 +1183,16 @@ export default function GscAnalyticsDashboard() {
 
           <button
             type="button"
-            onClick={handleCopyReportForAi}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-slate-50 border border-orange-200 text-orange-700 text-xs font-extrabold rounded-xl shadow-2xs cursor-pointer transition-all shrink-0"
+            onClick={handleRunCrawlAudit}
+            disabled={crawlLoading}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold rounded-xl shadow-sm cursor-pointer transition-all shrink-0 disabled:opacity-50"
           >
-            {copiedReport ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-orange-600" />}
-            <span>{copiedReport ? 'Copied to Clipboard!' : 'Copy Full Report for AI Chat'}</span>
+            {crawlLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-400" /> : <Radar className="w-3.5 h-3.5 text-orange-400" />}
+            <span>
+              {crawlProgress
+                ? `Inspecting ${crawlProgress.done}/${crawlProgress.total}...`
+                : 'Run Full Crawl & Index Audit'}
+            </span>
           </button>
         </div>
       )}
@@ -816,7 +1206,7 @@ export default function GscAnalyticsDashboard() {
           <div className="space-y-1.5 max-w-md mx-auto">
             <h3 className="text-lg font-extrabold text-slate-950">Connect Your Google Account</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Apne Google Search Console property ka live organic traffic, clicks aur keyword rankings dekhne ke liye account connect karein. Ek baar connect hone ke baad refresh karne par bhi data saved rahega.
+              Apne Google Search Console property ka All-Time organic traffic, queries, pages, countries, devices aur crawl reports fetch karne ke liye account connect karein.
             </p>
           </div>
 
@@ -890,36 +1280,59 @@ export default function GscAnalyticsDashboard() {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Property Selector */}
+          {/* Property & Date Range Selector */}
           <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <Globe className="w-4 h-4 text-orange-600" />
-              <span className="text-xs font-bold text-slate-700">Property:</span>
-              {sites.length > 0 ? (
-                <select
-                  value={selectedSite}
-                  onChange={(e) => {
-                    setSelectedSite(e.target.value);
-                    if (token) fetchSearchAnalytics(token, e.target.value);
-                  }}
-                  className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-orange-500/20"
-                >
-                  {sites.map((s) => (
-                    <option key={s.siteUrl} value={s.siteUrl}>
-                      {s.siteUrl}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <span className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900">
-                  {selectedSite || report?.siteUrl}
-                </span>
-              )}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <Globe className="w-4 h-4 text-orange-600" />
+                <span className="text-xs font-bold text-slate-700">Property:</span>
+                {sites.length > 0 ? (
+                  <select
+                    value={selectedSite}
+                    onChange={(e) => {
+                      setSelectedSite(e.target.value);
+                      if (token) fetchSearchAnalytics(token, e.target.value, rangePreset);
+                    }}
+                    className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-orange-500/20"
+                  >
+                    {sites.map((s) => (
+                      <option key={s.siteUrl} value={s.siteUrl}>
+                        {s.siteUrl}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900">
+                    {selectedSite || report?.siteUrl}
+                  </span>
+                )}
+              </div>
+
+              {/* Date Range Selector */}
+              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <CalendarRange className="w-3.5 h-3.5 text-slate-500 ml-1.5" />
+                {RANGE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleRangeChange(opt.id)}
+                    disabled={analyticsLoading}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
+                      rangePreset === opt.id
+                        ? 'bg-orange-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
+
             <div className="flex items-center gap-4 text-xs">
               {report?.dateRange && (
                 <span className="text-slate-500 font-semibold">
-                  {report.dateRange.startDate} → {report.dateRange.endDate} (28 Days)
+                  {report.dateRange.startDate} → {report.dateRange.endDate}
                 </span>
               )}
               <a
@@ -934,11 +1347,11 @@ export default function GscAnalyticsDashboard() {
             </div>
           </div>
 
-          {/* 4 GSC Overview Cards matching Google Search Console */}
+          {/* 4 GSC Overview Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Total Clicks (28d)
+                Total Clicks ({RANGE_OPTIONS.find((o) => o.id === report?.rangePreset)?.label || 'All-Time'})
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums">
                 {report ? report.totalClicks.toLocaleString() : '0'}
@@ -948,7 +1361,7 @@ export default function GscAnalyticsDashboard() {
 
             <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Total Impressions (28d)
+                Total Impressions
               </div>
               <div className="text-2xl sm:text-3xl font-extrabold text-purple-600 tabular-nums">
                 {report ? report.totalImpressions.toLocaleString() : '0'}
@@ -977,52 +1390,89 @@ export default function GscAnalyticsDashboard() {
             </div>
           </div>
 
-          {/* Queries / Pages Tabs & Table */}
+          {/* 6 Analytics Tabs & Data Table */}
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
             <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setActiveTab('queries')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                     activeTab === 'queries'
                       ? 'bg-slate-900 text-white shadow-xs'
                       : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span>Top Queries ({report?.rows.length || 0})</span>
+                  <span>Queries ({report?.rows.length || 0})</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('pages')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                     activeTab === 'pages'
                       ? 'bg-slate-900 text-white shadow-xs'
                       : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>Top Pages ({report?.pages?.length || 0})</span>
+                  <span>Pages ({report?.pages?.length || 0})</span>
                 </button>
-              </div>
-
-              {report && (
                 <button
                   type="button"
-                  onClick={handleCopyReportForAi}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold rounded-lg cursor-pointer transition-all"
+                  onClick={() => setActiveTab('countries')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    activeTab === 'countries'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
                 >
-                  {copiedReport ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedReport ? 'Copied!' : 'Copy for AI Chat'}</span>
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Countries ({report?.countries?.length || 0})</span>
                 </button>
-              )}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('devices')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    activeTab === 'devices'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <MonitorSmartphone className="w-3.5 h-3.5" />
+                  <span>Devices ({report?.devices?.length || 0})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dates')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    activeTab === 'dates'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-3.5 h-3.5" />
+                  <span>Daily Trend ({report?.dates?.length || 0})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('crawl')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    activeTab === 'crawl'
+                      ? 'bg-orange-600 text-white shadow-xs'
+                      : 'bg-white text-orange-700 border border-orange-200 hover:bg-orange-50'
+                  }`}
+                >
+                  <Radar className="w-3.5 h-3.5" />
+                  <span>Crawl &amp; Index ({report?.crawlAudit?.length || 0})</span>
+                </button>
+              </div>
             </div>
 
             {analyticsLoading ? (
-              <div className="p-8 flex items-center justify-center gap-2 text-xs font-bold text-slate-600">
+              <div className="p-10 flex items-center justify-center gap-2 text-xs font-bold text-slate-600">
                 <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
-                <span>Fetching complete site-wide Search Console data...</span>
+                <span>Fetching All-Time Queries, Pages, Countries, Devices &amp; Sitemaps...</span>
               </div>
             ) : activeTab === 'queries' ? (
               report && report.rows.length > 0 ? (
@@ -1059,48 +1509,313 @@ export default function GscAnalyticsDashboard() {
                   </table>
                 </div>
               ) : (
+                <div className="p-8 text-center text-xs text-slate-500">No query data found.</div>
+              )
+            ) : activeTab === 'pages' ? (
+              report && report.pages && report.pages.length > 0 ? (
+                <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-slate-50 z-10">
+                      <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                        <th className="py-3 px-4">Page URL</th>
+                        <th className="py-3 px-4 text-right">Clicks</th>
+                        <th className="py-3 px-4 text-right">Impressions</th>
+                        <th className="py-3 px-4 text-right">CTR</th>
+                        <th className="py-3 px-4 text-right">Avg Position</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-medium">
+                      {report.pages.map((p, idx) => (
+                        <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
+                          <td className="py-3 px-4 font-bold text-slate-900 max-w-md truncate" title={p.page}>
+                            {p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/'}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">
+                            {p.clicks.toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                            {p.impressions.toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                            {(p.ctr * 100).toFixed(1)}%
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-600">
+                            {p.position.toFixed(1)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
                 <div className="p-8 text-center text-xs text-slate-500">
-                  No search query data found for this property in the last 28 days.
+                  No page data loaded yet. Click &quot;Refresh All-Time Data&quot;.
                 </div>
               )
-            ) : report && report.pages && report.pages.length > 0 ? (
-              <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead className="sticky top-0 bg-slate-50 z-10">
-                    <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
-                      <th className="py-3 px-4">Page URL</th>
-                      <th className="py-3 px-4 text-right">Clicks</th>
-                      <th className="py-3 px-4 text-right">Impressions</th>
-                      <th className="py-3 px-4 text-right">CTR</th>
-                      <th className="py-3 px-4 text-right">Avg Position</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium">
-                    {report.pages.map((p, idx) => (
-                      <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
-                        <td className="py-3 px-4 font-bold text-slate-900 max-w-md truncate" title={p.page}>
-                          {p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/'}
-                        </td>
-                        <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">
-                          {p.clicks.toLocaleString()}
-                        </td>
-                        <td className="py-3 px-4 text-right tabular-nums text-slate-700">
-                          {p.impressions.toLocaleString()}
-                        </td>
-                        <td className="py-3 px-4 text-right tabular-nums text-slate-700">
-                          {(p.ctr * 100).toFixed(1)}%
-                        </td>
-                        <td className="py-3 px-4 text-right tabular-nums text-slate-600">
-                          {p.position.toFixed(1)}
-                        </td>
+            ) : activeTab === 'countries' ? (
+              report && report.countries && report.countries.length > 0 ? (
+                <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-slate-50 z-10">
+                      <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                        <th className="py-3 px-4">Country</th>
+                        <th className="py-3 px-4 text-right">Clicks</th>
+                        <th className="py-3 px-4 text-right">Impressions</th>
+                        <th className="py-3 px-4 text-right">CTR</th>
+                        <th className="py-3 px-4 text-right">Avg Position</th>
                       </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-medium">
+                      {report.countries.map((c, idx) => (
+                        <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
+                          <td className="py-3 px-4 font-bold text-slate-950">
+                            {formatCountryName(c.country)}{' '}
+                            <span className="text-[10px] font-mono text-slate-400">({c.country.toUpperCase()})</span>
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">
+                            {c.clicks.toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                            {c.impressions.toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                            {(c.ctr * 100).toFixed(1)}%
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-600">
+                            {c.position.toFixed(1)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="p-8 text-center text-xs text-slate-500">
+                  No country data loaded yet. Click &quot;Refresh All-Time Data&quot;.
+                </div>
+              )
+            ) : activeTab === 'devices' ? (
+              report && report.devices && report.devices.length > 0 ? (
+                <div className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {report.devices.map((d, idx) => (
+                      <div key={idx} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
+                          {d.device}
+                        </div>
+                        <div className="flex items-baseline justify-between">
+                          <span className="text-2xl font-extrabold text-slate-950 tabular-nums">
+                            {d.clicks.toLocaleString()} clicks
+                          </span>
+                          <span className="text-xs font-bold text-emerald-700">
+                            {(d.ctr * 100).toFixed(1)}% CTR
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-600 flex justify-between">
+                          <span>{d.impressions.toLocaleString()} impressions</span>
+                          <span>Pos {d.position.toFixed(1)}</span>
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
-              </div>
+                  </div>
+
+                  {report.searchAppearance && report.searchAppearance.length > 0 && (
+                    <div className="space-y-2">
+                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        Search Appearance
+                      </h4>
+                      <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-extrabold">
+                              <th className="py-2.5 px-4">Type</th>
+                              <th className="py-2.5 px-4 text-right">Clicks</th>
+                              <th className="py-2.5 px-4 text-right">Impressions</th>
+                              <th className="py-2.5 px-4 text-right">CTR</th>
+                              <th className="py-2.5 px-4 text-right">Avg Position</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100 font-medium">
+                            {report.searchAppearance.map((a, idx) => (
+                              <tr key={idx}>
+                                <td className="py-2.5 px-4 font-bold text-slate-900">{a.appearance}</td>
+                                <td className="py-2.5 px-4 text-right tabular-nums text-emerald-700 font-bold">{a.clicks}</td>
+                                <td className="py-2.5 px-4 text-right tabular-nums">{a.impressions}</td>
+                                <td className="py-2.5 px-4 text-right tabular-nums">{(a.ctr * 100).toFixed(1)}%</td>
+                                <td className="py-2.5 px-4 text-right tabular-nums">{a.position.toFixed(1)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="p-8 text-center text-xs text-slate-500">
+                  No device data loaded yet. Click &quot;Refresh All-Time Data&quot;.
+                </div>
+              )
+            ) : activeTab === 'dates' ? (
+              report && report.dates && report.dates.length > 0 ? (
+                <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-slate-50 z-10">
+                      <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                        <th className="py-3 px-4">Date</th>
+                        <th className="py-3 px-4 text-right">Clicks</th>
+                        <th className="py-3 px-4 text-right">Impressions</th>
+                        <th className="py-3 px-4 text-right">CTR</th>
+                        <th className="py-3 px-4 text-right">Avg Position</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-medium">
+                      {report.dates.map((d, idx) => (
+                        <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
+                          <td className="py-2.5 px-4 font-bold text-slate-950 font-mono">{d.date}</td>
+                          <td className="py-2.5 px-4 text-right tabular-nums text-emerald-700 font-bold">
+                            {d.clicks.toLocaleString()}
+                          </td>
+                          <td className="py-2.5 px-4 text-right tabular-nums text-slate-700">
+                            {d.impressions.toLocaleString()}
+                          </td>
+                          <td className="py-2.5 px-4 text-right tabular-nums text-slate-700">
+                            {(d.ctr * 100).toFixed(1)}%
+                          </td>
+                          <td className="py-2.5 px-4 text-right tabular-nums text-slate-600">
+                            {d.position.toFixed(1)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="p-8 text-center text-xs text-slate-500">
+                  No daily trend data loaded yet. Click &quot;Refresh All-Time Data&quot;.
+                </div>
+              )
             ) : (
-              <div className="p-8 text-center text-xs text-slate-500">
-                No page data loaded yet. Click &quot;Fetch Fresh Live Data&quot; to pull top pages.
+              /* Crawl & Index Tab */
+              <div className="p-5 sm:p-6 space-y-6">
+                {/* Sitemaps Summary */}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                      Sitemaps Status (Google Search Console)
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={handleRunCrawlAudit}
+                      disabled={crawlLoading}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold rounded-xl cursor-pointer transition-all disabled:opacity-50"
+                    >
+                      {crawlLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Radar className="w-3.5 h-3.5" />}
+                      <span>
+                        {crawlProgress
+                          ? `Inspecting ${crawlProgress.done}/${crawlProgress.total}...`
+                          : 'Inspect All Published URLs (Crawl Audit)'}
+                      </span>
+                    </button>
+                  </div>
+
+                  {report?.sitemaps && report.sitemaps.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {report.sitemaps.map((sm, idx) => (
+                        <div key={idx} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                          <div className="text-xs font-bold text-slate-950 truncate">{sm.path}</div>
+                          <div className="text-[11px] text-slate-600 flex flex-wrap gap-3">
+                            <span>Errors: <strong>{sm.errors || 0}</strong></span>
+                            <span>Warnings: <strong>{sm.warnings || 0}</strong></span>
+                            {sm.contents?.[0] && (
+                              <span>
+                                Submitted: <strong>{sm.contents[0].submitted || 0}</strong> · Indexed:{' '}
+                                <strong>{sm.contents[0].indexed || 'N/A'}</strong>
+                              </span>
+                            )}
+                          </div>
+                          {sm.lastDownloaded && (
+                            <div className="text-[11px] text-slate-500">
+                              Last Crawled: {new Date(sm.lastDownloaded).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+                      No sitemap details returned yet. Click &quot;Refresh All-Time Data&quot;.
+                    </div>
+                  )}
+                </div>
+
+                {/* URL Inspection Crawl Audit Table */}
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                      Per-URL Crawl &amp; Indexing Inspection ({report?.crawlAudit?.length || 0} URLs)
+                    </h4>
+                    <span className="text-[11px] text-slate-500">
+                      Note: Google Search Console API provides URL Inspection &amp; Sitemaps telemetry (aggregate Settings &gt; Crawl Stats graph Google API me available nahi hota).
+                    </span>
+                  </div>
+
+                  {report?.crawlAudit && report.crawlAudit.length > 0 ? (
+                    <div className="overflow-x-auto max-h-[460px] overflow-y-auto border border-slate-200 rounded-xl">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead className="sticky top-0 bg-slate-50 z-10">
+                          <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                            <th className="py-2.5 px-4">URL</th>
+                            <th className="py-2.5 px-4">Verdict</th>
+                            <th className="py-2.5 px-4">Coverage / Index State</th>
+                            <th className="py-2.5 px-4">Fetch / Robots</th>
+                            <th className="py-2.5 px-4">Last Crawl</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 font-medium">
+                          {report.crawlAudit.map((item, idx) => (
+                            <tr key={idx} className="hover:bg-orange-50/20">
+                              <td className="py-2.5 px-4 font-bold text-slate-900 max-w-xs truncate" title={item.url}>
+                                {item.url.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/'}
+                              </td>
+                              <td className="py-2.5 px-4">
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                                    item.verdict === 'PASS'
+                                      ? 'bg-emerald-100 text-emerald-800'
+                                      : item.verdict === 'ERROR'
+                                        ? 'bg-red-100 text-red-800'
+                                        : 'bg-amber-100 text-amber-800'
+                                  }`}
+                                >
+                                  {item.verdict}
+                                </span>
+                              </td>
+                              <td className="py-2.5 px-4 text-slate-700">{item.coverageState}</td>
+                              <td className="py-2.5 px-4 text-slate-600">
+                                {item.pageFetchState} / {item.robotsTxtState}
+                              </td>
+                              <td className="py-2.5 px-4 text-slate-500 whitespace-nowrap">
+                                {item.lastCrawlTime
+                                  ? new Date(item.lastCrawlTime).toLocaleDateString('en-IN')
+                                  : 'Never'}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <div className="p-8 text-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl space-y-2">
+                      <p className="text-xs font-bold text-slate-700">
+                        Abhi URL Crawl &amp; Index Inspection run nahi kiya gaya hai.
+                      </p>
+                      <p className="text-[11px] text-slate-500 max-w-md mx-auto">
+                        Upar diye &quot;Inspect All Published URLs (Crawl Audit)&quot; button par click karein taaki sabhi published pages ka live Googlebot crawl status aur coverage state fetch ho sake.
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>

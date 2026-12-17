@@ -23,8 +23,65 @@ export interface GscPageRow {
   position: number;
 }
 
+export interface GscCountryRow {
+  country: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+export interface GscDeviceRow {
+  device: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+export interface GscDateRow {
+  date: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+export interface GscSearchAppearanceRow {
+  appearance: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+export interface GscSitemapInfo {
+  path: string;
+  lastSubmitted?: string;
+  lastDownloaded?: string;
+  isPending?: boolean;
+  warnings?: string | number;
+  errors?: string | number;
+  contents?: Array<{ type?: string; submitted?: string | number; indexed?: string | number }>;
+}
+
+export interface GscCrawlAuditRow {
+  url: string;
+  verdict: string;
+  coverageState: string;
+  indexingState: string;
+  robotsTxtState: string;
+  pageFetchState: string;
+  lastCrawlTime?: string;
+  crawledAs?: string;
+  googleCanonical?: string;
+  userCanonical?: string;
+  error?: string;
+}
+
 export interface GscSyncedRecord {
   siteUrl: string;
+  rangePreset?: string;
   dateRange: {
     startDate: string;
     endDate: string;
@@ -35,7 +92,27 @@ export interface GscSyncedRecord {
   averagePosition: number;
   rows: GscQueryRow[];
   pages?: GscPageRow[];
+  countries?: GscCountryRow[];
+  devices?: GscDeviceRow[];
+  dates?: GscDateRow[];
+  searchAppearance?: GscSearchAppearanceRow[];
+  sitemaps?: GscSitemapInfo[];
+  crawlAudit?: GscCrawlAuditRow[];
   syncedAt: string;
+}
+
+function mapMetricRows<T extends string>(
+  input: unknown,
+  keyName: T
+): Array<Record<T, string> & { clicks: number; impressions: number; ctr: number; position: number }> {
+  if (!Array.isArray(input)) return [];
+  return input.map((item: any) => ({
+    [keyName]: Array.isArray(item?.keys) ? String(item.keys[0] || '') : String(item?.[keyName] || ''),
+    clicks: Number(item?.clicks) || 0,
+    impressions: Number(item?.impressions) || 0,
+    ctr: Number(item?.ctr) || 0,
+    position: Number(item?.position) || 0,
+  })) as Array<Record<T, string> & { clicks: number; impressions: number; ctr: number; position: number }>;
 }
 
 export async function GET() {
@@ -57,9 +134,16 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const {
       siteUrl,
+      rangePreset,
       dateRange,
       rows,
       pages,
+      countries,
+      devices,
+      dates,
+      searchAppearance,
+      sitemaps,
+      crawlAudit,
       totalClicks,
       totalImpressions,
       averageCtr,
@@ -70,25 +154,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'siteUrl is required' }, { status: 400 });
     }
 
-    const formattedRows: GscQueryRow[] = Array.isArray(rows)
-      ? rows.map((r: any) => ({
-          query: Array.isArray(r.keys) ? r.keys[0] : (r.query || ''),
-          clicks: Number(r.clicks) || 0,
-          impressions: Number(r.impressions) || 0,
-          ctr: Number(r.ctr) || 0,
-          position: Number(r.position) || 0,
-        }))
-      : [];
-
-    const formattedPages: GscPageRow[] = Array.isArray(pages)
-      ? pages.map((p: any) => ({
-          page: Array.isArray(p.keys) ? p.keys[0] : (p.page || ''),
-          clicks: Number(p.clicks) || 0,
-          impressions: Number(p.impressions) || 0,
-          ctr: Number(p.ctr) || 0,
-          position: Number(p.position) || 0,
-        }))
-      : [];
+    const formattedRows: GscQueryRow[] = mapMetricRows(rows, 'query');
+    const formattedPages: GscPageRow[] = mapMetricRows(pages, 'page');
+    const formattedCountries: GscCountryRow[] = mapMetricRows(countries, 'country');
+    const formattedDevices: GscDeviceRow[] = mapMetricRows(devices, 'device');
+    const formattedDates: GscDateRow[] = mapMetricRows(dates, 'date');
+    const formattedAppearance: GscSearchAppearanceRow[] = mapMetricRows(searchAppearance, 'appearance');
 
     const clicksSum =
       typeof totalClicks === 'number'
@@ -113,8 +184,9 @@ export async function POST(req: NextRequest) {
 
     const payload: GscSyncedRecord = {
       siteUrl,
+      rangePreset: rangePreset || '16m',
       dateRange: dateRange || {
-        startDate: new Date(Date.now() - 28 * 86400000).toISOString().split('T')[0],
+        startDate: new Date(Date.now() - 485 * 86400000).toISOString().split('T')[0],
         endDate: new Date().toISOString().split('T')[0],
       },
       totalClicks: clicksSum,
@@ -123,6 +195,12 @@ export async function POST(req: NextRequest) {
       averagePosition: avgPos,
       rows: formattedRows,
       pages: formattedPages,
+      countries: formattedCountries,
+      devices: formattedDevices,
+      dates: formattedDates,
+      searchAppearance: formattedAppearance,
+      sitemaps: Array.isArray(sitemaps) ? sitemaps : [],
+      crawlAudit: Array.isArray(crawlAudit) ? crawlAudit : [],
       syncedAt: new Date().toISOString(),
     };
 
@@ -145,7 +223,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Google Search Console data successfully synced for AI chat analysis.',
+      message: 'Complete Google Search Console analytics, countries, devices & crawl data synced.',
       data: payload,
     });
   } catch (err: unknown) {
