@@ -14,7 +14,7 @@
     "imageAlt": "Trending Sheru Bhai ke sath AI photo kaise banaye - royal white suit lion character selfie guide",
     "imageSlug": "sheru-bhai-ai-photo-thumbnail",
     "status": "published",
-    "noIndex": false,
+    "noIndex": true,
     "faqs": [
       {
         "question": "Kya Sheru Bhai AI photo bilkul free mein ban sakti hai?",
@@ -43,7 +43,7 @@
       "grok"
     ],
     "createdAt": 1797315663996,
-    "updatedAt": 1797342500509
+    "updatedAt": 1797481517744
   },
   {
     "metaDescription": "मैंने जब पहली बार Gemini से photo बनाने की कोशिश की थी तब बहुत निराश हुआ था। बस एक साधारण [...]",

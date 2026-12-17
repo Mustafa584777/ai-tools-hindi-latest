@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Search,
   Globe,
@@ -20,56 +20,398 @@ import {
   ShieldAlert,
   ChevronDown,
   ChevronUp,
-  Info,
+  LogOut,
+  FileText,
+  Clock,
 } from 'lucide-react';
-import { signInWithGoogleWorkspace, getGoogleClientId } from '@/lib/firebaseAuth';
+import {
+  signInWithGoogleWorkspace,
+  signOutGoogleWorkspace,
+  subscribeAuthState,
+  requestGoogleTokenViaGis,
+  getCachedAccessToken,
+  setCachedAccessToken,
+} from '@/lib/firebaseAuth';
+
+const REPORT_CACHE_KEY = 'gsc_cached_report_v1';
+
+interface QueryRow {
+  query: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface PageRow {
+  page: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+interface SearchAnalyticsReport {
+  siteUrl: string;
+  dateRange: { startDate: string; endDate: string };
+  totalClicks: number;
+  totalImpressions: number;
+  averageCtr: number;
+  averagePosition: number;
+  rows: QueryRow[];
+  pages: PageRow[];
+  fetchedAt: string;
+}
 
 export default function GscAnalyticsDashboard() {
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(() => getCachedAccessToken());
+  const [connectedEmail, setConnectedEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [sites, setSites] = useState<Array<{ siteUrl: string; permissionLevel: string }>>([]);
   const [selectedSite, setSelectedSite] = useState<string>('');
-  const [searchAnalytics, setSearchAnalytics] = useState<{
-    rows: Array<{ keys: string[]; clicks: number; impressions: number; ctr: number; position: number }>;
-    totalClicks: number;
-    totalImpressions: number;
-  } | null>(null);
+  const [report, setReport] = useState<SearchAnalyticsReport | null>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'queries' | 'pages'>('queries');
 
   // Manual token input state
   const [showManualInput, setShowManualInput] = useState(false);
   const [manualToken, setManualToken] = useState('');
 
-  // AI Sync states
+  // AI Sync & Copy states
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncSuccessMsg, setSyncSuccessMsg] = useState<string | null>(null);
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const [lastSyncedRecord, setLastSyncedRecord] = useState<{
-    syncedAt: string;
-    totalQueries: number;
-    siteUrl: string;
-    totalClicks: number;
-    totalImpressions: number;
-  } | null>(null);
+  const [copiedReport, setCopiedReport] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
 
-  // Check previously synced data on mount
-  useEffect(() => {
-    fetch('/api/gsc/sync/')
-      .then((r) => r.json())
-      .then((res) => {
-        if (res?.success && res.data) {
-          setLastSyncedRecord({
-            syncedAt: res.data.syncedAt,
-            totalQueries: res.data.rows?.length || 0,
-            siteUrl: res.data.siteUrl,
-            totalClicks: res.data.totalClicks || 0,
-            totalImpressions: res.data.totalImpressions || 0,
-          });
+  // Helper to persist non-secret analytics report locally across page refreshes
+  const saveReportCache = useCallback(
+    (nextReport: SearchAnalyticsReport, nextSites?: Array<{ siteUrl: string; permissionLevel: string }>) => {
+      try {
+        localStorage.setItem(
+          REPORT_CACHE_KEY,
+          JSON.stringify({
+            report: nextReport,
+            sites: nextSites || sites,
+          })
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
+    },
+    [sites]
+  );
+
+  // Auto-sync to backend (/api/gsc/sync/) so AI workspace has latest snapshot
+  const syncReportToServer = useCallback(async (targetReport: SearchAnalyticsReport, silent = false) => {
+    if (!silent) {
+      setIsSyncing(true);
+      setSyncSuccessMsg(null);
+      setError(null);
+    }
+    try {
+      const res = await fetch('/api/gsc/sync/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          siteUrl: targetReport.siteUrl,
+          dateRange: targetReport.dateRange,
+          totalClicks: targetReport.totalClicks,
+          totalImpressions: targetReport.totalImpressions,
+          averageCtr: targetReport.averageCtr,
+          averagePosition: targetReport.averagePosition,
+          rows: targetReport.rows,
+          pages: targetReport.pages,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        if (!silent) throw new Error(data.error || 'Failed to sync data');
+        return;
+      }
+      setLastSyncedAt(data.data.syncedAt);
+      if (!silent) {
+        setSyncSuccessMsg(
+          `Data synced! (${targetReport.totalClicks} clicks, ${targetReport.totalImpressions.toLocaleString()} impressions, ${targetReport.rows.length} queries).`
+        );
+      }
+    } catch (err: unknown) {
+      if (!silent) {
+        setError((err as Error).message || 'Sync failed');
+      }
+    } finally {
+      if (!silent) {
+        setIsSyncing(false);
+      }
+    }
+  }, []);
+
+  const fetchSearchAnalytics = useCallback(
+    async (
+      accessToken: string,
+      siteUrl: string,
+      siteListOverride?: Array<{ siteUrl: string; permissionLevel: string }>
+    ) => {
+      if (!accessToken || !siteUrl) return;
+      setAnalyticsLoading(true);
+      setSyncSuccessMsg(null);
+      setError(null);
+      try {
+        const endDateObj = new Date();
+        const startDateObj = new Date();
+        startDateObj.setDate(startDateObj.getDate() - 28);
+        const startDate = startDateObj.toISOString().split('T')[0];
+        const endDate = endDateObj.toISOString().split('T')[0];
+
+        const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+        const headers = {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        };
+
+        // Run 3 parallel calls with dataState: 'all' to match Google Search Console UI totals 1-to-1
+        const [totalsRes, queriesRes, pagesRes] = await Promise.all([
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              startDate,
+              endDate,
+              dataState: 'all',
+            }),
+          }),
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              startDate,
+              endDate,
+              dimensions: ['query'],
+              rowLimit: 500,
+              dataState: 'all',
+            }),
+          }),
+          fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              startDate,
+              endDate,
+              dimensions: ['page'],
+              rowLimit: 100,
+              dataState: 'all',
+            }),
+          }),
+        ]);
+
+        const [totalsData, queriesData, pagesData] = await Promise.all([
+          totalsRes.json(),
+          queriesRes.json(),
+          pagesRes.json(),
+        ]);
+
+        if (!totalsRes.ok) {
+          if (totalsRes.status === 401) {
+            setToken(null);
+            setCachedAccessToken(null);
+          }
+          throw new Error(totalsData.error?.message || 'Failed to query Search Console overview totals');
         }
-      })
-      .catch(() => {});
+        if (!queriesRes.ok) {
+          throw new Error(queriesData.error?.message || 'Failed to query Search Console queries');
+        }
+
+        const totalRow = totalsData.rows?.[0];
+        const queryRows: QueryRow[] = (queriesData.rows || []).map((r: any) => ({
+          query: Array.isArray(r.keys) ? r.keys[0] : r.query || '',
+          clicks: Number(r.clicks) || 0,
+          impressions: Number(r.impressions) || 0,
+          ctr: Number(r.ctr) || 0,
+          position: Number(r.position) || 0,
+        }));
+
+        const pageRows: PageRow[] = (pagesData.rows || []).map((p: any) => ({
+          page: Array.isArray(p.keys) ? p.keys[0] : p.page || '',
+          clicks: Number(p.clicks) || 0,
+          impressions: Number(p.impressions) || 0,
+          ctr: Number(p.ctr) || 0,
+          position: Number(p.position) || 0,
+        }));
+
+        // Exact site-wide totals from the un-dimensioned GSC query
+        const totalClicks =
+          typeof totalRow?.clicks === 'number'
+            ? totalRow.clicks
+            : queryRows.reduce((acc, r) => acc + r.clicks, 0);
+        const totalImpressions =
+          typeof totalRow?.impressions === 'number'
+            ? totalRow.impressions
+            : queryRows.reduce((acc, r) => acc + r.impressions, 0);
+        const averageCtr =
+          typeof totalRow?.ctr === 'number'
+            ? totalRow.ctr
+            : totalImpressions > 0
+              ? totalClicks / totalImpressions
+              : 0;
+        const averagePosition =
+          typeof totalRow?.position === 'number'
+            ? totalRow.position
+            : queryRows.length > 0
+              ? queryRows.reduce((acc, r) => acc + r.position, 0) / queryRows.length
+              : 0;
+
+        const nextReport: SearchAnalyticsReport = {
+          siteUrl,
+          dateRange: { startDate, endDate },
+          totalClicks,
+          totalImpressions,
+          averageCtr,
+          averagePosition,
+          rows: queryRows,
+          pages: pageRows,
+          fetchedAt: new Date().toISOString(),
+        };
+
+        setReport(nextReport);
+        saveReportCache(nextReport, siteListOverride);
+        // Background sync so /data/gsc-data.json is immediately up to date when running on dev workspace
+        void syncReportToServer(nextReport, true);
+      } catch (err: unknown) {
+        setError((err as Error).message || 'Failed to load search analytics');
+      } finally {
+        setAnalyticsLoading(false);
+      }
+    },
+    [saveReportCache, syncReportToServer]
+  );
+
+  const fetchSites = useCallback(
+    async (accessToken: string, preferredSite?: string) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch('https://www.googleapis.com/webmasters/v3/sites', {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (res.status === 401) {
+            setToken(null);
+            setCachedAccessToken(null);
+          }
+          throw new Error(data.error?.message || 'Failed to fetch Search Console sites');
+        }
+        const siteList: Array<{ siteUrl: string; permissionLevel: string }> = data.siteEntry || [];
+        setSites(siteList);
+        if (siteList.length > 0) {
+          const targetSite =
+            preferredSite && siteList.some((s) => s.siteUrl === preferredSite)
+              ? preferredSite
+              : siteList[0].siteUrl;
+          setSelectedSite(targetSite);
+          await fetchSearchAnalytics(accessToken, targetSite, siteList);
+        } else {
+          setError('Google Search Console me koi verified website/property nahi mili.');
+        }
+      } catch (err: unknown) {
+        setError((err as Error).message || 'Failed to connect to Google Search Console');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [fetchSearchAnalytics]
+  );
+
+  // Restore cached dashboard report + server snapshot on mount, and load GIS SDK
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    // 1. Restore cached report + server snapshot asynchronously so React avoids cascading synchronous render warnings
+    let active = true;
+    const restoreInitialReport = async () => {
+      let restoredSite = '';
+      try {
+        const cachedRaw = localStorage.getItem(REPORT_CACHE_KEY);
+        if (cachedRaw && active) {
+          const parsed = JSON.parse(cachedRaw);
+          if (parsed?.report) {
+            setReport(parsed.report);
+            setSelectedSite(parsed.report.siteUrl || '');
+            restoredSite = parsed.report.siteUrl || '';
+          }
+          if (Array.isArray(parsed?.sites) && parsed.sites.length > 0) {
+            setSites(parsed.sites);
+          }
+        }
+      } catch {
+        // Ignore corrupt local cache
+      }
+
+      try {
+        const r = await fetch('/api/gsc/sync/');
+        const res = await r.json();
+        if (active && res?.success && res.data) {
+          setLastSyncedAt(res.data.syncedAt);
+          if (!restoredSite) {
+            const serverReport: SearchAnalyticsReport = {
+              siteUrl: res.data.siteUrl,
+              dateRange: res.data.dateRange,
+              totalClicks: res.data.totalClicks || 0,
+              totalImpressions: res.data.totalImpressions || 0,
+              averageCtr: res.data.averageCtr || 0,
+              averagePosition: res.data.averagePosition || 0,
+              rows: res.data.rows || [],
+              pages: res.data.pages || [],
+              fetchedAt: res.data.syncedAt,
+            };
+            setReport(serverReport);
+            setSelectedSite(res.data.siteUrl);
+          }
+        }
+      } catch {
+        // Ignore network errors on initial restore
+      }
+    };
+    void restoreInitialReport();
+
+    // 3. Load Google Identity Services script
+    if (!(window as any).google) {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+
+    // 4. Persist Firebase Auth user across refreshes and attempt silent token refresh
+    const unsubscribe = subscribeAuthState((user) => {
+      if (user) {
+        setConnectedEmail(user.email || null);
+        const existingToken = getCachedAccessToken();
+        if (existingToken) {
+          setToken(existingToken);
+        } else {
+          // Try silent GIS token retrieval when script finishes loading (zero popup)
+          setTimeout(() => {
+            requestGoogleTokenViaGis({ silent: true, loginHint: user.email })
+              .then((silentToken) => {
+                setToken(silentToken);
+              })
+              .catch(() => {
+                // Silent token blocked or expired - cached dashboard stays visible!
+              });
+          }, 800);
+        }
+      } else {
+        setConnectedEmail(null);
+      }
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   // Primary Google Login via Firebase Auth with GIS fallback
@@ -77,21 +419,20 @@ export default function GscAnalyticsDashboard() {
     setIsLoggingIn(true);
     setError(null);
     try {
-      // 1. Try Firebase Auth popup first
       const authResult = await signInWithGoogleWorkspace();
       if (authResult?.accessToken) {
         setToken(authResult.accessToken);
-        await fetchSites(authResult.accessToken);
+        setConnectedEmail(authResult.user?.email || null);
+        await fetchSites(authResult.accessToken, selectedSite || undefined);
         setIsLoggingIn(false);
         return;
       }
     } catch (firebaseErr: unknown) {
       const fbError = firebaseErr as { code?: string; message?: string };
-      console.warn('Firebase Auth popup attempt result:', fbError);
 
       if (fbError.code === 'auth/popup-blocked') {
         setError(
-          'Browser ne Sign-in Pop-up block kar diya hai! Agar aap Brave browser use kar rahe hain, to URL bar me Brave Lion icon par tap karke Shields/Pop-ups allow karein ya neeche Manual Token use karein.'
+          'Browser ne Sign-in Pop-up block kar diya hai! Brave Shields me pop-ups allow karein ya neeche Manual Token use karein.'
         );
         setIsLoggingIn(false);
         return;
@@ -103,45 +444,57 @@ export default function GscAnalyticsDashboard() {
         return;
       }
 
-      // If Firebase Auth domain is unauthorized or fails, try Google Identity Services (GIS)
-      const clientId = getGoogleClientId();
-      const hasGis = typeof window !== 'undefined' && (window as any).google?.accounts?.oauth2;
-
-      if (hasGis && clientId) {
-        try {
-          const client = (window as any).google.accounts.oauth2.initTokenClient({
-            client_id: clientId,
-            scope: 'https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly',
-            callback: (resp: any) => {
-              setIsLoggingIn(false);
-              if (resp.error) {
-                setError(`Google Sign-in Error: ${resp.error_description || resp.error}`);
-                return;
-              }
-              if (resp.access_token) {
-                setToken(resp.access_token);
-                fetchSites(resp.access_token);
-              }
-            },
-            error_callback: (gisErr: any) => {
-              setIsLoggingIn(false);
-              setError(`Google Sign-in failed: ${gisErr.message || 'Pop-up blocked or cancelled'}`);
-            },
-          });
-          client.requestAccessToken();
-          return;
-        } catch (gisInitErr: unknown) {
-          console.warn('GIS Token client failed:', gisInitErr);
-        }
+      // Fallback to GIS token client
+      try {
+        const gisToken = await requestGoogleTokenViaGis({
+          silent: false,
+          loginHint: connectedEmail,
+        });
+        setToken(gisToken);
+        await fetchSites(gisToken, selectedSite || undefined);
+        setIsLoggingIn(false);
+        return;
+      } catch (gisErr: unknown) {
+        setIsLoggingIn(false);
+        setError(
+          (gisErr as Error).message ||
+            fbError.message ||
+            'Google authentication failed. Brave Shields allow karein ya Manual Token use karein.'
+        );
       }
-
-      // If both fail, show descriptive error
-      setIsLoggingIn(false);
-      setError(
-        fbError.message ||
-          'Google authentication open karne me error aaya. Brave Shields ko allow karein ya Manual Access Token use karein.'
-      );
     }
+  };
+
+  // Refresh button handler: uses live token if available, otherwise prompts fast re-auth
+  const handleRefreshClick = async () => {
+    if (token && selectedSite) {
+      await fetchSearchAnalytics(token, selectedSite);
+      return;
+    }
+    if (token && !selectedSite) {
+      await fetchSites(token);
+      return;
+    }
+    // Try silent refresh first before falling back to popup
+    if (connectedEmail) {
+      setAnalyticsLoading(true);
+      try {
+        const silentToken = await requestGoogleTokenViaGis({
+          silent: true,
+          loginHint: connectedEmail,
+        });
+        setToken(silentToken);
+        if (selectedSite) {
+          await fetchSearchAnalytics(silentToken, selectedSite);
+        } else {
+          await fetchSites(silentToken);
+        }
+        return;
+      } catch {
+        setAnalyticsLoading(false);
+      }
+    }
+    await handleGoogleLogin();
   };
 
   const handleManualTokenSubmit = async (e: React.FormEvent) => {
@@ -152,145 +505,76 @@ export default function GscAnalyticsDashboard() {
       return;
     }
     setToken(clean);
-    await fetchSites(clean);
+    setCachedAccessToken(clean);
+    setConnectedEmail('Manual Token Session');
+    await fetchSites(clean, selectedSite || undefined);
   };
 
-  const fetchSites = async (accessToken: string) => {
-    setLoading(true);
+  const handleDisconnect = async () => {
+    await signOutGoogleWorkspace();
+    setToken(null);
+    setConnectedEmail(null);
+    setSites([]);
+    setSelectedSite('');
+    setReport(null);
     setError(null);
-    try {
-      const res = await fetch('https://www.googleapis.com/webmasters/v3/sites', {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || 'Failed to fetch Search Console sites');
-      }
-      const siteList = data.siteEntry || [];
-      setSites(siteList);
-      if (siteList.length > 0) {
-        setSelectedSite(siteList[0].siteUrl);
-        fetchSearchAnalytics(accessToken, siteList[0].siteUrl);
-      } else {
-        setError('Google Search Console me koi verified website/property nahi mili.');
-      }
-    } catch (err: unknown) {
-      setError((err as Error).message || 'Failed to connect to Google Search Console');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchSearchAnalytics = async (accessToken: string, siteUrl: string) => {
-    if (!accessToken || !siteUrl) return;
-    setAnalyticsLoading(true);
     setSyncSuccessMsg(null);
     try {
-      const endDate = new Date().toISOString().split('T')[0];
-      const startDateObj = new Date();
-      startDateObj.setDate(startDateObj.getDate() - 28);
-      const startDate = startDateObj.toISOString().split('T')[0];
-
-      const res = await fetch(
-        `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            startDate,
-            endDate,
-            dimensions: ['query'],
-            rowLimit: 50,
-          }),
-        }
-      );
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || 'Failed to query Search Console analytics');
-      }
-      const rows = data.rows || [];
-      const totalClicks = rows.reduce((acc: number, r: any) => acc + (r.clicks || 0), 0);
-      const totalImpressions = rows.reduce((acc: number, r: any) => acc + (r.impressions || 0), 0);
-
-      setSearchAnalytics({ rows, totalClicks, totalImpressions });
-    } catch (err: unknown) {
-      setError((err as Error).message || 'Failed to load search analytics');
-    } finally {
-      setAnalyticsLoading(false);
-    }
+      localStorage.removeItem(REPORT_CACHE_KEY);
+    } catch {}
   };
 
-  const handleSyncForAi = async () => {
-    if (!searchAnalytics || !selectedSite) return;
-    setIsSyncing(true);
-    setSyncSuccessMsg(null);
-    setError(null);
-    try {
-      const res = await fetch('/api/gsc/sync/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          siteUrl: selectedSite,
-          rows: searchAnalytics.rows,
-          totalClicks: searchAnalytics.totalClicks,
-          totalImpressions: searchAnalytics.totalImpressions,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to sync data');
-      }
-      setSyncSuccessMsg(`Data successfully synced! Total ${searchAnalytics.rows.length} queries save ho chuki hain.`);
-      setLastSyncedRecord({
-        syncedAt: data.data.syncedAt,
-        totalQueries: data.data.rows?.length || 0,
-        siteUrl: data.data.siteUrl,
-        totalClicks: data.data.totalClicks || 0,
-        totalImpressions: data.data.totalImpressions || 0,
-      });
-    } catch (err: unknown) {
-      setError((err as Error).message || 'Sync failed');
-    } finally {
-      setIsSyncing(false);
-    }
-  };
+  const handleCopyReportForAi = () => {
+    if (!report) return;
+    const topQueries = report.rows.slice(0, 40).map((r) => ({
+      q: r.query,
+      c: r.clicks,
+      i: r.impressions,
+      ctr: Number((r.ctr * 100).toFixed(1)),
+      pos: Number(r.position.toFixed(1)),
+    }));
+    const topPages = (report.pages || []).slice(0, 20).map((p) => ({
+      url: p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, ''),
+      c: p.clicks,
+      i: p.impressions,
+      ctr: Number((p.ctr * 100).toFixed(1)),
+      pos: Number(p.position.toFixed(1)),
+    }));
 
-  const copyAiPrompt = () => {
-    const promptText = `Mere Google Search Console ka synced data analyse karo. Top performing queries, CTR gaps, and low-hanging fruit keywords identify karke ranking boost karne ki actionable advice do.`;
+    const payload = {
+      site: report.siteUrl,
+      range: `${report.dateRange.startDate} to ${report.dateRange.endDate}`,
+      totals: {
+        clicks: report.totalClicks,
+        impressions: report.totalImpressions,
+        ctrPercent: Number((report.averageCtr * 100).toFixed(2)),
+        avgPosition: Number(report.averagePosition.toFixed(1)),
+      },
+      topQueries,
+      topPages,
+    };
+
+    const promptText = `Yeh mera Google Search Console data hai (last 28 days). Isko deeply analyse karke low-CTR opportunities, quick-win keywords, and ranking boost actions batao:\n\`\`\`json\n${JSON.stringify(payload)}\n\`\`\``;
     navigator.clipboard.writeText(promptText);
-    setCopiedPrompt(true);
-    setTimeout(() => setCopiedPrompt(false), 2500);
+    setCopiedReport(true);
+    setTimeout(() => setCopiedReport(false), 3000);
   };
-
-  useEffect(() => {
-    // Load Google Identity Script
-    if (typeof window === 'undefined') return;
-    if (!(window as any).google) {
-      const script = document.createElement('script');
-      script.src = 'https://accounts.google.com/gsi/client';
-      script.async = true;
-      script.defer = true;
-      document.body.appendChild(script);
-    }
-  }, []);
 
   return (
     <div className="space-y-6">
+      {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-950 tracking-tight">
             Google Search Console &amp; Analytics
           </h1>
           <p className="text-sm text-slate-600 font-medium">
-            Live SEO clicks, impressions, top search queries aur AI chat analysis synchronization.
+            Exact site-wide clicks, impressions, CTR, queries, pages aur AI chat export.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {!token ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {!token && !report ? (
             <button
               type="button"
               onClick={handleGoogleLogin}
@@ -313,27 +597,54 @@ export default function GscAnalyticsDashboard() {
             <>
               <button
                 type="button"
-                onClick={() => fetchSearchAnalytics(token, selectedSite)}
-                disabled={analyticsLoading || isSyncing}
+                onClick={handleRefreshClick}
+                disabled={analyticsLoading || isLoggingIn || isSyncing}
                 className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl cursor-pointer transition-all disabled:opacity-50"
               >
-                {analyticsLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4 text-orange-400" />}
-                <span>Refresh Data</span>
+                {analyticsLoading || isLoggingIn ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-4 h-4 text-orange-400" />
+                )}
+                <span>{token ? 'Refresh Live Data' : 'Fetch Fresh Live Data'}</span>
               </button>
 
-              {searchAnalytics && (
+              {report && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => syncReportToServer(report, false)}
+                    disabled={isSyncing || analyticsLoading}
+                    className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-orange-600/20 cursor-pointer transition-all disabled:opacity-50"
+                  >
+                    {isSyncing ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Bot className="w-4 h-4 text-amber-200" />
+                    )}
+                    <span>Sync Data for AI Chat</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyReportForAi}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-sm cursor-pointer transition-all"
+                  >
+                    {copiedReport ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    <span>{copiedReport ? 'Copied Report!' : 'Copy Report for AI Chat'}</span>
+                  </button>
+                </>
+              )}
+
+              {(token || connectedEmail || report) && (
                 <button
                   type="button"
-                  onClick={handleSyncForAi}
-                  disabled={isSyncing || analyticsLoading}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-orange-600/20 cursor-pointer transition-all disabled:opacity-50"
+                  onClick={handleDisconnect}
+                  className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-all"
+                  title="Switch Google Account or Clear Cached Session"
                 >
-                  {isSyncing ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Bot className="w-4 h-4 text-amber-200" />
-                  )}
-                  <span>Sync Data for AI Chat</span>
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Switch Account</span>
                 </button>
               )}
             </>
@@ -341,79 +652,131 @@ export default function GscAnalyticsDashboard() {
         </div>
       </div>
 
-      {error && (
-        <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-            <span className="leading-relaxed">{error}</span>
+      {/* Status Bar */}
+      {(connectedEmail || report) && (
+        <div className="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            {connectedEmail && (
+              <span>
+                Account: <strong className="text-slate-950 font-bold">{connectedEmail}</strong>
+              </span>
+            )}
+            {report && (
+              <span className="inline-flex items-center gap-1 text-slate-600">
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span>
+                  Updated: {new Date(report.fetchedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+                </span>
+              </span>
+            )}
           </div>
-          <button
-            type="button"
-            onClick={() => setShowManualInput(!showManualInput)}
-            className="text-xs font-bold text-red-800 underline hover:text-red-950 shrink-0"
-          >
-            Manual Token Use Karein
-          </button>
+          <span className="text-[11px] font-semibold text-emerald-700">
+            {token
+              ? 'Live Google Session Active'
+              : 'Saved Report Loaded (Refresh par login nahi maangega)'}
+          </span>
+        </div>
+      )}
+
+      {error && (
+        <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm font-medium space-y-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+              <span className="leading-relaxed break-words">{error}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowManualInput(!showManualInput)}
+              className="text-xs font-bold text-red-800 underline hover:text-red-950 shrink-0 cursor-pointer"
+            >
+              Manual Token Use Karein
+            </button>
+          </div>
+          {error.includes('searchconsole.googleapis.com') && (
+            <div className="pt-2 border-t border-red-200/70 flex flex-wrap items-center gap-3">
+              <a
+                href={
+                  error.match(/https:\/\/console\.developers\.google\.com\/[^\s]+/)?.[0] ||
+                  'https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=827001002424'
+                }
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold rounded-xl transition-all"
+              >
+                <span>Enable Search Console API in Google Cloud</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <span className="text-xs text-red-800 font-semibold">
+                Tip: Cloud Console me <strong>iphone15cover@gmail.com</strong> se login karke &quot;Enable&quot; dabaye.
+              </span>
+            </div>
+          )}
         </div>
       )}
 
       {syncSuccessMsg && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold flex items-center justify-between gap-3 shadow-xs">
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>{syncSuccessMsg}</span>
           </div>
           <button
             type="button"
-            onClick={copyAiPrompt}
+            onClick={handleCopyReportForAi}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg cursor-pointer transition-all"
           >
-            {copiedPrompt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedPrompt ? 'Copied Prompt!' : 'Copy Chat Prompt'}</span>
+            {copiedReport ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copiedReport ? 'Copied Report!' : 'Copy Report for Chat'}</span>
           </button>
         </div>
       )}
 
-      {/* AI Synchronization Info Card */}
-      {lastSyncedRecord && (
+      {/* AI Chat Instruction Card when report is present */}
+      {report && (
         <div className="bg-gradient-to-br from-orange-50/70 to-amber-50/50 border border-orange-200/80 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-600/20">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-orange-700">
-                  AI Chat Analysis Ready
+                  AI Chat SEO Analysis
                 </span>
-                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">
-                  Synced
-                </span>
+                {lastSyncedAt && (
+                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">
+                    Server Synced
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slate-700 font-medium mt-0.5">
-                Property: <strong className="text-slate-950 font-bold">{lastSyncedRecord.siteUrl}</strong> ({lastSyncedRecord.totalQueries} top queries, {lastSyncedRecord.totalClicks} clicks saved).
+                Live domain (<code className="font-mono text-orange-800">aitoolhindi.online</code>) se AI Chat me data bhejne ke liye{' '}
+                <strong className="text-slate-950">&quot;Copy Report for AI Chat&quot;</strong> click karke chat me paste karein (ya AI Studio Dev URL par Sync karein).
               </p>
-              <p className="text-[11px] text-slate-500 font-medium mt-0.5 flex items-center gap-1.5">
-                <Calendar className="w-3 h-3 text-slate-400" />
-                <span>Last Synced: {new Date(lastSyncedRecord.syncedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
-              </p>
+              {lastSyncedAt && (
+                <p className="text-[11px] text-slate-500 font-medium mt-0.5 flex items-center gap-1.5">
+                  <Calendar className="w-3 h-3 text-slate-400" />
+                  <span>
+                    Last Synced: {new Date(lastSyncedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={copyAiPrompt}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold rounded-xl shadow-2xs cursor-pointer transition-all"
-            >
-              {copiedPrompt ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-slate-500" />}
-              <span>{copiedPrompt ? 'Copied Prompt!' : 'Copy Chat Prompt'}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleCopyReportForAi}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-slate-50 border border-orange-200 text-orange-700 text-xs font-extrabold rounded-xl shadow-2xs cursor-pointer transition-all shrink-0"
+          >
+            {copiedReport ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-orange-600" />}
+            <span>{copiedReport ? 'Copied to Clipboard!' : 'Copy Full Report for AI Chat'}</span>
+          </button>
         </div>
       )}
 
-      {!token ? (
+      {!token && !report ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center space-y-6 shadow-sm">
           <div className="w-14 h-14 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mx-auto">
             <TrendingUp className="w-7 h-7" />
@@ -422,11 +785,10 @@ export default function GscAnalyticsDashboard() {
           <div className="space-y-1.5 max-w-md mx-auto">
             <h3 className="text-lg font-extrabold text-slate-950">Connect Your Google Account</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Apne Google Search Console property ka live organic traffic, clicks aur keyword rankings dekhne aur AI ke sath sync karne ke liye account connect karein.
+              Apne Google Search Console property ka live organic traffic, clicks aur keyword rankings dekhne ke liye account connect karein. Ek baar connect hone ke baad refresh karne par bhi data saved rahega.
             </p>
           </div>
 
-          {/* Official Google Sign In Button */}
           <div className="flex flex-col items-center justify-center gap-3">
             <button
               type="button"
@@ -448,14 +810,12 @@ export default function GscAnalyticsDashboard() {
               <span>{isLoggingIn ? 'Connecting Google Account...' : 'Sign in with Google'}</span>
             </button>
 
-            {/* Mobile / Brave Browser Notice */}
             <p className="text-[11px] text-slate-500 max-w-sm flex items-center justify-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span>Brave Browser user: Pop-up allow karein ya Brave Shields turn off karein.</span>
             </p>
           </div>
 
-          {/* Fallback: Direct OAuth Access Token Input */}
           <div className="pt-4 border-t border-slate-100 max-w-md mx-auto">
             <button
               type="button"
@@ -470,7 +830,7 @@ export default function GscAnalyticsDashboard() {
             {showManualInput && (
               <form onSubmit={handleManualTokenSubmit} className="mt-4 text-left space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                 <div className="text-[11px] text-slate-600 font-medium">
-                  Agar mobile browser me Google pop-up open nahi hota, to aap Google OAuth Playground ya Cloud Console se generate kiya Access Token paste kar sakte hain:
+                  Google OAuth Playground ya Cloud Console se generate kiya Access Token paste karein:
                 </div>
                 <div className="flex gap-2">
                   <input
@@ -503,82 +863,181 @@ export default function GscAnalyticsDashboard() {
           <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <Globe className="w-4 h-4 text-orange-600" />
-              <span className="text-xs font-bold text-slate-700">Select Property:</span>
-              <select
-                value={selectedSite}
-                onChange={(e) => {
-                  setSelectedSite(e.target.value);
-                  if (token) fetchSearchAnalytics(token, e.target.value);
-                }}
-                className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-orange-500/20"
+              <span className="text-xs font-bold text-slate-700">Property:</span>
+              {sites.length > 0 ? (
+                <select
+                  value={selectedSite}
+                  onChange={(e) => {
+                    setSelectedSite(e.target.value);
+                    if (token) fetchSearchAnalytics(token, e.target.value);
+                  }}
+                  className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-orange-500/20"
+                >
+                  {sites.map((s) => (
+                    <option key={s.siteUrl} value={s.siteUrl}>
+                      {s.siteUrl}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900">
+                  {selectedSite || report?.siteUrl}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-4 text-xs">
+              {report?.dateRange && (
+                <span className="text-slate-500 font-semibold">
+                  {report.dateRange.startDate} → {report.dateRange.endDate} (28 Days)
+                </span>
+              )}
+              <a
+                href="https://search.google.com/search-console"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-orange-600 hover:underline"
               >
-                {sites.map((s) => (
-                  <option key={s.siteUrl} value={s.siteUrl}>
-                    {s.siteUrl}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <a
-              href="https://search.google.com/search-console"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-orange-600 hover:underline"
-            >
-              <span>Open in Google Search Console</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {/* Metrics Overview Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Total Clicks (Last 28 Days)</div>
-              <div className="text-3xl font-extrabold text-slate-950 tabular-nums">
-                {searchAnalytics ? searchAnalytics.totalClicks.toLocaleString() : '0'}
-              </div>
-              <div className="text-[11px] text-emerald-700 font-bold">Organic search traffic from Google</div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Total Impressions (Last 28 Days)</div>
-              <div className="text-3xl font-extrabold text-slate-950 tabular-nums">
-                {searchAnalytics ? searchAnalytics.totalImpressions.toLocaleString() : '0'}
-              </div>
-              <div className="text-[11px] text-slate-600 font-bold">Total times your site appeared in SERP</div>
+                <span>Open GSC</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 
-          {/* Top Queries Table */}
+          {/* 4 GSC Overview Cards matching Google Search Console */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                Total Clicks (28d)
+              </div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 tabular-nums">
+                {report ? report.totalClicks.toLocaleString() : '0'}
+              </div>
+              <div className="text-[11px] text-slate-500 font-semibold">Site-wide organic clicks</div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                Total Impressions (28d)
+              </div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-purple-600 tabular-nums">
+                {report ? report.totalImpressions.toLocaleString() : '0'}
+              </div>
+              <div className="text-[11px] text-slate-500 font-semibold">Site-wide SERP views</div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                Average CTR
+              </div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums">
+                {report ? `${(report.averageCtr * 100).toFixed(1)}%` : '0.0%'}
+              </div>
+              <div className="text-[11px] text-slate-500 font-semibold">Click-through rate</div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1 shadow-2xs">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                Average Position
+              </div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-orange-600 tabular-nums">
+                {report ? report.averagePosition.toFixed(1) : '0.0'}
+              </div>
+              <div className="text-[11px] text-slate-500 font-semibold">Google ranking avg</div>
+            </div>
+          </div>
+
+          {/* Queries / Pages Tabs & Table */}
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
-            <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-orange-600" />
-                <span>Top Performing Search Queries ({searchAnalytics?.rows.length || 0})</span>
-              </div>
-              {searchAnalytics && (
+            <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={handleSyncForAi}
-                  disabled={isSyncing || analyticsLoading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold rounded-lg cursor-pointer transition-all disabled:opacity-50"
+                  onClick={() => setActiveTab('queries')}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    activeTab === 'queries'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-orange-600" />
-                  <span>Sync to AI</span>
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Top Queries ({report?.rows.length || 0})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('pages')}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    activeTab === 'pages'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Top Pages ({report?.pages?.length || 0})</span>
+                </button>
+              </div>
+
+              {report && (
+                <button
+                  type="button"
+                  onClick={handleCopyReportForAi}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold rounded-lg cursor-pointer transition-all"
+                >
+                  {copiedReport ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedReport ? 'Copied!' : 'Copy for AI Chat'}</span>
                 </button>
               )}
             </div>
+
             {analyticsLoading ? (
               <div className="p-8 flex items-center justify-center gap-2 text-xs font-bold text-slate-600">
                 <Loader2 className="w-4 h-4 animate-spin text-orange-600" />
-                <span>Fetching Search Console query data...</span>
+                <span>Fetching complete site-wide Search Console data...</span>
               </div>
-            ) : searchAnalytics && searchAnalytics.rows.length > 0 ? (
-              <div className="overflow-x-auto">
+            ) : activeTab === 'queries' ? (
+              report && report.rows.length > 0 ? (
+                <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-slate-50 z-10">
+                      <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                        <th className="py-3 px-4">Search Query</th>
+                        <th className="py-3 px-4 text-right">Clicks</th>
+                        <th className="py-3 px-4 text-right">Impressions</th>
+                        <th className="py-3 px-4 text-right">CTR</th>
+                        <th className="py-3 px-4 text-right">Avg Position</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-medium">
+                      {report.rows.map((row, idx) => (
+                        <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
+                          <td className="py-3 px-4 font-bold text-slate-950">{row.query}</td>
+                          <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">
+                            {row.clicks.toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                            {row.impressions.toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                            {(row.ctr * 100).toFixed(1)}%
+                          </td>
+                          <td className="py-3 px-4 text-right tabular-nums text-slate-600">
+                            {row.position.toFixed(1)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="p-8 text-center text-xs text-slate-500">
+                  No search query data found for this property in the last 28 days.
+                </div>
+              )
+            ) : report && report.pages && report.pages.length > 0 ? (
+              <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
                 <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-extrabold">
-                      <th className="py-3 px-4">Search Query</th>
+                  <thead className="sticky top-0 bg-slate-50 z-10">
+                    <tr className="border-b border-slate-200 text-slate-500 font-extrabold">
+                      <th className="py-3 px-4">Page URL</th>
                       <th className="py-3 px-4 text-right">Clicks</th>
                       <th className="py-3 px-4 text-right">Impressions</th>
                       <th className="py-3 px-4 text-right">CTR</th>
@@ -586,13 +1045,23 @@ export default function GscAnalyticsDashboard() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 font-medium">
-                    {searchAnalytics.rows.map((row, idx) => (
+                    {report.pages.map((p, idx) => (
                       <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
-                        <td className="py-3 px-4 font-bold text-slate-950">{row.keys[0]}</td>
-                        <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">{row.clicks}</td>
-                        <td className="py-3 px-4 text-right tabular-nums text-slate-700">{row.impressions}</td>
-                        <td className="py-3 px-4 text-right tabular-nums text-slate-700">{(row.ctr * 100).toFixed(1)}%</td>
-                        <td className="py-3 px-4 text-right tabular-nums text-slate-600">{row.position.toFixed(1)}</td>
+                        <td className="py-3 px-4 font-bold text-slate-900 max-w-md truncate" title={p.page}>
+                          {p.page.replace(/^https?:\/\/(www\.)?aitoolhindi\.online/, '') || '/'}
+                        </td>
+                        <td className="py-3 px-4 text-right tabular-nums text-emerald-700 font-bold">
+                          {p.clicks.toLocaleString()}
+                        </td>
+                        <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                          {p.impressions.toLocaleString()}
+                        </td>
+                        <td className="py-3 px-4 text-right tabular-nums text-slate-700">
+                          {(p.ctr * 100).toFixed(1)}%
+                        </td>
+                        <td className="py-3 px-4 text-right tabular-nums text-slate-600">
+                          {p.position.toFixed(1)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -600,7 +1069,7 @@ export default function GscAnalyticsDashboard() {
               </div>
             ) : (
               <div className="p-8 text-center text-xs text-slate-500">
-                No search query data found for this property in the last 28 days.
+                No page data loaded yet. Click &quot;Fetch Fresh Live Data&quot; to pull top pages.
               </div>
             )}
           </div>

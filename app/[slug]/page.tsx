@@ -125,7 +125,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         canonical: `https://aitoolhindi.online/${post.slug}/`,
       },
       robots: post.noIndex
-        ? { index: false, follow: false }
+        ? {
+            index: false,
+            follow: false,
+            nocache: true,
+            googleBot: {
+              index: false,
+              follow: false,
+              noimageindex: true,
+            },
+          }
         : { index: true, follow: true },
       openGraph: {
         title: post.title,

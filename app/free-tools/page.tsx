@@ -7,6 +7,16 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'Free AI Tools & Prompt Generators – Aitoolhindi.online',
   description: 'Explore 100% free AI prompt generators, editors, and AI tool directories in Hindi and Hinglish.',
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default function FreeToolsPage() {
