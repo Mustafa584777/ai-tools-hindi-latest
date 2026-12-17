@@ -38,9 +38,9 @@ function collectWpFiles() {
 
 function resolveWpMediaPath(rawUrl, localFiles) {
   if (!rawUrl) return rawUrl;
-  const trimmed = rawUrl.trim();
+  let trimmed = rawUrl.trim().replace(/^http:\/\/(www\.)?aitoolhindi\.online/i, 'https://aitoolhindi.online');
   const match = trimmed.match(/^(?:https?:\/\/(?:www\.)?aitoolhindi\.online)?(\/wp-content\/[^\s"'<>]+)$/i);
-  if (!match || !match[1]) return rawUrl;
+  if (!match || !match[1]) return trimmed;
   const localRelPath = match[1].split('?')[0];
   return localFiles.has(localRelPath) ? localRelPath : `https://aitoolhindi.online${localRelPath}`;
 }
@@ -48,6 +48,7 @@ function resolveWpMediaPath(rawUrl, localFiles) {
 function normalizePost(post, localFiles) {
   const image = resolveWpMediaPath(post.image || '', localFiles);
   let content = stripTableOfContents(post.content || '');
+  content = content.replace(/http:\/\/(www\.)?aitoolhindi\.online/gi, 'https://aitoolhindi.online');
   content = content.replace(
     /(?:https?:\/\/(?:www\.)?aitoolhindi\.online)?(\/wp-content\/[^\s"'<>,]+)/gi,
     (_full, wpPath) => {

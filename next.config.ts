@@ -131,6 +131,50 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/page/:num/',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/page/:num',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/feed/',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/feed',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/ai-se-drone-video-kaise-banaye-high-end-drone-footage-generate--e0-a4-95-e0-a4-b0-e0-a5-87-e0-a4-82-free--e0-a4-ae-e0-a5-87-e0-a4-82/',
+        destination: '/ai-se-drone-video-kaise-banaye-free-me/',
+        permanent: true,
+      },
+      {
+        source: '/ai-se-drone-video-kaise-banaye-high-end-drone-footage-generate--e0-a4-95-e0-a4-b0-e0-a5-87-e0-a4-82-free--e0-a4-ae-e0-a5-87-e0-a4-82',
+        destination: '/ai-se-drone-video-kaise-banaye-free-me/',
+        permanent: true,
+      },
+      {
+        source: '/ai-se-prompt-kaise-banaye-basics--e0-a4-b8-e0-a5-87-advanced--e0-a4-a4-e0-a4-95-e0-a5-a4--e0-a4-85-e0-a4-9a-e0-a5-8d-e0-a4-9b-e0-a5-87-prompts--e0-a4-b8-e0-a5-87-images-videos-code--e0-a4-b8/',
+        destination: '/ai-se-prompt-kaise-banaye/',
+        permanent: true,
+      },
+      {
+        source: '/ai-se-prompt-kaise-banaye-basics--e0-a4-b8-e0-a5-87-advanced--e0-a4-a4-e0-a4-95-e0-a5-a4--e0-a4-85-e0-a4-9a-e0-a5-8d-e0-a4-9b-e0-a5-87-prompts--e0-a4-b8-e0-a5-87-images-videos-code--e0-a4-b8',
+        destination: '/ai-se-prompt-kaise-banaye/',
+        permanent: true,
+      },
+    ];
+  },
   output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {

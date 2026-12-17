@@ -20,17 +20,27 @@ const notoHindi = Noto_Sans_Devanagari({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aitoolhindi.online'),
-  title: 'Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड',
-  description: 'हिंदी में सीखें आर्टिफिशियल इंटेलिजेंस, ChatGPT, Midjourney, AI टूल्स और प्रॉम्प्ट इंजीनियरिंग की पूरी जानकारी।',
+  title: 'AI Tool Hindi (Aitoolhindi.online) – हिंदी AI ट्यूटोरियल्स और गाइड्स',
+  description: 'Aitoolhindi.online पर सीखें ChatGPT, Gemini, AI Photo और Video बनाने के आसान हिंदी ट्यूटोरियल्स, सही प्रॉम्प्ट्स और टूल्स की प्रैक्टिकल जानकारी।',
   openGraph: {
-    title: 'Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड',
-    description: 'हिंदी में सीखें आर्टिफिशियल इंटेलिजेंस, ChatGPT, Midjourney, AI टूल्स और प्रॉम्प्ट इंजीनियरिंग की पूरी जानकारी।',
+    siteName: 'Aitoolhindi.online',
+    locale: 'hi_IN',
+    url: 'https://aitoolhindi.online/',
+    title: 'AI Tool Hindi (Aitoolhindi.online) – हिंदी AI ट्यूटोरियल्स और गाइड्स',
+    description: 'ChatGPT, Gemini, AI Photo और Video बनाने के आसान हिंदी ट्यूटोरियल्स और प्रॉम्प्ट गाइड्स।',
     type: 'website',
+    images: [
+      {
+        url: 'https://aitoolhindi.online/logo.png',
+        alt: 'Aitoolhindi.online Logo',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड',
-    description: 'हिंदी में सीखें आर्टिफिशियल इंटेलिजेंस, ChatGPT, Midjourney, AI टूल्स और प्रॉम्प्ट इंजीनियरिंग की पूरी जानकारी।',
+    title: 'AI Tool Hindi (Aitoolhindi.online) – हिंदी AI ट्यूटोरियल्स और गाइड्स',
+    description: 'ChatGPT, Gemini, AI Photo और Video बनाने के आसान हिंदी ट्यूटोरियल्स और प्रॉम्प्ट गाइड्स।',
+    images: ['https://aitoolhindi.online/logo.png'],
   },
 };
 
@@ -41,10 +51,48 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
+const SITE_SCHEMA_JSON = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://aitoolhindi.online/#organization',
+      name: 'Aitoolhindi.online',
+      alternateName: 'AI Tool Hindi',
+      url: 'https://aitoolhindi.online/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://aitoolhindi.online/logo.png',
+      },
+      email: 'support@aitoolhindi.online',
+      founder: {
+        '@type': 'Person',
+        name: 'Anwar',
+        url: 'https://aitoolhindi.online/about-us/',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://aitoolhindi.online/#website',
+      url: 'https://aitoolhindi.online/',
+      name: 'Aitoolhindi.online',
+      alternateName: 'AI Tool Hindi',
+      inLanguage: 'hi',
+      publisher: {
+        '@id': 'https://aitoolhindi.online/#organization',
+      },
+    },
+  ],
+}).replace(/</g, '\\u003c');
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="hi">
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: SITE_SCHEMA_JSON }}
+        />
         {/* Google tag (gtag.js) deferred until after load */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-RRHCK8H04T"

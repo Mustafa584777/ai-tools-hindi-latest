@@ -17,14 +17,14 @@ const STATIC_PAGES: Record<string, { title: string; excerpt: string; content: st
     title: 'About Us – Aitoolhindi.online',
     excerpt: 'Aitoolhindi.online भारत का विश्वसनीय हिंदी आर्टिफिशियल इंटेलिजेंस (AI) ट्यूटोरियल और टूल्स गाइड मंच है।',
     content: `<h2>हमारे बारे में (About Aitoolhindi.online)</h2>
-<p><strong>Aitoolhindi.online</strong> भारत का तेजी से बढ़ता हुआ हिंदी AI ज्ञान पोर्टल है। हमारा लक्ष्य भारत के प्रत्येक व्यक्ति, छात्र, कंटेंट क्रिएटर, डिजिटल मार्केटर और व्यवसायियों तक आर्टिफिशियल इंटेलिजेंस (Artificial Intelligence) और आधुनिक तकनीक को सबसे सरल हिंदी भाषा में पहुंचाना है।</p>
+<p><strong>Aitoolhindi.online</strong> एक समर्पित हिंदी AI ट्यूटोरियल और टेक गाइड पोर्टल है, जिसकी शुरुआत <strong>Anwar</strong> द्वारा की गई है। हमारा लक्ष्य भारत के छात्रों, कंटेंट क्रिएटर्स, फ्रीलांसर्स और छोटे व्यवसायियों तक आर्टिफिशियल इंटेलिजेंस को सरल, प्रैक्टिकल हिंदी भाषा में पहुंचाना है।</p>
 <h3>हमारा उद्देश्य (Our Mission)</h3>
-<p>AI तकनीक बहुत तेजी से आगे बढ़ रही है। लेकिन अधिकांश सामग्री केवल अंग्रेजी में उपलब्ध है। हम ChatGPT, Google Gemini, Midjourney, Grok, AI Video Generators, और Prompt Engineering जैसी सभी प्रमुख तकनीकों पर आसान, स्टेप-बाय-स्टेप ट्यूटोरियल और उपयोगी गाइड्स हिंदी में उपलब्ध कराते हैं ताकि कोई भी पीछे न रहे।</p>
-<h3>हमारी मुख्य विशेषताएं</h3>
+<p>AI तकनीक बहुत तेजी से आगे बढ़ रही है, लेकिन अधिकांश सही और प्रैक्टिकल गाइड्स केवल अंग्रेजी में उपलब्ध हैं। हम ChatGPT, Google Gemini, Midjourney, Grok, AI Video Generators और Prompt Engineering को खुद टेस्ट करके आसान, स्टेप-बाय-स्टेप ट्यूटोरियल हिंदी में प्रकाशित करते हैं।</p>
+<h3>संपादकीय मानक (Editorial Transparency)</h3>
 <ul>
-<li><strong>100% नि:शुल्क हिंदी ट्यूटोरियल्स:</strong> हर ट्यूटोरियल आसान हिंदी में विस्तृत स्क्रीनशॉट्स व प्रॉम्प्ट्स के साथ।</li>
-<li><strong>परीक्षित एवं विश्वसनीय टूल्स:</strong> केवल टेस्ट किए गए और काम करने वाले AI टूल्स का निष्पक्ष विश्लेषण।</li>
-<li><strong>स्मार्ट AI सारांश:</strong> हर आर्टिकल को एक क्लिक में AI की मदद से सारांशित करने की सुविधा।</li>
+<li><strong>हैंड-टेस्टेड हिंदी ट्यूटोरियल्स:</strong> हर ट्यूटोरियल आसान हिंदी में वास्तविक उपयोग के स्टेप्स और उदाहरण प्रॉम्प्ट्स के साथ।</li>
+<li><strong>निष्पक्ष जानकारी:</strong> फ्री और पेड विकल्पों के वास्तविक अंतर, सीमाएं और सही उपयोग की जानकारी।</li>
+<li><strong>सीधा संपर्क:</strong> किसी भी सुझाव या सुधार के लिए आप हमें <strong>support@aitoolhindi.online</strong> पर लिख सकते हैं।</li>
 </ul>`,
   },
   'contact-us': {
@@ -33,7 +33,8 @@ const STATIC_PAGES: Record<string, { title: string; excerpt: string; content: st
     content: `<h2>संपर्क करें (Contact Us)</h2>
 <p>यदि आपके पास कोई प्रश्न, सुझाव, टूल रिव्यू का अनुरोध या व्यावसायिक सहयोग का प्रस्ताव है, तो आप हमसे सीधे संपर्क कर सकते हैं:</p>
 <ul>
-<li><strong>ईमेल (Email):</strong> khabarpanel@gmail.com</li>
+<li><strong>ईमेल (Email):</strong> support@aitoolhindi.online</li>
+<li><strong>संपादक (Editor):</strong> Anwar</li>
 <li><strong>वेबसाइट:</strong> https://aitoolhindi.online</li>
 <li><strong>प्रतिक्रिया समय:</strong> हम सामान्यतः 24 से 48 घंटों के भीतर उत्तर देते हैं।</li>
 </ul>
@@ -67,7 +68,7 @@ const STATIC_PAGES: Record<string, { title: string; excerpt: string; content: st
     title: 'Correction Policy – Aitoolhindi.online',
     excerpt: 'Aitoolhindi.online की सुधार नीति।',
     content: `<h2>सुधार नीति (Correction Policy)</h2>
-<p>Aitoolhindi.online सटीक और अद्यतन जानकारी प्रदान करने के लिए प्रतिबद्ध है। यदि किसी आर्टिकल में कोई तथ्यात्मक त्रुटि पाई जाती है, तो हम तुरंत उसकी समीक्षा करते हैं और सुधार प्रकाशित करते हैं। यदि आप कोई त्रुटि देखते हैं, तो कृपया khabarpanel@gmail.com पर हमें सूचित करें।</p>`,
+<p>Aitoolhindi.online सटीक और अद्यतन जानकारी प्रदान करने के लिए प्रतिबद्ध है। यदि किसी आर्टिकल में कोई तथ्यात्मक त्रुटि पाई जाती है, तो हम तुरंत उसकी समीक्षा करते हैं और सुधार प्रकाशित करते हैं। यदि आप कोई त्रुटि देखते हैं, तो कृपया support@aitoolhindi.online पर हमें सूचित करें।</p>`,
   },
   'fact-checking-policy': {
     title: 'Fact-Checking Policy – Aitoolhindi.online',
@@ -79,7 +80,7 @@ const STATIC_PAGES: Record<string, { title: string; excerpt: string; content: st
     title: 'DMCA Policy – Aitoolhindi.online',
     excerpt: 'Aitoolhindi.online की कॉपीराइट और DMCA नीति।',
     content: `<h2>DMCA नीति (DMCA Notice)</h2>
-<p>Aitoolhindi.online दूसरों के बौद्धिक संपदा अधिकारों का सम्मान करता है। यदि आपको लगता है कि आपकी कॉपीराइट सामग्री हमारी वेबसाइट पर अनुचित तरीके से उपयोग की गई है, तो कृपया उचित साक्ष्य के साथ khabarpanel@gmail.com पर नोटिस भेजें।</p>`,
+<p>Aitoolhindi.online दूसरों के बौद्धिक संपदा अधिकारों का सम्मान करता है। यदि आपको लगता है कि आपकी कॉपीराइट सामग्री हमारी वेबसाइट पर अनुचित तरीके से उपयोग की गई है, तो कृपया उचित साक्ष्य के साथ support@aitoolhindi.online पर नोटिस भेजें।</p>`,
   },
   'dnpa-code-of-ethics': {
     title: 'DNPA Code of Ethics – Aitoolhindi.online',
@@ -112,17 +113,77 @@ export async function generateStaticParams() {
   return Array.from(slugs).slice(0, 24).map((slug) => ({ slug }));
 }
 
+const BASE_URL = 'https://aitoolhindi.online';
+
+function toAbsoluteHttpsUrl(url?: string): string | undefined {
+  if (!url || !url.trim()) return undefined;
+  const trimmed = url.trim();
+  if (trimmed.startsWith('http://aitoolhindi.online')) {
+    return trimmed.replace('http://', 'https://');
+  }
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  return `${BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+}
+
+function stripHtmlAndEntities(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#8220;|&#8221;|&quot;/g, '"')
+    .replace(/&#8216;|&#8217;|&#039;/g, "'")
+    .replace(/&#8211;/g, '–')
+    .replace(/&#8212;/g, '—')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractFaqsFromPost(post: BlogPost): { question: string; answer: string }[] {
+  const results: { question: string; answer: string }[] = [];
+  const seen = new Set<string>();
+
+  if (Array.isArray(post.faqs)) {
+    for (const item of post.faqs) {
+      const q = (item?.question || '').trim();
+      const a = stripHtmlAndEntities(item?.answer || '');
+      if (q && a && !seen.has(q)) {
+        seen.add(q);
+        results.push({ question: q, answer: a });
+      }
+    }
+  }
+
+  const content = post.content || '';
+  const faqRegex =
+    /<div[^>]*class="[^"]*rank-math-list-item[^"]*"[^>]*>[\s\S]*?<h3[^>]*class="[^"]*rank-math-question[^"]*"[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<div[^>]*class="[^"]*rank-math-answer[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
+
+  let match: RegExpExecArray | null;
+  while ((match = faqRegex.exec(content)) !== null) {
+    const q = stripHtmlAndEntities(match[1] || '');
+    const a = stripHtmlAndEntities(match[2] || '');
+    if (q && a && !seen.has(q)) {
+      seen.add(q);
+      results.push({ question: q, answer: a });
+    }
+  }
+
+  return results;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const cleanSlug = decodeURIComponent(slug).toLowerCase().replace(/\/+$/, '').trim();
 
   const post = await getPostBySlugServer(cleanSlug);
   if (post) {
+    const absoluteImage = toAbsoluteHttpsUrl(post.image);
     return {
       title: `${post.title} | Aitoolhindi.online`,
       description: post.metaDescription || post.excerpt || post.title,
       alternates: {
-        canonical: `https://aitoolhindi.online/${post.slug}/`,
+        canonical: `${BASE_URL}/${post.slug}/`,
       },
       robots: post.noIndex
         ? {
@@ -139,15 +200,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       openGraph: {
         title: post.title,
         description: post.metaDescription || post.excerpt || post.title,
-        url: `https://aitoolhindi.online/${post.slug}/`,
-        images: post.image ? [{ url: post.image, alt: post.imageAlt || post.title }] : undefined,
+        url: `${BASE_URL}/${post.slug}/`,
+        images: absoluteImage ? [{ url: absoluteImage, alt: post.imageAlt || post.title }] : undefined,
         type: 'article',
       },
       twitter: {
         card: 'summary_large_image',
         title: post.title,
         description: post.metaDescription || post.excerpt || post.title,
-        images: post.image ? [post.image] : undefined,
+        images: absoluteImage ? [absoluteImage] : undefined,
       },
     };
   }
@@ -254,14 +315,136 @@ export default async function ArticlePage({ params }: PageProps) {
   const relevantTools =
     post && !post.id.startsWith('static-') ? await getRelevantToolsForPost(post, 3) : [];
 
+  let structuredDataJson: string | null = null;
+  if (foundCat) {
+    structuredDataJson = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          name: `${foundCat} Tutorials & Guides | Aitoolhindi.online`,
+          description: `सभी ${foundCat} से संबंधित हिंदी AI ट्यूटोरियल और गाइड्स पढ़ें।`,
+          url: `${BASE_URL}/${cleanSlug}/`,
+          inLanguage: 'hi',
+          isPartOf: { '@id': `${BASE_URL}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: foundCat, item: `${BASE_URL}/${cleanSlug}/` },
+          ],
+        },
+      ],
+    }).replace(/</g, '\\u003c');
+  } else if (post && !post.noIndex) {
+    const pageUrl = `${BASE_URL}/${post.slug}/`;
+    if (post.id.startsWith('static-')) {
+      structuredDataJson = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: post.title,
+            description: post.metaDescription || post.excerpt,
+            url: pageUrl,
+            inLanguage: 'hi',
+            isPartOf: { '@id': `${BASE_URL}/#website` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: post.title, item: pageUrl },
+            ],
+          },
+        ],
+      }).replace(/</g, '\\u003c');
+    } else {
+      const catSlug = post.category
+        ? post.category.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+        : '';
+      const publishedIso = new Date(post.createdAt || 1760659200000).toISOString();
+      const modifiedIso = new Date(post.updatedAt || post.createdAt || 1760659200000).toISOString();
+      const imageAbs = toAbsoluteHttpsUrl(post.image) || `${BASE_URL}/logo.png`;
+      const faqs = extractFaqsFromPost(post);
+
+      const graph: Record<string, unknown>[] = [
+        {
+          '@type': 'BlogPosting',
+          mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+          headline: post.title,
+          description: post.metaDescription || post.excerpt || post.title,
+          image: [imageAbs],
+          datePublished: publishedIso,
+          dateModified: modifiedIso,
+          author: {
+            '@type': 'Person',
+            name: post.author || 'Anwar',
+            url: `${BASE_URL}/about-us/`,
+          },
+          publisher: {
+            '@id': `${BASE_URL}/#organization`,
+          },
+          articleSection: post.category || 'AI Tutorials',
+          inLanguage: 'hi',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+            ...(catSlug
+              ? [
+                  {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: post.category,
+                    item: `${BASE_URL}/${catSlug}/`,
+                  },
+                  { '@type': 'ListItem', position: 3, name: post.title, item: pageUrl },
+                ]
+              : [{ '@type': 'ListItem', position: 2, name: post.title, item: pageUrl }]),
+          ],
+        },
+      ];
+
+      if (faqs.length > 0) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        });
+      }
+
+      structuredDataJson = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': graph,
+      }).replace(/</g, '\\u003c');
+    }
+  }
+
   return (
-    <ArticleViewClient
-      initialPost={post}
-      initialMatchedCategory={foundCat}
-      initialPosts={lightInitialPosts}
-      categories={categories}
-      cleanSlug={cleanSlug}
-      relevantTools={relevantTools}
-    />
+    <>
+      {structuredDataJson && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+        />
+      )}
+      <ArticleViewClient
+        initialPost={post}
+        initialMatchedCategory={foundCat}
+        initialPosts={lightInitialPosts}
+        categories={categories}
+        cleanSlug={cleanSlug}
+        relevantTools={relevantTools}
+      />
+    </>
   );
 }

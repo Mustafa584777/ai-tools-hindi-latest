@@ -1,7 +1,14 @@
+import type { Metadata } from 'next';
 import { getPublishedPostSummariesServer } from '@/lib/serverPosts';
 import HomeViewClient from '@/components/HomeViewClient';
 
 export const revalidate = 604800; // 7 days ISR cache
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://aitoolhindi.online/',
+  },
+};
 
 export default async function HomePage() {
   const allSummaries = await getPublishedPostSummariesServer();

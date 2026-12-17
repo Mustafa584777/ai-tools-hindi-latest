@@ -340,11 +340,20 @@ export default function ArticleViewClient({
               <div className="px-4 sm:px-6 md:px-8 pb-6 sm:pb-8 pt-0 space-y-6 sm:space-y-8">
                 {/* Metadata bar */}
                 <div className="flex flex-row items-center justify-between gap-3 py-2 sm:py-3 text-xs text-black font-medium">
-                  <div className="flex items-center gap-3 sm:gap-6 flex-wrap">
+                  <div className="flex items-center gap-3 sm:gap-5 flex-wrap">
+                    <a href="#author-box" className="flex items-center gap-1.5 hover:text-orange-700 transition-colors font-semibold">
+                      <User className="w-4 h-4 text-orange-600 shrink-0" />
+                      <span>By {post.author || 'Anwar'}</span>
+                    </a>
                     <span className="flex items-center gap-1.5">
                       <Calendar className="w-4 h-4 text-orange-600 shrink-0" />
                       {post.date}
                     </span>
+                    {post.updatedAt && post.createdAt && post.updatedAt - post.createdAt > 86400000 && (
+                      <span className="text-[11px] px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md font-semibold">
+                        Updated: {new Date(post.updatedAt).toLocaleDateString('hi-IN')}
+                      </span>
+                    )}
                     <span className="flex items-center gap-1.5">
                       <Clock className="w-4 h-4 text-orange-600 shrink-0" />
                       {post.readTime}
@@ -481,7 +490,7 @@ export default function ArticleViewClient({
                 </div>
 
                 {/* Author Box */}
-                <div className="mt-8 pt-8 border-t border-slate-100">
+                <div id="author-box" className="mt-8 pt-8 border-t border-slate-100">
                   <div className="p-6 sm:p-8 bg-gradient-to-br from-orange-50/60 to-amber-50/30 rounded-2xl border border-orange-200/60 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 shadow-sm">
                     <div className="w-16 h-16 rounded-full overflow-hidden bg-slate-200 shrink-0 shadow-md border border-orange-200 relative">
                       <Image
@@ -499,11 +508,14 @@ export default function ArticleViewClient({
                       <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                         <h3 className="font-extrabold text-black text-lg">{post.author || 'Anwar'}</h3>
                         <span className="text-xs px-2.5 py-0.5 bg-orange-100 text-orange-800 rounded-full font-bold inline-block w-fit mx-auto sm:mx-0">
-                          AI Tools Analyst
+                          Founder &amp; Lead Editor
                         </span>
                       </div>
                       <p className="text-black text-sm font-normal leading-relaxed">
-                        Anwar is the founder and lead editor at aitoolhindi.online. Dedicated to making artificial intelligence, prompt engineering, and cutting-edge tech simple and practical in Hindi for millions across India. He has analysed over 1000+ AI tools till date.
+                        Anwar Aitoolhindi.online के Founder और Lead Editor हैं। वे ChatGPT, Google Gemini, AI Image और Video टूल्स को खुद टेस्ट करके आसान हिंदी में Step-by-Step ट्यूटोरियल और प्रैक्टिकल गाइड्स लिखते हैं।{' '}
+                        <Link href="/about-us" className="text-orange-700 font-semibold hover:underline">
+                          Editorial Policy देखें &rarr;
+                        </Link>
                       </p>
                     </div>
                   </div>

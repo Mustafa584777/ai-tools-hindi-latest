@@ -66,11 +66,11 @@ export default function HomeViewClient({
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-medium tracking-tight leading-tight text-white">
-              भारत का नंबर 1 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-100">Hindi AI Tutorial</span> ब्लॉग
+              सरल और प्रैक्टिकल <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-100">Hindi AI Tutorials</span> और गाइड्स
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-white/95 max-w-2xl mx-auto font-normal px-2">
-              ChatGPT, Gemini, Midjourney और अन्य एडवांस AI टूल्स को हिंदी में स्टेप-बाय-स्टेप सीखें।
+              ChatGPT, Gemini, Midjourney और अन्य AI टूल्स को हिंदी में आसान स्टेप-बाय-स्टेप तरीके से सीखें।
             </p>
 
             {/* Search Bar */}
@@ -91,19 +91,19 @@ export default function HomeViewClient({
             <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto text-center border-t border-white/20 mt-12">
               <div>
                 <div className="text-2xl md:text-3xl font-bold text-white">100%</div>
-                <div className="text-xs text-white/90 mt-1 font-medium">हिंदी भाषा में</div>
+                <div className="text-xs text-white/90 mt-1 font-medium">आसान हिंदी भाषा</div>
               </div>
               <div>
-                <div className="text-2xl md:text-3xl font-bold text-white">1000+</div>
-                <div className="text-xs text-white/90 mt-1 font-medium">AI Tools Analysed</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">{totalCount || posts.length}+</div>
+                <div className="text-xs text-white/90 mt-1 font-medium">विस्तृत AI गाइड्स</div>
               </div>
               <div>
-                <div className="text-2xl md:text-3xl font-bold text-white">24-Hr</div>
-                <div className="text-xs text-white/90 mt-1 font-medium">Fast & Optimized</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">Step-by-Step</div>
+                <div className="text-xs text-white/90 mt-1 font-medium">कॉपी-पेस्ट प्रॉम्प्ट्स</div>
               </div>
               <div>
-                <div className="text-2xl md:text-3xl font-bold text-white">Expert</div>
-                <div className="text-xs text-white/90 mt-1 font-medium">Anwar&apos;s Guides</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">Anwar</div>
+                <div className="text-xs text-white/90 mt-1 font-medium">हैंड-टेस्टेड रिव्यूज</div>
               </div>
             </div>
           </div>
