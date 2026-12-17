@@ -3509,55 +3509,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 5
-    },
-    {
-      "query": "कंटेंट कैसे बनाते हैं",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "कपड़े चेंज करने वाली वेबसाइट",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 73
-    },
-    {
-      "query": "कमेंट कैसे किया जाता है",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "नए उपकरण अब हिंदी में उपलब्ध हैं",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "पढ़ाई के लिए ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 27
-    },
-    {
-      "query": "फ्री ए टूल",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "हिंदी",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     }
   ],
   "pages": [
@@ -5513,5 +5464,5 @@
       "userCanonical": "https://aitoolhindi.online/llm-tutorials/"
     }
   ],
-  "syncedAt": "2026-12-17T09:23:53.771Z"
+  "syncedAt": "2026-12-17T10:01:03.294Z"
 }
