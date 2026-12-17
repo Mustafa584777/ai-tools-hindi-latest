@@ -1,203 +1,112 @@
 {
   "siteUrl": "sc-domain:aitoolhindi.online",
-  "rangePreset": "16m",
+  "rangePreset": "28d",
   "dateRange": {
-    "startDate": "2025-08-19",
+    "startDate": "2026-11-19",
     "endDate": "2026-12-17"
   },
-  "totalClicks": 1918,
-  "totalImpressions": 89956,
-  "averageCtr": 0.021321534972653298,
-  "averagePosition": 6.609686958068389,
+  "totalClicks": 832,
+  "totalImpressions": 43664,
+  "averageCtr": 0.01905459875412239,
+  "averagePosition": 6.238480212532063,
   "rows": [
     {
       "query": "ai tool hindi",
-      "clicks": 498,
-      "impressions": 19774,
-      "ctr": 0.025184585819763326,
-      "position": 5.981389703651259
+      "clicks": 171,
+      "impressions": 7800,
+      "ctr": 0.021923076923076924,
+      "position": 4.722435897435897
     },
     {
       "query": "ai se english kaise sikhe",
-      "clicks": 238,
-      "impressions": 3825,
-      "ctr": 0.06222222222222222,
-      "position": 5.886013071895425
-    },
-    {
-      "query": "ai tools hindi",
-      "clicks": 69,
-      "impressions": 1266,
-      "ctr": 0.054502369668246446,
-      "position": 5.767772511848341
+      "clicks": 137,
+      "impressions": 1744,
+      "ctr": 0.07855504587155963,
+      "position": 4.584862385321101
     },
     {
       "query": "ai se content kaise banaye",
-      "clicks": 59,
-      "impressions": 1460,
-      "ctr": 0.04041095890410959,
-      "position": 6.141095890410959
-    },
-    {
-      "query": "ai se padhai kaise kare",
-      "clicks": 49,
-      "impressions": 573,
-      "ctr": 0.08551483420593368,
-      "position": 7.12216404886562
+      "clicks": 33,
+      "impressions": 916,
+      "ctr": 0.036026200873362446,
+      "position": 5.329694323144105
     },
     {
       "query": "ai se english kaise seekhein?",
-      "clicks": 22,
-      "impressions": 493,
-      "ctr": 0.04462474645030426,
-      "position": 5.141987829614605
-    },
-    {
-      "query": "ai hindi tool",
       "clicks": 19,
-      "impressions": 983,
-      "ctr": 0.019328585961342827,
-      "position": 6.6754832146490335
+      "impressions": 402,
+      "ctr": 0.0472636815920398,
+      "position": 4.781094527363184
     },
     {
-      "query": "ai told hindi",
-      "clicks": 17,
-      "impressions": 290,
-      "ctr": 0.05862068965517241,
-      "position": 4.089655172413793
+      "query": "ai se padhai kaise kare",
+      "clicks": 18,
+      "impressions": 277,
+      "ctr": 0.06498194945848375,
+      "position": 7.815884476534296
     },
     {
       "query": "ai से पढ़ाई कैसे करें",
-      "clicks": 17,
-      "impressions": 182,
-      "ctr": 0.09340659340659341,
-      "position": 7.384615384615385
-    },
-    {
-      "query": "ai se padhaai kaise karen",
-      "clicks": 16,
-      "impressions": 157,
-      "ctr": 0.10191082802547771,
-      "position": 7.528662420382165
-    },
-    {
-      "query": "ai se padhai kaise kare ai tool in hindi",
-      "clicks": 16,
-      "impressions": 401,
-      "ctr": 0.0399002493765586,
-      "position": 5.528678304239402
+      "clicks": 10,
+      "impressions": 106,
+      "ctr": 0.09433962264150944,
+      "position": 8.018867924528301
     },
     {
       "query": "ai se english kaise sikhe free me",
-      "clicks": 14,
-      "impressions": 530,
-      "ctr": 0.026415094339622643,
-      "position": 6.192452830188679
+      "clicks": 8,
+      "impressions": 253,
+      "ctr": 0.03162055335968379,
+      "position": 4.624505928853755
+    },
+    {
+      "query": "ai tools hindi",
+      "clicks": 8,
+      "impressions": 412,
+      "ctr": 0.019417475728155338,
+      "position": 6.252427184466019
     },
     {
       "query": "free ai se content kaise banaye",
-      "clicks": 14,
-      "impressions": 115,
-      "ctr": 0.12173913043478261,
-      "position": 5.060869565217391
-    },
-    {
-      "query": "ai se ppt kaise banaye ai tool hindi",
-      "clicks": 13,
-      "impressions": 121,
-      "ctr": 0.10743801652892562,
-      "position": 8.322314049586776
-    },
-    {
-      "query": "aitoolhindi",
-      "clicks": 12,
-      "impressions": 212,
-      "ctr": 0.05660377358490566,
-      "position": 5.481132075471698
-    },
-    {
-      "query": "ai tool hindi website",
-      "clicks": 10,
-      "impressions": 413,
-      "ctr": 0.024213075060532687,
-      "position": 4.060532687651332
-    },
-    {
-      "query": "ai se english kaise sikhe ai tool",
-      "clicks": 9,
-      "impressions": 301,
-      "ctr": 0.029900332225913623,
-      "position": 5.026578073089701
-    },
-    {
-      "query": "ai english kaise sikhe",
-      "clicks": 8,
-      "impressions": 218,
-      "ctr": 0.03669724770642202,
-      "position": 7.2110091743119265
-    },
-    {
-      "query": "ai se kaise padhai kare",
       "clicks": 8,
       "impressions": 80,
       "ctr": 0.1,
-      "position": 7.7375
+      "position": 5.8125
     },
     {
-      "query": "ai content kaise banaye",
-      "clicks": 6,
-      "impressions": 468,
-      "ctr": 0.01282051282051282,
-      "position": 6.935897435897436
+      "query": "ai se padhai kaise kare ai tool in hindi",
+      "clicks": 7,
+      "impressions": 181,
+      "ctr": 0.03867403314917127,
+      "position": 5.513812154696133
+    },
+    {
+      "query": "ai english kaise sikhe",
+      "clicks": 5,
+      "impressions": 99,
+      "ctr": 0.050505050505050504,
+      "position": 4.6767676767676765
+    },
+    {
+      "query": "ai hindi tool",
+      "clicks": 5,
+      "impressions": 228,
+      "ctr": 0.021929824561403508,
+      "position": 5.7894736842105265
+    },
+    {
+      "query": "ai tool hindi website",
+      "clicks": 5,
+      "impressions": 124,
+      "ctr": 0.04032258064516129,
+      "position": 3.096774193548387
     },
     {
       "query": "ai hindi",
-      "clicks": 5,
-      "impressions": 958,
-      "ctr": 0.005219206680584551,
-      "position": 7.849686847599165
-    },
-    {
-      "query": "ए टूल हिंदी",
-      "clicks": 5,
-      "impressions": 224,
-      "ctr": 0.022321428571428572,
-      "position": 6.316964285714286
-    },
-    {
-      "query": "एआई टूल हिंदी",
-      "clicks": 5,
-      "impressions": 418,
-      "ctr": 0.011961722488038277,
-      "position": 6.083732057416268
-    },
-    {
-      "query": "ai se content kaise banaen",
       "clicks": 4,
-      "impressions": 49,
-      "ctr": 0.08163265306122448,
-      "position": 7.551020408163265
-    },
-    {
-      "query": "ai se english kese sikhe",
-      "clicks": 4,
-      "impressions": 34,
-      "ctr": 0.11764705882352941,
-      "position": 5.617647058823529
-    },
-    {
-      "query": "ai se kaise padhe",
-      "clicks": 4,
-      "impressions": 197,
-      "ctr": 0.02030456852791878,
-      "position": 7.461928934010152
-    },
-    {
-      "query": "best ai tool hindi",
-      "clicks": 4,
-      "impressions": 60,
-      "ctr": 0.06666666666666667,
-      "position": 6.55
+      "impressions": 886,
+      "ctr": 0.004514672686230248,
+      "position": 8.045146726862303
     },
     {
       "query": "ai se english kaise sikhe?",
@@ -207,200 +116,137 @@
       "position": 4.454545454545455
     },
     {
+      "query": "ai se padhaai kaise karen",
+      "clicks": 3,
+      "impressions": 46,
+      "ctr": 0.06521739130434782,
+      "position": 8.76086956521739
+    },
+    {
       "query": "ai se padhai kaise kare online",
       "clicks": 3,
-      "impressions": 58,
-      "ctr": 0.05172413793103448,
-      "position": 6.827586206896552
+      "impressions": 36,
+      "ctr": 0.08333333333333333,
+      "position": 6.277777777777778
     },
     {
-      "query": "ai se photo banane ke liye kya likhe",
+      "query": "ai told hindi",
       "clicks": 3,
-      "impressions": 217,
-      "ctr": 0.013824884792626729,
-      "position": 10.488479262672811
+      "impressions": 80,
+      "ctr": 0.0375,
+      "position": 4.2375
     },
     {
-      "query": "ai se photo kaise banaye",
-      "clicks": 3,
-      "impressions": 171,
-      "ctr": 0.017543859649122806,
-      "position": 11.239766081871345
-    },
-    {
-      "query": "aitool hindi",
-      "clicks": 3,
-      "impressions": 7,
-      "ctr": 0.42857142857142855,
-      "position": 5.714285714285714
-    },
-    {
-      "query": "tool hindi",
-      "clicks": 3,
-      "impressions": 18,
-      "ctr": 0.16666666666666666,
-      "position": 6.5
-    },
-    {
-      "query": "ए से पढ़ाई कैसे करें",
-      "clicks": 3,
-      "impressions": 45,
-      "ctr": 0.06666666666666667,
-      "position": 6.133333333333334
-    },
-    {
-      "query": "एआई से इंग्लिश कैसे सीखें",
-      "clicks": 3,
-      "impressions": 70,
-      "ctr": 0.04285714285714286,
-      "position": 7.828571428571428
-    },
-    {
-      "query": "ai ai se english kaise sikhe",
+      "query": "ai content kaise banaye",
       "clicks": 2,
-      "impressions": 30,
-      "ctr": 0.06666666666666667,
-      "position": 5.9
+      "impressions": 276,
+      "ctr": 0.007246376811594203,
+      "position": 7.003623188405797
     },
     {
       "query": "ai ki padhai kaise kare",
       "clicks": 2,
-      "impressions": 107,
-      "ctr": 0.018691588785046728,
-      "position": 6.485981308411215
+      "impressions": 65,
+      "ctr": 0.03076923076923077,
+      "position": 6.8307692307692305
     },
     {
-      "query": "ai se english kaise sikhe free",
+      "query": "ai se kaise padhai kare",
       "clicks": 2,
-      "impressions": 81,
-      "ctr": 0.024691358024691357,
-      "position": 5.382716049382716
+      "impressions": 39,
+      "ctr": 0.05128205128205128,
+      "position": 8.102564102564102
     },
     {
-      "query": "ai se kaise padhaai karen",
+      "query": "ai se kaise padhe",
       "clicks": 2,
-      "impressions": 48,
-      "ctr": 0.041666666666666664,
-      "position": 7.916666666666667
+      "impressions": 142,
+      "ctr": 0.014084507042253521,
+      "position": 7.908450704225352
     },
     {
       "query": "ai se kaise padhe in hindi",
       "clicks": 2,
-      "impressions": 30,
-      "ctr": 0.06666666666666667,
-      "position": 7.933333333333334
+      "impressions": 29,
+      "ctr": 0.06896551724137931,
+      "position": 7.9655172413793105
     },
     {
       "query": "ai se kundali kaise dekhe",
       "clicks": 2,
-      "impressions": 172,
-      "ctr": 0.011627906976744186,
-      "position": 9.133720930232558
+      "impressions": 79,
+      "ctr": 0.02531645569620253,
+      "position": 8.734177215189874
     },
     {
-      "query": "ai se padhai kaise kare in hindi",
+      "query": "ai se photo banane ke liye kya likhe",
       "clicks": 2,
-      "impressions": 93,
-      "ctr": 0.021505376344086023,
-      "position": 7.397849462365591
+      "impressions": 169,
+      "ctr": 0.011834319526627219,
+      "position": 8.934911242603551
     },
     {
-      "query": "ai se ppt kaise banaye ai tool hindi pdf",
+      "query": "ai se photo kaise banaye",
       "clicks": 2,
-      "impressions": 4,
-      "ctr": 0.5,
-      "position": 5
+      "impressions": 135,
+      "ctr": 0.014814814814814815,
+      "position": 9.962962962962964
     },
     {
-      "query": "ai se study kaise kare",
-      "clicks": 2,
-      "impressions": 35,
-      "ctr": 0.05714285714285714,
-      "position": 7.2
-    },
-    {
-      "query": "ai tool hindi app",
-      "clicks": 2,
-      "impressions": 150,
-      "ctr": 0.013333333333333334,
-      "position": 7.42
-    },
-    {
-      "query": "ai tool hindi ppt",
-      "clicks": 2,
-      "impressions": 18,
-      "ctr": 0.1111111111111111,
-      "position": 10.11111111111111
-    },
-    {
-      "query": "ai tool hindi.com",
-      "clicks": 2,
-      "impressions": 21,
-      "ctr": 0.09523809523809523,
-      "position": 6.142857142857143
-    },
-    {
-      "query": "aic english kaise sikhe",
+      "query": "ए टूल हिंदी",
       "clicks": 2,
       "impressions": 38,
       "ctr": 0.05263157894736842,
-      "position": 9.605263157894736
+      "position": 3.4210526315789473
     },
     {
       "query": "a i se english kaise sikhe",
       "clicks": 1,
-      "impressions": 36,
-      "ctr": 0.027777777777777776,
-      "position": 6.111111111111111
+      "impressions": 15,
+      "ctr": 0.06666666666666667,
+      "position": 4.666666666666666
     },
     {
-      "query": "a i tool hindi",
+      "query": "ai ai se english kaise sikhe",
       "clicks": 1,
-      "impressions": 50,
-      "ctr": 0.02,
-      "position": 5.92
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 3.75
     },
     {
       "query": "ai content kaise banaen",
       "clicks": 1,
-      "impressions": 54,
-      "ctr": 0.018518518518518517,
-      "position": 6.925925925925926
+      "impressions": 18,
+      "ctr": 0.05555555555555555,
+      "position": 7.666666666666667
     },
     {
       "query": "ai hindi tool app",
       "clicks": 1,
-      "impressions": 44,
-      "ctr": 0.022727272727272728,
-      "position": 6.9772727272727275
-    },
-    {
-      "query": "ai hindi tools",
-      "clicks": 1,
-      "impressions": 58,
-      "ctr": 0.017241379310344827,
-      "position": 6.017241379310345
+      "impressions": 20,
+      "ctr": 0.05,
+      "position": 7.8
     },
     {
       "query": "ai me photo banane ke liye kya likhe",
       "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 2
-    },
-    {
-      "query": "ai se banaa hua photo",
-      "clicks": 1,
       "impressions": 1,
       "ctr": 1,
-      "position": 11
+      "position": 3
     },
     {
-      "query": "ai se english kaise sikhe ai tool english",
+      "query": "ai se english kaise sikhe ai tool",
       "clicks": 1,
-      "impressions": 52,
-      "ctr": 0.019230769230769232,
-      "position": 4.5576923076923075
+      "impressions": 123,
+      "ctr": 0.008130081300813009,
+      "position": 6.186991869918699
+    },
+    {
+      "query": "ai se english kaise sikhe free",
+      "clicks": 1,
+      "impressions": 48,
+      "ctr": 0.020833333333333332,
+      "position": 4.375
     },
     {
       "query": "ai se english kaise sikhein?",
@@ -410,32 +256,18 @@
       "position": 4.133333333333333
     },
     {
-      "query": "ai se english kaise sikhen",
-      "clicks": 1,
-      "impressions": 14,
-      "ctr": 0.07142857142857142,
-      "position": 6.5
-    },
-    {
-      "query": "ai se english sikhe",
-      "clicks": 1,
-      "impressions": 25,
-      "ctr": 0.04,
-      "position": 6.4
-    },
-    {
       "query": "ai se english speaking kaise sikhe",
       "clicks": 1,
-      "impressions": 48,
-      "ctr": 0.020833333333333332,
-      "position": 6.645833333333333
+      "impressions": 26,
+      "ctr": 0.038461538461538464,
+      "position": 5.5
     },
     {
-      "query": "ai se kaise english sikhe",
+      "query": "ai se kaise padhaai karen",
       "clicks": 1,
-      "impressions": 104,
-      "ctr": 0.009615384615384616,
-      "position": 8.576923076923077
+      "impressions": 24,
+      "ctr": 0.041666666666666664,
+      "position": 8.333333333333332
     },
     {
       "query": "ai se padhaai kaise karein?",
@@ -447,30 +279,9 @@
     {
       "query": "ai se photo kaise banaen",
       "clicks": 1,
-      "impressions": 110,
-      "ctr": 0.00909090909090909,
-      "position": 10.018181818181818
-    },
-    {
-      "query": "ai se photo kaise banaye free download",
-      "clicks": 1,
-      "impressions": 7,
-      "ctr": 0.14285714285714285,
-      "position": 8.285714285714285
-    },
-    {
-      "query": "ai se photo kaise banaye online",
-      "clicks": 1,
-      "impressions": 71,
-      "ctr": 0.014084507042253521,
-      "position": 10.28169014084507
-    },
-    {
-      "query": "ai se photo kaise banaye online free",
-      "clicks": 1,
-      "impressions": 38,
-      "ctr": 0.02631578947368421,
-      "position": 8.763157894736842
+      "impressions": 108,
+      "ctr": 0.009259259259259259,
+      "position": 10.055555555555555
     },
     {
       "query": "ai se pic kaise banaye",
@@ -482,16 +293,16 @@
     {
       "query": "ai se pot kaise banaye",
       "clicks": 1,
-      "impressions": 10,
-      "ctr": 0.1,
-      "position": 7.5
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 6.25
     },
     {
-      "query": "ai se ppt kaise banaye",
+      "query": "ai se study kaise kare",
       "clicks": 1,
-      "impressions": 43,
-      "ctr": 0.023255813953488372,
-      "position": 44.97674418604651
+      "impressions": 25,
+      "ctr": 0.04,
+      "position": 7.92
     },
     {
       "query": "ai se website kaise banaye",
@@ -501,130 +312,74 @@
       "position": 18.25
     },
     {
-      "query": "ai tol hindi",
+      "query": "ai.tool hindi",
       "clicks": 1,
-      "impressions": 18,
-      "ctr": 0.05555555555555555,
-      "position": 5.666666666666667
+      "impressions": 8,
+      "ctr": 0.125,
+      "position": 5.125
     },
     {
-      "query": "ai told",
+      "query": "aic english kaise sikhe",
       "clicks": 1,
-      "impressions": 17,
-      "ctr": 0.058823529411764705,
-      "position": 4.235294117647059
+      "impressions": 21,
+      "ctr": 0.047619047619047616,
+      "position": 11.095238095238095
     },
     {
-      "query": "ai toll hindi",
+      "query": "aitoolhindi",
       "clicks": 1,
       "impressions": 42,
       "ctr": 0.023809523809523808,
-      "position": 5.619047619047619
+      "position": 2.571428571428571
     },
     {
-      "query": "ai tool in hindi",
+      "query": "best ai tool hindi",
       "clicks": 1,
-      "impressions": 98,
-      "ctr": 0.01020408163265306,
-      "position": 7.26530612244898
-    },
-    {
-      "query": "ai tool se",
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 1.5
-    },
-    {
-      "query": "ai tul hindi",
-      "clicks": 1,
-      "impressions": 62,
-      "ctr": 0.016129032258064516,
-      "position": 4.903225806451613
-    },
-    {
-      "query": "ai.tool hindi",
-      "clicks": 1,
-      "impressions": 10,
-      "ctr": 0.1,
-      "position": 4.9
-    },
-    {
-      "query": "aitoolhindi.com",
-      "clicks": 1,
-      "impressions": 38,
-      "ctr": 0.02631578947368421,
-      "position": 5.894736842105263
-    },
-    {
-      "query": "al se english kaise sikhe",
-      "clicks": 1,
-      "impressions": 29,
-      "ctr": 0.034482758620689655,
-      "position": 8.551724137931036
-    },
-    {
-      "query": "artificial intelligence tool hindi: ai tool hindi",
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 4.2
+      "impressions": 27,
+      "ctr": 0.037037037037037035,
+      "position": 6.555555555555555
     },
     {
       "query": "content kaise banate hain",
       "clicks": 1,
-      "impressions": 84,
-      "ctr": 0.011904761904761904,
-      "position": 7.559523809523809
-    },
-    {
-      "query": "gemini ka prompt kaise likhe",
-      "clicks": 1,
-      "impressions": 14,
-      "ctr": 0.07142857142857142,
-      "position": 6.785714285714286
-    },
-    {
-      "query": "gemini par photo kaise banaye kya likhe",
-      "clicks": 1,
-      "impressions": 1,
-      "ctr": 1,
-      "position": 16
+      "impressions": 64,
+      "ctr": 0.015625,
+      "position": 7.25
     },
     {
       "query": "google ai se english kaise sikhe",
       "clicks": 1,
-      "impressions": 35,
-      "ctr": 0.02857142857142857,
-      "position": 6.371428571428571
+      "impressions": 30,
+      "ctr": 0.03333333333333333,
+      "position": 5.966666666666667
     },
     {
       "query": "hindi ai tool",
       "clicks": 1,
-      "impressions": 46,
-      "ctr": 0.021739130434782608,
-      "position": 5.891304347826087
+      "impressions": 33,
+      "ctr": 0.030303030303030304,
+      "position": 5.333333333333333
     },
     {
       "query": "i told hindi",
       "clicks": 1,
-      "impressions": 21,
-      "ctr": 0.047619047619047616,
-      "position": 6.095238095238095
+      "impressions": 12,
+      "ctr": 0.08333333333333333,
+      "position": 5.583333333333333
     },
     {
       "query": "photo kaise banaen",
       "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 7.4
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 6.5
     },
     {
       "query": "prompt kaise likhe english",
       "clicks": 1,
-      "impressions": 43,
-      "ctr": 0.023255813953488372,
-      "position": 8.790697674418604
+      "impressions": 19,
+      "ctr": 0.05263157894736842,
+      "position": 8.68421052631579
     },
     {
       "query": "prompt se photo kaise banaen",
@@ -636,107 +391,58 @@
     {
       "query": "आई से इंग्लिश कैसे सीखे",
       "clicks": 1,
-      "impressions": 63,
-      "ctr": 0.015873015873015872,
-      "position": 6.777777777777778
-    },
-    {
-      "query": "आई से कंटेंट कैसे बनाएं",
-      "clicks": 1,
-      "impressions": 8,
-      "ctr": 0.125,
-      "position": 4.625
-    },
-    {
-      "query": "ए टूल",
-      "clicks": 1,
-      "impressions": 52,
-      "ctr": 0.019230769230769232,
-      "position": 8.23076923076923
+      "impressions": 47,
+      "ctr": 0.02127659574468085,
+      "position": 6.468085106382978
     },
     {
       "query": "ए टूल्स",
       "clicks": 1,
-      "impressions": 22,
-      "ctr": 0.045454545454545456,
-      "position": 8.363636363636363
+      "impressions": 12,
+      "ctr": 0.08333333333333333,
+      "position": 7.75
     },
     {
       "query": "एआई टूल",
       "clicks": 1,
-      "impressions": 9,
-      "ctr": 0.1111111111111111,
-      "position": 7.111111111111111
+      "impressions": 5,
+      "ctr": 0.2,
+      "position": 5.4
+    },
+    {
+      "query": "एआई टूल हिंदी",
+      "clicks": 1,
+      "impressions": 160,
+      "ctr": 0.00625,
+      "position": 3.3125
     },
     {
       "query": "एआई से इंग्लिश कैसे सीखे",
       "clicks": 1,
-      "impressions": 54,
-      "ctr": 0.018518518518518517,
-      "position": 8.777777777777779
+      "impressions": 14,
+      "ctr": 0.07142857142857142,
+      "position": 7.857142857142857
     },
     {
       "query": "ऐ कंटेंट कैसे बनाएं",
       "clicks": 1,
-      "impressions": 55,
-      "ctr": 0.01818181818181818,
-      "position": 7.890909090909091
+      "impressions": 23,
+      "ctr": 0.043478260869565216,
+      "position": 7.739130434782608
     },
     {
       "query": "कंटेंट कैसे बनाएं",
       "clicks": 1,
-      "impressions": 13,
-      "ctr": 0.07692307692307693,
-      "position": 9.384615384615385
-    },
-    {
-      "query": "\"lmarena.ai\" \"blind mode\"",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "\"lmarena.ai\" \"film reel icon\"",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "query": "\"lmarena.ai\" \"video arena\" \"daily limit\"",
-      "clicks": 0,
       "impressions": 12,
-      "ctr": 0,
-      "position": 7.416666666666667
-    },
-    {
-      "query": "\"lmarena.ai\" \"video arena\" \"daily limit\" or \"generations per day\"",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 9.8
-    },
-    {
-      "query": "\"task manager app\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "2026 में सबसे अच्छे फ्री ai इमेज जेनरेटर हिंदी में",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
+      "ctr": 0.08333333333333333,
+      "position": 9.25
     },
     {
       "query": "a i content kaise banaye",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 3,
       "ctr": 0,
-      "position": 9.1
+      "position": 8
     },
     {
       "query": "a i hindi",
@@ -767,6 +473,13 @@
       "position": 9.545454545454545
     },
     {
+      "query": "a i tool hindi",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 4.083333333333334
+    },
+    {
       "query": "a i से फोटो कैसे बनाएं",
       "clicks": 0,
       "impressions": 1,
@@ -781,13 +494,6 @@
       "position": 7.3125
     },
     {
-      "query": "a tool hindi",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
       "query": "acche se padhaai kaise karen",
       "clicks": 0,
       "impressions": 2,
@@ -797,30 +503,16 @@
     {
       "query": "acche se padhaai karna",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 10.666666666666666
+      "position": 11
     },
     {
       "query": "acha content kaise banaye",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 6.5
-    },
-    {
-      "query": "ae ai se english kaise sikhe",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "ae ai se english kese seekhen",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
+      "position": 10
     },
     {
       "query": "ae ai se photo kaise banaye",
@@ -837,20 +529,6 @@
       "position": 6
     },
     {
-      "query": "ai aawaj",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "ai app banaye",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "ai app hindi",
       "clicks": 0,
       "impressions": 1,
@@ -858,81 +536,11 @@
       "position": 11
     },
     {
-      "query": "ai app kaise banaen",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 1.6666666666666665
-    },
-    {
-      "query": "ai app kaise banate hain",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai app kaise banaye",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 21.22222222222222
-    },
-    {
-      "query": "ai app kaise banaye free",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 19
-    },
-    {
-      "query": "ai app kaise banaye hindi",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai app tool hindi",
+      "query": "ai channel monetize hota hai",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 9.5
-    },
-    {
-      "query": "ai apps kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai channel monetization hoga ya nahi",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai channel monetize hoga ya nahin",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai channel monetize hota hai",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 9.333333333333334
-    },
-    {
-      "query": "ai command prompt",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
     },
     {
       "query": "ai contact kaise banaen",
@@ -940,13 +548,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 6
-    },
-    {
-      "query": "ai content hindi",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 7.75
     },
     {
       "query": "ai content in hindi",
@@ -986,23 +587,9 @@
     {
       "query": "ai content kaise banate hain",
       "clicks": 0,
-      "impressions": 59,
+      "impressions": 19,
       "ctr": 0,
-      "position": 7.813559322033898
-    },
-    {
-      "query": "ai content kaise banaya jata hai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "ai content kaise banaye free",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
+      "position": 6.421052631578948
     },
     {
       "query": "ai content kaise banaye free me",
@@ -1014,16 +601,16 @@
     {
       "query": "ai content kaise banayein?",
       "clicks": 0,
-      "impressions": 63,
+      "impressions": 62,
       "ctr": 0,
-      "position": 7.26984126984127
+      "position": 7.258064516129032
     },
     {
       "query": "ai content kivabe banabo",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 7.6
+      "position": 7.25
     },
     {
       "query": "ai content photo kaise banaye",
@@ -1049,23 +636,23 @@
     {
       "query": "ai english kaise seekhein?",
       "clicks": 0,
-      "impressions": 55,
+      "impressions": 44,
       "ctr": 0,
-      "position": 6.2
+      "position": 5.863636363636363
     },
     {
       "query": "ai english mein",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 4,
       "ctr": 0,
-      "position": 5.5
+      "position": 7.25
     },
     {
       "query": "ai for hindi",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 6.5
+      "position": 7
     },
     {
       "query": "ai for hindi project",
@@ -1073,13 +660,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 35
-    },
-    {
-      "query": "ai hindi app",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8.333333333333332
     },
     {
       "query": "ai hindi mein",
@@ -1091,9 +671,16 @@
     {
       "query": "ai hindi tool website",
       "clicks": 0,
-      "impressions": 33,
+      "impressions": 23,
       "ctr": 0,
-      "position": 4.424242424242424
+      "position": 3.9130434782608696
+    },
+    {
+      "query": "ai hindi tools",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 6.666666666666667
     },
     {
       "query": "ai hindixxx",
@@ -1110,13 +697,6 @@
       "position": 4.2
     },
     {
-      "query": "ai jyotish hindi",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "ai ka hindi",
       "clicks": 0,
       "impressions": 5,
@@ -1129,13 +709,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "ai kaise banaye photo",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "ai kaise seekhe",
@@ -1180,30 +753,9 @@
       "position": 8
     },
     {
-      "query": "ai ke sath english kaise sikhe",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 7.333333333333333
-    },
-    {
-      "query": "ai ke sath photo kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "ai khul ja",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "ai ki hindi",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 1
     },
@@ -1217,9 +769,9 @@
     {
       "query": "ai ki padhaai kaise karen",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 1,
       "ctr": 0,
-      "position": 4.285714285714286
+      "position": 6
     },
     {
       "query": "ai ki padhai kaise hoti hai",
@@ -1229,25 +781,11 @@
       "position": 10.8
     },
     {
-      "query": "ai ki photo kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "query": "ai ki photo kaise banate hain",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "ai ki study kaise kare",
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 12,
       "ctr": 0,
-      "position": 7.333333333333333
+      "position": 7
     },
     {
       "query": "ai kivabe sikhbo",
@@ -1299,13 +837,6 @@
       "position": 8.333333333333332
     },
     {
-      "query": "ai main photo kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "ai me photo kaise banaye",
       "clicks": 0,
       "impressions": 15,
@@ -1315,16 +846,9 @@
     {
       "query": "ai me photo kaise banaye kya likhe",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 9,
       "ctr": 0,
-      "position": 5.5625
-    },
-    {
-      "query": "ai mein english kaise sikhe",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 20
+      "position": 5.333333333333333
     },
     {
       "query": "ai mein photo kaise banaen",
@@ -1348,53 +872,32 @@
       "position": 10
     },
     {
-      "query": "ai mode se photo kaise banaye",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 6.714285714285714
-    },
-    {
-      "query": "ai mujhe",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
-      "query": "ai mujhe english sikhana hai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "ai mujhe english sikhao",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 20,
       "ctr": 0,
-      "position": 6
+      "position": 6.45
     },
     {
       "query": "ai nal photo kaise banaye",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 19,
       "ctr": 0,
-      "position": 6.8
+      "position": 6.7894736842105265
     },
     {
       "query": "ai padhai",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 6,
       "ctr": 0,
-      "position": 9.25
+      "position": 9
     },
     {
       "query": "ai padhai kaise kare",
       "clicks": 0,
-      "impressions": 23,
+      "impressions": 17,
       "ctr": 0,
-      "position": 9
+      "position": 8.764705882352942
     },
     {
       "query": "ai par photo kaise banate hain",
@@ -1439,25 +942,11 @@
       "position": 11
     },
     {
-      "query": "ai photo banane ke liye kaun sa app download karen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 21
-    },
-    {
-      "query": "ai photo banane ke liye kya likhe",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 3.3333333333333335
-    },
-    {
       "query": "ai photo banane ke liye kya likhna padta hai",
       "clicks": 0,
-      "impressions": 31,
+      "impressions": 20,
       "ctr": 0,
-      "position": 8.419354838709676
+      "position": 10.35
     },
     {
       "query": "ai photo banane ke liye prompt",
@@ -1474,13 +963,6 @@
       "position": 80
     },
     {
-      "query": "ai photo banane wala app",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "ai photo banane wala apps",
       "clicks": 0,
       "impressions": 1,
@@ -1488,39 +970,11 @@
       "position": 37
     },
     {
-      "query": "ai photo banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "ai photo click karne wala",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 91
-    },
-    {
-      "query": "ai photo editing kaise kare",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 68
-    },
-    {
-      "query": "ai photo editor kaise kare",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 53
-    },
-    {
-      "query": "ai photo kahan se banaen",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 24
     },
     {
       "query": "ai photo kaise banaata hai?",
@@ -1539,9 +993,9 @@
     {
       "query": "ai photo kaise banaen",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 8.2
+      "position": 10
     },
     {
       "query": "ai photo kaise banate hain",
@@ -1553,16 +1007,16 @@
     {
       "query": "ai photo kaise banaye",
       "clicks": 0,
-      "impressions": 42,
+      "impressions": 40,
       "ctr": 0,
-      "position": 10.5
+      "position": 9.125
     },
     {
       "query": "ai photo kaise banaye in hindi",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 9,
       "ctr": 0,
-      "position": 6.052631578947368
+      "position": 8.11111111111111
     },
     {
       "query": "ai photo kaise banaye online",
@@ -1588,9 +1042,9 @@
     {
       "query": "ai photo kaise banayein?",
       "clicks": 0,
-      "impressions": 106,
+      "impressions": 104,
       "ctr": 0,
-      "position": 9.235849056603774
+      "position": 9.211538461538462
     },
     {
       "query": "ai photo kaise banegi",
@@ -1628,13 +1082,6 @@
       "position": 11
     },
     {
-      "query": "ai photos kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 12
-    },
-    {
       "query": "ai photos kaise banayein?",
       "clicks": 0,
       "impressions": 1,
@@ -1644,23 +1091,16 @@
     {
       "query": "ai ppt kaise banaye",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 3,
       "ctr": 0,
-      "position": 43.166666666666664
-    },
-    {
-      "query": "ai prompt kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
+      "position": 42.666666666666664
     },
     {
       "query": "ai prompt kaise likhe",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 7,
       "ctr": 0,
-      "position": 9
+      "position": 8.714285714285715
     },
     {
       "query": "ai s photo kaise banaye",
@@ -1677,32 +1117,18 @@
       "position": 6
     },
     {
-      "query": "ai sa kasa app banaya",
+      "query": "ai sa ppt kaise banaye",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai sa ppt kaise banaye",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 26
+      "position": 31
     },
     {
       "query": "ai se",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 10,
       "ctr": 0,
-      "position": 9.545454545454545
-    },
-    {
-      "query": "ai se aap kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 34
+      "position": 10.1
     },
     {
       "query": "ai se achi photo kaise banaye",
@@ -1710,13 +1136,6 @@
       "impressions": 3,
       "ctr": 0,
       "position": 8.333333333333332
-    },
-    {
-      "query": "ai se apna app kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "ai se apna bhavishya kaise jane",
@@ -1742,128 +1161,37 @@
     {
       "query": "ai se apni kundali kaise dekhe",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 4,
       "ctr": 0,
-      "position": 8.076923076923077
+      "position": 8.75
     },
     {
       "query": "ai se apni kundli kaise dekhe",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 8,
       "ctr": 0,
-      "position": 8.6
-    },
-    {
-      "query": "ai se apni photo kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 18
-    },
-    {
-      "query": "ai se apni pic kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "ai se app kaise banae",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se app kaise banaen",
-      "clicks": 0,
-      "impressions": 53,
-      "ctr": 0,
-      "position": 2.6037735849056602
-    },
-    {
-      "query": "ai se app kaise banate hain",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
+      "position": 8.25
     },
     {
       "query": "ai se app kaise banaye",
       "clicks": 0,
-      "impressions": 30,
-      "ctr": 0,
-      "position": 24.966666666666665
-    },
-    {
-      "query": "ai se app kaise banaye 2026",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 24
-    },
-    {
-      "query": "ai se app kaise banaye ai tool hindi",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 15
+      "position": 53
     },
     {
       "query": "ai se app kaise banaye ai tool hindi download",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 19.333333333333332
+      "position": 25
     },
     {
       "query": "ai se app kaise banaye ai tool hindi website",
       "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 14.75
-    },
-    {
-      "query": "ai se app kaise banaye free",
-      "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "ai se app kaise banaye free ai tool hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 21
-    },
-    {
-      "query": "ai se app kaise banaye free me",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "ai se app kaise banaye free me in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se app kaise banaye hindi me",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se app kaise banaye photo",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 5
+      "position": 16.5
     },
     {
       "query": "ai se app kaise banayein?",
@@ -1873,74 +1201,18 @@
       "position": 22
     },
     {
-      "query": "ai se apps kaise banaen",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 1.5714285714285714
-    },
-    {
       "query": "ai se astrology kaise kare",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 6,
       "ctr": 0,
-      "position": 10.125
-    },
-    {
-      "query": "ai se bana photo",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "ai se banai hui photo",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 11
+      "position": 10
     },
     {
       "query": "ai se banaya hua photo",
       "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 7.8
-    },
-    {
-      "query": "ai se bane hue photo",
-      "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "ai se bani hui photo",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 7.5
-    },
-    {
-      "query": "ai se best photo kaise banaye",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4.5
-    },
-    {
-      "query": "ai se blog kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "ai se cantan kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 18
+      "position": 10.5
     },
     {
       "query": "ai se contact kaise banaen",
@@ -1950,32 +1222,25 @@
       "position": 12
     },
     {
-      "query": "ai se content kaise banaye ai tool hindi",
+      "query": "ai se content kaise banaen",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 16,
       "ctr": 0,
-      "position": 8.5
-    },
-    {
-      "query": "ai se content kaise banaye ai tools",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 3
+      "position": 8.0625
     },
     {
       "query": "ai se content kaise banaye free",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 7,
       "ctr": 0,
-      "position": 7.7
+      "position": 7.857142857142857
     },
     {
       "query": "ai se content kaise banaye, ai tool hindi",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 2,
       "ctr": 0,
-      "position": 6.428571428571429
+      "position": 6.5
     },
     {
       "query": "ai se content kaise banayein?",
@@ -1987,9 +1252,9 @@
     {
       "query": "ai se english",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 4,
       "ctr": 0,
-      "position": 7.230769230769231
+      "position": 9.5
     },
     {
       "query": "ai se english bolna kaise seekhein?",
@@ -2001,72 +1266,51 @@
     {
       "query": "ai se english bolna kaise sikhe",
       "clicks": 0,
-      "impressions": 86,
+      "impressions": 52,
       "ctr": 0,
-      "position": 7.22093023255814
+      "position": 6.653846153846154
     },
     {
       "query": "ai se english bolna kaise sikhe free me",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 5,
       "ctr": 0,
-      "position": 6.25
-    },
-    {
-      "query": "ai se english kaise",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 6
+      "position": 6.4
     },
     {
       "query": "ai se english kaise sikhate hain",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 7,
       "ctr": 0,
-      "position": 7.875
-    },
-    {
-      "query": "ai se english kaise sikhe ai tool download",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5.5
+      "position": 7.428571428571429
     },
     {
       "query": "ai se english kaise sikhe ai tool hindi",
       "clicks": 0,
-      "impressions": 59,
+      "impressions": 11,
       "ctr": 0,
-      "position": 4.610169491525424
+      "position": 7.090909090909091
     },
     {
       "query": "ai se english kaise sikhe english translation",
       "clicks": 0,
-      "impressions": 30,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "ai se english kaise sikhe in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 48
-    },
-    {
-      "query": "ai se english kaise sikhe pdf",
-      "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 5
+      "position": 10.666666666666666
     },
     {
-      "query": "ai se english sikhana hai",
+      "query": "ai se english kese sikhe",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 22,
       "ctr": 0,
-      "position": 7.8
+      "position": 5.454545454545454
+    },
+    {
+      "query": "ai se english sikhe",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.8
     },
     {
       "query": "ai se free me photo kaise banaye",
@@ -2097,20 +1341,6 @@
       "position": 9
     },
     {
-      "query": "ai se hot photo kaise banaye free",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 29.5
-    },
-    {
-      "query": "ai se image kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "ai se image kaise banaye",
       "clicks": 0,
       "impressions": 10,
@@ -2118,39 +1348,11 @@
       "position": 8.5
     },
     {
-      "query": "ai se image kaise banaye free me",
+      "query": "ai se kaise english sikhe",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 32,
       "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "ai se janam kundali kaise dekhe",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se janam kundli kaise dekhe",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se kaise app banaen",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
+      "position": 7
     },
     {
       "query": "ai se kaise padhaai karein?",
@@ -2165,20 +1367,6 @@
       "impressions": 33,
       "ctr": 0,
       "position": 7.878787878787879
-    },
-    {
-      "query": "ai se kaise padhen",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 7.25
-    },
-    {
-      "query": "ai se kaise photo",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
     },
     {
       "query": "ai se kaise photo banaate hain?",
@@ -2204,9 +1392,9 @@
     {
       "query": "ai se kaise photo banaen",
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 25,
       "ctr": 0,
-      "position": 9.653846153846153
+      "position": 9.68
     },
     {
       "query": "ai se kaise photo banate hain",
@@ -2279,81 +1467,53 @@
       "position": 40.5
     },
     {
-      "query": "ai se kisi ki photo kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "ai se kundali kaise banaye",
-      "clicks": 0,
-      "impressions": 18,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se kundli",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "ai se kundli kaise dekhe",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 6,
       "ctr": 0,
-      "position": 7.9411764705882355
+      "position": 9.5
     },
     {
       "query": "ai se kundli kaise dekhen",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 2,
       "ctr": 0,
-      "position": 4.5
+      "position": 10
     },
     {
       "query": "ai se kundli kaise dekhte hain",
       "clicks": 0,
-      "impressions": 34,
+      "impressions": 25,
       "ctr": 0,
-      "position": 8.882352941176471
-    },
-    {
-      "query": "ai se kundli kaise nikale",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "ai se logo kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 47
+      "position": 9.72
     },
     {
       "query": "ai se p",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 7.5
+    },
+    {
+      "query": "ai se padhai kaise kare in hindi",
+      "clicks": 0,
+      "impressions": 60,
+      "ctr": 0,
+      "position": 8.433333333333334
     },
     {
       "query": "ai se padhai kaise kare pdf",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 2,
       "ctr": 0,
-      "position": 9.090909090909092
+      "position": 9.5
     },
     {
       "query": "ai se padhai kaise karen",
       "clicks": 0,
-      "impressions": 52,
+      "impressions": 12,
       "ctr": 0,
-      "position": 8.153846153846153
+      "position": 8.916666666666668
     },
     {
       "query": "ai se paise kaise kamaye",
@@ -2375,13 +1535,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 4
-    },
-    {
-      "query": "ai se photo banana kaise sikhe",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6.5
     },
     {
       "query": "ai se photo banana sikhao",
@@ -2407,37 +1560,16 @@
     {
       "query": "ai se photo banane wala app",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 13.5
-    },
-    {
-      "query": "ai se photo banane wala apps",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 8.4
+      "position": 16
     },
     {
       "query": "ai se photo banane wala prompt",
       "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "ai se photo banane wale apps",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9.5
-    },
-    {
-      "query": "ai se photo banane wali apps",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 14
     },
     {
       "query": "ai se photo banate hain",
@@ -2466,27 +1598,6 @@
       "impressions": 4,
       "ctr": 0,
       "position": 10.25
-    },
-    {
-      "query": "ai se photo bnaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "ai se photo editing kaise kare",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "query": "ai se photo kaise banaa sakte hain",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
     },
     {
       "query": "ai se photo kaise banaate hain?",
@@ -2533,16 +1644,16 @@
     {
       "query": "ai se photo kaise banate hai",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 11
     },
     {
       "query": "ai se photo kaise banate hain",
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 14,
       "ctr": 0,
-      "position": 10
+      "position": 10.642857142857142
     },
     {
       "query": "ai se photo kaise banate hain?",
@@ -2561,9 +1672,9 @@
     {
       "query": "ai se photo kaise banay",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 4
+      "position": 6
     },
     {
       "query": "ai se photo kaise banaya jaaye",
@@ -2573,67 +1684,46 @@
       "position": 11
     },
     {
-      "query": "ai se photo kaise banaye app",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 7.75
-    },
-    {
       "query": "ai se photo kaise banaye free",
       "clicks": 0,
-      "impressions": 67,
+      "impressions": 39,
       "ctr": 0,
-      "position": 6.552238805970149
+      "position": 10.256410256410257
     },
     {
       "query": "ai se photo kaise banaye free me",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 6,
       "ctr": 0,
-      "position": 17.857142857142858
-    },
-    {
-      "query": "ai se photo kaise banaye hindi",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 4.142857142857142
-    },
-    {
-      "query": "ai se photo kaise banaye hindi me",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 1
+      "position": 7.166666666666667
     },
     {
       "query": "ai se photo kaise banaye in hindi",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 16,
       "ctr": 0,
-      "position": 5.291666666666667
-    },
-    {
-      "query": "ai se photo kaise banaye jaate hain",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
+      "position": 7.4375
     },
     {
       "query": "ai se photo kaise banaye mobile se",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
       "position": 9
     },
     {
-      "query": "ai se photo kaise banaye prompt",
+      "query": "ai se photo kaise banaye online",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 14,
       "ctr": 0,
-      "position": 1
+      "position": 10.285714285714286
+    },
+    {
+      "query": "ai se photo kaise banaye online free",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 15
     },
     {
       "query": "ai se photo kaise banaye?",
@@ -2645,9 +1735,9 @@
     {
       "query": "ai se photo kaise banayein?",
       "clicks": 0,
-      "impressions": 115,
+      "impressions": 114,
       "ctr": 0,
-      "position": 9.173913043478262
+      "position": 9.166666666666666
     },
     {
       "query": "ai se photo kaise banayenge?",
@@ -2713,20 +1803,6 @@
       "position": 6
     },
     {
-      "query": "ai se photo kaise generate karen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "ai se photo kaise khiche",
-      "clicks": 0,
-      "impressions": 18,
-      "ctr": 0,
-      "position": 7.388888888888889
-    },
-    {
       "query": "ai se photo kese banaye",
       "clicks": 0,
       "impressions": 1,
@@ -2741,18 +1817,11 @@
       "position": 9.5
     },
     {
-      "query": "ai se pic kaise banaye online",
+      "query": "ai se picture kaise banaen",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "ai se picture kaise banaen",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 16.333333333333336
+      "position": 7
     },
     {
       "query": "ai se picture kaise banaye",
@@ -2764,23 +1833,37 @@
     {
       "query": "ai se ppt kaise banaen",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 2,
       "ctr": 0,
-      "position": 25.25
+      "position": 29.5
+    },
+    {
+      "query": "ai se ppt kaise banaye",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 38.82608695652174
     },
     {
       "query": "ai se ppt kaise banaye ai hindi tool",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 4,
       "ctr": 0,
-      "position": 6.625
+      "position": 9
     },
     {
-      "query": "ai se ppt kaise banaye ai tools hindi",
+      "query": "ai se ppt kaise banaye ai tool hindi",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 20,
       "ctr": 0,
-      "position": 8.384615384615385
+      "position": 10.6
+    },
+    {
+      "query": "ai se ppt kaise banaye ai tool hindi pdf",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
     },
     {
       "query": "ai se ppt kaise banaye free",
@@ -2804,13 +1887,6 @@
       "position": 8
     },
     {
-      "query": "ai se ppt kaise banaye, ai tool hindi",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 21
-    },
-    {
       "query": "ai se ppt kaise banayein?",
       "clicks": 0,
       "impressions": 1,
@@ -2825,20 +1901,6 @@
       "position": 13
     },
     {
-      "query": "ai se professional photo kaise banaye",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "ai se prompt kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
       "query": "ai se reels kaise banaye ai tool hindi",
       "clicks": 0,
       "impressions": 1,
@@ -2848,16 +1910,16 @@
     {
       "query": "ai se video bana ke paise kaise kamaye",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 5,
       "ctr": 0,
-      "position": 7.380952380952381
+      "position": 7.8
     },
     {
       "query": "ai se video banakar paise kaise kamaye",
       "clicks": 0,
-      "impressions": 33,
+      "impressions": 4,
       "ctr": 0,
-      "position": 8.424242424242424
+      "position": 7.75
     },
     {
       "query": "ai se website kaise banaye ai tool hindi",
@@ -2883,23 +1945,44 @@
     {
       "query": "ai teacher se english kaise sikhe",
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 24,
       "ctr": 0,
-      "position": 6.4
+      "position": 5.833333333333333
     },
     {
       "query": "ai to hindi",
       "clicks": 0,
-      "impressions": 88,
+      "impressions": 74,
       "ctr": 0,
-      "position": 8.988636363636363
+      "position": 9.04054054054054
+    },
+    {
+      "query": "ai tol hindi",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.666666666666666
+    },
+    {
+      "query": "ai told",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 4.571428571428571
+    },
+    {
+      "query": "ai toll hindi",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 4.647058823529411
     },
     {
       "query": "ai too hindi",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 4,
       "ctr": 0,
-      "position": 5.588235294117647
+      "position": 5.25
     },
     {
       "query": "ai tool english",
@@ -2911,23 +1994,37 @@
     {
       "query": "ai tool hind",
       "clicks": 0,
-      "impressions": 44,
+      "impressions": 19,
       "ctr": 0,
-      "position": 5.431818181818182
+      "position": 5.368421052631579
+    },
+    {
+      "query": "ai tool hindi app",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 6.644444444444445
     },
     {
       "query": "ai tool hindi app kaise banaye",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 4,
       "ctr": 0,
-      "position": 8.75
+      "position": 10.5
+    },
+    {
+      "query": "ai tool hindi ppt",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 16.333333333333336
     },
     {
       "query": "ai tool hindi ppt kaise banaye",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 4,
       "ctr": 0,
-      "position": 7.222222222222222
+      "position": 5.75
     },
     {
       "query": "ai tool hindi video",
@@ -2937,30 +2034,37 @@
       "position": 5.5
     },
     {
-      "query": "ai tool hindi website free",
+      "query": "ai tool in hindi",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 47,
       "ctr": 0,
-      "position": 4
+      "position": 6.0212765957446805
     },
     {
       "query": "ai tool kaise banaye",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7
+      "position": 6
     },
     {
       "query": "ai tool kaise sikhe",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 5.666666666666667
+      "position": 1
     },
     {
       "query": "ai tool kya hai in hindi",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "ai tool se",
+      "clicks": 0,
+      "impressions": 1,
       "ctr": 0,
       "position": 1
     },
@@ -2972,25 +2076,11 @@
       "position": 9
     },
     {
-      "query": "ai tools hindi free",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 66
-    },
-    {
-      "query": "ai tools hindi me",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
-    },
-    {
       "query": "ai tools in hindi",
       "clicks": 0,
-      "impressions": 189,
+      "impressions": 90,
       "ctr": 0,
-      "position": 11.153439153439153
+      "position": 7.633333333333334
     },
     {
       "query": "ai tools kaise banaye",
@@ -3002,9 +2092,9 @@
     {
       "query": "ai tools kaise sikhe in hindi",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 23,
       "ctr": 0,
-      "position": 7.041666666666667
+      "position": 6.956521739130435
     },
     {
       "query": "ai tools kya hai",
@@ -3016,9 +2106,9 @@
     {
       "query": "ai tools kya hai in hindi",
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 12,
       "ctr": 0,
-      "position": 1.2307692307692308
+      "position": 1.25
     },
     {
       "query": "ai tools meaning in hindi",
@@ -3028,11 +2118,11 @@
       "position": 1
     },
     {
-      "query": "ai toul",
+      "query": "ai tul hindi",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 33,
       "ctr": 0,
-      "position": 2
+      "position": 3.727272727272727
     },
     {
       "query": "ai tule",
@@ -3049,13 +2139,6 @@
       "position": 11
     },
     {
-      "query": "ai tutor in hindi",
-      "clicks": 0,
-      "impressions": 16,
-      "ctr": 0,
-      "position": 47.9375
-    },
-    {
       "query": "ai tutorial in hindi",
       "clicks": 0,
       "impressions": 1,
@@ -3065,23 +2148,16 @@
     {
       "query": "ai video bana ke paise kaise kamaye",
       "clicks": 0,
-      "impressions": 27,
+      "impressions": 3,
       "ctr": 0,
-      "position": 8.11111111111111
+      "position": 9.666666666666666
     },
     {
       "query": "ai video banakar paise kaise kamaye",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 7,
       "ctr": 0,
-      "position": 7.9523809523809526
-    },
-    {
-      "query": "ai video kaise banaye in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 52
+      "position": 9.428571428571429
     },
     {
       "query": "ai video se earning kaise kare",
@@ -3093,37 +2169,23 @@
     {
       "query": "ai video se paisa milta hai",
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 7,
       "ctr": 0,
-      "position": 8.3
+      "position": 8.571428571428571
     },
     {
       "query": "ai video se paise kaise kamaye",
       "clicks": 0,
-      "impressions": 34,
+      "impressions": 8,
       "ctr": 0,
-      "position": 8.029411764705882
+      "position": 6.125
     },
     {
       "query": "ai video se paise kama sakte hai",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 4,
       "ctr": 0,
-      "position": 9.791666666666666
-    },
-    {
-      "query": "ai voice channel monetize or not",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 40.5
-    },
-    {
-      "query": "ai voice youtube channel monetization hoga ya nahi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 39
+      "position": 9.5
     },
     {
       "query": "ai website kaise banaye",
@@ -3135,16 +2197,9 @@
     {
       "query": "ai work for hindi project",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 3,
       "ctr": 0,
-      "position": 9.25
-    },
-    {
-      "query": "ai work for hindi projects",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
+      "position": 7
     },
     {
       "query": "ai xxxhindi",
@@ -3152,20 +2207,6 @@
       "impressions": 10,
       "ctr": 0,
       "position": 9.2
-    },
-    {
-      "query": "ai आर्ट कैसे बनाएं 2026",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "query": "ai आर्ट जल्दी कैसे बनाएं 2025 2026",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 8.6
     },
     {
       "query": "ai कंटेंट",
@@ -3177,9 +2218,9 @@
     {
       "query": "ai कंटेंट कैसे बनाएं",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 10,
       "ctr": 0,
-      "position": 9.909090909090908
+      "position": 9.9
     },
     {
       "query": "ai कांटेक्ट कैसे बनाएं",
@@ -3196,32 +2237,25 @@
       "position": 11
     },
     {
-      "query": "ai के साथ वीडियो कैसे बनाएं?",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "ai टूल",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 17,
       "ctr": 0,
-      "position": 6.619047619047619
+      "position": 6.470588235294118
     },
     {
       "query": "ai टूल हिंदी",
       "clicks": 0,
-      "impressions": 94,
+      "impressions": 34,
       "ctr": 0,
-      "position": 5.840425531914893
+      "position": 4.911764705882353
     },
     {
       "query": "ai टूल्स",
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 6,
       "ctr": 0,
-      "position": 10.727272727272727
+      "position": 13.166666666666666
     },
     {
       "query": "ai पर फोटो कैसे बनाएं",
@@ -3236,13 +2270,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 10.5
-    },
-    {
-      "query": "ai फोटो जनरेटर समीक्षाएँ 2026",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 6.5
     },
     {
       "query": "ai में फ़ोटो कैसे बनाएं?",
@@ -3268,9 +2295,9 @@
     {
       "query": "ai से इंग्लिश कैसे सीखें?",
       "clicks": 0,
-      "impressions": 41,
+      "impressions": 22,
       "ctr": 0,
-      "position": 7.487804878048781
+      "position": 5.954545454545454
     },
     {
       "query": "ai से कैसे फोटो बनाएं",
@@ -3350,39 +2377,11 @@
       "position": 8
     },
     {
-      "query": "aic pic kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "aic ppt kaise banaen",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 11.333333333333334
-    },
-    {
-      "query": "aiprompthindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 85
-    },
-    {
-      "query": "aise app kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "aise english kaise sikhe",
       "clicks": 0,
-      "impressions": 32,
+      "impressions": 30,
       "ctr": 0,
-      "position": 5.59375
+      "position": 5.566666666666666
     },
     {
       "query": "aise ppt kaise banaye",
@@ -3392,25 +2391,11 @@
       "position": 7
     },
     {
-      "query": "aiseenglishkaisesikhe",
+      "query": "aitoolhindi.com",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 8,
       "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "aitool",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "aitool24",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 38
+      "position": 2.875
     },
     {
       "query": "al in hindi",
@@ -3420,11 +2405,11 @@
       "position": 4
     },
     {
-      "query": "al tool hindi",
+      "query": "al se english kaise sikhe",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 5,
       "ctr": 0,
-      "position": 6.25
+      "position": 8
     },
     {
       "query": "ao tool hindi",
@@ -3455,13 +2440,6 @@
       "position": 9
     },
     {
-      "query": "apna photo kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "apni photo ai se kaise banaen",
       "clicks": 0,
       "impressions": 1,
@@ -3485,9 +2463,9 @@
     {
       "query": "arena ai video",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 53.5
+      "position": 54
     },
     {
       "query": "arena ai video generator",
@@ -3499,9 +2477,9 @@
     {
       "query": "au tool hindi",
       "clicks": 0,
-      "impressions": 37,
+      "impressions": 12,
       "ctr": 0,
-      "position": 4.5675675675675675
+      "position": 2.833333333333333
     },
     {
       "query": "aur padhai",
@@ -3511,13 +2489,6 @@
       "position": 8
     },
     {
-      "query": "base44 is free or paid",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "batao",
       "clicks": 0,
       "impressions": 1,
@@ -3525,32 +2496,11 @@
       "position": 5
     },
     {
-      "query": "best ai for english",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "best ai for english learning",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "best ai for hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "best ai to practice english speaking",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 10
     },
     {
       "query": "best ai tool for learning english",
@@ -3562,16 +2512,9 @@
     {
       "query": "best ai tools for digital marketing in hindi",
       "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 68.2
-    },
-    {
-      "query": "capcut se ai video kaise banaye",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 44
     },
     {
       "query": "chat gpt se english kaise sikhe",
@@ -3579,20 +2522,6 @@
       "impressions": 20,
       "ctr": 0,
       "position": 8.9
-    },
-    {
-      "query": "chatgpt se paise kaise kamaye",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 54
-    },
-    {
-      "query": "cif photo banane wala",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
     },
     {
       "query": "contact creation kaise sikhe",
@@ -3623,18 +2552,11 @@
       "position": 3
     },
     {
-      "query": "content ka matlab",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
       "query": "content kaise banaate hain?",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 18,
       "ctr": 0,
-      "position": 7.684210526315789
+      "position": 7.666666666666667
     },
     {
       "query": "content kaise banaayein?",
@@ -3646,37 +2568,37 @@
     {
       "query": "content kaise banaen",
       "clicks": 0,
-      "impressions": 169,
+      "impressions": 24,
       "ctr": 0,
-      "position": 7.603550295857988
+      "position": 6.125
     },
     {
       "query": "content kaise banaya jata hai",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 8,
       "ctr": 0,
-      "position": 7.5
+      "position": 7.375
     },
     {
       "query": "content kaise banaye",
       "clicks": 0,
-      "impressions": 310,
+      "impressions": 121,
       "ctr": 0,
-      "position": 9.135483870967741
+      "position": 7.867768595041323
     },
     {
       "query": "content kaise banaye in hindi",
       "clicks": 0,
-      "impressions": 47,
+      "impressions": 26,
       "ctr": 0,
-      "position": 6.76595744680851
+      "position": 7.115384615384615
     },
     {
       "query": "content kaise banayein?",
       "clicks": 0,
-      "impressions": 91,
+      "impressions": 68,
       "ctr": 0,
-      "position": 7.142857142857143
+      "position": 7.852941176470588
     },
     {
       "query": "content se",
@@ -3686,39 +2608,11 @@
       "position": 7
     },
     {
-      "query": "content video kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "content writing ka matlab",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
       "query": "craiyon ia",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 25
-    },
-    {
-      "query": "deepseek",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 16.5
-    },
-    {
-      "query": "deepseek 4 release date",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5.5
     },
     {
       "query": "deepseek ai tool hindi",
@@ -3728,39 +2622,11 @@
       "position": 7.222222222222222
     },
     {
-      "query": "deepseek update",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 16
-    },
-    {
-      "query": "deepseek v4",
+      "query": "dmca kya hai",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 8.5
-    },
-    {
-      "query": "deepseek v4 release",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 43
-    },
-    {
-      "query": "dmca kya hai",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 46
-    },
-    {
-      "query": "dnpa full form",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 51
+      "position": 48
     },
     {
       "query": "e aay se photo kaise banaye",
@@ -3779,16 +2645,9 @@
     {
       "query": "ei se english kaise sikhe",
       "clicks": 0,
-      "impressions": 22,
+      "impressions": 4,
       "ctr": 0,
-      "position": 5.636363636363637
-    },
-    {
-      "query": "emilee wentland",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 38
+      "position": 4.5
     },
     {
       "query": "english kaise",
@@ -3828,9 +2687,9 @@
     {
       "query": "english kaise sikhe ai se",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 7,
       "ctr": 0,
-      "position": 6.25
+      "position": 4.285714285714286
     },
     {
       "query": "english kese seekhe",
@@ -3840,25 +2699,11 @@
       "position": 9
     },
     {
-      "query": "english learning with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "english mein ai",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 3.5
-    },
-    {
-      "query": "english practice with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
+      "position": 4
     },
     {
       "query": "english practice with ai free online",
@@ -3870,7 +2715,7 @@
     {
       "query": "english sikhane wala app",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 3
     },
@@ -3887,27 +2732,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 22.5
-    },
-    {
-      "query": "english speaking practice ai tutor hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "english speaking practice with ai",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 9.714285714285714
-    },
-    {
-      "query": "english speaking with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
     },
     {
       "query": "facebook par ai video dalkar paise kama sakte hain",
@@ -3931,95 +2755,11 @@
       "position": 3
     },
     {
-      "query": "free mein ai app kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "query": "gemini ai photo kaise banaye",
       "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 32
-    },
-    {
-      "query": "gemini bussness me video generate karne me konsa ai use karta hai ??",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 34
-    },
-    {
-      "query": "gemini ke liye prompt kaise banaye",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "gemini me photo banane ke liye kya likhe english me",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 52.5
-    },
-    {
-      "query": "gemini pahadi look prompt",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 10.5
-    },
-    {
-      "query": "gemini pr pic kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "gemini pr prompt kaise likhe",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 3.5
-    },
-    {
-      "query": "get access to more tools in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "google time table kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "ha btao",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "han to dikhao na",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "query": "hello ai help in hindi",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 3.4
+      "position": 10
     },
     {
       "query": "hey google, photo kaise banayein?",
@@ -4031,37 +2771,23 @@
     {
       "query": "hindi a i",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 9.333333333333334
+      "position": 9.5
     },
     {
       "query": "hindi ai",
       "clicks": 0,
-      "impressions": 146,
+      "impressions": 81,
       "ctr": 0,
-      "position": 21.575342465753426
-    },
-    {
-      "query": "hindi ai powered search tool",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 61
-    },
-    {
-      "query": "hindi ai research tool",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 63
+      "position": 11.185185185185185
     },
     {
       "query": "hindi ai tools",
       "clicks": 0,
-      "impressions": 51,
+      "impressions": 26,
       "ctr": 0,
-      "position": 10.372549019607844
+      "position": 8
     },
     {
       "query": "hindi ai tutor",
@@ -4108,9 +2834,9 @@
     {
       "query": "hindi tool ai",
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 2,
       "ctr": 0,
-      "position": 11.95
+      "position": 28.5
     },
     {
       "query": "hindify ai",
@@ -4120,32 +2846,11 @@
       "position": 8.5
     },
     {
-      "query": "hindils aico uple",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "hindixxx ai",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 7.5
-    },
-    {
-      "query": "hinglish me batao",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "hn bta",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
     },
     {
       "query": "how can create with your content in hindi",
@@ -4155,20 +2860,6 @@
       "position": 5
     },
     {
-      "query": "how to improve english with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "how to increase ctr with ai thumbnails",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 77
-    },
-    {
       "query": "how to learn english from ai",
       "clicks": 0,
       "impressions": 1,
@@ -4176,53 +2867,11 @@
       "position": 10
     },
     {
-      "query": "how to make money with ai in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 43
-    },
-    {
-      "query": "how to make ppt in 2 minutes",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 10.666666666666666
-    },
-    {
-      "query": "how to speak english with ai free",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "i photo kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
       "query": "i se photo kaise banaen",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "query": "i want to learn english speaking with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "query": "ia se ppt kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 13
     },
     {
       "query": "image prompt kaise likhe",
@@ -4237,20 +2886,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 11
-    },
-    {
-      "query": "image se video kaise banaye free me",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     },
     {
       "query": "in hindi ai",
@@ -4276,9 +2911,9 @@
     {
       "query": "ismein photo kaise banaen",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 7,
       "ctr": 0,
-      "position": 9.375
+      "position": 9.285714285714286
     },
     {
       "query": "khud ka content kaise banaye",
@@ -4332,9 +2967,9 @@
     {
       "query": "kya ai voice monetize hoga",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 5,
       "ctr": 0,
-      "position": 6.0476190476190474
+      "position": 4.4
     },
     {
       "query": "kya ai voice se channel monetize hota hai",
@@ -4346,16 +2981,9 @@
     {
       "query": "kya content banaye",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 10,
       "ctr": 0,
-      "position": 6.083333333333333
-    },
-    {
-      "query": "kya youtube me ai video monetize hota hai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 21
+      "position": 6.2
     },
     {
       "query": "kya youtube par ai voice monetize hota hai",
@@ -4363,20 +2991,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 19
-    },
-    {
-      "query": "ladki ke sath photo kaise banaye online",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "learn english with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
     },
     {
       "query": "learning english with ai for free",
@@ -4400,13 +3014,6 @@
       "position": 9
     },
     {
-      "query": "mi se photo kaise banaya jata hai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "query": "mujhe padhaai karni hai.",
       "clicks": 0,
       "impressions": 1,
@@ -4416,16 +3023,9 @@
     {
       "query": "new content kaise banaye",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 12,
       "ctr": 0,
-      "position": 7.4375
-    },
-    {
-      "query": "new tools are now available in hindi",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 94
+      "position": 7
     },
     {
       "query": "or koi",
@@ -4437,16 +3037,16 @@
     {
       "query": "original content kaise banaen",
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 8,
       "ctr": 0,
-      "position": 6.16
+      "position": 4.625
     },
     {
       "query": "original content kaise banaye",
       "clicks": 0,
-      "impressions": 37,
+      "impressions": 13,
       "ctr": 0,
-      "position": 7.45945945945946
+      "position": 7.6923076923076925
     },
     {
       "query": "original content kaise banayein?",
@@ -4479,26 +3079,12 @@
     {
       "query": "padhai ai",
       "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 21.5
-    },
-    {
-      "query": "papuatoto",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 11
+      "position": 35
     },
     {
       "query": "photo ai se kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "photo ai se kaise banaye",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
@@ -4519,25 +3105,18 @@
       "position": 38
     },
     {
-      "query": "photo banane wala apps ai",
+      "query": "photo banane wale",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "photo banane wale",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 5.5
+      "position": 9
     },
     {
       "query": "photo banane wale apps",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 3,
       "ctr": 0,
-      "position": 4.625
+      "position": 6.666666666666667
     },
     {
       "query": "photo kaise banaate hain?",
@@ -4547,25 +3126,11 @@
       "position": 9
     },
     {
-      "query": "photo kaise banaen ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "query": "photo kaise banaen ai se",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "photo kaise banaye",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 10.666666666666666
+      "position": 6
     },
     {
       "query": "photo kaise banaye ai se",
@@ -4612,14 +3177,14 @@
     {
       "query": "ppt kaise banaye ai se",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 43
+      "position": 56
     },
     {
       "query": "ppt kaise banaye ai tool hindi",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 8
     },
@@ -4631,81 +3196,39 @@
       "position": 8
     },
     {
-      "query": "ppt on ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "practice speaking english with ai",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "prepare a ppt using ai free",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
       "query": "prompt kaise likhe",
       "clicks": 0,
-      "impressions": 44,
+      "impressions": 20,
       "ctr": 0,
-      "position": 8.522727272727273
+      "position": 7.3
     },
     {
       "query": "prompt kaise likhe in hindi",
       "clicks": 0,
-      "impressions": 27,
+      "impressions": 21,
       "ctr": 0,
-      "position": 10.25925925925926
-    },
-    {
-      "query": "prompt ko video kaise banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
+      "position": 10.238095238095237
     },
     {
       "query": "prompt se image kaise banaye",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 5,
       "ctr": 0,
-      "position": 15.285714285714286
-    },
-    {
-      "query": "prompt se video kaise banaye",
-      "clicks": 0,
-      "impressions": 14,
-      "ctr": 0,
-      "position": 2.642857142857143
-    },
-    {
-      "query": "prompt se video kaise banaye free me",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
+      "position": 6.8
     },
     {
       "query": "prompt seen kaise banaye",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 3,
       "ctr": 0,
-      "position": 6.5
+      "position": 7
     },
     {
-      "query": "prompt seen me photo kaise banaye",
+      "query": "retool in hindi",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
-      "position": 11
+      "position": 63
     },
     {
       "query": "retool tutorial for beginners hindi",
@@ -4717,30 +3240,9 @@
     {
       "query": "retool tutorial in hindi",
       "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 46
-    },
-    {
-      "query": "script se video kaise banaye free me",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "se photo kaise banaen",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "site:instagram.com/*/ \"ai tools hindi\"",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
+      "position": 39
     },
     {
       "query": "spoken english sikhne ke liye best app",
@@ -4752,16 +3254,9 @@
     {
       "query": "thumbnail click through rate in hindi",
       "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 6.666666666666667
-    },
-    {
-      "query": "time table generator ai",
-      "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 10.5
+      "position": 9.5
     },
     {
       "query": "time table kaise banaen",
@@ -4771,11 +3266,11 @@
       "position": 8
     },
     {
-      "query": "tool hindi mein",
+      "query": "tool hindi",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 6,
       "ctr": 0,
-      "position": 13
+      "position": 7.333333333333333
     },
     {
       "query": "video arena",
@@ -4787,30 +3282,23 @@
     {
       "query": "what is ai tools in hindi",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 3,
       "ctr": 0,
-      "position": 7.6
-    },
-    {
-      "query": "what is base44.com",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
+      "position": 9.333333333333334
     },
     {
       "query": "ye photo kaise banaye",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 7
+      "position": 5
     },
     {
       "query": "अपना कंटेंट कैसे बनाएं",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 4,
       "ctr": 0,
-      "position": 9.833333333333334
+      "position": 9.75
     },
     {
       "query": "अरेना आई",
@@ -4834,18 +3322,18 @@
       "position": 10
     },
     {
-      "query": "आई से",
+      "query": "आई से कंटेंट कैसे बनाएं",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8.75
+      "position": 1
     },
     {
       "query": "आई से फोटो बनाने के लिए क्या लिखे",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
-      "position": 7.6
+      "position": 7.5
     },
     {
       "query": "आई से वीडियो कैसे बनाएं",
@@ -4860,13 +3348,6 @@
       "impressions": 1,
       "ctr": 0,
       "position": 2
-    },
-    {
-      "query": "इस आई क्लोज अप प्रॉम्प्ट को जरूर आजमाएं हिंदी में",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8.5
     },
     {
       "query": "ए आई से फोटो कैसे बनाएं",
@@ -4890,25 +3371,18 @@
       "position": 5.333333333333333
     },
     {
-      "query": "ए फोटो कैसे बनता है",
+      "query": "ए टूल",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 24,
       "ctr": 0,
-      "position": 7
+      "position": 8.083333333333332
     },
     {
       "query": "ए से इंग्लिश कैसे सीखे",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 6,
       "ctr": 0,
-      "position": 8.285714285714285
-    },
-    {
-      "query": "ए से कंटेंट कैसे बनाएं",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 10
+      "position": 8
     },
     {
       "query": "ए से कैसे फोटो बनाएं",
@@ -4918,25 +3392,18 @@
       "position": 25.75
     },
     {
+      "query": "ए से पढ़ाई कैसे करें",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 5.611111111111111
+    },
+    {
       "query": "ए से पीटी कैसे बनाएं",
       "clicks": 0,
       "impressions": 4,
       "ctr": 0,
       "position": 8.25
-    },
-    {
-      "query": "ए से फोटो कैसे जोड़े",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 9.333333333333334
-    },
-    {
-      "query": "ए से फोटो कैसे बनती है",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
     },
     {
       "query": "ए से फोटो कैसे बनाई जाती है",
@@ -4962,23 +3429,9 @@
     {
       "query": "ए से फोटो कैसे बनेगा",
       "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 9.25
-    },
-    {
-      "query": "ए से वीडियो कैसे बनता है",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "query": "एआई इंग्लिश कैसे सीखें",
-      "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 10.333333333333334
+      "position": 9.333333333333334
     },
     {
       "query": "एआई कंटेंट",
@@ -4990,9 +3443,9 @@
     {
       "query": "एआई कंटेंट कैसे बनाएं",
       "clicks": 0,
-      "impressions": 18,
+      "impressions": 13,
       "ctr": 0,
-      "position": 8.055555555555555
+      "position": 8.923076923076923
     },
     {
       "query": "एआई टूल्स",
@@ -5002,11 +3455,18 @@
       "position": 6
     },
     {
+      "query": "एआई से इंग्लिश कैसे सीखें",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 6.9743589743589745
+    },
+    {
       "query": "एआई से कैसे पढ़ें",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 8,
       "ctr": 0,
-      "position": 7
+      "position": 7.875
     },
     {
       "query": "एआई से फोटो कैसे बनाएं",
@@ -5058,13 +3518,6 @@
       "position": 9
     },
     {
-      "query": "कपड़े की अदला-बदली ai",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 18.333333333333332
-    },
-    {
       "query": "कपड़े चेंज करने वाली वेबसाइट",
       "clicks": 0,
       "impressions": 1,
@@ -5079,32 +3532,11 @@
       "position": 4
     },
     {
-      "query": "कृत्रिम बुद्धिमत्ता मुफ्त छवि उत्पन्न करने के तरीके",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
       "query": "नए उपकरण अब हिंदी में उपलब्ध हैं",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 7
-    },
-    {
-      "query": "निःशुल्क ai आर्ट जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "निःशुल्क ai आर्ट बनाने के उपकरण 2026",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 1.5
     },
     {
       "query": "पढ़ाई के लिए ai",
@@ -5114,256 +3546,11 @@
       "position": 27
     },
     {
-      "query": "फोटो विस्तार के लिए सर्वश्रेष्ठ ai सॉफ्टवेयर 2026",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9.5
-    },
-    {
       "query": "फ्री ए टूल",
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
       "position": 5
-    },
-    {
-      "query": "बिना पैसे खर्च किए एआई का उपयोग करके मैं एक छवि कैसे बना सकता हूँ?",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8.25
-    },
-    {
-      "query": "बिना पैसे खर्च किए एआई छवि बनाने के तरीके",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "मुफ्त ai छवि उत्पन्न करने का तरीका",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "मुफ्त ai छवि जनरेशन टूल्स 2026",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "query": "मुफ्त एआई छवि जेनरेटर 2026",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 1.875
-    },
-    {
-      "query": "मुफ्त में ai आर्ट कैसे बनाएं 2026",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 20
-    },
-    {
-      "query": "मुफ्त में एआई आर्ट कैसे बनाएं?",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "मुफ्त में एआई आर्ट बनाने के तरीके",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "मैं एआई प्लेटफार्मों का उपयोग करके आसानी से मुफ्त छवियाँ कैसे बना सकता हूँ?",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "मैं मुफ्त में छवि कैसे उत्पन्न करूँ?",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 7.444444444444445
-    },
-    {
-      "query": "मैं मुफ्त में छवियाँ बनाने के लिए एआई का कैसे उपयोग कर सकता हूँ?",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "मैं मुफ्त में वीडियो बनाने के लिए ai टूल्स का उपयोग कैसे करूँ?",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6.5
-    },
-    {
-      "query": "वर्तमान में सबसे लोकप्रिय एआई आर्ट जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 10
-    },
-    {
-      "query": "शीर्ष ai छवि जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "शुरुआत करने वालों के लिए सबसे अच्छा एआई चित्र जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "query": "शुरुआत करने वालों के लिए सर्वश्रेष्ठ ai फोटो एडिटर 2026",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "सबसे अच्छा ai उपकरण चित्र बनाने के लिए 2026",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "सबसे अच्छा ai टेक्स्ट-टू-इमेज 2026",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "query": "सबसे अच्छा ai फोटो जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 6.5
-    },
-    {
-      "query": "सबसे अच्छा एआई चित्र जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "सबसे अच्छा ऑनलाइन फोटो एडिटर 2026",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 6.111111111111111
-    },
-    {
-      "query": "सबसे अच्छा निःशुल्क ai आर्ट जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "सबसे अच्छा मुफ्त एआई छवि जेनरेटर 2026",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 7.166666666666667
-    },
-    {
-      "query": "सबसे आसान पोस्टर बनाने वाला ऐप 2026",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 3.75
-    },
-    {
-      "query": "सबसे कूल एआई चित्र जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 22,
-      "ctr": 0,
-      "position": 7.318181818181818
-    },
-    {
-      "query": "सर्वश्रेष्ठ ai कला फोटो जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "query": "सर्वश्रेष्ठ ai छवि जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 7.166666666666667
-    },
-    {
-      "query": "सर्वश्रेष्ठ ai फोटो जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "query": "सर्वश्रेष्ठ ai फोटो विस्तार उपकरण 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "query": "सर्वश्रेष्ठ एआई चित्र जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "सर्वश्रेष्ठ मुफ्त एआई चित्र जनरेटर 2026",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "सर्वश्रेष्ठ मुफ्त एआई छवि जेनरेटर 2026",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "query": "सर्वश्रेष्ठ मुफ्त एआई फोटो संपादक 2026",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8.666666666666668
-    },
-    {
-      "query": "से फोटो कैसे बनाएं",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
     },
     {
       "query": "हिंदी",
@@ -5375,354 +3562,221 @@
   ],
   "pages": [
     {
-      "page": "https://aitoolhindi.online/",
-      "clicks": 792,
-      "impressions": 30944,
-      "ctr": 0.02559462254395036,
-      "position": 6.250129265770424
+      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/",
+      "clicks": 271,
+      "impressions": 9476,
+      "ctr": 0.028598564795272268,
+      "position": 5.704094554664415
     },
     {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/",
-      "clicks": 457,
-      "impressions": 17177,
-      "ctr": 0.02660534435582465,
-      "position": 6.224777318507306
+      "page": "https://aitoolhindi.online/",
+      "clicks": 248,
+      "impressions": 12659,
+      "ctr": 0.019590804960897386,
+      "position": 5.264080891065645
     },
     {
       "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/",
-      "clicks": 185,
-      "impressions": 5996,
-      "ctr": 0.03085390260173449,
-      "position": 6.979986657771848
+      "clicks": 77,
+      "impressions": 3530,
+      "ctr": 0.02181303116147309,
+      "position": 7.355524079320113
     },
     {
       "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/",
-      "clicks": 118,
-      "impressions": 6313,
-      "ctr": 0.018691588785046728,
-      "position": 6.699667353080944
+      "clicks": 64,
+      "impressions": 3718,
+      "ctr": 0.017213555675094135,
+      "position": 6.253630984400215
     },
     {
       "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/",
-      "clicks": 118,
-      "impressions": 9459,
-      "ctr": 0.012474891637593827,
-      "position": 7.2411459985199285
+      "clicks": 58,
+      "impressions": 5644,
+      "ctr": 0.010276399716513111,
+      "position": 7.484231041814316
     },
     {
       "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/",
-      "clicks": 81,
-      "impressions": 6292,
-      "ctr": 0.01287349014621742,
-      "position": 7.400508582326764
+      "clicks": 38,
+      "impressions": 2278,
+      "ctr": 0.016681299385425813,
+      "position": 7.331431079894644
     },
     {
       "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/",
-      "clicks": 33,
-      "impressions": 2544,
-      "ctr": 0.012971698113207548,
-      "position": 6.9375
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/",
-      "clicks": 33,
-      "impressions": 755,
-      "ctr": 0.04370860927152318,
-      "position": 10.810596026490066
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-video-se-paise-kaise-kamaye/",
-      "clicks": 28,
-      "impressions": 2984,
-      "ctr": 0.00938337801608579,
-      "position": 6.70911528150134
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-time-table-kaise-banaye/",
-      "clicks": 15,
-      "impressions": 1920,
-      "ctr": 0.0078125,
-      "position": 5.543229166666666
+      "clicks": 21,
+      "impressions": 1357,
+      "ctr": 0.015475313190862197,
+      "position": 7.476787030213707
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-0-ai-ne-english-sikhna-asan-kaise-banaya",
       "clicks": 11,
-      "impressions": 4281,
-      "ctr": 0.002569493109086662,
-      "position": 6.0985750992758705
+      "impressions": 4004,
+      "ctr": 0.0027472527472527475,
+      "position": 6.02022977022977
     },
     {
       "page": "https://aitoolhindi.online/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
-      "clicks": 11,
-      "impressions": 2795,
-      "ctr": 0.003935599284436494,
-      "position": 6.0304114490161
+      "clicks": 10,
+      "impressions": 1496,
+      "ctr": 0.0066844919786096255,
+      "position": 5.651737967914438
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-se-time-table-kaise-banaye/",
+      "clicks": 9,
+      "impressions": 1035,
+      "ctr": 0.008695652173913044,
+      "position": 5.569082125603865
     },
     {
       "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/",
-      "clicks": 9,
-      "impressions": 1030,
-      "ctr": 0.008737864077669903,
-      "position": 7.116504854368932
+      "clicks": 8,
+      "impressions": 555,
+      "ctr": 0.014414414414414415,
+      "position": 7.10990990990991
     },
     {
-      "page": "https://aitoolhindi.online/ai-se-video-kaise-banaye-free-me/",
-      "clicks": 6,
-      "impressions": 248,
-      "ctr": 0.024193548387096774,
-      "position": 6.834677419354839
+      "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/",
+      "clicks": 4,
+      "impressions": 328,
+      "ctr": 0.012195121951219513,
+      "position": 11.271341463414634
     },
     {
       "page": "https://aitoolhindi.online/ai-se-website-kaise-banaye/",
-      "clicks": 5,
-      "impressions": 70,
-      "ctr": 0.07142857142857142,
-      "position": 9.82857142857143
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#AI_ne_English_sikhna_asan_kaise_banaya",
-      "clicks": 3,
-      "impressions": 1181,
-      "ctr": 0.002540220152413209,
-      "position": 7.6248941574936495
+      "clicks": 4,
+      "impressions": 61,
+      "ctr": 0.06557377049180328,
+      "position": 10.229508196721312
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-3-best-ai-tools-for-english-learning-in-2026-comparison",
       "clicks": 3,
-      "impressions": 3924,
-      "ctr": 0.0007645259938837921,
-      "position": 6.014271151885831
+      "impressions": 3676,
+      "ctr": 0.0008161044613710555,
+      "position": 5.937704026115343
+    },
+    {
+      "page": "https://aitoolhindi.online/ai-video-se-paise-kaise-kamaye/",
+      "clicks": 3,
+      "impressions": 883,
+      "ctr": 0.0033975084937712344,
+      "position": 6.60475651189128
     },
     {
       "page": "http://aitoolhindi.online/",
       "clicks": 2,
-      "impressions": 17,
-      "ctr": 0.11764705882352941,
-      "position": 2.235294117647059
-    },
-    {
-      "page": "https://aitoolhindi.online/about-us/",
-      "clicks": 2,
-      "impressions": 112,
-      "ctr": 0.017857142857142856,
-      "position": 11.642857142857142
+      "impressions": 14,
+      "ctr": 0.14285714285714285,
+      "position": 2.428571428571429
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-1-ai-%E0%A4%B8%E0%A5%87-english-%E0%A4%B8%E0%A5%80%E0%A4%96%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A5%87-5-%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF-%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%87",
       "clicks": 2,
-      "impressions": 1936,
-      "ctr": 0.0010330578512396695,
-      "position": 7.153925619834711
+      "impressions": 1827,
+      "ctr": 0.0010946907498631637,
+      "position": 7.129720853858785
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-4-top-ai-apps-jo-english-bolna-sikhate-hain",
       "clicks": 2,
-      "impressions": 4175,
-      "ctr": 0.00047904191616766467,
-      "position": 6.096287425149701
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-app-kaise-banaye/",
-      "clicks": 1,
-      "impressions": 173,
-      "ctr": 0.005780346820809248,
-      "position": 6.445086705202312
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#AI_%E0%A4%B8%E0%A5%87_English_%E0%A4%B8%E0%A5%80%E0%A4%96%E0%A4%A8%E0%A5%87_%E0%A4%95%E0%A5%87_5_%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF_%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%87",
-      "clicks": 1,
-      "impressions": 1081,
-      "ctr": 0.0009250693802035153,
-      "position": 7.634597594819612
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#AI_se_padhai_karne_ke_fayde",
-      "clicks": 1,
-      "impressions": 832,
-      "ctr": 0.001201923076923077,
-      "position": 6.262019230769231
+      "impressions": 3902,
+      "ctr": 0.0005125576627370579,
+      "position": 6.017170681701692
     },
     {
       "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-2-ai-se-custom-study-timetable-kaise-banwayein",
       "clicks": 1,
-      "impressions": 1900,
-      "ctr": 0.0005263157894736842,
-      "position": 7.7836842105263155
+      "impressions": 1814,
+      "ctr": 0.0005512679162072767,
+      "position": 7.871554575523705
     },
     {
       "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-6-pdf-aur-handwritten-notes-ko-ai-se-scan-karein",
       "clicks": 1,
-      "impressions": 1062,
-      "ctr": 0.0009416195856873823,
-      "position": 8.329566854990585
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-prompt-kaise-banaye-basics-%E0%A4%B8%E0%A5%87-advanced-%E0%A4%A4%E0%A4%95%E0%A5%A4-%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A5%87-prompts-%E0%A4%B8%E0%A5%87-images-videos-code-%E0%A4%B8/",
-      "clicks": 1,
-      "impressions": 31,
-      "ctr": 0.03225806451612903,
-      "position": 7.451612903225806
+      "impressions": 1065,
+      "ctr": 0.0009389671361502347,
+      "position": 8.337089201877934
     },
     {
       "page": "https://aitoolhindi.online/ai-se-thumbnail-kaise-banaye/",
       "clicks": 1,
-      "impressions": 184,
-      "ctr": 0.005434782608695652,
-      "position": 7.059782608695652
+      "impressions": 128,
+      "ctr": 0.0078125,
+      "position": 6.796875
     },
     {
       "page": "https://aitoolhindi.online/arena-ai-se-video-kaise-banaye/",
       "clicks": 1,
-      "impressions": 308,
-      "ctr": 0.003246753246753247,
-      "position": 8.441558441558442
+      "impressions": 213,
+      "ctr": 0.004694835680751174,
+      "position": 8.732394366197184
     },
     {
-      "page": "https://aitoolhindi.online/deepseek-kaise-use-kare/",
-      "clicks": 1,
-      "impressions": 67,
-      "ctr": 0.014925373134328358,
-      "position": 8.46268656716418
-    },
-    {
-      "page": "https://aitoolhindi.online/google-gemini-se-photo-kaise-banaye/",
-      "clicks": 1,
-      "impressions": 53,
-      "ctr": 0.018867924528301886,
-      "position": 9.30188679245283
-    },
-    {
-      "page": "https://aitoolhindi.online/page/4/",
-      "clicks": 1,
-      "impressions": 51,
-      "ctr": 0.0196078431372549,
-      "position": 22.137254901960784
+      "page": "https://aitoolhindi.online/about-us/",
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "position": 11.078947368421053
     },
     {
       "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-0-content-economy-mein-ai-ka-role",
       "clicks": 0,
-      "impressions": 968,
+      "impressions": 972,
       "ctr": 0,
-      "position": 6.7097107438016526
+      "position": 6.70164609053498
     },
     {
       "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-1-kya-ai-content-sach-mein-rank-karta-hai",
       "clicks": 0,
-      "impressions": 924,
+      "impressions": 927,
       "ctr": 0,
-      "position": 6.6482683982683985
+      "position": 6.645091693635383
     },
     {
       "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-3-step-by-step-workflow-zero-to-hero",
       "clicks": 0,
-      "impressions": 922,
+      "impressions": 925,
       "ctr": 0,
-      "position": 6.645336225596529
+      "position": 6.642162162162162
     },
     {
       "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-4-platform-specific-strategies",
       "clicks": 0,
-      "impressions": 922,
+      "impressions": 925,
       "ctr": 0,
-      "position": 6.645336225596529
+      "position": 6.642162162162162
     },
     {
       "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/#toc-5-top-ai-content-tools-2026-picks",
       "clicks": 0,
-      "impressions": 970,
+      "impressions": 974,
       "ctr": 0,
-      "position": 6.712371134020619
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-drone-video-kaise-banaye-high-end-drone-footage-generate-%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-free-%E0%A4%AE%E0%A5%87%E0%A4%82/",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 2.75
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#30_Days_AI_English_Learning_Plan_Step-by-Step",
-      "clicks": 0,
-      "impressions": 1112,
-      "ctr": 0,
-      "position": 7.611510791366906
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#AI_voice_mode_se_speaking_practice_kaise_karein",
-      "clicks": 0,
-      "impressions": 843,
-      "ctr": 0,
-      "position": 7.6073546856465
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#Best_AI_Tools_for_English_Learning_in_2026_Comparison",
-      "clicks": 0,
-      "impressions": 1115,
-      "ctr": 0,
-      "position": 7.62780269058296
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#ChatGPT_%E0%A4%95%E0%A5%87_%E0%A4%B8%E0%A4%BE%E0%A4%A5_Best_Daily_English_Practice_Routine",
-      "clicks": 0,
-      "impressions": 117,
-      "ctr": 0,
-      "position": 7.3760683760683765
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#ChatGPT_aur_Gemini_se_English_sikhne_ka_sahi_tarika",
-      "clicks": 0,
-      "impressions": 264,
-      "ctr": 0,
-      "position": 7.715909090909091
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#Free_vs_Paid_AI_Tools_%E2%80%93_%E0%A4%B8%E0%A4%9A_%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%B9%E0%A5%88",
-      "clicks": 0,
-      "impressions": 108,
-      "ctr": 0,
-      "position": 7.62962962962963
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#Job_Interview_%E0%A4%95%E0%A5%87_%E0%A4%B2%E0%A4%BF%E0%A4%8F_AI_Practice_Method",
-      "clicks": 0,
-      "impressions": 23,
-      "ctr": 0,
-      "position": 7.173913043478261
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#Powerful_AI_Prompts_for_English_Practice",
-      "clicks": 0,
-      "impressions": 995,
-      "ctr": 0,
-      "position": 7.596984924623116
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#Top_AI_apps_jo_English_bolna_sikhate_hain",
-      "clicks": 0,
-      "impressions": 1143,
-      "ctr": 0,
-      "position": 7.604549431321085
+      "position": 6.704312114989733
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-10-ai-voice-mode-se-speaking-practice-kaise-karein",
       "clicks": 0,
-      "impressions": 356,
+      "impressions": 310,
       "ctr": 0,
-      "position": 7.429775280898877
+      "position": 7.3
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-11-free-vs-paid-ai-tools-%E0%A4%B8%E0%A4%9A-%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE-%E0%A4%B9%E0%A5%88",
       "clicks": 0,
-      "impressions": 299,
+      "impressions": 275,
       "ctr": 0,
-      "position": 7.421404682274248
+      "position": 7.3963636363636365
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-14-ai-se-apni-grammar-mistakes-turant-kaise-sudharein",
       "clicks": 0,
-      "impressions": 3126,
+      "impressions": 2929,
       "ctr": 0,
-      "position": 5.637236084452975
+      "position": 5.542505974735405
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-15-roleplay-strategy-interview-aur-office-english-ki-taiyari",
@@ -5734,58 +3788,58 @@
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-16-ai-learning-ke-sath-human-touch-kyun-zaroori-hai",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 12,
       "ctr": 0,
-      "position": 7.785714285714286
+      "position": 7.75
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-17-30-day-ai-english-learning-roadmap-actionable-plan",
       "clicks": 0,
-      "impressions": 2840,
+      "impressions": 2659,
       "ctr": 0,
-      "position": 5.690845070422535
+      "position": 5.600601729973675
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-2-chatgpt-aur-gemini-se-english-sikhne-ka-sahi-tarika",
       "clicks": 0,
-      "impressions": 464,
+      "impressions": 387,
       "ctr": 0,
-      "position": 7.674568965517241
+      "position": 7.6537467700258395
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-5-chatgpt-%E0%A4%95%E0%A5%87-%E0%A4%B8%E0%A4%BE%E0%A4%A5-best-daily-english-practice-routine",
       "clicks": 0,
-      "impressions": 132,
+      "impressions": 120,
       "ctr": 0,
-      "position": 7.431818181818182
+      "position": 7.433333333333334
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-6-30-days-ai-english-learning-plan-step-by-step",
       "clicks": 0,
-      "impressions": 4033,
+      "impressions": 3770,
       "ctr": 0,
-      "position": 6.085544259856187
+      "position": 6.007957559681698
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-7-powerful-ai-prompts-for-english-practice",
       "clicks": 0,
-      "impressions": 3320,
+      "impressions": 3129,
       "ctr": 0,
-      "position": 5.7698795180722895
+      "position": 5.696388622563119
     },
     {
       "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/#toc-8-job-interview-%E0%A4%95%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%8F-ai-practice-method",
       "clicks": 0,
-      "impressions": 47,
+      "impressions": 44,
       "ctr": 0,
-      "position": 8.063829787234042
+      "position": 8.136363636363637
     },
     {
       "page": "https://aitoolhindi.online/ai-se-kapde-kaise-change-kare/",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 5,
       "ctr": 0,
-      "position": 26.333333333333332
+      "position": 34.4
     },
     {
       "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/#AI_aur_Astrology_ka_mel_ek_chamatkar_ya_sirf_calculation",
@@ -5872,67 +3926,25 @@
       "position": 9.163461538461538
     },
     {
-      "page": "https://aitoolhindi.online/ai-se-logo-kaise-banaye/",
-      "clicks": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 13
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#AI_se_active_recall_aur_quiz_kaise_karein",
-      "clicks": 0,
-      "impressions": 815,
-      "ctr": 0,
-      "position": 6.27239263803681
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#AI_se_custom_study_timetable_kaise_banwayein",
-      "clicks": 0,
-      "impressions": 820,
-      "ctr": 0,
-      "position": 6.254878048780488
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#ChatGPT_aur_Gemini_ko_personal_tutor_kaise_banayein",
-      "clicks": 0,
-      "impressions": 800,
-      "ctr": 0,
-      "position": 6.265
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#Subject_wise_AI_hacks",
-      "clicks": 0,
-      "impressions": 811,
-      "ctr": 0,
-      "position": 6.282367447595561
-    },
-    {
       "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-0-ai-se-padhai-karne-ke-fayde",
       "clicks": 0,
-      "impressions": 1892,
+      "impressions": 1805,
       "ctr": 0,
-      "position": 7.7864693446088795
+      "position": 7.874238227146814
     },
     {
       "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-1-chatgpt-aur-gemini-ko-personal-tutor-kaise-banayein",
       "clicks": 0,
-      "impressions": 1866,
+      "impressions": 1782,
       "ctr": 0,
-      "position": 7.77438370846731
+      "position": 7.860830527497194
     },
     {
       "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/#toc-3-subject-wise-ai-hacks",
       "clicks": 0,
-      "impressions": 1888,
+      "impressions": 1801,
       "ctr": 0,
-      "position": 7.797139830508475
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-photo-editing-kaise-kare/",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 44
+      "position": 7.8856191004997225
     },
     {
       "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/#toc-0-%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80-%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%86%E0%A4%A4-%E0%A4%95%E0%A5%88%E0%A4%B8%E0%A5%80-%E0%A4%B9%E0%A5%81%E0%A4%88-ai-photo-%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A5%80",
@@ -6019,13 +4031,6 @@
       "position": 7.470588235294118
     },
     {
-      "page": "https://aitoolhindi.online/ai-se-photo-ko-hd-ya-4k-photo-kaise-banaye/",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 9.25
-    },
-    {
       "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/#2026_%E0%A4%AE%E0%A5%87%E0%A4%82_AI_%E0%A4%B8%E0%A5%87_PPT_%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A5%87_%E0%A4%95%E0%A5%87_%E0%A4%B8%E0%A4%AC%E0%A4%B8%E0%A5%87_%E0%A4%86%E0%A4%B8%E0%A4%BE%E0%A4%A8_%E0%A4%94%E0%A4%B0_%E0%A4%AA%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%AB%E0%A5%81%E0%A4%B2_%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%87",
       "clicks": 0,
       "impressions": 4,
@@ -6061,81 +4066,53 @@
       "position": 10
     },
     {
-      "page": "https://aitoolhindi.online/ai-se-time-table-kaise-banaye",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "page": "https://aitoolhindi.online/ai-se-watermark-kaise-remove-kare/",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 11.5
-    },
-    {
-      "page": "https://aitoolhindi.online/alag-photos-ko-ai-se-kaise-jode/",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 6
-    },
-    {
       "page": "https://aitoolhindi.online/base44-se-app-kaise-banaye-apk-or-ios/",
       "clicks": 0,
-      "impressions": 222,
+      "impressions": 62,
       "ctr": 0,
-      "position": 7.31981981981982
-    },
-    {
-      "page": "https://aitoolhindi.online/chatgpt-se-paise-kaise-kamaye/",
-      "clicks": 0,
-      "impressions": 15,
-      "ctr": 0,
-      "position": 13.933333333333334
+      "position": 6.112903225806452
     },
     {
       "page": "https://aitoolhindi.online/contact-us/",
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7.875
+      "position": 9
     },
     {
       "page": "https://aitoolhindi.online/correction-policy/",
       "clicks": 0,
-      "impressions": 28,
+      "impressions": 1,
       "ctr": 0,
-      "position": 5.964285714285714
+      "position": 10
     },
     {
-      "page": "https://aitoolhindi.online/disclaimer/",
+      "page": "https://aitoolhindi.online/deepseek-kaise-use-kare/",
       "clicks": 0,
-      "impressions": 45,
+      "impressions": 38,
       "ctr": 0,
-      "position": 5.555555555555555
+      "position": 7.473684210526316
     },
     {
       "page": "https://aitoolhindi.online/dmca-policy/",
       "clicks": 0,
-      "impressions": 29,
+      "impressions": 2,
       "ctr": 0,
-      "position": 12.068965517241379
+      "position": 48
     },
     {
       "page": "https://aitoolhindi.online/dnpa-code-of-ethics/",
       "clicks": 0,
-      "impressions": 18,
+      "impressions": 1,
       "ctr": 0,
-      "position": 12.777777777777779
+      "position": 19
     },
     {
       "page": "https://aitoolhindi.online/fact-checking-policy/",
       "clicks": 0,
-      "impressions": 45,
+      "impressions": 3,
       "ctr": 0,
-      "position": 7.4222222222222225
+      "position": 7.666666666666667
     },
     {
       "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/#toc-0-perfect-ai-photo-prompt-ka-secret-formula-structure",
@@ -6166,74 +4143,25 @@
       "position": 9.166666666666666
     },
     {
-      "page": "https://aitoolhindi.online/google-gemini-se-ai-video-kaise-banaye/",
-      "clicks": 0,
-      "impressions": 106,
-      "ctr": 0,
-      "position": 10.5
-    },
-    {
       "page": "https://aitoolhindi.online/google-gemini-se-music-kaise-banaye/",
       "clicks": 0,
-      "impressions": 222,
+      "impressions": 193,
       "ctr": 0,
-      "position": 6.941441441441442
-    },
-    {
-      "page": "https://aitoolhindi.online/grok-ai-kaise-use-kare/",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "page": "https://aitoolhindi.online/llm-tutorials/",
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 9.307692307692308
-    },
-    {
-      "page": "https://aitoolhindi.online/midjourney-se-image-kaise-banaye/",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 11
+      "position": 6.8549222797927465
     },
     {
       "page": "https://aitoolhindi.online/page/2/",
       "clicks": 0,
-      "impressions": 32,
-      "ctr": 0,
-      "position": 7.40625
-    },
-    {
-      "page": "https://aitoolhindi.online/page/3/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "page": "https://aitoolhindi.online/privacy-policy/",
-      "clicks": 0,
-      "impressions": 35,
-      "ctr": 0,
-      "position": 4.485714285714286
-    },
-    {
-      "page": "https://aitoolhindi.online/sabse-best-ai-se-video-banane-wala-apps/",
-      "clicks": 0,
       "impressions": 7,
       "ctr": 0,
-      "position": 11.571428571428571
+      "position": 6.142857142857143
     },
     {
-      "page": "https://aitoolhindi.online/terms-conditions/",
+      "page": "https://aitoolhindi.online/page/4/",
       "clicks": 0,
-      "impressions": 39,
+      "impressions": 8,
       "ctr": 0,
-      "position": 4.256410256410256
+      "position": 6.125
     },
     {
       "page": "https://aitoolhindi.online/trending-sheru-bhai-ai-photo-tutorial-best-tools-prompts-in-hindi/",
@@ -6241,92 +4169,36 @@
       "impressions": 3,
       "ctr": 0,
       "position": 6.333333333333333
-    },
-    {
-      "page": "https://aitoolhindi.online/uncategorized/",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
     }
   ],
   "countries": [
     {
       "country": "ind",
-      "clicks": 1825,
-      "impressions": 86805,
-      "ctr": 0.021024134554461147,
-      "position": 6.543943321237256
-    },
-    {
-      "country": "pak",
-      "clicks": 30,
-      "impressions": 700,
-      "ctr": 0.04285714285714286,
-      "position": 7.5685714285714285
-    },
-    {
-      "country": "npl",
-      "clicks": 23,
-      "impressions": 518,
-      "ctr": 0.0444015444015444,
-      "position": 5.859073359073359
+      "clicks": 812,
+      "impressions": 42754,
+      "ctr": 0.01899237498245778,
+      "position": 6.185970903307293
     },
     {
       "country": "are",
-      "clicks": 11,
-      "impressions": 303,
-      "ctr": 0.036303630363036306,
-      "position": 6.247524752475248
-    },
-    {
-      "country": "sau",
       "clicks": 6,
-      "impressions": 269,
-      "ctr": 0.022304832713754646,
-      "position": 6.405204460966543
+      "impressions": 119,
+      "ctr": 0.05042016806722689,
+      "position": 5.983193277310924
     },
     {
-      "country": "kwt",
+      "country": "pak",
       "clicks": 5,
-      "impressions": 53,
-      "ctr": 0.09433962264150944,
-      "position": 5.056603773584905
+      "impressions": 158,
+      "ctr": 0.03164556962025317,
+      "position": 7.208860759493671
     },
     {
-      "country": "usa",
+      "country": "npl",
       "clicks": 3,
-      "impressions": 426,
-      "ctr": 0.007042253521126761,
-      "position": 10.215962441314554
-    },
-    {
-      "country": "nld",
-      "clicks": 2,
-      "impressions": 22,
-      "ctr": 0.09090909090909091,
-      "position": 5.5
-    },
-    {
-      "country": "qat",
-      "clicks": 2,
-      "impressions": 58,
-      "ctr": 0.034482758620689655,
-      "position": 5.448275862068965
-    },
-    {
-      "country": "afg",
-      "clicks": 1,
-      "impressions": 8,
-      "ctr": 0.125,
-      "position": 6.25
-    },
-    {
-      "country": "bgd",
-      "clicks": 1,
-      "impressions": 56,
-      "ctr": 0.017857142857142856,
-      "position": 14.035714285714286
+      "impressions": 173,
+      "ctr": 0.017341040462427744,
+      "position": 5.832369942196531
     },
     {
       "country": "cog",
@@ -6336,60 +4208,46 @@
       "position": 22
     },
     {
-      "country": "deu",
-      "clicks": 1,
-      "impressions": 13,
-      "ctr": 0.07692307692307693,
-      "position": 3.3076923076923075
-    },
-    {
-      "country": "fra",
-      "clicks": 1,
-      "impressions": 22,
-      "ctr": 0.045454545454545456,
-      "position": 7.7727272727272725
-    },
-    {
-      "country": "idn",
-      "clicks": 1,
-      "impressions": 40,
-      "ctr": 0.025,
-      "position": 20.75
-    },
-    {
       "country": "irn",
       "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 4.2
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 4
     },
     {
       "country": "jor",
       "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
+      "impressions": 1,
+      "ctr": 1,
       "position": 1
     },
     {
-      "country": "mdv",
+      "country": "nld",
       "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 3.8
+      "impressions": 10,
+      "ctr": 0.1,
+      "position": 6.7
     },
     {
-      "country": "mmr",
+      "country": "sau",
       "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 5
+      "impressions": 125,
+      "ctr": 0.008,
+      "position": 6.976
     },
     {
-      "country": "mys",
+      "country": "usa",
       "clicks": 1,
-      "impressions": 19,
-      "ctr": 0.05263157894736842,
-      "position": 7.7894736842105265
+      "impressions": 43,
+      "ctr": 0.023255813953488372,
+      "position": 17.790697674418606
+    },
+    {
+      "country": "afg",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
     },
     {
       "country": "ago",
@@ -6399,39 +4257,18 @@
       "position": 6.75
     },
     {
-      "country": "alb",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 10
-    },
-    {
       "country": "arg",
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 8,
       "ctr": 0,
-      "position": 14.6
-    },
-    {
-      "country": "arm",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
+      "position": 17.25
     },
     {
       "country": "aus",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 11,
       "ctr": 0,
-      "position": 6.619047619047619
-    },
-    {
-      "country": "aut",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
+      "position": 7.2727272727272725
     },
     {
       "country": "aze",
@@ -6443,23 +4280,23 @@
     {
       "country": "bel",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 7.333333333333333
+      "position": 3
     },
     {
-      "country": "bgr",
+      "country": "bgd",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 20,
       "ctr": 0,
-      "position": 16.5
+      "position": 12.85
     },
     {
       "country": "bhr",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 1,
       "ctr": 0,
-      "position": 3.25
+      "position": 3
     },
     {
       "country": "bhs",
@@ -6469,67 +4306,39 @@
       "position": 7
     },
     {
-      "country": "blr",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 11
-    },
-    {
-      "country": "bol",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 3
-    },
-    {
       "country": "bra",
       "clicks": 0,
-      "impressions": 70,
+      "impressions": 25,
       "ctr": 0,
-      "position": 11.885714285714286
+      "position": 20.84
     },
     {
       "country": "btn",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 6
+      "position": 9
     },
     {
       "country": "can",
       "clicks": 0,
-      "impressions": 23,
+      "impressions": 9,
       "ctr": 0,
-      "position": 8.73913043478261
+      "position": 7.333333333333333
     },
     {
       "country": "che",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 5.5
+      "position": 7
     },
     {
       "country": "chl",
       "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 4.666666666666666
-    },
-    {
-      "country": "chn",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 15
-    },
-    {
-      "country": "civ",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 2
+      "position": 5
     },
     {
       "country": "cmr",
@@ -6539,219 +4348,156 @@
       "position": 12
     },
     {
-      "country": "cod",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 5
-    },
-    {
       "country": "col",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 2,
       "ctr": 0,
-      "position": 15.142857142857142
+      "position": 35
     },
     {
-      "country": "cri",
+      "country": "deu",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 4
-    },
-    {
-      "country": "cyp",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
+      "position": 6
     },
     {
       "country": "dom",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 1,
       "ctr": 0,
-      "position": 13.5
+      "position": 39
     },
     {
       "country": "dza",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 11
     },
     {
       "country": "ecu",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 1,
       "ctr": 0,
-      "position": 11.142857142857142
+      "position": 3
     },
     {
       "country": "egy",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 3,
       "ctr": 0,
-      "position": 11.4
-    },
-    {
-      "country": "esp",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 8.9
+      "position": 14.666666666666666
     },
     {
       "country": "eth",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 1,
       "ctr": 0,
-      "position": 5.6
+      "position": 7
     },
     {
       "country": "fji",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 8
+    },
+    {
+      "country": "fra",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.25
     },
     {
       "country": "gbr",
       "clicks": 0,
-      "impressions": 49,
+      "impressions": 9,
       "ctr": 0,
-      "position": 5.3061224489795915
+      "position": 6.777777777777778
     },
     {
       "country": "gha",
       "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4.25
-    },
-    {
-      "country": "gin",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "country": "grc",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "country": "hkg",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "country": "hnd",
-      "clicks": 0,
       "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "country": "hun",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 6.333333333333333
-    },
-    {
-      "country": "irl",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "country": "irq",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 3.1666666666666665
-    },
-    {
-      "country": "isr",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 12.25
-    },
-    {
-      "country": "ita",
-      "clicks": 0,
-      "impressions": 26,
-      "ctr": 0,
-      "position": 9.961538461538462
-    },
-    {
-      "country": "jpn",
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 6.923076923076923
-    },
-    {
-      "country": "kaz",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "country": "ken",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 16.6
-    },
-    {
-      "country": "khm",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 1.875
-    },
-    {
-      "country": "kor",
-      "clicks": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 12.333333333333334
-    },
-    {
-      "country": "lby",
-      "clicks": 0,
-      "impressions": 3,
       "ctr": 0,
       "position": 4
     },
     {
-      "country": "lka",
+      "country": "hkg",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 4.666666666666666
+      "position": 27
     },
     {
-      "country": "ltu",
+      "country": "idn",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 30.4
+    },
+    {
+      "country": "irq",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 2.2
+    },
+    {
+      "country": "isr",
       "clicks": 0,
       "impressions": 3,
       "ctr": 0,
-      "position": 5.333333333333333
+      "position": 14.666666666666666
+    },
+    {
+      "country": "ita",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.4
+    },
+    {
+      "country": "jpn",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "country": "ken",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 31.5
+    },
+    {
+      "country": "kor",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.6
+    },
+    {
+      "country": "kwt",
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 5.961538461538462
+    },
+    {
+      "country": "lby",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
     },
     {
       "country": "lva",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
       "position": 6
     },
@@ -6765,205 +4511,128 @@
     {
       "country": "mar",
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 4,
       "ctr": 0,
-      "position": 23.166666666666668
+      "position": 28.5
     },
     {
-      "country": "mdg",
+      "country": "mdv",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "country": "mex",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5
+    },
+    {
+      "country": "mus",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 1
     },
     {
-      "country": "mex",
+      "country": "mys",
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 6,
       "ctr": 0,
-      "position": 5.222222222222222
+      "position": 5.833333333333333
     },
     {
-      "country": "mkd",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5.5
-    },
-    {
-      "country": "mlt",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 3.6666666666666665
-    },
-    {
-      "country": "mrt",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "country": "mus",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 3.8
-    },
-    {
-      "country": "nga",
+      "country": "nor",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
       "position": 5
     },
     {
-      "country": "nor",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
       "country": "nzl",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 1,
       "ctr": 0,
       "position": 8
     },
     {
       "country": "omn",
       "clicks": 0,
-      "impressions": 46,
+      "impressions": 22,
       "ctr": 0,
-      "position": 5.195652173913044
-    },
-    {
-      "country": "pan",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
+      "position": 4.318181818181818
     },
     {
       "country": "per",
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 4,
       "ctr": 0,
-      "position": 20.125
+      "position": 33.5
     },
     {
       "country": "phl",
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 2,
       "ctr": 0,
-      "position": 38.75
-    },
-    {
-      "country": "pol",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 15.2
-    },
-    {
-      "country": "pri",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "country": "prt",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 8.2
+      "position": 11.5
     },
     {
       "country": "pry",
       "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 8.8
-    },
-    {
-      "country": "pse",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 16
+      "position": 11
+    },
+    {
+      "country": "qat",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 5.25
     },
     {
       "country": "rou",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 1,
       "ctr": 0,
-      "position": 5.714285714285714
+      "position": 5
     },
     {
       "country": "rus",
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 12,
       "ctr": 0,
-      "position": 7.947368421052632
+      "position": 7.5
     },
     {
       "country": "sgp",
       "clicks": 0,
-      "impressions": 12,
+      "impressions": 4,
       "ctr": 0,
-      "position": 5.583333333333333
+      "position": 4.75
     },
     {
       "country": "sle",
       "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "country": "slv",
-      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 4
-    },
-    {
-      "country": "srb",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 13.2
-    },
-    {
-      "country": "svk",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "country": "svn",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 4
+      "position": 3
     },
     {
       "country": "swe",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 10.666666666666666
+      "position": 6
     },
     {
       "country": "syc",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 9
+      "position": 9.666666666666666
     },
     {
       "country": "tgo",
@@ -6975,9 +4644,9 @@
     {
       "country": "tha",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 1,
       "ctr": 0,
-      "position": 19.428571428571427
+      "position": 9
     },
     {
       "country": "tto",
@@ -6996,23 +4665,9 @@
     {
       "country": "tur",
       "clicks": 0,
-      "impressions": 14,
-      "ctr": 0,
-      "position": 32
-    },
-    {
-      "country": "twn",
-      "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 15
-    },
-    {
-      "country": "tza",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 9
+      "position": 8.5
     },
     {
       "country": "uga",
@@ -7024,23 +4679,16 @@
     {
       "country": "ukr",
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 1,
       "ctr": 0,
-      "position": 23.571428571428573
+      "position": 65
     },
     {
       "country": "ury",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 1,
       "ctr": 0,
-      "position": 8.666666666666668
-    },
-    {
-      "country": "uzb",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 5.666666666666667
+      "position": 6
     },
     {
       "country": "ven",
@@ -7052,69 +4700,55 @@
     {
       "country": "vnm",
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 9,
       "ctr": 0,
-      "position": 42.285714285714285
-    },
-    {
-      "country": "xkk",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 9
+      "position": 35.77777777777778
     },
     {
       "country": "zaf",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 5
+      "position": 8
     },
     {
       "country": "zmb",
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 6.333333333333333
-    },
-    {
-      "country": "zzz",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 6
+      "position": 5
     }
   ],
   "devices": [
     {
       "device": "MOBILE",
-      "clicks": 1817,
-      "impressions": 84617,
-      "ctr": 0.021473226420222886,
-      "position": 6.408724015268799
+      "clicks": 794,
+      "impressions": 41569,
+      "ctr": 0.01910077221006038,
+      "position": 6.18819312468426
     },
     {
       "device": "DESKTOP",
-      "clicks": 84,
-      "impressions": 4694,
-      "ctr": 0.017895185342991053,
-      "position": 10.286962079250106
+      "clicks": 34,
+      "impressions": 1790,
+      "ctr": 0.01899441340782123,
+      "position": 7.4279329608938545
     },
     {
       "device": "TABLET",
-      "clicks": 17,
-      "impressions": 645,
-      "ctr": 0.02635658914728682,
-      "position": 6.212403100775194
+      "clicks": 4,
+      "impressions": 305,
+      "ctr": 0.013114754098360656,
+      "position": 6.111475409836066
     }
   ],
   "dates": [
     {
       "date": "2026-12-16",
-      "clicks": 11,
-      "impressions": 426,
-      "ctr": 0.025821596244131457,
-      "position": 6.075117370892019
+      "clicks": 13,
+      "impressions": 459,
+      "ctr": 0.02832244008714597,
+      "position": 6.440087145969499
     },
     {
       "date": "2026-12-15",
@@ -7304,1759 +4938,9 @@
       "impressions": 1049,
       "ctr": 0.016205910390848427,
       "position": 6.227836034318399
-    },
-    {
-      "date": "2026-11-18",
-      "clicks": 13,
-      "impressions": 962,
-      "ctr": 0.013513513513513514,
-      "position": 6.326403326403327
-    },
-    {
-      "date": "2026-11-17",
-      "clicks": 22,
-      "impressions": 934,
-      "ctr": 0.023554603854389723,
-      "position": 6.32762312633833
-    },
-    {
-      "date": "2026-11-16",
-      "clicks": 27,
-      "impressions": 1036,
-      "ctr": 0.026061776061776062,
-      "position": 6.308880308880309
-    },
-    {
-      "date": "2026-11-15",
-      "clicks": 29,
-      "impressions": 1138,
-      "ctr": 0.025483304042179262,
-      "position": 6.250439367311072
-    },
-    {
-      "date": "2026-11-14",
-      "clicks": 36,
-      "impressions": 1263,
-      "ctr": 0.028503562945368172,
-      "position": 6.222486144101346
-    },
-    {
-      "date": "2026-11-13",
-      "clicks": 34,
-      "impressions": 1182,
-      "ctr": 0.028764805414551606,
-      "position": 5.7453468697123515
-    },
-    {
-      "date": "2026-11-12",
-      "clicks": 34,
-      "impressions": 1043,
-      "ctr": 0.032598274209012464,
-      "position": 6.279002876318312
-    },
-    {
-      "date": "2026-11-11",
-      "clicks": 29,
-      "impressions": 1025,
-      "ctr": 0.02829268292682927,
-      "position": 6.038048780487805
-    },
-    {
-      "date": "2026-11-10",
-      "clicks": 34,
-      "impressions": 888,
-      "ctr": 0.038288288288288286,
-      "position": 5.91554054054054
-    },
-    {
-      "date": "2026-11-09",
-      "clicks": 22,
-      "impressions": 786,
-      "ctr": 0.027989821882951654,
-      "position": 6.016539440203562
-    },
-    {
-      "date": "2026-11-08",
-      "clicks": 10,
-      "impressions": 598,
-      "ctr": 0.016722408026755852,
-      "position": 6.546822742474917
-    },
-    {
-      "date": "2026-11-07",
-      "clicks": 18,
-      "impressions": 654,
-      "ctr": 0.027522935779816515,
-      "position": 6.787461773700306
-    },
-    {
-      "date": "2026-11-06",
-      "clicks": 17,
-      "impressions": 707,
-      "ctr": 0.024045261669024046,
-      "position": 6.857142857142857
-    },
-    {
-      "date": "2026-11-05",
-      "clicks": 12,
-      "impressions": 696,
-      "ctr": 0.017241379310344827,
-      "position": 6.097701149425287
-    },
-    {
-      "date": "2026-11-04",
-      "clicks": 17,
-      "impressions": 906,
-      "ctr": 0.018763796909492272,
-      "position": 6.355408388520972
-    },
-    {
-      "date": "2026-11-03",
-      "clicks": 19,
-      "impressions": 896,
-      "ctr": 0.021205357142857144,
-      "position": 6.541294642857143
-    },
-    {
-      "date": "2026-11-02",
-      "clicks": 11,
-      "impressions": 847,
-      "ctr": 0.012987012987012988,
-      "position": 6.596221959858323
-    },
-    {
-      "date": "2026-11-01",
-      "clicks": 15,
-      "impressions": 755,
-      "ctr": 0.019867549668874173,
-      "position": 6.833112582781457
-    },
-    {
-      "date": "2026-10-31",
-      "clicks": 21,
-      "impressions": 705,
-      "ctr": 0.029787234042553193,
-      "position": 6.739007092198581
-    },
-    {
-      "date": "2026-10-30",
-      "clicks": 23,
-      "impressions": 800,
-      "ctr": 0.02875,
-      "position": 7.1925
-    },
-    {
-      "date": "2026-10-29",
-      "clicks": 29,
-      "impressions": 939,
-      "ctr": 0.0308839190628328,
-      "position": 7.235356762513312
-    },
-    {
-      "date": "2026-10-28",
-      "clicks": 26,
-      "impressions": 1005,
-      "ctr": 0.025870646766169153,
-      "position": 6.222885572139304
-    },
-    {
-      "date": "2026-10-27",
-      "clicks": 19,
-      "impressions": 942,
-      "ctr": 0.020169851380042462,
-      "position": 6.284501061571126
-    },
-    {
-      "date": "2026-10-26",
-      "clicks": 23,
-      "impressions": 946,
-      "ctr": 0.024312896405919663,
-      "position": 6.364693446088795
-    },
-    {
-      "date": "2026-10-25",
-      "clicks": 23,
-      "impressions": 890,
-      "ctr": 0.025842696629213482,
-      "position": 6.277528089887641
-    },
-    {
-      "date": "2026-10-24",
-      "clicks": 15,
-      "impressions": 797,
-      "ctr": 0.018820577164366373,
-      "position": 6.6913425345043915
-    },
-    {
-      "date": "2026-10-23",
-      "clicks": 13,
-      "impressions": 628,
-      "ctr": 0.020700636942675158,
-      "position": 5.960191082802548
-    },
-    {
-      "date": "2026-10-22",
-      "clicks": 8,
-      "impressions": 525,
-      "ctr": 0.015238095238095238,
-      "position": 7.070476190476191
-    },
-    {
-      "date": "2026-10-21",
-      "clicks": 7,
-      "impressions": 532,
-      "ctr": 0.013157894736842105,
-      "position": 7.073308270676692
-    },
-    {
-      "date": "2026-10-20",
-      "clicks": 9,
-      "impressions": 523,
-      "ctr": 0.017208413001912046,
-      "position": 6.516252390057361
-    },
-    {
-      "date": "2026-10-19",
-      "clicks": 11,
-      "impressions": 582,
-      "ctr": 0.018900343642611683,
-      "position": 7.25085910652921
-    },
-    {
-      "date": "2026-10-18",
-      "clicks": 21,
-      "impressions": 755,
-      "ctr": 0.02781456953642384,
-      "position": 6.619867549668874
-    },
-    {
-      "date": "2026-10-17",
-      "clicks": 11,
-      "impressions": 762,
-      "ctr": 0.014435695538057743,
-      "position": 6.622047244094488
-    },
-    {
-      "date": "2026-10-16",
-      "clicks": 20,
-      "impressions": 740,
-      "ctr": 0.02702702702702703,
-      "position": 6.889189189189189
-    },
-    {
-      "date": "2026-10-15",
-      "clicks": 15,
-      "impressions": 827,
-      "ctr": 0.018137847642079808,
-      "position": 6.741233373639662
-    },
-    {
-      "date": "2026-10-14",
-      "clicks": 17,
-      "impressions": 761,
-      "ctr": 0.022339027595269383,
-      "position": 7.044678055190539
-    },
-    {
-      "date": "2026-10-13",
-      "clicks": 12,
-      "impressions": 687,
-      "ctr": 0.017467248908296942,
-      "position": 6.748180494905386
-    },
-    {
-      "date": "2026-10-12",
-      "clicks": 19,
-      "impressions": 858,
-      "ctr": 0.022144522144522144,
-      "position": 6.617715617715618
-    },
-    {
-      "date": "2026-10-11",
-      "clicks": 21,
-      "impressions": 792,
-      "ctr": 0.026515151515151516,
-      "position": 6.674242424242424
-    },
-    {
-      "date": "2026-10-10",
-      "clicks": 26,
-      "impressions": 799,
-      "ctr": 0.03254067584480601,
-      "position": 7.027534418022528
-    },
-    {
-      "date": "2026-10-09",
-      "clicks": 20,
-      "impressions": 883,
-      "ctr": 0.022650056625141562,
-      "position": 7.005662514156286
-    },
-    {
-      "date": "2026-10-08",
-      "clicks": 15,
-      "impressions": 761,
-      "ctr": 0.01971090670170828,
-      "position": 6.948751642575559
-    },
-    {
-      "date": "2026-10-07",
-      "clicks": 19,
-      "impressions": 826,
-      "ctr": 0.023002421307506054,
-      "position": 6.972154963680388
-    },
-    {
-      "date": "2026-10-06",
-      "clicks": 18,
-      "impressions": 705,
-      "ctr": 0.02553191489361702,
-      "position": 6.943262411347518
-    },
-    {
-      "date": "2026-10-05",
-      "clicks": 16,
-      "impressions": 676,
-      "ctr": 0.023668639053254437,
-      "position": 7.636094674556213
-    },
-    {
-      "date": "2026-10-04",
-      "clicks": 12,
-      "impressions": 679,
-      "ctr": 0.017673048600883652,
-      "position": 6.889543446244478
-    },
-    {
-      "date": "2026-10-03",
-      "clicks": 22,
-      "impressions": 701,
-      "ctr": 0.03138373751783167,
-      "position": 7.291012838801712
-    },
-    {
-      "date": "2026-10-02",
-      "clicks": 13,
-      "impressions": 641,
-      "ctr": 0.0202808112324493,
-      "position": 7.297971918876755
-    },
-    {
-      "date": "2026-10-01",
-      "clicks": 20,
-      "impressions": 687,
-      "ctr": 0.02911208151382824,
-      "position": 7.17467248908297
-    },
-    {
-      "date": "2026-09-30",
-      "clicks": 13,
-      "impressions": 632,
-      "ctr": 0.020569620253164556,
-      "position": 7.4335443037974684
-    },
-    {
-      "date": "2026-09-29",
-      "clicks": 19,
-      "impressions": 622,
-      "ctr": 0.03054662379421222,
-      "position": 7.226688102893891
-    },
-    {
-      "date": "2026-09-28",
-      "clicks": 18,
-      "impressions": 581,
-      "ctr": 0.03098106712564544,
-      "position": 6.838209982788296
-    },
-    {
-      "date": "2026-09-27",
-      "clicks": 12,
-      "impressions": 673,
-      "ctr": 0.017830609212481426,
-      "position": 7.199108469539376
-    },
-    {
-      "date": "2026-09-26",
-      "clicks": 22,
-      "impressions": 678,
-      "ctr": 0.032448377581120944,
-      "position": 7.4188790560471976
-    },
-    {
-      "date": "2026-09-25",
-      "clicks": 1,
-      "impressions": 95,
-      "ctr": 0.010526315789473684,
-      "position": 7.242105263157895
-    },
-    {
-      "date": "2026-09-24",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 62.4
-    },
-    {
-      "date": "2026-09-23",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 11.666666666666666
-    },
-    {
-      "date": "2026-09-22",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4.5
-    },
-    {
-      "date": "2026-09-21",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 7.666666666666667
-    },
-    {
-      "date": "2026-09-20",
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 0.25,
-      "position": 17.25
-    },
-    {
-      "date": "2026-09-19",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 38.5
-    },
-    {
-      "date": "2026-09-18",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 26.333333333333332
-    },
-    {
-      "date": "2026-09-17",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "date": "2026-09-16",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 20
-    },
-    {
-      "date": "2026-09-15",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 19.5
-    },
-    {
-      "date": "2026-09-14",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 34.5
-    },
-    {
-      "date": "2026-09-13",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 70.33333333333333
-    },
-    {
-      "date": "2026-09-12",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 41.166666666666664
-    },
-    {
-      "date": "2026-09-11",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 50.333333333333336
-    },
-    {
-      "date": "2026-09-10",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 14.88888888888889
-    },
-    {
-      "date": "2026-09-09",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 11.5
-    },
-    {
-      "date": "2026-09-08",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 19.5
-    },
-    {
-      "date": "2026-09-07",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 33.4
-    },
-    {
-      "date": "2026-09-06",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 51
-    },
-    {
-      "date": "2026-09-05",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 61
-    },
-    {
-      "date": "2026-09-04",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 12
-    },
-    {
-      "date": "2026-09-03",
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 26.4
-    },
-    {
-      "date": "2026-09-02",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 8.5
-    },
-    {
-      "date": "2026-09-01",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 20.833333333333332
-    },
-    {
-      "date": "2026-08-31",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 38.4
-    },
-    {
-      "date": "2026-08-30",
-      "clicks": 0,
-      "impressions": 27,
-      "ctr": 0,
-      "position": 18.59259259259259
-    },
-    {
-      "date": "2026-08-29",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 40.90909090909091
-    },
-    {
-      "date": "2026-08-28",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 48.55555555555556
-    },
-    {
-      "date": "2026-08-27",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 52.142857142857146
-    },
-    {
-      "date": "2026-08-26",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 24.142857142857142
-    },
-    {
-      "date": "2026-08-25",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 47.5
-    },
-    {
-      "date": "2026-08-24",
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 3.2
-    },
-    {
-      "date": "2026-08-23",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 10.25
-    },
-    {
-      "date": "2026-08-22",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 38
-    },
-    {
-      "date": "2026-08-21",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 25
-    },
-    {
-      "date": "2026-08-20",
-      "clicks": 2,
-      "impressions": 11,
-      "ctr": 0.18181818181818182,
-      "position": 29.363636363636363
-    },
-    {
-      "date": "2026-08-19",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 42.5
-    },
-    {
-      "date": "2026-08-18",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 50.75
-    },
-    {
-      "date": "2026-08-17",
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 24.6
-    },
-    {
-      "date": "2026-08-16",
-      "clicks": 1,
-      "impressions": 8,
-      "ctr": 0.125,
-      "position": 42.875
-    },
-    {
-      "date": "2026-08-15",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 41.714285714285715
-    },
-    {
-      "date": "2026-08-14",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 15.571428571428571
-    },
-    {
-      "date": "2026-08-13",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 15.75
-    },
-    {
-      "date": "2026-08-12",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 6.375
-    },
-    {
-      "date": "2026-08-11",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 34.142857142857146
-    },
-    {
-      "date": "2026-08-10",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 5.8
-    },
-    {
-      "date": "2026-08-09",
-      "clicks": 1,
-      "impressions": 3,
-      "ctr": 0.3333333333333333,
-      "position": 7
-    },
-    {
-      "date": "2026-08-08",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 30.2
-    },
-    {
-      "date": "2026-08-07",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 35.75
-    },
-    {
-      "date": "2026-08-06",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "date": "2026-08-05",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 43.5
-    },
-    {
-      "date": "2026-08-04",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "date": "2026-08-03",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "date": "2026-08-02",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 11.75
-    },
-    {
-      "date": "2026-08-01",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 31.625
-    },
-    {
-      "date": "2026-07-31",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "date": "2026-07-30",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "date": "2026-07-29",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "date": "2026-07-28",
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 0.25,
-      "position": 34.5
-    },
-    {
-      "date": "2026-07-27",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 5
-    },
-    {
-      "date": "2026-07-26",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 18
-    },
-    {
-      "date": "2026-07-25",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 2
-    },
-    {
-      "date": "2026-07-24",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 26.714285714285715
-    },
-    {
-      "date": "2026-07-23",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 9.666666666666666
-    },
-    {
-      "date": "2026-07-22",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 5.5
-    },
-    {
-      "date": "2026-07-21",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 19.166666666666668
-    },
-    {
-      "date": "2026-07-20",
-      "clicks": 1,
-      "impressions": 4,
-      "ctr": 0.25,
-      "position": 34.25
-    },
-    {
-      "date": "2026-07-19",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 5.428571428571429
-    },
-    {
-      "date": "2026-07-18",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 18
-    },
-    {
-      "date": "2026-07-17",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 6
-    },
-    {
-      "date": "2026-07-16",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4
-    },
-    {
-      "date": "2026-07-15",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 30.333333333333332
-    },
-    {
-      "date": "2026-07-14",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 18.833333333333332
-    },
-    {
-      "date": "2026-07-13",
-      "clicks": 1,
-      "impressions": 5,
-      "ctr": 0.2,
-      "position": 20.6
-    },
-    {
-      "date": "2026-07-12",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 21.5
-    },
-    {
-      "date": "2026-07-11",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "date": "2026-07-10",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 39.5
-    },
-    {
-      "date": "2026-07-09",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7.5
-    },
-    {
-      "date": "2026-07-08",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 21.666666666666668
-    },
-    {
-      "date": "2026-07-07",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 16.75
-    },
-    {
-      "date": "2026-07-06",
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "date": "2026-07-05",
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 10.23076923076923
-    },
-    {
-      "date": "2026-07-04",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 13.5
-    },
-    {
-      "date": "2026-07-03",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 14.833333333333334
-    },
-    {
-      "date": "2026-07-02",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4.75
-    },
-    {
-      "date": "2026-07-01",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 40.333333333333336
-    },
-    {
-      "date": "2026-06-30",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 24.727272727272727
-    },
-    {
-      "date": "2026-06-29",
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 46.30769230769231
-    },
-    {
-      "date": "2026-06-28",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "date": "2026-06-27",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 4.666666666666666
-    },
-    {
-      "date": "2026-06-26",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 42
-    },
-    {
-      "date": "2026-06-25",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 15.4
-    },
-    {
-      "date": "2026-06-24",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 14.142857142857142
-    },
-    {
-      "date": "2026-06-23",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 31.444444444444443
-    },
-    {
-      "date": "2026-06-22",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 43.90909090909091
-    },
-    {
-      "date": "2026-06-21",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 27.444444444444443
-    },
-    {
-      "date": "2026-06-20",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 4.714285714285714
-    },
-    {
-      "date": "2026-06-19",
-      "clicks": 1,
-      "impressions": 11,
-      "ctr": 0.09090909090909091,
-      "position": 12.545454545454545
-    },
-    {
-      "date": "2026-06-18",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 7.666666666666667
-    },
-    {
-      "date": "2026-06-17",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 33.857142857142854
-    },
-    {
-      "date": "2026-06-16",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 6.833333333333333
-    },
-    {
-      "date": "2026-06-15",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 20.5
-    },
-    {
-      "date": "2026-06-14",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 26
-    },
-    {
-      "date": "2026-06-13",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 18.25
-    },
-    {
-      "date": "2026-06-12",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 7.25
-    },
-    {
-      "date": "2026-06-11",
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 0.5,
-      "position": 24
-    },
-    {
-      "date": "2026-06-10",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 20
-    },
-    {
-      "date": "2026-06-09",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 13.8
-    },
-    {
-      "date": "2026-06-08",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 28.5
-    },
-    {
-      "date": "2026-06-07",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 21.5
-    },
-    {
-      "date": "2026-06-06",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "date": "2026-06-05",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 22.4
-    },
-    {
-      "date": "2026-06-04",
-      "clicks": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 26
-    },
-    {
-      "date": "2026-06-03",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 19.666666666666668
-    },
-    {
-      "date": "2026-06-02",
-      "clicks": 1,
-      "impressions": 9,
-      "ctr": 0.1111111111111111,
-      "position": 26.666666666666668
-    },
-    {
-      "date": "2026-06-01",
-      "clicks": 1,
-      "impressions": 10,
-      "ctr": 0.1,
-      "position": 29.8
-    },
-    {
-      "date": "2026-05-31",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "date": "2026-05-30",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 32.8
-    },
-    {
-      "date": "2026-05-29",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 14.2
-    },
-    {
-      "date": "2026-05-28",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 11.5
-    },
-    {
-      "date": "2026-05-27",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 11.666666666666666
-    },
-    {
-      "date": "2026-05-26",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 28
-    },
-    {
-      "date": "2026-05-25",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 3.25
-    },
-    {
-      "date": "2026-05-24",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 16.57142857142857
-    },
-    {
-      "date": "2026-05-23",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 2.2
-    },
-    {
-      "date": "2026-05-22",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 27.333333333333332
-    },
-    {
-      "date": "2026-05-21",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 24.428571428571427
-    },
-    {
-      "date": "2026-05-04",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "date": "2026-05-03",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 4.666666666666666
-    },
-    {
-      "date": "2026-05-02",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 4.818181818181818
-    },
-    {
-      "date": "2026-05-01",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 9.666666666666666
-    },
-    {
-      "date": "2026-04-25",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 7
-    },
-    {
-      "date": "2026-04-23",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 12.818181818181818
-    },
-    {
-      "date": "2026-04-22",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 4.166666666666666
-    },
-    {
-      "date": "2026-04-21",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 33.77777777777778
-    },
-    {
-      "date": "2026-04-20",
-      "clicks": 0,
-      "impressions": 17,
-      "ctr": 0,
-      "position": 9
-    },
-    {
-      "date": "2026-04-19",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 26.6
-    },
-    {
-      "date": "2026-04-18",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 11.8
-    },
-    {
-      "date": "2026-04-17",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 8
-    },
-    {
-      "date": "2026-04-16",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 9.2
-    },
-    {
-      "date": "2026-04-15",
-      "clicks": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 28.2
-    },
-    {
-      "date": "2026-04-14",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 27
-    },
-    {
-      "date": "2026-04-13",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 35.5
-    },
-    {
-      "date": "2026-04-12",
-      "clicks": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 6.166666666666667
-    },
-    {
-      "date": "2026-04-11",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 4.25
-    },
-    {
-      "date": "2026-04-10",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
-      "date": "2026-04-09",
-      "clicks": 0,
-      "impressions": 19,
-      "ctr": 0,
-      "position": 20.31578947368421
-    },
-    {
-      "date": "2026-04-08",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 3.090909090909091
-    },
-    {
-      "date": "2026-04-07",
-      "clicks": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 9.416666666666666
-    },
-    {
-      "date": "2026-04-06",
-      "clicks": 0,
-      "impressions": 27,
-      "ctr": 0,
-      "position": 6.037037037037037
-    },
-    {
-      "date": "2026-04-05",
-      "clicks": 0,
-      "impressions": 20,
-      "ctr": 0,
-      "position": 9.95
-    },
-    {
-      "date": "2026-04-04",
-      "clicks": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 14.916666666666666
-    },
-    {
-      "date": "2026-04-03",
-      "clicks": 0,
-      "impressions": 14,
-      "ctr": 0,
-      "position": 8.785714285714285
-    },
-    {
-      "date": "2026-04-02",
-      "clicks": 0,
-      "impressions": 17,
-      "ctr": 0,
-      "position": 11.352941176470589
-    },
-    {
-      "date": "2026-04-01",
-      "clicks": 0,
-      "impressions": 17,
-      "ctr": 0,
-      "position": 4.9411764705882355
-    },
-    {
-      "date": "2026-03-31",
-      "clicks": 0,
-      "impressions": 31,
-      "ctr": 0,
-      "position": 7.935483870967742
-    },
-    {
-      "date": "2026-03-30",
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 3
-    },
-    {
-      "date": "2026-03-29",
-      "clicks": 0,
-      "impressions": 31,
-      "ctr": 0,
-      "position": 7.870967741935484
-    },
-    {
-      "date": "2026-03-28",
-      "clicks": 0,
-      "impressions": 21,
-      "ctr": 0,
-      "position": 6.904761904761905
-    },
-    {
-      "date": "2026-03-27",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 4.285714285714286
-    },
-    {
-      "date": "2026-03-26",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 12.5
-    },
-    {
-      "date": "2026-03-25",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 3.7777777777777777
-    },
-    {
-      "date": "2026-03-24",
-      "clicks": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 17.11111111111111
-    },
-    {
-      "date": "2026-03-23",
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 3.4615384615384617
-    },
-    {
-      "date": "2026-03-22",
-      "clicks": 0,
-      "impressions": 17,
-      "ctr": 0,
-      "position": 3.0588235294117645
-    },
-    {
-      "date": "2026-03-21",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 42
-    },
-    {
-      "date": "2026-03-20",
-      "clicks": 0,
-      "impressions": 15,
-      "ctr": 0,
-      "position": 9.6
-    },
-    {
-      "date": "2026-03-19",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 1.2
-    },
-    {
-      "date": "2026-03-18",
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 3.5
-    },
-    {
-      "date": "2026-03-17",
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 17.4
-    },
-    {
-      "date": "2026-03-16",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 50
-    },
-    {
-      "date": "2026-03-15",
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 18.333333333333332
-    },
-    {
-      "date": "2026-03-14",
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 2.428571428571429
-    },
-    {
-      "date": "2026-03-13",
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 21
-    },
-    {
-      "date": "2026-03-12",
-      "clicks": 2,
-      "impressions": 4,
-      "ctr": 0.5,
-      "position": 6
-    },
-    {
-      "date": "2026-03-11",
-      "clicks": 0,
-      "impressions": 23,
-      "ctr": 0,
-      "position": 2.2608695652173916
-    },
-    {
-      "date": "2026-03-10",
-      "clicks": 0,
-      "impressions": 11,
-      "ctr": 0,
-      "position": 8.272727272727273
-    },
-    {
-      "date": "2026-03-09",
-      "clicks": 5,
-      "impressions": 237,
-      "ctr": 0.02109704641350211,
-      "position": 7.080168776371308
-    },
-    {
-      "date": "2026-03-08",
-      "clicks": 8,
-      "impressions": 265,
-      "ctr": 0.03018867924528302,
-      "position": 8.090566037735849
-    },
-    {
-      "date": "2026-03-07",
-      "clicks": 4,
-      "impressions": 191,
-      "ctr": 0.020942408376963352,
-      "position": 8.052356020942408
-    },
-    {
-      "date": "2026-03-06",
-      "clicks": 1,
-      "impressions": 79,
-      "ctr": 0.012658227848101266,
-      "position": 6.974683544303797
-    },
-    {
-      "date": "2026-03-05",
-      "clicks": 3,
-      "impressions": 95,
-      "ctr": 0.031578947368421054,
-      "position": 6.6947368421052635
-    },
-    {
-      "date": "2026-03-04",
-      "clicks": 4,
-      "impressions": 138,
-      "ctr": 0.028985507246376812,
-      "position": 7.195652173913044
-    },
-    {
-      "date": "2026-03-03",
-      "clicks": 2,
-      "impressions": 229,
-      "ctr": 0.008733624454148471,
-      "position": 6.650655021834061
-    },
-    {
-      "date": "2026-03-02",
-      "clicks": 3,
-      "impressions": 155,
-      "ctr": 0.01935483870967742,
-      "position": 7.387096774193548
-    },
-    {
-      "date": "2026-03-01",
-      "clicks": 3,
-      "impressions": 167,
-      "ctr": 0.017964071856287425,
-      "position": 6.2155688622754495
-    },
-    {
-      "date": "2026-02-28",
-      "clicks": 3,
-      "impressions": 130,
-      "ctr": 0.023076923076923078,
-      "position": 6.1461538461538465
-    },
-    {
-      "date": "2026-02-27",
-      "clicks": 0,
-      "impressions": 50,
-      "ctr": 0,
-      "position": 6.8
-    },
-    {
-      "date": "2026-02-26",
-      "clicks": 1,
-      "impressions": 54,
-      "ctr": 0.018518518518518517,
-      "position": 6.518518518518518
-    },
-    {
-      "date": "2026-02-25",
-      "clicks": 3,
-      "impressions": 269,
-      "ctr": 0.011152416356877323,
-      "position": 6.516728624535316
-    },
-    {
-      "date": "2026-02-24",
-      "clicks": 3,
-      "impressions": 88,
-      "ctr": 0.03409090909090909,
-      "position": 6.238636363636363
-    },
-    {
-      "date": "2026-02-23",
-      "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0
-    },
-    {
-      "date": "2026-02-22",
-      "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0
-    },
-    {
-      "date": "2026-02-21",
-      "clicks": 0,
-      "impressions": 0,
-      "ctr": 0,
-      "position": 0
     }
   ],
   "searchAppearance": [
-    {
-      "appearance": "AMP_BLUE_LINK",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
     {
       "appearance": "VIDEO",
       "clicks": 0,
@@ -9629,5 +5513,5 @@
       "userCanonical": "https://aitoolhindi.online/llm-tutorials/"
     }
   ],
-  "syncedAt": "2026-12-17T05:14:34.709Z"
+  "syncedAt": "2026-12-17T07:28:03.739Z"
 }
