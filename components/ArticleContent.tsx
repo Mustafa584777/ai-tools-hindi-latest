@@ -6,6 +6,7 @@ import { AiTool } from '@/lib/types';
 import TableOfContents from '@/components/TableOfContents';
 import ArticleToolsBox from '@/components/ArticleToolsBox';
 import { renderSheruInteractiveWidget } from '@/components/SheruInteractiveWidgets';
+import { renderEarnAiWidget } from '@/components/EarnAiInteractiveWidgets';
 
 const EMBED_OR_WIDGET_REGEX =
   /<(?:p|div)\b[^>]*\bdata-widget=["']([a-z0-9-]+)["'][^>]*>[\s\S]*?<\/(?:p|div)>|<figure\b[^>]*\bwp-block-embed\b[^>]*>[\s\S]*?<\/figure>|<div\b[^>]*\blite-youtube-embed\b[^>]*>[\s\S]*?<\/div>|<iframe\b[^>]*src=["']https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\/[^"']+["'][^>]*>[\s\S]*?<\/iframe>/gi;
@@ -71,7 +72,8 @@ function renderHtmlWithWidgets(html: string, keyPrefix: string) {
     const fullMatch = match[0];
     const widgetId = match[1];
     if (widgetId) {
-      const widgetNode = renderSheruInteractiveWidget(widgetId);
+      const widgetNode =
+        renderSheruInteractiveWidget(widgetId) || renderEarnAiWidget(widgetId);
       if (widgetNode) {
         parts.push(
           <div key={`${keyPrefix}-widget-${widgetId}-${partIdx++}`}>{widgetNode}</div>
