@@ -1,50 +1,103 @@
 'use client';
 
-import { useMemo, useRef, useEffect } from 'react';
+import { memo, useMemo, useRef, useEffect } from 'react';
 import { stripTableOfContents, injectHeadingIdsForToc, extractTocFromHtml, sanitizeExternalLinks } from '@/lib/utils';
 import { AiTool } from '@/lib/types';
 import TableOfContents from '@/components/TableOfContents';
 import ArticleToolsBox from '@/components/ArticleToolsBox';
 import { renderSheruInteractiveWidget } from '@/components/SheruInteractiveWidgets';
 
-const WIDGET_TOKEN_REGEX = /<(?:p|div)\b[^>]*\bdata-widget=["']([a-z0-9-]+)["'][^>]*>[\s\S]*?<\/(?:p|div)>/gi;
+const EMBED_OR_WIDGET_REGEX =
+  /<(?:p|div)\b[^>]*\bdata-widget=["']([a-z0-9-]+)["'][^>]*>[\s\S]*?<\/(?:p|div)>|<figure\b[^>]*\bwp-block-embed\b[^>]*>[\s\S]*?<\/figure>|<div\b[^>]*\blite-youtube-embed\b[^>]*>[\s\S]*?<\/div>|<iframe\b[^>]*src=["']https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\/[^"']+["'][^>]*>[\s\S]*?<\/iframe>/gi;
+
+function extractYouTubeInfo(snippet: string): { videoId: string; title: string } | null {
+  const dataIdMatch = snippet.match(/data-video-id=["']([a-zA-Z0-9_-]{6,})["']/i);
+  const srcMatch = snippet.match(
+    /src=["']https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)\/(?:embed|shorts|watch\?v=)\/?([a-zA-Z0-9_-]{6,})/i
+  );
+  const shortMatch = snippet.match(/https?:\/\/youtu\.be\/([a-zA-Z0-9_-]{6,})/i);
+  const videoId = dataIdMatch?.[1] || srcMatch?.[1] || shortMatch?.[1];
+  if (!videoId) return null;
+
+  const titleMatch = snippet.match(/title=["']([^"']*)["']/i);
+  return {
+    videoId,
+    title: titleMatch?.[1] || 'YouTube video player',
+  };
+}
+
+const HtmlSegment = memo(function HtmlSegment({ html }: { html: string }) {
+  const markup = useMemo(() => ({ __html: html }), [html]);
+  return <div dangerouslySetInnerHTML={markup} />;
+});
+
+const YouTubeEmbedBox = memo(function YouTubeEmbedBox({
+  videoId,
+  title,
+}: {
+  videoId: string;
+  title: string;
+}) {
+  return (
+    <figure className="article-youtube-embed w-full max-w-full overflow-hidden rounded-xl mb-[15px] mt-4">
+      <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-slate-900">
+        <iframe
+          className="w-full h-full border-0 rounded-xl"
+          src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+    </figure>
+  );
+});
 
 function renderHtmlWithWidgets(html: string, keyPrefix: string) {
   if (!html) return null;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
-  WIDGET_TOKEN_REGEX.lastIndex = 0;
+  EMBED_OR_WIDGET_REGEX.lastIndex = 0;
   let partIdx = 0;
 
-  while ((match = WIDGET_TOKEN_REGEX.exec(html)) !== null) {
+  while ((match = EMBED_OR_WIDGET_REGEX.exec(html)) !== null) {
     const beforeHtml = html.slice(lastIndex, match.index);
     if (beforeHtml.trim()) {
-      parts.push(
-        <div
-          key={`${keyPrefix}-html-${partIdx++}`}
-          dangerouslySetInnerHTML={{ __html: beforeHtml }}
-        />
-      );
+      parts.push(<HtmlSegment key={`${keyPrefix}-html-${partIdx++}`} html={beforeHtml} />);
     }
+
+    const fullMatch = match[0];
     const widgetId = match[1];
-    const widgetNode = renderSheruInteractiveWidget(widgetId);
-    if (widgetNode) {
-      parts.push(
-        <div key={`${keyPrefix}-widget-${widgetId}-${partIdx++}`}>{widgetNode}</div>
-      );
+    if (widgetId) {
+      const widgetNode = renderSheruInteractiveWidget(widgetId);
+      if (widgetNode) {
+        parts.push(
+          <div key={`${keyPrefix}-widget-${widgetId}-${partIdx++}`}>{widgetNode}</div>
+        );
+      }
+    } else {
+      const yt = extractYouTubeInfo(fullMatch);
+      if (yt) {
+        parts.push(
+          <YouTubeEmbedBox
+            key={`${keyPrefix}-yt-${yt.videoId}-${partIdx++}`}
+            videoId={yt.videoId}
+            title={yt.title}
+          />
+        );
+      } else {
+        parts.push(<HtmlSegment key={`${keyPrefix}-embed-${partIdx++}`} html={fullMatch} />);
+      }
     }
-    lastIndex = WIDGET_TOKEN_REGEX.lastIndex;
+
+    lastIndex = EMBED_OR_WIDGET_REGEX.lastIndex;
   }
 
   const tailHtml = html.slice(lastIndex);
   if (tailHtml.trim()) {
-    parts.push(
-      <div
-        key={`${keyPrefix}-html-${partIdx++}`}
-        dangerouslySetInnerHTML={{ __html: tailHtml }}
-      />
-    );
+    parts.push(<HtmlSegment key={`${keyPrefix}-html-${partIdx++}`} html={tailHtml} />);
   }
 
   return <>{parts}</>;
@@ -84,8 +137,11 @@ function getProcessedContent(html: string): string {
     return `<img ${attrs} ${perfAttrs}>`;
   });
 
-  // 4. Lazy-load embedded iframes
-  cleaned = cleaned.replace(/<iframe\b(?![^>]*\bloading=)([^>]*)>/gi, '<iframe loading="lazy"$1>');
+  // 4. Lazy-load only non-YouTube embedded iframes (YouTube embeds are rendered via memoized YouTubeEmbedBox)
+  cleaned = cleaned.replace(
+    /<iframe\b(?![^>]*(?:youtube\.com|youtube-nocookie\.com|youtu\.be|\bloading=))([^>]*)>/gi,
+    '<iframe loading="lazy"$1>'
+  );
 
   // 5. Inject matching heading IDs with scroll offset for smooth Table of Contents navigation
   cleaned = injectHeadingIdsForToc(cleaned);
@@ -93,7 +149,7 @@ function getProcessedContent(html: string): string {
   return cleaned;
 }
 
-export default function ArticleContent({
+const ArticleContent = memo(function ArticleContent({
   content,
   relevantTools = [],
 }: {
@@ -310,8 +366,9 @@ export default function ArticleContent({
       }
     });
 
-    const iframes = container.querySelectorAll('iframe');
+    const iframes = container.querySelectorAll<HTMLIFrameElement>('iframe');
     iframes.forEach((iframe) => {
+      if (iframe.closest('.article-youtube-embed')) return;
       iframe.style.maxWidth = '100%';
       iframe.removeAttribute('width');
       iframe.classList.add('w-full', 'max-w-full', 'aspect-video', 'rounded-xl');
@@ -344,18 +401,24 @@ export default function ArticleContent({
     };
   }, [processedContentForEffect]);
 
+  const renderedFirstPart = useMemo(() => renderHtmlWithWidgets(firstPart, 'first'), [firstPart]);
+  const renderedBodySegments = useMemo(
+    () => bodySegments.map((segmentHtml, idx) => renderHtmlWithWidgets(segmentHtml, `seg-${idx}`)),
+    [bodySegments]
+  );
+
   return (
     <div 
       ref={containerRef}
       className="prose prose-slate max-w-none text-black leading-relaxed space-y-4 text-base md:text-lg font-normal w-full max-w-full break-words [overflow-wrap:anywhere] overflow-hidden [&_p]:mb-[25px] [&_p]:font-normal [&>h1]:text-2xl [&>h1]:md:text-3xl [&>h1]:font-medium [&>h1]:text-black [&>h1]:pt-4 [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:font-medium [&_h2]:text-black [&_h2]:mt-8 [&_h2]:mb-4 [&>h3]:text-lg [&>h3]:font-bold [&>h3]:text-black [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_ol]:my-4 [&_li]:my-1 [&>blockquote]:border-l-4 [&>blockquote]:border-orange-600 [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-black [&>blockquote]:my-4 [&>blockquote]:bg-orange-50/50 [&>blockquote]:py-3 [&>blockquote]:rounded-r-xl"
     >
-      {renderHtmlWithWidgets(firstPart, 'first')}
+      {renderedFirstPart}
       <TableOfContents items={tocItems} />
       {relevantTools[0] && <ArticleToolsBox tool={relevantTools[0]} />}
 
-      {bodySegments.map((segmentHtml, idx) => (
+      {renderedBodySegments.map((segmentNodes, idx) => (
         <div key={idx}>
-          {renderHtmlWithWidgets(segmentHtml, `seg-${idx}`)}
+          {segmentNodes}
           {idx === 0 && relevantTools[1] && bodySegments.length > 1 && (
             <ArticleToolsBox tool={relevantTools[1]} />
           )}
@@ -369,4 +432,6 @@ export default function ArticleContent({
       ))}
     </div>
   );
-}
+});
+
+export default ArticleContent;

@@ -47,19 +47,6 @@ export default function ArticleViewClient({
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [aiSummaryHtml, setAiSummaryHtml] = useState<string | null>(null);
 
-  // Follow-up Question Bar states
-  const [userQuestion, setUserQuestion] = useState('');
-  const [isAskingQuestion, setIsAskingQuestion] = useState(false);
-  const [questionAnswer, setQuestionAnswer] = useState<string | null>(null);
-  const [placeholderIndex, setPlaceholderIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setPlaceholderIndex(prev => (prev + 1) % placeholders.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
   useEffect(() => {
     let isMounted = true;
     async function loadData() {
@@ -271,47 +258,6 @@ export default function ArticleViewClient({
     }
   };
 
-  const handleAskQuestion = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!userQuestion.trim() || !post) return;
-    setIsAskingQuestion(true);
-    setQuestionAnswer(null);
-    try {
-      const res = await fetch('/api/ai-supervisor/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'question',
-          keywordOrTitle: post.title,
-          content: post.content,
-          question: userQuestion.trim()
-        })
-      });
-
-      const responseText = await res.text();
-      let data: any = {};
-      try {
-        data = JSON.parse(responseText);
-      } catch {
-        throw new Error('सर्वर से अमान्य प्रतिक्रिया मिली (Invalid response format)');
-      }
-
-      if (!res.ok || data.error) {
-        throw new Error(data.error || `सर्वर त्रुटि (${res.status})`);
-      }
-
-      if (data.answer) {
-        setQuestionAnswer(data.answer);
-      } else {
-        setQuestionAnswer('<p class="text-slate-700">क्षमा करें, उत्तर प्राप्त करने में समस्या आई।</p>');
-      }
-    } catch (err) {
-      setQuestionAnswer('<p class="text-red-600 font-semibold">त्रुटि: ' + (err as Error).message + '</p>');
-    } finally {
-      setIsAskingQuestion(false);
-    }
-  };
-
 
   return (
     <>
@@ -429,65 +375,8 @@ export default function ArticleViewClient({
                 {/* WordPress HTML Content Renderer */}
                 <ArticleContent content={post.content} relevantTools={relevantTools} />
 
-                {/* Interactive Question Bar (Moved to end of article) */}
-                <div className="p-6 bg-orange-50/80 border border-orange-200 rounded-3xl shadow-sm space-y-4">
-                  <div className="flex items-center gap-2.5 text-black font-extrabold text-base">
-                    <div className="p-1.5 rounded-xl bg-orange-600 text-white">
-                      <User className="w-4 h-4" />
-                    </div>
-                    <span>और क्या जानना चाहते हैं?</span>
-                  </div>
-
-                  <form onSubmit={handleAskQuestion} className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={userQuestion}
-                      onChange={(e) => setUserQuestion(e.target.value)}
-                      placeholder={placeholders[placeholderIndex] || "क्या आप बेस्ट इमेज जनरेशन टूल जानना चाहेंगे?"}
-                      className="flex-1 px-4 py-3 bg-white border border-orange-200 rounded-xl text-xs sm:text-sm text-black font-medium focus:ring-2 focus:ring-orange-600/20"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isAskingQuestion || !userQuestion.trim()}
-                      className="px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm shadow-orange-500/20 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all cursor-pointer"
-                    >
-                      {isAskingQuestion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-amber-100" />}
-                      <span>Ask AI</span>
-                    </button>
-                  </form>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="text-[11px] font-bold text-slate-500">सुझाव (Suggestions):</span>
-                    {placeholders.map((q, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setUserQuestion(q)}
-                        className="text-[11px] px-3 py-1 bg-white hover:bg-orange-100 text-orange-800 rounded-lg border border-orange-200 font-medium transition-colors cursor-pointer"
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-
-                  {questionAnswer && (
-                    <div className="mt-4 p-5 bg-white border border-orange-200 rounded-2xl space-y-3">
-                      <div className="flex items-center justify-between border-b border-orange-100 pb-2">
-                        <span className="text-xs font-extrabold text-orange-600">AI Answer (उत्तर):</span>
-                        <button
-                          type="button"
-                          onClick={() => setQuestionAnswer(null)}
-                          className="text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
-                        >
-                          Clear
-                        </button>
-                      </div>
-                      <div className="prose prose-slate max-w-none text-black text-sm leading-relaxed font-medium">
-                        <div dangerouslySetInnerHTML={{ __html: questionAnswer }} />
-                      </div>
-                    </div>
-                  )}
-                </div>
+                {/* Interactive Question Bar (Isolated state so 4s placeholder timer never re-renders article embeds) */}
+                <AskQuestionSection postTitle={post.title} postContent={post.content} />
 
                 {/* Author Box */}
                 <div id="author-box" className="mt-8 pt-8 border-t border-slate-100">
@@ -566,5 +455,127 @@ export default function ArticleViewClient({
       <TopicChatbot topicTitle={post.title} topicContent={post.content} />
       <Footer />
     </>
+  );
+}
+
+function AskQuestionSection({
+  postTitle,
+  postContent,
+}: {
+  postTitle: string;
+  postContent: string;
+}) {
+  const [userQuestion, setUserQuestion] = useState('');
+  const [isAskingQuestion, setIsAskingQuestion] = useState(false);
+  const [questionAnswer, setQuestionAnswer] = useState<string | null>(null);
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPlaceholderIndex((prev) => (prev + 1) % placeholders.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleAskQuestion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!userQuestion.trim()) return;
+    setIsAskingQuestion(true);
+    setQuestionAnswer(null);
+    try {
+      const res = await fetch('/api/ai-supervisor/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'question',
+          keywordOrTitle: postTitle,
+          content: postContent,
+          question: userQuestion.trim(),
+        }),
+      });
+
+      const responseText = await res.text();
+      let data: any = {};
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error('सर्वर से अमान्य प्रतिक्रिया मिली (Invalid response format)');
+      }
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `सर्वर त्रुटि (${res.status})`);
+      }
+
+      if (data.answer) {
+        setQuestionAnswer(data.answer);
+      } else {
+        setQuestionAnswer('<p class="text-slate-700">क्षमा करें, उत्तर प्राप्त करने में समस्या आई।</p>');
+      }
+    } catch (err) {
+      setQuestionAnswer('<p class="text-red-600 font-semibold">त्रुटि: ' + (err as Error).message + '</p>');
+    } finally {
+      setIsAskingQuestion(false);
+    }
+  };
+
+  return (
+    <div className="p-6 bg-orange-50/80 border border-orange-200 rounded-3xl shadow-sm space-y-4">
+      <div className="flex items-center gap-2.5 text-black font-extrabold text-base">
+        <div className="p-1.5 rounded-xl bg-orange-600 text-white">
+          <User className="w-4 h-4" />
+        </div>
+        <span>और क्या जानना चाहते हैं?</span>
+      </div>
+
+      <form onSubmit={handleAskQuestion} className="flex flex-col sm:flex-row gap-3">
+        <input
+          type="text"
+          value={userQuestion}
+          onChange={(e) => setUserQuestion(e.target.value)}
+          placeholder={placeholders[placeholderIndex] || 'क्या आप बेस्ट इमेज जनरेशन टूल जानना चाहेंगे?'}
+          className="flex-1 px-4 py-3 bg-white border border-orange-200 rounded-xl text-xs sm:text-sm text-black font-medium focus:ring-2 focus:ring-orange-600/20"
+        />
+        <button
+          type="submit"
+          disabled={isAskingQuestion || !userQuestion.trim()}
+          className="px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm shadow-orange-500/20 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all cursor-pointer"
+        >
+          {isAskingQuestion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-amber-100" />}
+          <span>Ask AI</span>
+        </button>
+      </form>
+
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        <span className="text-[11px] font-bold text-slate-500">सुझाव (Suggestions):</span>
+        {placeholders.map((q, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setUserQuestion(q)}
+            className="text-[11px] px-3 py-1 bg-white hover:bg-orange-100 text-orange-800 rounded-lg border border-orange-200 font-medium transition-colors cursor-pointer"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+
+      {questionAnswer && (
+        <div className="mt-4 p-5 bg-white border border-orange-200 rounded-2xl space-y-3">
+          <div className="flex items-center justify-between border-b border-orange-100 pb-2">
+            <span className="text-xs font-extrabold text-orange-600">AI Answer (उत्तर):</span>
+            <button
+              type="button"
+              onClick={() => setQuestionAnswer(null)}
+              className="text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+          <div className="prose prose-slate max-w-none text-black text-sm leading-relaxed font-medium">
+            <div dangerouslySetInnerHTML={{ __html: questionAnswer }} />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

@@ -97,12 +97,27 @@ tr:hover {
 }
 
 .prose figure, .editor-content figure, article figure,
-.wp-block-embed, .wp-block-embed__wrapper, .wp-block-table, .wp-block-image {
+.wp-block-table, .wp-block-image {
   max-width: 100% !important;
   width: 100% !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
   overflow-x: auto !important;
+}
+
+.prose .wp-block-embed,
+.editor-content .wp-block-embed,
+article .wp-block-embed,
+.prose .wp-block-embed__wrapper,
+article .wp-block-embed__wrapper,
+.prose .article-youtube-embed,
+article .article-youtube-embed {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 15px !important;
+  overflow: hidden !important;
 }
 
 .prose img:not([data-tool-logo="true"]),
