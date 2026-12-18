@@ -419,5 +419,6 @@ article .article-tool-card img,
   line-height: 1.55 !important;
 }
 
-
-
+.article-faq-details > summary::-webkit-details-marker {
+  display: none;
+}

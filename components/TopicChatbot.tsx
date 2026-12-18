@@ -121,19 +121,19 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
         <div
           role="dialog"
           aria-label="Ponin"
-          className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-white rounded-3xl border border-orange-200 shadow-2xl overflow-hidden flex flex-col"
+          className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-white rounded-3xl shadow-2xl border border-black/[0.08] overflow-hidden flex flex-col"
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-600 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+          <div className="bg-[#1A2138] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-2 rounded-xl bg-white/20 shrink-0">
-                <Sparkles className="w-4 h-4 text-amber-100" />
+              <div className="p-2 rounded-xl bg-[#E8681C] shrink-0">
+                <Sparkles className="w-4 h-4 text-white" />
               </div>
               <div className="min-w-0">
-                <div className="font-extrabold text-sm leading-tight truncate">
+                <div className="font-bold text-sm leading-tight truncate">
                   Ponin
                 </div>
-                <div className="text-[11px] text-white/90 truncate mt-0.5 font-medium">
+                <div className="text-[11px] text-slate-300 truncate mt-0.5 font-normal">
                   {topicTitle}
                 </div>
               </div>
@@ -144,7 +144,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
                 <button
                   type="button"
                   onClick={() => setMessages([])}
-                  className="p-1.5 rounded-xl hover:bg-white/20 text-white/90 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
                   title="Clear chat"
                   aria-label="Clear chat"
                 >
@@ -154,7 +154,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-xl hover:bg-white/20 text-white/90 hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
                 title="Close"
                 aria-label="Close chatbot"
               >
@@ -166,12 +166,12 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
           {/* Messages */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/70 min-h-[240px]"
+            className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FDF7EF] min-h-[240px]"
           >
             {/* Intro bubble */}
-            <div className="bg-white border border-orange-100 rounded-2xl rounded-tl-sm p-3.5 shadow-2xs space-y-2.5">
-              <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
-                नमस्ते! <strong className="text-orange-700">{topicTitle}</strong> से जुड़ा कोई भी सवाल पूछो — मैं आसान Hinglish में तुरंत समझाऊंगा।
+            <div className="bg-white rounded-2xl rounded-tl-sm p-3.5 space-y-2.5">
+              <p className="text-xs sm:text-sm text-[#171D2F] font-medium leading-relaxed">
+                नमस्ते! <strong className="text-[#D95D14]">{topicTitle}</strong> से जुड़ा कोई भी सवाल पूछो, मैं आसान Hinglish में तुरंत समझाऊंगा।
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_PROMPTS.map((q) => (
@@ -180,7 +180,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
                     type="button"
                     disabled={isLoading}
                     onClick={() => sendMessage(q)}
-                    className="text-[11px] px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 rounded-xl font-semibold transition-colors cursor-pointer text-left disabled:opacity-50"
+                    className="text-[11px] px-2.5 py-1.5 bg-[#FAF0E1] hover:bg-[#F4E3CC] text-[#171D2F] rounded-xl font-semibold transition-colors cursor-pointer text-left disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -191,14 +191,14 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
             {messages.map((msg) =>
               msg.role === 'user' ? (
                 <div key={msg.id} className="flex justify-end">
-                  <div className="max-w-[85%] bg-gradient-to-r from-orange-600 to-amber-600 text-white text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-2xl rounded-br-sm shadow-xs">
+                  <div className="max-w-[85%] bg-[#E8681C] text-white text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-2xl rounded-br-sm">
                     {msg.html}
                   </div>
                 </div>
               ) : (
                 <div key={msg.id} className="flex justify-start">
                   <div
-                    className="max-w-[92%] bg-white border border-orange-100 text-slate-800 text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-2xl rounded-bl-sm shadow-2xs ai-chat-content"
+                    className="max-w-[92%] bg-white text-[#171D2F] text-xs sm:text-sm font-normal px-3.5 py-2.5 rounded-2xl rounded-bl-sm ai-chat-content"
                     dangerouslySetInnerHTML={{ __html: msg.html }}
                   />
                 </div>
@@ -207,7 +207,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="inline-flex items-center gap-2 bg-white border border-orange-100 text-orange-700 text-xs font-bold px-3.5 py-2.5 rounded-2xl rounded-bl-sm shadow-2xs">
+                <div className="inline-flex items-center gap-2 bg-white text-[#D95D14] text-xs font-semibold px-3.5 py-2.5 rounded-2xl rounded-bl-sm">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span>जवाब लिख रहा हूँ...</span>
                 </div>
@@ -218,7 +218,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
+            className="p-3 bg-white border-t border-black/[0.06] flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
@@ -226,13 +226,13 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="अपना सवाल यहाँ लिखें..."
-              className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-orange-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+              className="flex-1 px-3.5 py-2.5 bg-[#FAF6F0] rounded-xl text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] font-medium focus:outline-none focus:ring-2 focus:ring-[#E8681C]/30"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send message"
-              className="p-2.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-xl shadow-sm disabled:opacity-50 transition-all cursor-pointer shrink-0"
+              className="p-2.5 bg-[#E8681C] hover:bg-[#D45A12] text-white rounded-xl disabled:opacity-50 transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -247,12 +247,12 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
         title="Ponin"
         aria-expanded={isOpen}
         aria-label="Ponin"
-        className="inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-orange-600 via-amber-600 to-orange-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-orange-600/30 border border-orange-400/40 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+        className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold text-xs sm:text-sm shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
       >
         {isOpen ? (
-          <X className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+          <X className="w-4 h-4 shrink-0" />
         ) : (
-          <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+          <MessageCircle className="w-4 h-4 shrink-0" />
         )}
         <span>Ponin</span>
       </button>

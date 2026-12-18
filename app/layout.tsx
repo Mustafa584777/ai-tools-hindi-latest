@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Poppins, Noto_Sans_Devanagari } from 'next/font/google';
+import { Plus_Jakarta_Sans, Noto_Sans_Devanagari } from 'next/font/google';
 import CacheRegistrar from '@/components/CacheRegistrar';
 import './globals.css'; // Global styles
 
-const poppins = Poppins({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body
         suppressHydrationWarning
-        className={`${poppins.variable} ${notoHindi.variable} bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col`}
+        className={`${plusJakarta.variable} ${notoHindi.variable} bg-[#FDF7EF] text-[#171D2F] antialiased min-h-screen flex flex-col`}
       >
         <CacheRegistrar />
         {children}

@@ -6,7 +6,6 @@ import {
   Copy,
   Check,
   RefreshCw,
-  Compass,
   Laptop,
   Smartphone,
   Clock,
@@ -32,7 +31,7 @@ const PATH_DATA: Record<SkillFocus, PathRecommendation> = {
   writing: {
     title: 'Freelance Content & SEO Writing',
     tools: 'ChatGPT Free + Google Docs + Grammarly',
-    realisticTimeline: '3 se 6 weeks (regular outreach ke saath)',
+    realisticTimeline: '3 se 6 weeks',
     week1: '1 niche choose karo (jaise Tech, Fitness ya Finance) aur 4-part prompt format practice karo.',
     week2: '3 sample articles likho aur human editing karke Google Docs portfolio ready karo.',
     week3: 'LinkedIn, Fiverr aur Indian agencies ko daily 5 se 10 customized pitches bhejo.',
@@ -50,7 +49,7 @@ const PATH_DATA: Record<SkillFocus, PathRecommendation> = {
   products: {
     title: 'Digital Templates, Prompt Packs & Mini Guides',
     tools: 'ChatGPT Free + Canva Free + Topmate / Gumroad',
-    realisticTimeline: '3 se 8 weeks (social promotion par depend karta hai)',
+    realisticTimeline: '3 se 8 weeks',
     week1: 'Kisi ek chhoti problem ko select karo (jaise Job Interview Prompts ya Study Planner).',
     week2: 'ChatGPT se structured points nikalkar Canva mein clean 10 se 15 page PDF/template banao.',
     week3: 'Instagram Reels ya LinkedIn par free value share karke product link bio mein lagao.',
@@ -59,7 +58,7 @@ const PATH_DATA: Record<SkillFocus, PathRecommendation> = {
   local: {
     title: 'Local Business Social Media & WhatsApp Copy',
     tools: 'ChatGPT Free + Canva + WhatsApp Business',
-    realisticTimeline: '2 se 4 weeks (sabse fast starting option)',
+    realisticTimeline: '2 se 4 weeks',
     week1: 'Apne shehar ke coaching, gym, salon ya real estate pages ki profile check karo.',
     week2: 'Unke liye 10 sample Instagram captions aur 5 WhatsApp offer messages ready karo.',
     week3: 'Direct message ya call karke monthly content package offer karo.',
@@ -85,7 +84,7 @@ export function ChatGptEarningPlannerWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'generate',
-          prompt: `Create a crisp, practical 7-day action plan in friendly conversational Hinglish (mix of simple Hindi words written in English/Roman script + everyday English words, NO em-dashes, short bullet points) for a beginner who wants to earn with ChatGPT. User profile: Device=${device === 'mobile' ? 'Mobile Phone only' : 'Laptop/PC'}, Focus=${info.title}, Daily Time=${timeBudget === '1hr' ? '1 hour/day' : '2-3 hours/day'}. Keep it realistic with zero fake income promises.`,
+          prompt: `Create a crisp, practical 7-day action plan in friendly conversational Hinglish (mix of simple Hindi words written in Roman script + everyday English words, NO em-dashes, short bullet points) for a beginner who wants to earn with ChatGPT. User profile: Device=${device === 'mobile' ? 'Mobile Phone only' : 'Laptop/PC'}, Focus=${info.title}, Daily Time=${timeBudget === '1hr' ? '1 hour/day' : '2-3 hours/day'}. Keep it realistic with zero fake income promises.`,
         }),
       });
       const data = await res.json();
@@ -105,178 +104,178 @@ export function ChatGptEarningPlannerWidget() {
     <section
       aria-label="Interactive ChatGPT Earning Path Planner"
       data-widget-ui="true"
-      className="not-prose my-6 rounded-2xl border border-orange-200 bg-white shadow-xs overflow-hidden"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
     >
-      <div className="px-4 sm:px-5 py-3.5 bg-orange-50/80 border-b border-orange-200 flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0">
-          <Compass className="w-4 h-4" />
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
+          Interactive Path Finder
         </div>
-        <div>
-          <h3 className="text-sm sm:text-base font-bold text-slate-950 leading-snug !m-0">
-            Interactive Path Finder: Aapke Liye Best ChatGPT Earning Option
-          </h3>
-          <p className="text-[11px] sm:text-xs text-slate-600 !m-0">
-            Apna device, interest aur time select karo aur turant realistic roadmap dekho
-          </p>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          Aapke Liye Best ChatGPT Earning Option
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apna device, interest aur time select karo aur turant realistic roadmap dekho.
+        </p>
+      </div>
+
+      {/* Single-elevation controls grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div className="space-y-1.5">
+          <div className="text-xs font-semibold text-[#333C4D]">1. Aapka Device</div>
+          <div className="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl">
+            <button
+              type="button"
+              onClick={() => {
+                setDevice('mobile');
+                setAiCustomPlan(null);
+              }}
+              className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                device === 'mobile' ? 'bg-[#171D2F] text-white' : 'text-[#333C4D] hover:bg-[#FAF6F0]'
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Sirf Phone</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDevice('laptop');
+                setAiCustomPlan(null);
+              }}
+              className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                device === 'laptop' ? 'bg-[#171D2F] text-white' : 'text-[#333C4D] hover:bg-[#FAF6F0]'
+              }`}
+            >
+              <Laptop className="w-3.5 h-3.5" />
+              <span>Laptop / PC</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="text-xs font-semibold text-[#333C4D]">2. Skill Interest</div>
+          <div className="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl">
+            {(
+              [
+                { id: 'writing', label: 'Writing' },
+                { id: 'scripts', label: 'Video Scripts' },
+                { id: 'products', label: 'Digital PDF' },
+                { id: 'local', label: 'Local Biz' },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setSkill(item.id);
+                  setAiCustomPlan(null);
+                }}
+                className={`min-h-[36px] px-2 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  skill === item.id ? 'bg-[#E8681C] text-white' : 'text-[#333C4D] hover:bg-[#FAF6F0]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="text-xs font-semibold text-[#333C4D]">3. Daily Time</div>
+          <div className="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl">
+            <button
+              type="button"
+              onClick={() => {
+                setTimeBudget('1hr');
+                setAiCustomPlan(null);
+              }}
+              className={`min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                timeBudget === '1hr' ? 'bg-[#171D2F] text-white' : 'text-[#333C4D] hover:bg-[#FAF6F0]'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5" />
+              <span>1 Hr / Day</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTimeBudget('2plus');
+                setAiCustomPlan(null);
+              }}
+              className={`min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                timeBudget === '2plus' ? 'bg-[#171D2F] text-white' : 'text-[#333C4D] hover:bg-[#FAF6F0]'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5" />
+              <span>2 se 3 Hrs</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="p-4 sm:p-5 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700">1. Aapka Device</div>
-            <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button
-                type="button"
-                onClick={() => {
-                  setDevice('mobile');
-                  setAiCustomPlan(null);
-                }}
-                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  device === 'mobile' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-white'
-                }`}
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>Sirf Phone</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setDevice('laptop');
-                  setAiCustomPlan(null);
-                }}
-                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  device === 'laptop' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-white'
-                }`}
-              >
-                <Laptop className="w-3.5 h-3.5" />
-                <span>Laptop / PC</span>
-              </button>
+      {/* Separated strictly by hairline + whitespace instead of nested box */}
+      <div className="pt-5 border-t border-black/[0.08] space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#D95D14]">
+              Recommended Path
             </div>
+            <div className="text-base sm:text-lg font-bold text-[#171D2F]">{info.title}</div>
           </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700">2. Skill Interest</div>
-            <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              {(
-                [
-                  { id: 'writing', label: 'Writing' },
-                  { id: 'scripts', label: 'Video Scripts' },
-                  { id: 'products', label: 'Digital PDF' },
-                  { id: 'local', label: 'Local Biz' },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setSkill(item.id);
-                    setAiCustomPlan(null);
-                  }}
-                  className={`min-h-[36px] px-2 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                    skill === item.id ? 'bg-orange-600 text-white' : 'text-slate-700 hover:bg-white'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold text-slate-700">3. Daily Time</div>
-            <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button
-                type="button"
-                onClick={() => {
-                  setTimeBudget('1hr');
-                  setAiCustomPlan(null);
-                }}
-                className={`min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
-                  timeBudget === '1hr' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-white'
-                }`}
-              >
-                <Clock className="w-3.5 h-3.5" />
-                <span>1 Hr / Day</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTimeBudget('2plus');
-                  setAiCustomPlan(null);
-                }}
-                className={`min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
-                  timeBudget === '2plus' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-white'
-                }`}
-              >
-                <Clock className="w-3.5 h-3.5" />
-                <span>2-3 Hrs</span>
-              </button>
-            </div>
+          <div className="text-xs text-[#333C4D]">
+            First Result: <strong className="text-[#171D2F]">{info.realisticTimeline}</strong>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-            <div>
-              <div className="text-[11px] font-semibold text-orange-700">Recommended Path</div>
-              <div className="text-base font-extrabold text-slate-950">{info.title}</div>
-            </div>
-            <div className="text-xs text-slate-700">
-              Expected First Result: <strong className="text-slate-950">{info.realisticTimeline}</strong>
-            </div>
-          </div>
+        <p className="!my-0 text-xs sm:text-sm text-[#333C4D]">
+          <strong className="text-[#171D2F]">Free Setup:</strong> {info.tools}
+          {device === 'mobile' && skill === 'writing'
+            ? ' (Phone par Google Docs app install kar lena formatting easy ho jayegi)'
+            : ''}
+        </p>
 
-          <div className="text-xs text-slate-700">
-            <strong className="text-slate-950">Free Tools Setup:</strong> {info.tools}
-            {device === 'mobile' && skill === 'writing'
-              ? ' (Phone par Google Docs app install kar lena formatting easy ho jayegi)'
-              : ''}
-          </div>
+        <ul className="space-y-2 text-xs sm:text-sm text-[#171D2F] !my-0 !pl-0 !list-none">
+          <li className="flex items-start gap-2.5 !my-0">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            <span><strong>Week 1:</strong> {info.week1}</span>
+          </li>
+          <li className="flex items-start gap-2.5 !my-0">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            <span><strong>Week 2:</strong> {info.week2}</span>
+          </li>
+          <li className="flex items-start gap-2.5 !my-0">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+            <span><strong>Week 3+:</strong> {info.week3}</span>
+          </li>
+        </ul>
 
-          <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 !my-1 !pl-0 list-none">
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Week 1:</strong> {info.week1}</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Week 2:</strong> {info.week2}</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Week 3+:</strong> {info.week3}</span>
-            </li>
-          </ul>
-
-          <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs text-slate-800 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-            <span><strong>Tip:</strong> {info.watchOut}</span>
-          </div>
-
-          <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-600">
-              {timeBudget === '1hr'
-                ? '1 hour daily mein consistency sabse important hai.'
-                : '2-3 hours daily mein aap samples aur outreach dono fast kar sakte ho.'}
-            </span>
-            <button
-              type="button"
-              disabled={aiPlanLoading}
-              onClick={handleGenerateCustomPlan}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
-            >
-              {aiPlanLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-              <span>{aiPlanLoading ? 'Plan Ban Raha Hai...' : 'AI Se Custom 7-Day Plan Banao'}</span>
-            </button>
-          </div>
-
-          {aiCustomPlan && (
-            <div className="rounded-xl border border-orange-200 bg-white p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
-              {aiCustomPlan}
-            </div>
-          )}
+        <div className="text-xs text-[#333C4D] flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-[#D95D14] shrink-0 mt-0.5" />
+          <span><strong className="text-[#171D2F]">Tip:</strong> {info.watchOut}</span>
         </div>
+
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-[#4B5565]">
+            {timeBudget === '1hr'
+              ? '1 hour daily mein consistency sabse important hai.'
+              : '2 se 3 hours daily mein aap samples aur outreach dono fast kar sakte ho.'}
+          </span>
+          <button
+            type="button"
+            disabled={aiPlanLoading}
+            onClick={handleGenerateCustomPlan}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+          >
+            {aiPlanLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+            <span>{aiPlanLoading ? 'Plan Ban Raha Hai...' : 'AI Se Custom 7-Day Plan Banao'}</span>
+          </button>
+        </div>
+
+        {aiCustomPlan && (
+          <div className="rounded-xl bg-white p-4 text-xs sm:text-sm text-[#171D2F] whitespace-pre-line leading-relaxed">
+            {aiCustomPlan}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -367,29 +366,27 @@ export function ChatGptLivePromptLabWidget() {
     <section
       aria-label="Live ChatGPT Prompt Studio"
       data-widget-ui="true"
-      className="not-prose my-6 rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden"
+      className="not-prose my-7 rounded-2xl bg-[#1A2138] text-white p-5 sm:p-6 space-y-5"
     >
-      <div className="px-4 sm:px-5 py-3.5 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0">
-            <Sparkles className="w-4 h-4" />
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
+        <div className="space-y-1">
+          <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B]">
+            Live Studio
           </div>
-          <div>
-            <h3 className="text-sm sm:text-base font-bold text-white leading-snug !m-0">
-              Live ChatGPT Prompt Studio
-            </h3>
-            <p className="text-[11px] text-slate-300 !m-0">
-              Apna kaam aur topic daalkar ready-to-use prompt banao
-            </p>
-          </div>
+          <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-white">
+            ChatGPT Prompt Studio
+          </h3>
+          <p className="!m-0 text-xs text-slate-300">
+            Apna kaam aur topic daalkar ready-to-use prompt banao.
+          </p>
         </div>
 
-        <div className="flex items-center gap-1 bg-white/10 p-1 rounded-xl">
+        <div className="flex items-center gap-1 bg-white/10 p-1 rounded-xl shrink-0">
           <button
             type="button"
             onClick={() => setTab('generator')}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'generator' ? 'bg-orange-600 text-white' : 'text-slate-200 hover:text-white'
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              tab === 'generator' ? 'bg-[#E8681C] text-white' : 'text-slate-200 hover:text-white'
             }`}
           >
             Prompt Generator
@@ -397,8 +394,8 @@ export function ChatGptLivePromptLabWidget() {
           <button
             type="button"
             onClick={() => setTab('compare')}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'compare' ? 'bg-orange-600 text-white' : 'text-slate-200 hover:text-white'
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              tab === 'compare' ? 'bg-[#E8681C] text-white' : 'text-slate-200 hover:text-white'
             }`}
           >
             Bad vs Smart Prompt
@@ -407,7 +404,7 @@ export function ChatGptLivePromptLabWidget() {
       </div>
 
       {tab === 'generator' ? (
-        <div className="p-4 sm:p-5 space-y-4">
+        <div className="space-y-4">
           <div className="flex flex-wrap gap-1.5">
             {(Object.keys(PROMPT_TEMPLATES) as PromptGoal[]).map((k) => (
               <button
@@ -417,10 +414,10 @@ export function ChatGptLivePromptLabWidget() {
                   setGoal(k);
                   setAiResult(null);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   goal === k
-                    ? 'bg-orange-600 text-white border-orange-600'
-                    : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-orange-50'
+                    ? 'bg-[#E8681C] text-white'
+                    : 'bg-white/10 text-slate-200 hover:bg-white/15'
                 }`}
               >
                 {PROMPT_TEMPLATES[k].label}
@@ -430,7 +427,7 @@ export function ChatGptLivePromptLabWidget() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label htmlFor="cg-topic-input" className="block text-xs font-bold text-slate-700 mb-1">
+              <label htmlFor="cg-topic-input" className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Apna Topic / Client Niche Likho
               </label>
               <input
@@ -442,12 +439,12 @@ export function ChatGptLivePromptLabWidget() {
                   setAiResult(null);
                 }}
                 placeholder={`Example: ${PROMPT_TEMPLATES[goal].sampleTopic}`}
-                className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
+                className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="cg-lang-select" className="block text-xs font-bold text-slate-700 mb-1">
+              <label htmlFor="cg-lang-select" className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Output Language
               </label>
               <select
@@ -457,7 +454,7 @@ export function ChatGptLivePromptLabWidget() {
                   setLang(e.target.value as 'Hinglish' | 'Hindi' | 'English');
                   setAiResult(null);
                 }}
-                className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
               >
                 <option value="Hinglish">Hinglish (Friendly Mix)</option>
                 <option value="Hindi">Simple Hindi</option>
@@ -466,9 +463,10 @@ export function ChatGptLivePromptLabWidget() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-orange-200 bg-orange-50/50 p-3.5 space-y-2.5">
+          {/* Single flat dark output container */}
+          <div className="rounded-xl bg-[#232B45] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-orange-900">
+              <span className="text-xs font-semibold text-[#F59E0B]">
                 {aiResult ? 'AI Upgraded Prompt Ready' : 'Instant Template Ready'}
               </span>
               <div className="flex items-center gap-2">
@@ -476,44 +474,48 @@ export function ChatGptLivePromptLabWidget() {
                   type="button"
                   disabled={aiLoading}
                   onClick={handleAiGenerate}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                 >
-                  {aiLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-orange-400" />}
+                  {aiLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
                   <span>{aiLoading ? 'Generating...' : 'AI Se Better Banao'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied!' : 'Copy'}</span>
                 </button>
               </div>
             </div>
-            <p className="text-xs sm:text-sm font-mono text-slate-900 bg-white border border-orange-200/80 rounded-lg p-3 !my-0 leading-relaxed select-all">
+            <p className="text-xs sm:text-sm font-mono text-white/95 !my-0 leading-relaxed select-all">
               {readyPrompt}
             </p>
           </div>
         </div>
       ) : (
-        <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
-            <div className="text-xs font-bold text-slate-600">Bad Prompt (Log yahi galti karte hain)</div>
-            <p className="text-xs sm:text-sm font-mono bg-white border border-slate-200 rounded-lg p-2.5 text-slate-700 !my-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="rounded-xl bg-[#232B45] p-4 space-y-2.5">
+            <div className="text-xs font-bold text-slate-300">
+              Bad Prompt (Log yahi galti karte hain)
+            </div>
+            <p className="text-xs sm:text-sm font-mono text-slate-100 !my-0">
               &ldquo;Mujhe fitness par ek article likh kar do.&rdquo;
             </p>
-            <div className="text-xs text-slate-600 leading-relaxed">
+            <div className="text-xs text-slate-300 leading-relaxed pt-1 border-t border-white/10">
               <strong>Result:</strong> Boring, lamba aur fake AI jaisa output milta hai jise koi client ya reader pasand nahi karta.
             </div>
           </div>
 
-          <div className="rounded-xl border border-orange-300 bg-orange-50/60 p-3.5 space-y-2">
-            <div className="text-xs font-bold text-orange-800">4-Part Smart Formula (Client-Ready)</div>
-            <p className="text-xs sm:text-sm font-mono bg-white border border-orange-200 rounded-lg p-2.5 text-slate-900 !my-0">
+          <div className="rounded-xl bg-[#FAF0E1] text-[#171D2F] p-4 space-y-2.5">
+            <div className="text-xs font-bold text-[#D95D14]">
+              4-Part Smart Formula (Client-Ready)
+            </div>
+            <p className="text-xs sm:text-sm font-mono text-[#171D2F] !my-0">
               &ldquo;Act as a fitness writer. Beginners ke liye 15-min home workout guide likho. Short 2-line paragraphs, simple Hinglish tone, aur 1 weekly table add karo.&rdquo;
             </p>
-            <div className="text-xs text-slate-800 leading-relaxed">
+            <div className="text-xs text-[#333C4D] leading-relaxed pt-1 border-t border-black/[0.08]">
               <strong>Result:</strong> Seedha, readable aur specific draft milta hai jisme bas thodi human editing karke aap deliver kar sakte ho.
             </div>
           </div>

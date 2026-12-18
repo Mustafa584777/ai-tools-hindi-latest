@@ -386,7 +386,7 @@ export default function ArticleViewClient({
                 )}
 
                 {/* WordPress HTML Content Renderer */}
-                <ArticleContent content={post.content} relevantTools={relevantTools} />
+                <ArticleContent content={post.content} relevantTools={relevantTools} postFaqs={post.faqs} />
 
                 {/* Interactive Question Bar (Isolated state so 4s placeholder timer never re-renders article embeds) */}
                 <AskQuestionSection postTitle={post.title} postContent={post.content} />

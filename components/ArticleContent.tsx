@@ -3,13 +3,15 @@
 import { memo, useMemo, useRef, useEffect } from 'react';
 import { stripTableOfContents, injectHeadingIdsForToc, extractTocFromHtml, sanitizeExternalLinks } from '@/lib/utils';
 import { AiTool } from '@/lib/types';
+import { replaceFaqBlocksForRender, type ParsedFaqItem } from '@/lib/faqParser';
 import TableOfContents from '@/components/TableOfContents';
 import ArticleToolsBox from '@/components/ArticleToolsBox';
+import ArticleFaqAccordion from '@/components/ArticleFaqAccordion';
 import { renderSheruInteractiveWidget } from '@/components/SheruInteractiveWidgets';
 import { renderEarnAiWidget } from '@/components/EarnAiInteractiveWidgets';
 
 const EMBED_OR_WIDGET_REGEX =
-  /<(?:p|div)\b[^>]*\bdata-widget=["']([a-z0-9-]+)["'][^>]*>[\s\S]*?<\/(?:p|div)>|<figure\b[^>]*\bwp-block-embed\b[^>]*>[\s\S]*?<\/figure>|<div\b[^>]*\blite-youtube-embed\b[^>]*>[\s\S]*?<\/div>|<iframe\b[^>]*src=["']https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\/[^"']+["'][^>]*>[\s\S]*?<\/iframe>/gi;
+  /<(?:p|div)\b[^>]*\bdata-widget=["']([a-z0-9-]+)["'][^>]*>[\s\S]*?<\/(?:p|div)>|<div\b[^>]*\bdata-faq-block=["'](\d+)["'][^>]*><\/div>|<figure\b[^>]*\bwp-block-embed\b[^>]*>[\s\S]*?<\/figure>|<div\b[^>]*\blite-youtube-embed\b[^>]*>[\s\S]*?<\/div>|<iframe\b[^>]*src=["']https?:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\/[^"']+["'][^>]*>[\s\S]*?<\/iframe>/gi;
 
 function extractYouTubeInfo(snippet: string): { videoId: string; title: string } | null {
   const dataIdMatch = snippet.match(/data-video-id=["']([a-zA-Z0-9_-]{6,})["']/i);
@@ -55,7 +57,7 @@ const YouTubeEmbedBox = memo(function YouTubeEmbedBox({
   );
 });
 
-function renderHtmlWithWidgets(html: string, keyPrefix: string) {
+function renderHtmlWithWidgets(html: string, keyPrefix: string, faqBlocks: ParsedFaqItem[][]) {
   if (!html) return null;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -71,12 +73,25 @@ function renderHtmlWithWidgets(html: string, keyPrefix: string) {
 
     const fullMatch = match[0];
     const widgetId = match[1];
+    const faqBlockIdxRaw = match[2];
+
     if (widgetId) {
       const widgetNode =
         renderSheruInteractiveWidget(widgetId) || renderEarnAiWidget(widgetId);
       if (widgetNode) {
         parts.push(
           <div key={`${keyPrefix}-widget-${widgetId}-${partIdx++}`}>{widgetNode}</div>
+        );
+      }
+    } else if (faqBlockIdxRaw !== undefined) {
+      const items = faqBlocks[Number(faqBlockIdxRaw)] || [];
+      if (items.length > 0) {
+        parts.push(
+          <ArticleFaqAccordion
+            key={`${keyPrefix}-faq-${faqBlockIdxRaw}-${partIdx++}`}
+            items={items}
+            showHeading={false}
+          />
         );
       }
     } else {
@@ -105,8 +120,11 @@ function renderHtmlWithWidgets(html: string, keyPrefix: string) {
   return <>{parts}</>;
 }
 
-function getProcessedContent(html: string): string {
-  if (!html) return '';
+function getProcessedContent(html: string): {
+  processedHtml: string;
+  faqBlocks: ParsedFaqItem[][];
+} {
+  if (!html) return { processedHtml: '', faqBlocks: [] };
 
   // 1. Strip any hardcoded TOC elements from legacy or WordPress content
   let cleaned = stripTableOfContents(html);
@@ -114,7 +132,11 @@ function getProcessedContent(html: string): string {
   // 2. Sanitize external links missing protocol
   cleaned = sanitizeExternalLinks(cleaned);
 
-  // 3. Optimize every <img> tag:
+  // 3. Extract FAQ blocks into crawler-accessible toggle boxes
+  const faqExtracted = replaceFaqBlocksForRender(cleaned);
+  cleaned = faqExtracted.cleanedHtml;
+
+  // 4. Optimize every <img> tag:
   //    - 1st image (LCP): eager + fetchpriority="high" + skeleton shimmer until decoded
   //    - Subsequent images: loading="lazy" + decoding="async" + fetchpriority="low" + skeleton shimmer
   let imgIndex = 0;
@@ -139,32 +161,40 @@ function getProcessedContent(html: string): string {
     return `<img ${attrs} ${perfAttrs}>`;
   });
 
-  // 4. Lazy-load only non-YouTube embedded iframes (YouTube embeds are rendered via memoized YouTubeEmbedBox)
+  // 5. Lazy-load only non-YouTube embedded iframes (YouTube embeds are rendered via memoized YouTubeEmbedBox)
   cleaned = cleaned.replace(
     /<iframe\b(?![^>]*(?:youtube\.com|youtube-nocookie\.com|youtu\.be|\bloading=))([^>]*)>/gi,
     '<iframe loading="lazy"$1>'
   );
 
-  // 5. Inject matching heading IDs with scroll offset for smooth Table of Contents navigation
+  // 6. Inject matching heading IDs with scroll offset for smooth Table of Contents navigation
   cleaned = injectHeadingIdsForToc(cleaned);
 
-  return cleaned;
+  return { processedHtml: cleaned, faqBlocks: faqExtracted.faqBlocks };
 }
 
 const ArticleContent = memo(function ArticleContent({
   content,
   relevantTools = [],
+  postFaqs = [],
 }: {
   content: string;
   relevantTools?: AiTool[];
+  postFaqs?: Array<{ question: string; answer: string }>;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const tocItems = useMemo(() => extractTocFromHtml(content), [content]);
-
-  const { firstPart, bodySegments } = useMemo(() => {
-    const html = getProcessedContent(content);
-    if (!html) return { firstPart: '', bodySegments: [] as string[] };
+  const { firstPart, bodySegments, faqBlocks, tocItems } = useMemo(() => {
+    const { processedHtml: html, faqBlocks: extractedFaqs } = getProcessedContent(content);
+    const extractedToc = extractTocFromHtml(html);
+    if (!html) {
+      return {
+        firstPart: '',
+        bodySegments: [] as string[],
+        faqBlocks: extractedFaqs,
+        tocItems: extractedToc,
+      };
+    }
 
     const pCloseRegex = /<\/p>/gi;
     let match;
@@ -198,7 +228,12 @@ const ArticleContent = memo(function ArticleContent({
     }
 
     if (!rest) {
-      return { firstPart: first, bodySegments: [] as string[] };
+      return {
+        firstPart: first,
+        bodySegments: [] as string[],
+        faqBlocks: extractedFaqs,
+        tocItems: extractedToc,
+      };
     }
 
     // Find safe </p> split boundaries in the remainder of the article
@@ -209,7 +244,12 @@ const ArticleContent = memo(function ArticleContent({
     }
 
     if (pEnds.length < 3) {
-      return { firstPart: first, bodySegments: [rest] };
+      return {
+        firstPart: first,
+        bodySegments: [rest],
+        faqBlocks: extractedFaqs,
+        tocItems: extractedToc,
+      };
     }
 
     const totalLen = rest.length;
@@ -240,7 +280,12 @@ const ArticleContent = memo(function ArticleContent({
       segments.push(rest);
     }
 
-    return { firstPart: first, bodySegments: segments };
+    return {
+      firstPart: first,
+      bodySegments: segments,
+      faqBlocks: extractedFaqs,
+      tocItems: extractedToc,
+    };
   }, [content]);
 
   const processedContentForEffect = useMemo(() => {
@@ -403,11 +448,25 @@ const ArticleContent = memo(function ArticleContent({
     };
   }, [processedContentForEffect]);
 
-  const renderedFirstPart = useMemo(() => renderHtmlWithWidgets(firstPart, 'first'), [firstPart]);
-  const renderedBodySegments = useMemo(
-    () => bodySegments.map((segmentHtml, idx) => renderHtmlWithWidgets(segmentHtml, `seg-${idx}`)),
-    [bodySegments]
+  const renderedFirstPart = useMemo(
+    () => renderHtmlWithWidgets(firstPart, 'first', faqBlocks),
+    [firstPart, faqBlocks]
   );
+  const renderedBodySegments = useMemo(
+    () => bodySegments.map((segmentHtml, idx) => renderHtmlWithWidgets(segmentHtml, `seg-${idx}`, faqBlocks)),
+    [bodySegments, faqBlocks]
+  );
+
+  const fallbackFaqItems: ParsedFaqItem[] = useMemo(() => {
+    if (faqBlocks.length > 0 || !postFaqs || postFaqs.length === 0) return [];
+    return postFaqs
+      .filter((f) => f?.question?.trim() && f?.answer?.trim())
+      .map((f) => ({
+        question: f.question.trim(),
+        answerHtml: `<p>${f.answer.trim()}</p>`,
+        answerText: f.answer.trim(),
+      }));
+  }, [faqBlocks.length, postFaqs]);
 
   return (
     <div 
@@ -432,6 +491,10 @@ const ArticleContent = memo(function ArticleContent({
           )}
         </div>
       ))}
+
+      {fallbackFaqItems.length > 0 && (
+        <ArticleFaqAccordion items={fallbackFaqItems} showHeading={true} />
+      )}
     </div>
   );
 });

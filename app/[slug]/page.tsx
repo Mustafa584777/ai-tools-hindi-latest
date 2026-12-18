@@ -7,6 +7,7 @@ import {
 } from '@/lib/serverPosts';
 import { getRelevantToolsForPost } from '@/lib/serverTools';
 import { toPostSummary } from '@/lib/postClean';
+import { extractAllFaqsForSchema } from '@/lib/faqParser';
 import ArticleViewClient from '@/components/ArticleViewClient';
 
 export const revalidate = 604800; // 7 days ISR cache
@@ -127,49 +128,8 @@ function toAbsoluteHttpsUrl(url?: string): string | undefined {
   return `${BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
 }
 
-function stripHtmlAndEntities(html: string): string {
-  return html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&#8220;|&#8221;|&quot;/g, '"')
-    .replace(/&#8216;|&#8217;|&#039;/g, "'")
-    .replace(/&#8211;/g, '–')
-    .replace(/&#8212;/g, '—')
-    .replace(/&amp;/g, '&')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function extractFaqsFromPost(post: BlogPost): { question: string; answer: string }[] {
-  const results: { question: string; answer: string }[] = [];
-  const seen = new Set<string>();
-
-  if (Array.isArray(post.faqs)) {
-    for (const item of post.faqs) {
-      const q = (item?.question || '').trim();
-      const a = stripHtmlAndEntities(item?.answer || '');
-      if (q && a && !seen.has(q)) {
-        seen.add(q);
-        results.push({ question: q, answer: a });
-      }
-    }
-  }
-
-  const content = post.content || '';
-  const faqRegex =
-    /<div[^>]*class="[^"]*rank-math-list-item[^"]*"[^>]*>[\s\S]*?<h3[^>]*class="[^"]*rank-math-question[^"]*"[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<div[^>]*class="[^"]*rank-math-answer[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
-
-  let match: RegExpExecArray | null;
-  while ((match = faqRegex.exec(content)) !== null) {
-    const q = stripHtmlAndEntities(match[1] || '');
-    const a = stripHtmlAndEntities(match[2] || '');
-    if (q && a && !seen.has(q)) {
-      seen.add(q);
-      results.push({ question: q, answer: a });
-    }
-  }
-
-  return results;
+  return extractAllFaqsForSchema(post.faqs, post.content);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
