@@ -2,146 +2,296 @@
   "propertyId": "properties/525490802",
   "propertyName": "AI tool hindi",
   "accountName": "AI tool hindi",
-  "rangePreset": "28d",
+  "rangePreset": "16m",
   "dateRange": {
-    "startDate": "2026-11-19",
-    "endDate": "2026-12-16"
+    "startDate": "2026-02-22",
+    "endDate": "2026-12-18"
   },
   "totals": {
-    "activeUsers": 854,
-    "newUsers": 862,
-    "sessions": 883,
-    "pageViews": 1390,
-    "avgSessionDuration": 81.70146684824462,
-    "userEngagementDuration": 32584,
-    "avgEngagementTimePerUser": 38.15456674473068,
-    "engagementRate": 0.5571913929784824,
-    "bounceRate": 0.44280860702151753,
-    "engagedSessions": 492,
-    "realtimeActiveUsers": 2
+    "activeUsers": 2007,
+    "newUsers": 2066,
+    "sessions": 2116,
+    "pageViews": 3753,
+    "avgSessionDuration": 84.0394347873346,
+    "userEngagementDuration": 71939,
+    "avgEngagementTimePerUser": 35.84404583956154,
+    "engagementRate": 0.5916824196597353,
+    "bounceRate": 0.40831758034026466,
+    "engagedSessions": 1252,
+    "realtimeActiveUsers": 0
   },
   "sources": [
     {
       "channel": "Organic Search",
       "sourceMedium": "google / organic",
-      "sessions": 682,
-      "activeUsers": 660,
-      "pageViews": 1111,
-      "engagementRate": 0.6598240469208211,
-      "avgSessionDuration": 92.79758330938417,
-      "bounceRate": 0.34017595307917886
+      "sessions": 1508,
+      "activeUsers": 1461,
+      "pageViews": 2683,
+      "engagementRate": 0.6737400530503979,
+      "avgSessionDuration": 83.90700856631301,
+      "bounceRate": 0.32625994694960214
     },
     {
       "channel": "Direct",
       "sourceMedium": "(direct) / (none)",
-      "sessions": 182,
-      "activeUsers": 177,
-      "pageViews": 240,
-      "engagementRate": 0.1978021978021978,
-      "avgSessionDuration": 35.05286424725275,
-      "bounceRate": 0.8021978021978022
+      "sessions": 446,
+      "activeUsers": 417,
+      "pageViews": 757,
+      "engagementRate": 0.3004484304932735,
+      "avgSessionDuration": 71.81985160313901,
+      "bounceRate": 0.6995515695067265
     },
     {
       "channel": "Organic Search",
       "sourceMedium": "yandex / organic",
-      "sessions": 13,
-      "activeUsers": 12,
-      "pageViews": 21,
-      "engagementRate": 0.3076923076923077,
-      "avgSessionDuration": 32.629468230769234,
-      "bounceRate": 0.6923076923076923
+      "sessions": 107,
+      "activeUsers": 97,
+      "pageViews": 175,
+      "engagementRate": 0.6261682242990654,
+      "avgSessionDuration": 50.825328009345796,
+      "bounceRate": 0.37383177570093457
     },
     {
       "channel": "Organic Search",
       "sourceMedium": "search.google.com / referral",
-      "sessions": 2,
-      "activeUsers": 1,
-      "pageViews": 9,
-      "engagementRate": 1,
-      "avgSessionDuration": 903.0289105,
-      "bounceRate": 0
-    },
-    {
-      "channel": "Organic Social",
-      "sourceMedium": "facebook.com / referral",
-      "sessions": 2,
-      "activeUsers": 2,
-      "pageViews": 2,
-      "engagementRate": 0.5,
-      "avgSessionDuration": 14.9334355,
-      "bounceRate": 0.5
+      "sessions": 17,
+      "activeUsers": 3,
+      "pageViews": 49,
+      "engagementRate": 0.8823529411764706,
+      "avgSessionDuration": 314.1602565882353,
+      "bounceRate": 0.11764705882352941
     },
     {
       "channel": "Unassigned",
       "sourceMedium": "(not set)",
-      "sessions": 2,
-      "activeUsers": 2,
-      "pageViews": 6,
-      "engagementRate": 0,
-      "avgSessionDuration": 107.357169,
-      "bounceRate": 1
+      "sessions": 16,
+      "activeUsers": 11,
+      "pageViews": 52,
+      "engagementRate": 0.4375,
+      "avgSessionDuration": 480.19615675,
+      "bounceRate": 0.5625
+    },
+    {
+      "channel": "Organic Search",
+      "sourceMedium": "duckduckgo / organic",
+      "sessions": 5,
+      "activeUsers": 5,
+      "pageViews": 8,
+      "engagementRate": 0.8,
+      "avgSessionDuration": 37.9091258,
+      "bounceRate": 0.2
     },
     {
       "channel": "Organic Social",
       "sourceMedium": "instagram.com / referral",
+      "sessions": 5,
+      "activeUsers": 5,
+      "pageViews": 5,
+      "engagementRate": 0.2,
+      "avgSessionDuration": 4.5306961999999995,
+      "bounceRate": 0.8
+    },
+    {
+      "channel": "Organic Social",
+      "sourceMedium": "facebook.com / referral",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 3,
+      "engagementRate": 0.3333333333333333,
+      "avgSessionDuration": 9.955623666666666,
+      "bounceRate": 0.6666666666666666
+    },
+    {
+      "channel": "Unassigned",
+      "sourceMedium": "perplexity / (not set)",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 4,
+      "engagementRate": 1,
+      "avgSessionDuration": 66.01229233333333,
+      "bounceRate": 0
+    },
+    {
+      "channel": "Organic Search",
+      "sourceMedium": "bing / organic",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 4,
+      "engagementRate": 1,
+      "avgSessionDuration": 72.573098,
+      "bounceRate": 0
+    },
+    {
+      "channel": "AI Assistant",
+      "sourceMedium": "chatgpt.com / ai-assistant",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1,
+      "engagementRate": 0,
+      "avgSessionDuration": 2.901588,
+      "bounceRate": 1
+    },
+    {
+      "channel": "Organic Search",
+      "sourceMedium": "emea.search.yahoo.com / referral",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1,
+      "engagementRate": 0,
+      "avgSessionDuration": 2.122467,
+      "bounceRate": 1
+    },
+    {
+      "channel": "Organic Search",
+      "sourceMedium": "yaca.yandex.com / referral",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 3,
+      "engagementRate": 1,
+      "avgSessionDuration": 38.779005,
+      "bounceRate": 0
+    },
+    {
+      "channel": "Organic Social",
+      "sourceMedium": "tiktok.com / referral",
       "sessions": 1,
       "activeUsers": 1,
       "pageViews": 1,
       "engagementRate": 0,
       "avgSessionDuration": 0,
       "bounceRate": 1
+    },
+    {
+      "channel": "Referral",
+      "sourceMedium": "gipkd.com / referral",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1,
+      "engagementRate": 0,
+      "avgSessionDuration": 0,
+      "bounceRate": 1
+    },
+    {
+      "channel": "Referral",
+      "sourceMedium": "my.feishu.cn / referral",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 2,
+      "engagementRate": 1,
+      "avgSessionDuration": 7.620321,
+      "bounceRate": 0
+    },
+    {
+      "channel": "Referral",
+      "sourceMedium": "privacywall.org / referral",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 4,
+      "engagementRate": 1,
+      "avgSessionDuration": 165.175875,
+      "bounceRate": 0
     }
   ],
   "pages": [
     {
       "path": "/",
       "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
-      "pageViews": 415,
-      "activeUsers": 346,
-      "sessions": 355,
-      "avgSessionDuration": 52.784766169014084,
-      "engagementRate": 0.4704225352112676,
-      "bounceRate": 0.5295774647887324
+      "pageViews": 626,
+      "activeUsers": 521,
+      "sessions": 539,
+      "avgSessionDuration": 53.14885245640074,
+      "engagementRate": 0.47680890538033394,
+      "bounceRate": 0.5231910946196661
+    },
+    {
+      "path": "/",
+      "title": "AI Tool Hindi | Best AI Tutorials In Hindi",
+      "pageViews": 624,
+      "activeUsers": 420,
+      "sessions": 448,
+      "avgSessionDuration": 36.46956103794643,
+      "engagementRate": 0.5982142857142857,
+      "bounceRate": 0.4017857142857143
     },
     {
       "path": "/ai-se-english-kaise-sikhe/",
       "title": "AI Se English Kaise Sikhe: Bina Coaching Ke English Fluency 30 Din Mein | Aitoolhindi.online",
-      "pageViews": 326,
-      "activeUsers": 221,
-      "sessions": 232,
-      "avgSessionDuration": 87.65678331465519,
-      "engagementRate": 0.7198275862068966,
-      "bounceRate": 0.2801724137931034
+      "pageViews": 405,
+      "activeUsers": 271,
+      "sessions": 283,
+      "avgSessionDuration": 87.52826083392226,
+      "engagementRate": 0.7314487632508834,
+      "bounceRate": 0.26855123674911663
+    },
+    {
+      "path": "/ai-se-photo-kaise-banaye/",
+      "title": "2026 में AI se photo kaise banaye फ्री में, Prompt कैसे लिखें, पूरा step by step tutorial",
+      "pageViews": 188,
+      "activeUsers": 104,
+      "sessions": 115,
+      "avgSessionDuration": 51.264632765217385,
+      "engagementRate": 0.7565217391304347,
+      "bounceRate": 0.24347826086956523
+    },
+    {
+      "path": "/ai-se-english-kaise-sikhe/",
+      "title": "AI Se English Kaise Sikhe: Bina Coaching Ke English Fluency 30 Din Mein",
+      "pageViews": 142,
+      "activeUsers": 82,
+      "sessions": 86,
+      "avgSessionDuration": 49.926601872093016,
+      "engagementRate": 0.7674418604651163,
+      "bounceRate": 0.23255813953488372
     },
     {
       "path": "/ai-se-padhai-kaise-kare/",
       "title": "AI se padhai kaise kare: अपनी study करने की productivity को 10X बढ़ाएं | Aitoolhindi.online",
-      "pageViews": 96,
-      "activeUsers": 69,
-      "sessions": 69,
-      "avgSessionDuration": 121.54011244927537,
-      "engagementRate": 0.782608695652174,
-      "bounceRate": 0.21739130434782608
+      "pageViews": 132,
+      "activeUsers": 89,
+      "sessions": 89,
+      "avgSessionDuration": 123.98077180898876,
+      "engagementRate": 0.7865168539325843,
+      "bounceRate": 0.21348314606741572
     },
     {
-      "path": "/ai-se-content-kaise-banaye/",
-      "title": "AI Se Content Kaise Banaye: AI से Blog, Video और Social Media Content बनाने का तरीका | Aitoolhindi.online",
-      "pageViews": 79,
-      "activeUsers": 62,
-      "sessions": 62,
-      "avgSessionDuration": 47.1141645,
-      "engagementRate": 0.7258064516129032,
-      "bounceRate": 0.27419354838709675
+      "path": "/ai-se-padhai-kaise-kare/",
+      "title": "AI se padhai kaise kare: अपनी study करने की productivity को 10X बढ़ाएं",
+      "pageViews": 109,
+      "activeUsers": 53,
+      "sessions": 56,
+      "avgSessionDuration": 128.61490210714285,
+      "engagementRate": 0.8928571428571429,
+      "bounceRate": 0.10714285714285714
     },
     {
       "path": "/ai-se-photo-kaise-banaye/",
       "title": "AI se photo kaise banaye फ्री में, Prompt कैसे लिखें, पूरा step by step tutorial | Aitoolhindi.online",
-      "pageViews": 73,
-      "activeUsers": 62,
-      "sessions": 64,
-      "avgSessionDuration": 20.96055184375,
-      "engagementRate": 0.546875,
-      "bounceRate": 0.453125
+      "pageViews": 102,
+      "activeUsers": 87,
+      "sessions": 89,
+      "avgSessionDuration": 23.31735835955056,
+      "engagementRate": 0.5168539325842697,
+      "bounceRate": 0.48314606741573035
+    },
+    {
+      "path": "/ai-se-content-kaise-banaye/",
+      "title": "AI Se Content Kaise Banaye: AI से Blog, Video और Social Media Content बनाने का तरीका | Aitoolhindi.online",
+      "pageViews": 99,
+      "activeUsers": 78,
+      "sessions": 79,
+      "avgSessionDuration": 44.974815037974686,
+      "engagementRate": 0.6708860759493671,
+      "bounceRate": 0.3291139240506329
+    },
+    {
+      "path": "/free-ai-se-photo-banane-wale-apps/",
+      "title": "10 Free AI se Photo Banane Wale Apps – 2026 Mein Sabse Best Free Tools",
+      "pageViews": 77,
+      "activeUsers": 44,
+      "sessions": 46,
+      "avgSessionDuration": 74.96822602173913,
+      "engagementRate": 0.7608695652173914,
+      "bounceRate": 0.2391304347826087
     },
     {
       "path": "/tools/chatgpt/",
@@ -154,44 +304,134 @@
       "bounceRate": 0.021739130434782608
     },
     {
+      "path": "/ai-se-content-kaise-banaye/",
+      "title": "AI Se Content Kaise Banaye: AI से Blog, Video और Social Media Content बनाने का तरीका",
+      "pageViews": 54,
+      "activeUsers": 33,
+      "sessions": 33,
+      "avgSessionDuration": 72.33347081818181,
+      "engagementRate": 0.7878787878787878,
+      "bounceRate": 0.21212121212121213
+    },
+    {
       "path": "/free-ai-se-photo-banane-wale-apps/",
       "title": "10 Free AI se Photo Banane Wale Apps – 2026 Mein Sabse Best Free Tools | Aitoolhindi.online",
-      "pageViews": 41,
-      "activeUsers": 36,
-      "sessions": 37,
-      "avgSessionDuration": 24.39027254054054,
-      "engagementRate": 0.5675675675675675,
-      "bounceRate": 0.43243243243243246
+      "pageViews": 54,
+      "activeUsers": 47,
+      "sessions": 49,
+      "avgSessionDuration": 39.940630489795915,
+      "engagementRate": 0.5306122448979592,
+      "bounceRate": 0.46938775510204084
+    },
+    {
+      "path": "/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
+      "title": "Kya Ai Voice Se Channel Monetize Hota Hai: Poora Step by step Tutorial",
+      "pageViews": 53,
+      "activeUsers": 49,
+      "sessions": 49,
+      "avgSessionDuration": 19.073495428571427,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-video-se-paise-kaise-kamaye/",
+      "title": "AI Video Se Paise Kaise Kamaye: घर बैठे सिर्फ फोन से कमाएं लाखों रुपए",
+      "pageViews": 40,
+      "activeUsers": 27,
+      "sessions": 29,
+      "avgSessionDuration": 103.51287379310344,
+      "engagementRate": 0.7241379310344828,
+      "bounceRate": 0.27586206896551724
     },
     {
       "path": "/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
       "title": "Kya Ai Voice Se Channel Monetize Hota Hai: Poora Step by step Tutorial | Aitoolhindi.online",
-      "pageViews": 26,
-      "activeUsers": 21,
-      "sessions": 22,
-      "avgSessionDuration": 16.97730859090909,
-      "engagementRate": 0.6818181818181818,
-      "bounceRate": 0.3181818181818182
+      "pageViews": 33,
+      "activeUsers": 27,
+      "sessions": 28,
+      "avgSessionDuration": 18.31062275,
+      "engagementRate": 0.7142857142857143,
+      "bounceRate": 0.2857142857142857
+    },
+    {
+      "path": "/",
+      "title": "aitoolhindi.online",
+      "pageViews": 32,
+      "activeUsers": 28,
+      "sessions": 30,
+      "avgSessionDuration": 4.2892205,
+      "engagementRate": 0.06666666666666667,
+      "bounceRate": 0.9333333333333333
     },
     {
       "path": "/ai-se-kundali-kaise-dekhe/",
       "title": "AI Se Kundali Kaise Dekhe: अब ज्योतिष के पास जाने की ज़रूरत नहीं – AI से कुंडली देखना सीखें | Aitoolhindi.online",
+      "pageViews": 27,
+      "activeUsers": 21,
+      "sessions": 22,
+      "avgSessionDuration": 27.727915636363637,
+      "engagementRate": 0.5909090909090909,
+      "bounceRate": 0.4090909090909091
+    },
+    {
+      "path": "/ai-se-ppt-kaise-banaye/",
+      "title": "AI se PPT kaise banaye पूरा Step by Step Tutorial: सिर्फ 2 मिनट में Presentation तैयार",
       "pageViews": 25,
-      "activeUsers": 19,
-      "sessions": 20,
-      "avgSessionDuration": 27.78630215,
-      "engagementRate": 0.6,
-      "bounceRate": 0.4
+      "activeUsers": 13,
+      "sessions": 13,
+      "avgSessionDuration": 105.25581507692307,
+      "engagementRate": 0.8461538461538461,
+      "bounceRate": 0.15384615384615385
+    },
+    {
+      "path": "/base44-se-app-kaise-banaye-apk-or-ios/",
+      "title": "Base44 Se App Kaise Banaye: 5 मिनट में AI से फ्री में App बनाकर पब्लिश करें",
+      "pageViews": 25,
+      "activeUsers": 21,
+      "sessions": 21,
+      "avgSessionDuration": 20.370037857142858,
+      "engagementRate": 0.9523809523809523,
+      "bounceRate": 0.047619047619047616
     },
     {
       "path": "/gemini-ai-photo-prompt-kaise-likhe/",
       "title": "Gemini AI Photo Prompt Kaise Likhe | Aitoolhindi.online",
+      "pageViews": 25,
+      "activeUsers": 22,
+      "sessions": 22,
+      "avgSessionDuration": 104.65328213636363,
+      "engagementRate": 0.7272727272727273,
+      "bounceRate": 0.2727272727272727
+    },
+    {
+      "path": "/",
+      "title": "Ai song | AI Tool Hindi",
+      "pageViews": 23,
+      "activeUsers": 16,
+      "sessions": 16,
+      "avgSessionDuration": 19.8340924375,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-ppt-kaise-banaye/",
+      "title": "AI se PPT kaise banaye पूरा Step by Step Tutorial: सिर्फ 2 मिनट में Presentation तैयार | Aitoolhindi.online",
+      "pageViews": 22,
+      "activeUsers": 16,
+      "sessions": 17,
+      "avgSessionDuration": 21.870736823529413,
+      "engagementRate": 0.7058823529411765,
+      "bounceRate": 0.29411764705882354
+    },
+    {
+      "path": "/ai-se-photo-kaise-banaye/",
+      "title": "2026 में AI se photo kaise banaye – Free और consistent face के साथ",
       "pageViews": 21,
-      "activeUsers": 18,
-      "sessions": 18,
-      "avgSessionDuration": 121.85907483333332,
-      "engagementRate": 0.7222222222222222,
-      "bounceRate": 0.2777777777777778
+      "activeUsers": 8,
+      "sessions": 15,
+      "avgSessionDuration": 251.351301,
+      "engagementRate": 0.8,
+      "bounceRate": 0.2
     },
     {
       "path": "/tools/",
@@ -204,6 +444,36 @@
       "bounceRate": 0.1111111111111111
     },
     {
+      "path": "/ai-se-time-table-kaise-banaye/",
+      "title": "AI Se Time Table Kaise Banaye: Best Tools और Prompts",
+      "pageViews": 20,
+      "activeUsers": 16,
+      "sessions": 16,
+      "avgSessionDuration": 21.6981585625,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/alag-photos-ko-ai-se-kaise-jode/",
+      "title": "2 Alag Photos Ko AI Se Kaise Jode: बिना Photoshop के professionally image edit करें",
+      "pageViews": 20,
+      "activeUsers": 14,
+      "sessions": 14,
+      "avgSessionDuration": 42.046964571428575,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/page/2/",
+      "title": "AI Tool Hindi | Best AI Tutorials In Hindi",
+      "pageViews": 20,
+      "activeUsers": 18,
+      "sessions": 18,
+      "avgSessionDuration": 9.987785833333334,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/tools/base44/",
       "title": "Base44 – Coding & Dev AI Tool Review & Guide | Aitoolhindi.online",
       "pageViews": 20,
@@ -212,6 +482,26 @@
       "avgSessionDuration": 53.13302817647059,
       "engagementRate": 0.8823529411764706,
       "bounceRate": 0.11764705882352941
+    },
+    {
+      "path": "/ai-se-kundali-kaise-dekhe/",
+      "title": "AI Se Kundali Kaise Dekhe: अब ज्योतिष के पास जाने की ज़रूरत नहीं - AI से कुंडली देखना सीखें",
+      "pageViews": 19,
+      "activeUsers": 10,
+      "sessions": 11,
+      "avgSessionDuration": 31.867557272727275,
+      "engagementRate": 0.9090909090909091,
+      "bounceRate": 0.09090909090909091
+    },
+    {
+      "path": "/ai-se-video-kaise-banaye-free-me/",
+      "title": "AI Se Video Kaise Banaye: Free में Text या Image से Cinematic या बोलने वाली Viral वीडियो बनाएं",
+      "pageViews": 19,
+      "activeUsers": 7,
+      "sessions": 9,
+      "avgSessionDuration": 328.91733477777774,
+      "engagementRate": 0.7777777777777778,
+      "bounceRate": 0.2222222222222222
     },
     {
       "path": "/tools/google-gemini/",
@@ -224,6 +514,126 @@
       "bounceRate": 0.1875
     },
     {
+      "path": "/author/savagetechysgmail-com/",
+      "title": "Anwar | AI Tool Hindi",
+      "pageViews": 18,
+      "activeUsers": 15,
+      "sessions": 15,
+      "avgSessionDuration": 39.9069522,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/google-gemini-se-music-kaise-banaye/",
+      "title": "Google Gemini se music kaise banaye: 1 मिनट में पूरा step by step tutorial",
+      "pageViews": 17,
+      "activeUsers": 15,
+      "sessions": 15,
+      "avgSessionDuration": 76.807797,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/sabse-best-ai-image-generator-free/",
+      "title": "2026 Ke 19 Sabse Best AI Image Generator Free - बनाएं Unlimited Ultra Realistic Images",
+      "pageViews": 17,
+      "activeUsers": 6,
+      "sessions": 8,
+      "avgSessionDuration": 225.67700225000002,
+      "engagementRate": 0.75,
+      "bounceRate": 0.25
+    },
+    {
+      "path": "/ai-se-app-kaise-banaye/",
+      "title": "2026 में AI se app kaise banaye - बिना coding फ्री में अपना app तैयार करके पैसे कमाएं",
+      "pageViews": 16,
+      "activeUsers": 8,
+      "sessions": 12,
+      "avgSessionDuration": 106.9526515,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/sabse-best-ai-image-generator-free/",
+      "title": "2026 Ke 20 Sabse Best AI Image Generator Free - बनाएं Unlimitted Ultra Realistic Images",
+      "pageViews": 16,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 3226.275255,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/best-ai-tools/",
+      "title": "Best AI Tools | AI Tool Hindi",
+      "pageViews": 13,
+      "activeUsers": 10,
+      "sessions": 10,
+      "avgSessionDuration": 22.003782899999997,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "AI Tool Hindi | AI Tools Store, News, Tutorials, Reviews, And More.",
+      "pageViews": 12,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 164.72165,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-english-kaise-sikhe/",
+      "title": "AI Se English Kaise Sikhe: Bina Coaching Ke English Fluency 30 Din Mein | AI Tool Hindi",
+      "pageViews": 12,
+      "activeUsers": 8,
+      "sessions": 8,
+      "avgSessionDuration": 78.52456425,
+      "engagementRate": 0.75,
+      "bounceRate": 0.25
+    },
+    {
+      "path": "/ai-se-padhai-kaise-kare/",
+      "title": "AI se padhai kaise kare: अपनी study करने की productivity को 10X बढ़ाएं | AI Tool Hindi",
+      "pageViews": 12,
+      "activeUsers": 9,
+      "sessions": 9,
+      "avgSessionDuration": 266.9895668888889,
+      "engagementRate": 0.8888888888888888,
+      "bounceRate": 0.1111111111111111
+    },
+    {
+      "path": "/ai-se-website-kaise-banaye/",
+      "title": "AI se website kaise banaye: 2026 में बिना Coding के Free में Website बनाने का Full Tutorial | Aitoolhindi.online",
+      "pageViews": 12,
+      "activeUsers": 11,
+      "sessions": 11,
+      "avgSessionDuration": 25.690856999999998,
+      "engagementRate": 0.7272727272727273,
+      "bounceRate": 0.2727272727272727
+    },
+    {
+      "path": "/ai-video-se-paise-kaise-kamaye/",
+      "title": "AI Video Se Paise Kaise Kamaye: घर बैठे सिर्फ फोन से कमाएं लाखों रुपए | Aitoolhindi.online",
+      "pageViews": 12,
+      "activeUsers": 9,
+      "sessions": 9,
+      "avgSessionDuration": 202.358188,
+      "engagementRate": 0.7777777777777778,
+      "bounceRate": 0.2222222222222222
+    },
+    {
+      "path": "/image-tutorials/",
+      "title": "Image Tutorials | AI Tool Hindi",
+      "pageViews": 12,
+      "activeUsers": 8,
+      "sessions": 8,
+      "avgSessionDuration": 32.36242625,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/ai-se-time-table-kaise-banaye/",
       "title": "AI Se Time Table Kaise Banaye: Best Tools और Prompts | Aitoolhindi.online",
       "pageViews": 11,
@@ -234,32 +644,102 @@
       "bounceRate": 0.2222222222222222
     },
     {
-      "path": "/ai-se-website-kaise-banaye/",
-      "title": "AI se website kaise banaye: 2026 में बिना Coding के Free में Website बनाने का Full Tutorial | Aitoolhindi.online",
+      "path": "/ai-se-video-kaise-banaye-free-me/",
+      "title": "AI Se Video Kaise Banaye: Free में Text या Image से Cinematic या बोलने वाली Viral वीडियो बनाएं | Aitoolhindi.online",
       "pageViews": 11,
       "activeUsers": 10,
       "sessions": 10,
-      "avgSessionDuration": 16.5584104,
-      "engagementRate": 0.7,
-      "bounceRate": 0.3
+      "avgSessionDuration": 196.3988642,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
-      "path": "/ai-se-ppt-kaise-banaye/",
-      "title": "AI se PPT kaise banaye पूरा Step by Step Tutorial: सिर्फ 2 मिनट में Presentation तैयार | Aitoolhindi.online",
+      "path": "/google-gemini-se-photo-kaise-banaye/",
+      "title": "Google Gemini Se Photo Kaise Banaye: 10 सेकंड में रियल फोटो बनाने का सीक्रेट!",
+      "pageViews": 11,
+      "activeUsers": 7,
+      "sessions": 8,
+      "avgSessionDuration": 29.31989125,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/google-gemini-se-viral-cockroach-janta-party-images-kaise-banaye/",
+      "title": "Google Gemini Se Viral Cockroach Janta Party Images Kaise Banaye",
+      "pageViews": 11,
+      "activeUsers": 8,
+      "sessions": 8,
+      "avgSessionDuration": 10.795025625,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "AI Tool Hindi – फ्री में AI सीखें Best Tutorials के साथ",
+      "pageViews": 10,
+      "activeUsers": 2,
+      "sessions": 4,
+      "avgSessionDuration": 527.23983175,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/tools/claude/",
+      "title": "Claude – AI Chatbots AI Tool Review & Guide | Aitoolhindi.online",
+      "pageViews": 10,
+      "activeUsers": 7,
+      "sessions": 7,
+      "avgSessionDuration": 46.246002,
+      "engagementRate": 0.8571428571428571,
+      "bounceRate": 0.14285714285714285
+    },
+    {
+      "path": "/",
+      "title": "AI Tool Hindi (Aitoolhindi.online) – हिंदी AI ट्यूटोरियल्स और गाइड्स",
+      "pageViews": 9,
+      "activeUsers": 8,
+      "sessions": 8,
+      "avgSessionDuration": 36.694629500000005,
+      "engagementRate": 0.75,
+      "bounceRate": 0.25
+    },
+    {
+      "path": "/ai-se-website-kaise-banaye/",
+      "title": "AI se website kaise banaye: 2026 में बिना Coding के Free में Website बनाने का Full Tutorial",
       "pageViews": 9,
       "activeUsers": 6,
       "sessions": 6,
-      "avgSessionDuration": 12.160618833333332,
-      "engagementRate": 0.6666666666666666,
-      "bounceRate": 0.3333333333333333
+      "avgSessionDuration": 36.860057833333336,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
-      "path": "/ai-se-video-kaise-banaye-free-me/",
-      "title": "AI Se Video Kaise Banaye: Free में Text या Image से Cinematic या बोलने वाली Viral वीडियो बनाएं | Aitoolhindi.online",
+      "path": "/gemini-ai-photo-prompt-kaise-likhe/",
+      "title": "Gemini AI Photo Prompt Kaise Likhe",
       "pageViews": 9,
-      "activeUsers": 9,
-      "sessions": 9,
-      "avgSessionDuration": 205.26992800000002,
+      "activeUsers": 6,
+      "sessions": 6,
+      "avgSessionDuration": 13.454456833333333,
+      "engagementRate": 0.8333333333333334,
+      "bounceRate": 0.16666666666666666
+    },
+    {
+      "path": "/",
+      "title": "AI se photo kaise banaye – आज कल के time में AI से फोटो बनाना बहुत आसान और मजेदार हो गया है",
+      "pageViews": 8,
+      "activeUsers": 1,
+      "sessions": 2,
+      "avgSessionDuration": 317.6881245,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/sabse-best-ai-image-generator-free/",
+      "title": "2026 Ke 19 Sabse Best AI Image Generator Free - बनाएं Unlimitted Ultra Realistic Images",
+      "pageViews": 8,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 2393.279115,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -284,24 +764,74 @@
       "bounceRate": 0.16666666666666666
     },
     {
-      "path": "/ai-video-se-paise-kaise-kamaye/",
-      "title": "AI Video Se Paise Kaise Kamaye: घर बैठे सिर्फ फोन से कमाएं लाखों रुपए | Aitoolhindi.online",
+      "path": "/page/3/",
+      "title": "AI Tool Hindi | Best AI Tutorials In Hindi",
       "pageViews": 7,
-      "activeUsers": 5,
-      "sessions": 5,
-      "avgSessionDuration": 87.0925374,
-      "engagementRate": 0.8,
-      "bounceRate": 0.2
+      "activeUsers": 6,
+      "sessions": 6,
+      "avgSessionDuration": 9.786939,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
-      "path": "/tools/claude/",
-      "title": "Claude – AI Chatbots AI Tool Review & Guide | Aitoolhindi.online",
-      "pageViews": 7,
+      "path": "/",
+      "title": "AI Tool Hindi - फ्री में AI सीखें Best Tutorials के साथ",
+      "pageViews": 6,
       "activeUsers": 5,
       "sessions": 5,
-      "avgSessionDuration": 42.952354,
-      "engagementRate": 0.8,
-      "bounceRate": 0.2
+      "avgSessionDuration": 8.149340200000001,
+      "engagementRate": 0.4,
+      "bounceRate": 0.6
+    },
+    {
+      "path": "/about-us/",
+      "title": "About Us | AI Tool Hindi",
+      "pageViews": 6,
+      "activeUsers": 5,
+      "sessions": 5,
+      "avgSessionDuration": 264.78175139999996,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-photo-ko-hd-ya-4k-photo-kaise-banaye/",
+      "title": "2026 में AI se photo ko HD/4K photo kaise banaye: सबसे आसान और Free तरीके से",
+      "pageViews": 6,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 20.794743,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-prompt-kaise-banaye-basics-से-advanced-तक।-अच्छे-prompts-से-images-videos-code-स/",
+      "title": "AI Se Prompt Kaise Banaye: basics से advanced तक। अच्छे prompts से images, videos, code सब perfect मिलेगा",
+      "pageViews": 6,
+      "activeUsers": 4,
+      "sessions": 4,
+      "avgSessionDuration": 137.754151,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/base44-se-app-kaise-banaye-apk-or-ios/",
+      "title": "Base44 Se App Kaise Banaye: 5 मिनट में AI से फ्री में App बनाकर पब्लिश करें | Aitoolhindi.online",
+      "pageViews": 6,
+      "activeUsers": 5,
+      "sessions": 5,
+      "avgSessionDuration": 31.7115994,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/page/4/",
+      "title": "AI Tool Hindi | Best AI Tutorials In Hindi",
+      "pageViews": 6,
+      "activeUsers": 5,
+      "sessions": 5,
+      "avgSessionDuration": 7.6310788,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
       "path": "/tools/cursor/",
@@ -344,22 +874,82 @@
       "bounceRate": 0.2
     },
     {
-      "path": "/base44-se-app-kaise-banaye-apk-or-ios/",
-      "title": "Base44 Se App Kaise Banaye: 5 मिनट में AI से फ्री में App बनाकर पब्लिश करें | Aitoolhindi.online",
-      "pageViews": 5,
-      "activeUsers": 4,
-      "sessions": 4,
-      "avgSessionDuration": 30.06228725,
+      "path": "/video-tutorials/",
+      "title": "Video Tutorials Tutorials & Guides | Aitoolhindi.online",
+      "pageViews": 6,
+      "activeUsers": 5,
+      "sessions": 5,
+      "avgSessionDuration": 20.2873126,
       "engagementRate": 1,
       "bounceRate": 0
     },
     {
       "path": "/video-tutorials/",
-      "title": "Video Tutorials Tutorials & Guides | Aitoolhindi.online",
+      "title": "Video Tutorials | AI Tool Hindi",
+      "pageViews": 6,
+      "activeUsers": 6,
+      "sessions": 6,
+      "avgSessionDuration": 14.669556166666666,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/about-us/",
+      "title": "About Us – Aitoolhindi.online | India #1 Hindi AI Tutorials",
       "pageViews": 5,
       "activeUsers": 4,
       "sessions": 4,
-      "avgSessionDuration": 21.9277195,
+      "avgSessionDuration": 10.04670075,
+      "engagementRate": 0.75,
+      "bounceRate": 0.25
+    },
+    {
+      "path": "/ai-se-content-kaise-banaye/",
+      "title": "AI Se Content Kaise Banaye: AI से Blog, Video और Social Media Content बनाने का तरीका | AI Tool Hindi",
+      "pageViews": 5,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 83.81181866666667,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
+      "title": "Kya Ai Voice Se Channel Monetize Hota Hai: Poora Step by step Tutorial | AI Tool Hindi",
+      "pageViews": 5,
+      "activeUsers": 2,
+      "sessions": 3,
+      "avgSessionDuration": 53.900981,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/sabse-best-ai-se-video-banane-wala-apps/",
+      "title": "10 Sabse Best AI Se Video Banane Wale Apps: 2026 ki Latest List | Aitoolhindi.online",
+      "pageViews": 5,
+      "activeUsers": 4,
+      "sessions": 4,
+      "avgSessionDuration": 69.17579825,
+      "engagementRate": 0.25,
+      "bounceRate": 0.75
+    },
+    {
+      "path": "/",
+      "title": "AI Se Video Kaise Banaye: Free में Text या Image से Cinematic वीडियो बनाएं",
+      "pageViews": 4,
+      "activeUsers": 1,
+      "sessions": 2,
+      "avgSessionDuration": 161.4885355,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-content-kaise-banaye/",
+      "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
+      "pageViews": 4,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 113.232619,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -404,22 +994,192 @@
       "bounceRate": 0.5
     },
     {
-      "path": "/sabse-best-ai-se-video-banane-wala-apps/",
-      "title": "10 Sabse Best AI Se Video Banane Wale Apps: 2026 ki Latest List | Aitoolhindi.online",
+      "path": "/",
+      "title": "English speaking | AI Tool Hindi",
+      "pageViews": 3,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 26.586904,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-thumbnail-kaise-banaye/",
+      "title": "AI se thumbnail kaise banaye: 10X तक बढ़ाएं CTR",
+      "pageViews": 3,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 18.169220666666668,
+      "engagementRate": 0.6666666666666666,
+      "bounceRate": 0.3333333333333333
+    },
+    {
+      "path": "/alag-photos-ko-ai-se-kaise-jode/",
+      "title": "2 Alag Photos Ko AI Se Kaise Jode: बिना Photoshop के professionally image edit करें | AI Tool Hindi",
       "pageViews": 3,
       "activeUsers": 2,
       "sessions": 2,
-      "avgSessionDuration": 138.3515965,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
+      "avgSessionDuration": 39.667971,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
-      "path": "/about-us/",
-      "title": "About Us – Aitoolhindi.online | India #1 Hindi AI Tutorials",
+      "path": "/app-tutorials/",
+      "title": "App Tutorials | AI Tool Hindi",
+      "pageViews": 3,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 4.557896,
+      "engagementRate": 0.6666666666666666,
+      "bounceRate": 0.3333333333333333
+    },
+    {
+      "path": "/audio-tutorials/",
+      "title": "Audio Tutorials | AI Tool Hindi",
+      "pageViews": 3,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 21.28575,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/contact-us/",
+      "title": "Contact Us - AI Tool Hindi",
+      "pageViews": 3,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 667.783312,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/contact-us/",
+      "title": "Contact Us | AI Tool Hindi",
+      "pageViews": 3,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 39.61415366666667,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/free-ai-se-photo-banane-wale-apps/",
+      "title": "10 Free AI se Photo Banane Wale Apps – 2026 Mein Sabse Best Free Tools | AI Tool Hindi",
+      "pageViews": 3,
+      "activeUsers": 3,
+      "sessions": 3,
+      "avgSessionDuration": 3.864354666666667,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "path": "/",
+      "title": "Ai future predictor | AI Tool Hindi",
       "pageViews": 2,
       "activeUsers": 2,
       "sessions": 2,
-      "avgSessionDuration": 5.0863315,
+      "avgSessionDuration": 13.3979365,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai predictor | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 9.73813,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai se letter kase likhe | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 13.70233,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai tool future predictor | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 56.906923,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Aispng | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 24.215909,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Best teacher class college | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 28.287863,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Kya Ai Voice Se Channel Monetize Hota Hai: Poora Step by step Tutorial | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 6.770268,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Motu | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 6.409565,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ppt generator | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 47.053326,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "| AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 16.6954945,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/about-us/",
+      "title": "About Us - AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 2,
+      "avgSessionDuration": 12.7111165,
       "engagementRate": 0.5,
       "bounceRate": 0.5
     },
@@ -444,12 +1204,62 @@
       "bounceRate": 0
     },
     {
+      "path": "/ai-se-english-kaise-sikhe/",
+      "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 22.4309815,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
+    },
+    {
+      "path": "/ai-se-kapde-kaise-change-kare/",
+      "title": "AI Se Kapde Kaise Change Kare: AI से कपड़े कैसे बदलें – पूरी गाइड 2026 में फ्री और आसान तरीके से",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 21.252413,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-kapde-kaise-change-kare/",
+      "title": "AI Se Kapde Kaise Change Kare: AI से कपड़े कैसे बदलें – पूरी गाइड 2026 में फ्री और आसान तरीके से | Aitoolhindi.online",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 5.6107215,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
       "path": "/ai-se-padhai-kaise-kare/",
       "title": "Grok – AI Chatbots AI Tool Review & Guide | Aitoolhindi.online",
       "pageViews": 2,
       "activeUsers": 1,
       "sessions": 1,
       "avgSessionDuration": 176.003482,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-photo-editing-kaise-kare/",
+      "title": "AI Se Photo Editing Kaise Kare: बिना professional कैमरा या tools के फ्री में इमेज edit करें",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 9.7304855,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-photo-editing-kaise-kare/",
+      "title": "AI Se Photo Editing Kaise Kare: बिना professional कैमरा या tools के फ्री में इमेज edit करें | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 15.42158,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -474,6 +1284,36 @@
       "bounceRate": 0
     },
     {
+      "path": "/author/savagetechysgmail-com/page/2/",
+      "title": "Anwar | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 8.1502455,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/author/savagetechysgmail-com/page/4/",
+      "title": "Anwar | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 4.840495,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/base44-se-app-kaise-banaye-apk-or-ios/",
+      "title": "Base44 Se App Kaise Banaye: 5 मिनट में AI से फ्री में App बनाकर पब्लिश करें | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 12.9976335,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/chatgpt-guides/",
       "title": "Aitoolhindi.online – हिंदी AI ट्यूटोरियल और टूल्स गाइड",
       "pageViews": 2,
@@ -484,12 +1324,72 @@
       "bounceRate": 0
     },
     {
+      "path": "/disclaimer/",
+      "title": "Disclaimer - AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 1402.375848,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/disclaimer/",
+      "title": "Disclaimer | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 2.501027,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "path": "/disclaimer/",
+      "title": "Disclaimer – Aitoolhindi.online",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 2.36111,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
+    },
+    {
       "path": "/google-gemini-se-viral-cockroach-janta-party-images-kaise-banaye/",
       "title": "Google Gemini Se Viral Cockroach Janta Party Images Kaise Banaye | Aitoolhindi.online",
       "pageViews": 2,
       "activeUsers": 2,
       "sessions": 2,
       "avgSessionDuration": 6.3670115,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/grok-ai-kaise-use-kare/",
+      "title": "Grok AI Kaise Use Kare: Image और Video Generation से Live News तक, सब कुछ एक ही AI में! | Aitoolhindi.online",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 40.0632885,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/image-tutorials/page/2/",
+      "title": "Image Tutorials | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 9.282476,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/privacy-policy/",
+      "title": "Privacy Policy | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 3.3237775,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -504,12 +1404,362 @@
       "bounceRate": 0.5
     },
     {
+      "path": "/sabse-best-ai-se-video-banane-wala-apps/",
+      "title": "10 Sabse Best AI Se Video Banane Wale Apps: 2026 ki Latest List",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 0,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "path": "/terms-conditions/",
+      "title": "Terms & Conditions - AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 121.766217,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/terms-conditions/",
+      "title": "Terms & Conditions | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 2,
+      "sessions": 2,
+      "avgSessionDuration": 2.5909935,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/video-tutorials/",
+      "title": "Page Not Found | AI Tool Hindi",
+      "pageViews": 2,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 13.843604,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "AI coding generator | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 11.660728,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "AI se padhai | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 41.411358,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "AI song | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 21.517311,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "AI 工具（印地语）| 最佳 AI 教程（印地语）",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 0,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Aap banana hai | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 19.238938,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai DJ remix 🎶 | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 14.760208,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai Hindi song | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 8.534878,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai Se contact | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 10.844813,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai bhopuri song | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 5.454804,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai learning tool | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 9.896106,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai preditcar | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 14.218842,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai se song video kaise banaye | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 21.004,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai songs | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 7.21176,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai tool hindi | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 13.321994,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Ai | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 1.61656,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Aitoolhindi.online – India's No. 1 Hindi AI Tutorials & Tools Guide",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 88.892153,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Cording tooles | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 94.875587,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "DJ Sajan style songs dj Badshah Biwer ka song banakar do | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 6.097933,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Deepseek | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 6.396351,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Dj mixing song | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 64.081609,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Dj remix | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 15.710124,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Five unseen passage without answer class 12th | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 29.256263,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Frre song | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 6.353254,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Future prediction | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 5.906809,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "G | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 0.122978,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Hindi song ai | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 14.244822,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "I make a video | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 3.678236,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/",
       "title": "Kya Ai Voice Se Channel Monetize Hota Hai: Poora Step by step Tutorial | Aitoolhindi.online",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
       "avgSessionDuration": 0,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Management ke upar | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 10.554114,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Recording generator | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 14.254691,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Simple present tense | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 9.105793,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "Tasvir photo rakhte banaa banane ki hai June banane tasvir banae rakhen | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 26.986682,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -524,12 +1774,62 @@
       "bounceRate": 0
     },
     {
+      "path": "/",
+      "title": "Yeah Hindi song | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 27.383908,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "https://youtube.com/@marwadixpresentingbyvm?si=Kff4I4cGapNRk3Nc | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 36.732279,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "आई | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 8.600059,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/",
+      "title": "ए हिंदी गाना | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 27.434833,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/ai-guides/",
       "title": "AI Guides Tutorials & Guides | Aitoolhindi.online",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
       "avgSessionDuration": 17.864332,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-app-kaise-banaye/",
+      "title": "AI se app kaise banaye - बिना coding फ्री में अपना app तैयार करके पैसे कमाएं",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 41.346275,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -544,6 +1844,16 @@
       "bounceRate": 0
     },
     {
+      "path": "/ai-se-drone-video-kaise-banaye-high-end-drone-footage-generate-करें-free-में/",
+      "title": "AI Se Drone Video Kaise Banaye: High-End Drone Footage Generate करें Free में",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 5.405265,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/ai-se-drone-video-kaise-banaye-high-end-drone-footage-generate-करें-free-में/embed/",
       "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
       "pageViews": 1,
@@ -554,14 +1864,14 @@
       "bounceRate": 1
     },
     {
-      "path": "/ai-se-kapde-kaise-change-kare/",
-      "title": "AI Se Kapde Kaise Change Kare: AI से कपड़े कैसे बदलें – पूरी गाइड 2026 में फ्री और आसान तरीके से | Aitoolhindi.online",
+      "path": "/ai-se-kundali-kaise-dekhe/",
+      "title": "AI Se Kundali Kaise Dekhe: अब ज्योतिष के पास जाने की ज़रूरत नहीं – AI से कुंडली देखना सीखें | AI Tool Hindi",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
-      "avgSessionDuration": 9.450592,
-      "engagementRate": 0,
-      "bounceRate": 1
+      "avgSessionDuration": 78.484242,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
       "path": "/ai-se-kundali-kaise-dekhe/",
@@ -570,6 +1880,16 @@
       "activeUsers": 1,
       "sessions": 1,
       "avgSessionDuration": 3.559658,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-padhai-kaise-kare/",
+      "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 81.741758,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -604,6 +1924,16 @@
       "bounceRate": 1
     },
     {
+      "path": "/ai-se-photo-kaise-banaye/",
+      "title": "AI se photo kaise banaye फ्री में, Prompt कैसे लिखें, पूरा step by step tutorial | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 4.915104,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
       "path": "/ai-se-photo-ko-hd-ya-4k-photo-kaise-banaye/embed/",
       "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
       "pageViews": 1,
@@ -612,6 +1942,16 @@
       "avgSessionDuration": 0,
       "engagementRate": 0,
       "bounceRate": 1
+    },
+    {
+      "path": "/ai-se-ppt-kaise-banaye/",
+      "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 12.773353,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
       "path": "/ai-se-prompt-kaise-banaye-basics--e0-a4-b8-e0-a5-87-advanced--e0-a4-a4-e0-a4-95-e0-a5-a4--e0-a4-85-e0-a4-9a-e0-a5-8d-e0-a4-9b-e0-a5-87-prompts--e0-a4-b8-e0-a5-87-images-videos-code--e0-a4-b8/",
@@ -634,8 +1974,58 @@
       "bounceRate": 1
     },
     {
+      "path": "/ai-se-time-table-kaise-banaye/",
+      "title": "AI Se Time Table Kaise Banaye: Best Tools और Prompts | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 8.282771,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "path": "/ai-se-time-table-kaise-banaye/",
+      "title": "AI से पढ़ाई का टाइम टेबल कैसे बनाएं: Best ChatGPT Prompts & Tools | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 0,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-video-kaise-banaye-free-me/",
+      "title": "AI Se Video Kaise Banaye: Free में Text या Image से Cinematic या बोलने वाली Viral वीडियो बनाएं | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 53.870195,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/ai-se-watermark-kaise-remove-kare/",
+      "title": "AI Se Watermark Kaise Remove Kare Free Me: 2026 का Best तरीका",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 5.121883,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/ai-se-watermark-kaise-remove-kare/",
       "title": "AI Se Watermark Kaise Remove Kare Free Me: 2026 का Best तरीका | Aitoolhindi.online",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 0,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "path": "/ai-video-se-paise-kaise-kamaye/",
+      "title": "AI Video Se Paise Kaise Kamaye: घर बैठे सिर्फ फोन से कमाएं लाखों रुपए | AI Tool Hindi",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
@@ -675,11 +2065,41 @@
     },
     {
       "path": "/chatgpt-se-paise-kaise-kamaye/",
+      "title": "ChatGPT Se Paise Kaise Kamaye 2026 में: जानें पूरे step by step tutorial | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 128.188682,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/chatgpt-se-paise-kaise-kamaye/",
       "title": "ChatGPT Se Paise Kaise Kamaye 2026 में: जानें पूरे step by step tutorial | Aitoolhindi.online",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
       "avgSessionDuration": 31.609944,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/cmd_sco",
+      "title": "Page not found – aitoolhindi.online",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 0,
+      "engagementRate": 0,
+      "bounceRate": 1
+    },
+    {
+      "path": "/deepseek-kaise-use-kare/",
+      "title": "deepseek kaise use kare 2026 में Free में कोडिंग और क्रिएटिव टास्क्स को सुपरफास्ट बनाएं",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 16.312348,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -692,16 +2112,6 @@
       "avgSessionDuration": 23.120524,
       "engagementRate": 1,
       "bounceRate": 0
-    },
-    {
-      "path": "/disclaimer/",
-      "title": "Disclaimer – Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 0,
-      "engagementRate": 0,
-      "bounceRate": 1
     },
     {
       "path": "/dmca-policy/",
@@ -724,12 +2134,42 @@
       "bounceRate": 1
     },
     {
+      "path": "/earn-with-ai-tutorials/",
+      "title": "Aitoolhindi.online – भारत का नंबर 1 हिंदी AI ट्यूटोरियल और टूल्स गाइड",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 13.05705,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/earn-with-ai-tutorials/",
+      "title": "Earn With AI Tutorials | AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 25.735755,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "path": "/fact-checking-policy/",
       "title": "Fact-Checking Policy – Aitoolhindi.online",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
       "avgSessionDuration": 6.815097,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "path": "/favicon",
+      "title": "Page not found – AI Tool Hindi",
+      "pageViews": 1,
+      "activeUsers": 1,
+      "sessions": 1,
+      "avgSessionDuration": 239.848863,
       "engagementRate": 1,
       "bounceRate": 0
     },
@@ -744,82 +2184,12 @@
       "bounceRate": 0
     },
     {
-      "path": "/grok-ai-kaise-use-kare/",
-      "title": "Grok AI Kaise Use Kare: Image और Video Generation से Live News तक, सब कुछ एक ही AI में! | Aitoolhindi.online",
+      "path": "/gemini-ai-photo-prompt-kaise-likhe/",
+      "title": "Gemini AI Photo Prompt Kaise Likhe | AI Tool Hindi",
       "pageViews": 1,
       "activeUsers": 1,
       "sessions": 1,
-      "avgSessionDuration": 8.04957,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "path": "/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
-      "title": "ElevenLabs – Audio & Voice AI Tool Review & Guide | Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 4.870948,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "path": "/privacy-policy/",
-      "title": "Privacy Policy – Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 11.132881,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "path": "/sabse-best-ai-image-generator-free/",
-      "title": "🔵 发外链｜19 Sabse Best AI Image Generator Free – बनाएं Unlimited Ultra Realistic Images | Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 2,
-      "sessions": 2,
-      "avgSessionDuration": 27.5681795,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "path": "/tools/perplexity-ai/",
-      "title": "Perplexity AI – Research & Search AI Tool Review & Guide | Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 4.096626,
-      "engagementRate": 0,
-      "bounceRate": 1
-    },
-    {
-      "path": "/tools/runway/",
-      "title": "Runway Gen-3 – Video Generation AI Tool Review & Guide | Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 14.093768,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "path": "/tools/suno-ai/",
-      "title": "Suno AI – Audio & Voice AI Tool Review & Guide | Aitoolhindi.online",
-      "pageViews": 1,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 5.436887,
-      "engagementRate": 0,
-      "bounceRate": 1
-    },
-    {
-      "path": "/",
-      "title": "Aitoolhindi.online – Panduan Tutorial & Alat AI Bahasa Hindi No. 1 di India",
-      "pageViews": 0,
-      "activeUsers": 1,
-      "sessions": 1,
-      "avgSessionDuration": 0.000772,
+      "avgSessionDuration": 1616.86066,
       "engagementRate": 1,
       "bounceRate": 0
     }
@@ -827,69 +2197,139 @@
   "countries": [
     {
       "country": "India",
-      "activeUsers": 704,
-      "sessions": 731,
-      "pageViews": 1226,
-      "engagementRate": 0.6456908344733242
+      "activeUsers": 1655,
+      "sessions": 1761,
+      "pageViews": 3258,
+      "engagementRate": 0.6666666666666666
     },
     {
       "country": "United States",
-      "activeUsers": 49,
-      "sessions": 49,
-      "pageViews": 52,
-      "engagementRate": 0.12244897959183673
+      "activeUsers": 119,
+      "sessions": 123,
+      "pageViews": 149,
+      "engagementRate": 0.17886178861788618
+    },
+    {
+      "country": "Pakistan",
+      "activeUsers": 24,
+      "sessions": 24,
+      "pageViews": 51,
+      "engagementRate": 0.7083333333333334
+    },
+    {
+      "country": "China",
+      "activeUsers": 19,
+      "sessions": 19,
+      "pageViews": 31,
+      "engagementRate": 0.3157894736842105
     },
     {
       "country": "Singapore",
-      "activeUsers": 16,
-      "sessions": 16,
-      "pageViews": 16,
+      "activeUsers": 18,
+      "sessions": 18,
+      "pageViews": 18,
+      "engagementRate": 0
+    },
+    {
+      "country": "Poland",
+      "activeUsers": 17,
+      "sessions": 17,
+      "pageViews": 17,
       "engagementRate": 0
     },
     {
       "country": "Brazil",
-      "activeUsers": 13,
-      "sessions": 13,
-      "pageViews": 11,
-      "engagementRate": 0.07692307692307693
+      "activeUsers": 15,
+      "sessions": 15,
+      "pageViews": 13,
+      "engagementRate": 0.06666666666666667
+    },
+    {
+      "country": "Nepal",
+      "activeUsers": 15,
+      "sessions": 16,
+      "pageViews": 40,
+      "engagementRate": 0.6875
     },
     {
       "country": "France",
-      "activeUsers": 7,
-      "sessions": 7,
-      "pageViews": 7,
-      "engagementRate": 0
-    },
-    {
-      "country": "Pakistan",
-      "activeUsers": 7,
-      "sessions": 7,
-      "pageViews": 9,
-      "engagementRate": 0.7142857142857143
-    },
-    {
-      "country": "United Arab Emirates",
-      "activeUsers": 5,
-      "sessions": 6,
-      "pageViews": 9,
-      "engagementRate": 0.6666666666666666
-    },
-    {
-      "country": "United Kingdom",
-      "activeUsers": 5,
-      "sessions": 5,
-      "pageViews": 3,
+      "activeUsers": 12,
+      "sessions": 12,
+      "pageViews": 12,
       "engagementRate": 0
     },
     {
       "country": "Germany",
+      "activeUsers": 12,
+      "sessions": 11,
+      "pageViews": 15,
+      "engagementRate": 0.09090909090909091
+    },
+    {
+      "country": "Saudi Arabia",
+      "activeUsers": 11,
+      "sessions": 11,
+      "pageViews": 13,
+      "engagementRate": 0.45454545454545453
+    },
+    {
+      "country": "United Kingdom",
+      "activeUsers": 10,
+      "sessions": 10,
+      "pageViews": 9,
+      "engagementRate": 0.1
+    },
+    {
+      "country": "(not set)",
+      "activeUsers": 8,
+      "sessions": 8,
+      "pageViews": 8,
+      "engagementRate": 0
+    },
+    {
+      "country": "United Arab Emirates",
+      "activeUsers": 7,
+      "sessions": 8,
+      "pageViews": 16,
+      "engagementRate": 0.75
+    },
+    {
+      "country": "Indonesia",
+      "activeUsers": 6,
+      "sessions": 7,
+      "pageViews": 26,
+      "engagementRate": 0.5714285714285714
+    },
+    {
+      "country": "Kuwait",
+      "activeUsers": 5,
+      "sessions": 5,
+      "pageViews": 9,
+      "engagementRate": 0.4
+    },
+    {
+      "country": "Netherlands",
+      "activeUsers": 5,
+      "sessions": 5,
+      "pageViews": 7,
+      "engagementRate": 0.2
+    },
+    {
+      "country": "Canada",
       "activeUsers": 4,
       "sessions": 4,
-      "pageViews": 3,
+      "pageViews": 4,
       "engagementRate": 0
     },
     {
       "country": "Hong Kong",
+      "activeUsers": 4,
+      "sessions": 4,
+      "pageViews": 4,
+      "engagementRate": 0
+    },
+    {
+      "country": "South Korea",
       "activeUsers": 4,
       "sessions": 4,
       "pageViews": 4,
@@ -910,20 +2350,6 @@
       "engagementRate": 0
     },
     {
-      "country": "Indonesia",
-      "activeUsers": 3,
-      "sessions": 4,
-      "pageViews": 5,
-      "engagementRate": 0.25
-    },
-    {
-      "country": "Nepal",
-      "activeUsers": 3,
-      "sessions": 3,
-      "pageViews": 5,
-      "engagementRate": 0.6666666666666666
-    },
-    {
       "country": "Argentina",
       "activeUsers": 2,
       "sessions": 2,
@@ -931,17 +2357,24 @@
       "engagementRate": 0
     },
     {
-      "country": "Canada",
+      "country": "Bangladesh",
       "activeUsers": 2,
       "sessions": 2,
-      "pageViews": 2,
-      "engagementRate": 0
+      "pageViews": 3,
+      "engagementRate": 0.5
     },
     {
       "country": "Ecuador",
       "activeUsers": 2,
       "sessions": 2,
       "pageViews": 1,
+      "engagementRate": 0
+    },
+    {
+      "country": "Ireland",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2,
       "engagementRate": 0
     },
     {
@@ -959,11 +2392,11 @@
       "engagementRate": 0
     },
     {
-      "country": "Saudi Arabia",
+      "country": "Portugal",
       "activeUsers": 2,
       "sessions": 2,
       "pageViews": 2,
-      "engagementRate": 0.5
+      "engagementRate": 0
     },
     {
       "country": "South Africa",
@@ -974,6 +2407,13 @@
     },
     {
       "country": "Spain",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2,
+      "engagementRate": 0
+    },
+    {
+      "country": "Taiwan",
       "activeUsers": 2,
       "sessions": 2,
       "pageViews": 2,
@@ -1008,13 +2448,6 @@
       "engagementRate": 0
     },
     {
-      "country": "Bangladesh",
-      "activeUsers": 1,
-      "sessions": 1,
-      "pageViews": 1,
-      "engagementRate": 0
-    },
-    {
       "country": "Chile",
       "activeUsers": 1,
       "sessions": 1,
@@ -1036,6 +2469,13 @@
       "engagementRate": 0
     },
     {
+      "country": "Denmark",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2,
+      "engagementRate": 1
+    },
+    {
       "country": "Ethiopia",
       "activeUsers": 1,
       "sessions": 1,
@@ -1043,11 +2483,25 @@
       "engagementRate": 0
     },
     {
-      "country": "Ireland",
+      "country": "Georgia",
       "activeUsers": 1,
       "sessions": 1,
       "pageViews": 1,
       "engagementRate": 0
+    },
+    {
+      "country": "Italy",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1,
+      "engagementRate": 0
+    },
+    {
+      "country": "Japan",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2,
+      "engagementRate": 1
     },
     {
       "country": "Jordan",
@@ -1057,11 +2511,11 @@
       "engagementRate": 0
     },
     {
-      "country": "Netherlands",
+      "country": "Malaysia",
       "activeUsers": 1,
       "sessions": 1,
-      "pageViews": 1,
-      "engagementRate": 0
+      "pageViews": 3,
+      "engagementRate": 1
     },
     {
       "country": "Peru",
@@ -1071,7 +2525,7 @@
       "engagementRate": 0
     },
     {
-      "country": "Portugal",
+      "country": "Qatar",
       "activeUsers": 1,
       "sessions": 1,
       "pageViews": 1,
@@ -1079,20 +2533,6 @@
     },
     {
       "country": "Romania",
-      "activeUsers": 1,
-      "sessions": 1,
-      "pageViews": 1,
-      "engagementRate": 0
-    },
-    {
-      "country": "South Korea",
-      "activeUsers": 1,
-      "sessions": 1,
-      "pageViews": 1,
-      "engagementRate": 0
-    },
-    {
-      "country": "Taiwan",
       "activeUsers": 1,
       "sessions": 1,
       "pageViews": 1,
@@ -1137,30 +2577,42 @@
   "devices": [
     {
       "device": "mobile",
-      "activeUsers": 672,
-      "sessions": 695,
-      "pageViews": 1157,
-      "engagementRate": 0.6503597122302158,
-      "avgSessionDuration": 92.73274795107913
+      "activeUsers": 1661,
+      "sessions": 1753,
+      "pageViews": 3244,
+      "engagementRate": 0.6531660011409013,
+      "avgSessionDuration": 88.59070543069025
     },
     {
       "device": "desktop",
-      "activeUsers": 179,
-      "sessions": 185,
-      "pageViews": 230,
-      "engagementRate": 0.21081081081081082,
-      "avgSessionDuration": 41.35332165405406
+      "activeUsers": 340,
+      "sessions": 359,
+      "pageViews": 486,
+      "engagementRate": 0.29526462395543174,
+      "avgSessionDuration": 60.0994672562674
     },
     {
       "device": "tablet",
-      "activeUsers": 3,
-      "sessions": 3,
-      "pageViews": 3,
-      "engagementRate": 0.3333333333333333,
-      "avgSessionDuration": 14.256965
+      "activeUsers": 11,
+      "sessions": 12,
+      "pageViews": 23,
+      "engagementRate": 0.75,
+      "avgSessionDuration": 79.35238708333334
     }
   ],
   "dates": [
+    {
+      "date": "2026-12-18",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-12-17",
+      "activeUsers": 25,
+      "sessions": 25,
+      "pageViews": 34
+    },
     {
       "date": "2026-12-16",
       "activeUsers": 14,
@@ -1328,7 +2780,931 @@
       "activeUsers": 20,
       "sessions": 20,
       "pageViews": 27
+    },
+    {
+      "date": "2026-11-18",
+      "activeUsers": 20,
+      "sessions": 20,
+      "pageViews": 26
+    },
+    {
+      "date": "2026-11-17",
+      "activeUsers": 19,
+      "sessions": 19,
+      "pageViews": 39
+    },
+    {
+      "date": "2026-11-16",
+      "activeUsers": 31,
+      "sessions": 32,
+      "pageViews": 43
+    },
+    {
+      "date": "2026-11-15",
+      "activeUsers": 34,
+      "sessions": 37,
+      "pageViews": 51
+    },
+    {
+      "date": "2026-11-14",
+      "activeUsers": 36,
+      "sessions": 36,
+      "pageViews": 49
+    },
+    {
+      "date": "2026-11-13",
+      "activeUsers": 29,
+      "sessions": 30,
+      "pageViews": 41
+    },
+    {
+      "date": "2026-11-12",
+      "activeUsers": 24,
+      "sessions": 25,
+      "pageViews": 34
+    },
+    {
+      "date": "2026-11-11",
+      "activeUsers": 31,
+      "sessions": 32,
+      "pageViews": 41
+    },
+    {
+      "date": "2026-11-10",
+      "activeUsers": 32,
+      "sessions": 35,
+      "pageViews": 45
+    },
+    {
+      "date": "2026-11-09",
+      "activeUsers": 25,
+      "sessions": 26,
+      "pageViews": 52
+    },
+    {
+      "date": "2026-11-08",
+      "activeUsers": 11,
+      "sessions": 12,
+      "pageViews": 24
+    },
+    {
+      "date": "2026-11-07",
+      "activeUsers": 20,
+      "sessions": 21,
+      "pageViews": 36
+    },
+    {
+      "date": "2026-11-06",
+      "activeUsers": 13,
+      "sessions": 13,
+      "pageViews": 24
+    },
+    {
+      "date": "2026-11-05",
+      "activeUsers": 13,
+      "sessions": 13,
+      "pageViews": 23
+    },
+    {
+      "date": "2026-11-04",
+      "activeUsers": 14,
+      "sessions": 15,
+      "pageViews": 33
+    },
+    {
+      "date": "2026-11-03",
+      "activeUsers": 19,
+      "sessions": 19,
+      "pageViews": 41
+    },
+    {
+      "date": "2026-11-02",
+      "activeUsers": 16,
+      "sessions": 16,
+      "pageViews": 26
+    },
+    {
+      "date": "2026-11-01",
+      "activeUsers": 8,
+      "sessions": 8,
+      "pageViews": 11
+    },
+    {
+      "date": "2026-10-31",
+      "activeUsers": 21,
+      "sessions": 22,
+      "pageViews": 31
+    },
+    {
+      "date": "2026-10-30",
+      "activeUsers": 26,
+      "sessions": 27,
+      "pageViews": 56
+    },
+    {
+      "date": "2026-10-29",
+      "activeUsers": 23,
+      "sessions": 23,
+      "pageViews": 52
+    },
+    {
+      "date": "2026-10-28",
+      "activeUsers": 24,
+      "sessions": 24,
+      "pageViews": 43
+    },
+    {
+      "date": "2026-10-27",
+      "activeUsers": 20,
+      "sessions": 21,
+      "pageViews": 45
+    },
+    {
+      "date": "2026-10-26",
+      "activeUsers": 25,
+      "sessions": 26,
+      "pageViews": 76
+    },
+    {
+      "date": "2026-10-25",
+      "activeUsers": 23,
+      "sessions": 24,
+      "pageViews": 42
+    },
+    {
+      "date": "2026-10-24",
+      "activeUsers": 10,
+      "sessions": 10,
+      "pageViews": 20
+    },
+    {
+      "date": "2026-10-23",
+      "activeUsers": 17,
+      "sessions": 17,
+      "pageViews": 56
+    },
+    {
+      "date": "2026-10-22",
+      "activeUsers": 9,
+      "sessions": 9,
+      "pageViews": 20
+    },
+    {
+      "date": "2026-10-21",
+      "activeUsers": 6,
+      "sessions": 6,
+      "pageViews": 11
+    },
+    {
+      "date": "2026-10-20",
+      "activeUsers": 11,
+      "sessions": 14,
+      "pageViews": 28
+    },
+    {
+      "date": "2026-10-19",
+      "activeUsers": 20,
+      "sessions": 20,
+      "pageViews": 32
+    },
+    {
+      "date": "2026-10-18",
+      "activeUsers": 17,
+      "sessions": 17,
+      "pageViews": 37
+    },
+    {
+      "date": "2026-10-17",
+      "activeUsers": 14,
+      "sessions": 14,
+      "pageViews": 30
+    },
+    {
+      "date": "2026-10-16",
+      "activeUsers": 16,
+      "sessions": 16,
+      "pageViews": 35
+    },
+    {
+      "date": "2026-10-15",
+      "activeUsers": 15,
+      "sessions": 15,
+      "pageViews": 25
+    },
+    {
+      "date": "2026-10-14",
+      "activeUsers": 14,
+      "sessions": 15,
+      "pageViews": 24
+    },
+    {
+      "date": "2026-10-13",
+      "activeUsers": 15,
+      "sessions": 17,
+      "pageViews": 41
+    },
+    {
+      "date": "2026-10-12",
+      "activeUsers": 12,
+      "sessions": 12,
+      "pageViews": 27
+    },
+    {
+      "date": "2026-10-10",
+      "activeUsers": 0,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-10-07",
+      "activeUsers": 11,
+      "sessions": 11,
+      "pageViews": 28
+    },
+    {
+      "date": "2026-10-06",
+      "activeUsers": 16,
+      "sessions": 16,
+      "pageViews": 45
+    },
+    {
+      "date": "2026-10-05",
+      "activeUsers": 18,
+      "sessions": 19,
+      "pageViews": 37
+    },
+    {
+      "date": "2026-10-04",
+      "activeUsers": 14,
+      "sessions": 14,
+      "pageViews": 35
+    },
+    {
+      "date": "2026-10-03",
+      "activeUsers": 17,
+      "sessions": 17,
+      "pageViews": 45
+    },
+    {
+      "date": "2026-10-02",
+      "activeUsers": 14,
+      "sessions": 14,
+      "pageViews": 33
+    },
+    {
+      "date": "2026-10-01",
+      "activeUsers": 13,
+      "sessions": 13,
+      "pageViews": 26
+    },
+    {
+      "date": "2026-09-30",
+      "activeUsers": 16,
+      "sessions": 16,
+      "pageViews": 31
+    },
+    {
+      "date": "2026-09-29",
+      "activeUsers": 17,
+      "sessions": 17,
+      "pageViews": 42
+    },
+    {
+      "date": "2026-09-28",
+      "activeUsers": 11,
+      "sessions": 11,
+      "pageViews": 40
+    },
+    {
+      "date": "2026-09-27",
+      "activeUsers": 18,
+      "sessions": 18,
+      "pageViews": 41
+    },
+    {
+      "date": "2026-09-26",
+      "activeUsers": 15,
+      "sessions": 15,
+      "pageViews": 35
+    },
+    {
+      "date": "2026-09-25",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-09-21",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-20",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-09-19",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-09-18",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-09-17",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-09-16",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-15",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 6
+    },
+    {
+      "date": "2026-09-14",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-13",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 5
+    },
+    {
+      "date": "2026-09-12",
+      "activeUsers": 4,
+      "sessions": 4,
+      "pageViews": 9
+    },
+    {
+      "date": "2026-09-11",
+      "activeUsers": 10,
+      "sessions": 13,
+      "pageViews": 23
+    },
+    {
+      "date": "2026-09-10",
+      "activeUsers": 5,
+      "sessions": 5,
+      "pageViews": 8
+    },
+    {
+      "date": "2026-09-09",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-08",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-09-06",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 7
+    },
+    {
+      "date": "2026-09-05",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-04",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-09-03",
+      "activeUsers": 4,
+      "sessions": 4,
+      "pageViews": 5
+    },
+    {
+      "date": "2026-08-31",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-08-30",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-08-29",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-08-27",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-08-25",
+      "activeUsers": 3,
+      "sessions": 4,
+      "pageViews": 7
+    },
+    {
+      "date": "2026-08-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-08-22",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-21",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 10
+    },
+    {
+      "date": "2026-08-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-08-19",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-08-18",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-17",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-16",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-15",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-14",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 5
+    },
+    {
+      "date": "2026-08-13",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-10",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-06",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-08-05",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-08-03",
+      "activeUsers": 1,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-28",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-07-27",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-26",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-22",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-20",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 5
+    },
+    {
+      "date": "2026-07-18",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-07-15",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-13",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-11",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-07-08",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-07-07",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-07-06",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-07-03",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-07-02",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-06-30",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-06-28",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 10
+    },
+    {
+      "date": "2026-06-23",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-06-22",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-06-21",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-06-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-06-19",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-06-17",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 7
+    },
+    {
+      "date": "2026-06-16",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-06-11",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 7
+    },
+    {
+      "date": "2026-06-02",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-06-01",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-05-30",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-05-29",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-05-27",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-05-23",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-04-28",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-04-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-04-23",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-04-21",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-04-12",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-04-06",
+      "activeUsers": 3,
+      "sessions": 3,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-04-03",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-03-31",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-29",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-27",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-25",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-03-24",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-22",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-21",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-03-20",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-03-19",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-03-18",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 2
+    },
+    {
+      "date": "2026-03-14",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-12",
+      "activeUsers": 2,
+      "sessions": 2,
+      "pageViews": 3
+    },
+    {
+      "date": "2026-03-11",
+      "activeUsers": 1,
+      "sessions": 1,
+      "pageViews": 1
+    },
+    {
+      "date": "2026-03-10",
+      "activeUsers": 4,
+      "sessions": 4,
+      "pageViews": 4
+    },
+    {
+      "date": "2026-03-04",
+      "activeUsers": 1,
+      "sessions": 3,
+      "pageViews": 36
+    },
+    {
+      "date": "2026-03-03",
+      "activeUsers": 3,
+      "sessions": 4,
+      "pageViews": 17
+    },
+    {
+      "date": "2026-03-02",
+      "activeUsers": 4,
+      "sessions": 9,
+      "pageViews": 25
+    },
+    {
+      "date": "2026-03-01",
+      "activeUsers": 8,
+      "sessions": 11,
+      "pageViews": 17
+    },
+    {
+      "date": "2026-02-28",
+      "activeUsers": 2,
+      "sessions": 3,
+      "pageViews": 10
+    },
+    {
+      "date": "2026-02-27",
+      "activeUsers": 3,
+      "sessions": 4,
+      "pageViews": 5
+    },
+    {
+      "date": "2026-02-26",
+      "activeUsers": 7,
+      "sessions": 8,
+      "pageViews": 15
+    },
+    {
+      "date": "2026-02-25",
+      "activeUsers": 7,
+      "sessions": 12,
+      "pageViews": 44
+    },
+    {
+      "date": "2026-02-24",
+      "activeUsers": 6,
+      "sessions": 7,
+      "pageViews": 25
+    },
+    {
+      "date": "2026-02-23",
+      "activeUsers": 13,
+      "sessions": 16,
+      "pageViews": 27
+    },
+    {
+      "date": "2026-02-22",
+      "activeUsers": 22,
+      "sessions": 23,
+      "pageViews": 25
     }
   ],
-  "syncedAt": "2026-12-17T10:01:22.428Z"
+  "syncedAt": "2026-12-18T00:19:15.868Z"
 }
