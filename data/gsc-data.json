@@ -3,12 +3,12 @@
   "rangePreset": "16m",
   "dateRange": {
     "startDate": "2025-08-20",
-    "endDate": "2026-12-18"
+    "endDate": "2026-12-19"
   },
-  "totalClicks": 1939,
-  "totalImpressions": 90696,
-  "averageCtr": 0.021379112640028227,
-  "averagePosition": 6.603179853576784,
+  "totalClicks": 1976,
+  "totalImpressions": 91788,
+  "averageCtr": 0.02152786856669717,
+  "averagePosition": 6.606413692421667,
   "rows": [
     {
       "query": "ai tool hindi",
@@ -5385,6 +5385,20 @@
       "impressions": 1,
       "ctr": 0,
       "position": 1
+    },
+    {
+      "query": "ai agent kya hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "ai photo kaise banaya jata hai",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 95
     }
   ],
   "pages": [
@@ -6262,56 +6276,98 @@
       "impressions": 1,
       "ctr": 0,
       "position": 1
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/#toc-0-ai-photo-generation-ka-naya-daur-2026",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/#toc-1-kyun-purane-ai-apps-ab-kaam-nahi-kar-rahe",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/#toc-4-top-10-free-ai-photo-banane-wale-apps-ranked-by-quality",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/#toc-5-deep-dive-best-free-ai-app-for-indian-festivals-and-outfits",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/#toc-7-content-gap-prompt-copy-paste-section-ready-to-use",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/#toc-8-comparison-table-speed-versus-quality-versus-price",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
     }
   ],
   "countries": [
     {
       "country": "ind",
-      "clicks": 1845,
-      "impressions": 87530,
-      "ctr": 0.021078487375756884,
+      "clicks": 1882,
+      "impressions": 88602,
+      "ctr": 0.021241055506647705,
       "position": 6.535633497086713
     },
     {
       "country": "pak",
       "clicks": 30,
-      "impressions": 702,
-      "ctr": 0.042735042735042736,
+      "impressions": 705,
+      "ctr": 0.0425531914893617,
       "position": 7.56980056980057
     },
     {
       "country": "npl",
       "clicks": 24,
-      "impressions": 522,
-      "ctr": 0.04597701149425287,
+      "impressions": 526,
+      "ctr": 0.045627376425855515,
       "position": 5.835249042145594
     },
     {
       "country": "are",
       "clicks": 11,
-      "impressions": 304,
-      "ctr": 0.03618421052631579,
+      "impressions": 307,
+      "ctr": 0.035830618892508145,
       "position": 6.25
     },
     {
       "country": "sau",
       "clicks": 6,
-      "impressions": 269,
-      "ctr": 0.022304832713754646,
+      "impressions": 274,
+      "ctr": 0.021897810218978103,
       "position": 6.405204460966543
     },
     {
       "country": "kwt",
       "clicks": 5,
-      "impressions": 53,
-      "ctr": 0.09433962264150944,
+      "impressions": 54,
+      "ctr": 0.09259259259259259,
       "position": 5.056603773584905
     },
     {
       "country": "usa",
       "clicks": 3,
-      "impressions": 429,
-      "ctr": 0.006993006993006993,
+      "impressions": 430,
+      "ctr": 0.0069767441860465115,
       "position": 10.585081585081586
     },
     {
@@ -6338,8 +6394,8 @@
     {
       "country": "bgd",
       "clicks": 1,
-      "impressions": 56,
-      "ctr": 0.017857142857142856,
+      "impressions": 57,
+      "ctr": 0.017543859649122806,
       "position": 14.035714285714286
     },
     {
@@ -6513,7 +6569,7 @@
     {
       "country": "can",
       "clicks": 0,
-      "impressions": 23,
+      "impressions": 24,
       "ctr": 0,
       "position": 8.73913043478261
     },
@@ -6856,7 +6912,7 @@
     {
       "country": "omn",
       "clicks": 0,
-      "impressions": 46,
+      "impressions": 47,
       "ctr": 0,
       "position": 5.195652173913044
     },
@@ -7109,33 +7165,47 @@
   "devices": [
     {
       "device": "MOBILE",
-      "clicks": 1838,
-      "impressions": 85313,
-      "ctr": 0.021544196077971704,
+      "clicks": 1873,
+      "impressions": 86350,
+      "ctr": 0.021690793283149972,
       "position": 6.399763224830917
     },
     {
       "device": "DESKTOP",
-      "clicks": 84,
-      "impressions": 4733,
-      "ctr": 0.017747728713289668,
+      "clicks": 85,
+      "impressions": 4781,
+      "ctr": 0.017778707383392597,
       "position": 10.321783224170716
     },
     {
       "device": "TABLET",
-      "clicks": 17,
-      "impressions": 650,
-      "ctr": 0.026153846153846153,
+      "clicks": 18,
+      "impressions": 657,
+      "ctr": 0.0273972602739726,
       "position": 6.224615384615385
     }
   ],
   "dates": [
     {
+      "date": "2026-12-19",
+      "clicks": 10,
+      "impressions": 279,
+      "ctr": 0.035842293906810034,
+      "position": 7.8
+    },
+    {
+      "date": "2026-12-18",
+      "clicks": 12,
+      "impressions": 492,
+      "ctr": 0.024390243902439025,
+      "position": 6.6
+    },
+    {
       "date": "2026-12-17",
-      "clicks": 15,
-      "impressions": 488,
-      "ctr": 0.030737704918032786,
-      "position": 5.510245901639344
+      "clicks": 30,
+      "impressions": 809,
+      "ctr": 0.037082818294190356,
+      "position": 5.9
     },
     {
       "date": "2026-12-16",
@@ -9657,5 +9727,616 @@
       "userCanonical": "https://aitoolhindi.online/llm-tutorials/"
     }
   ],
-  "syncedAt": "2026-12-18T00:19:15.384Z"
+  "syncedAt": "2026-12-20T05:32:19.826Z",
+  "recentWindowSnapshot": {
+    "dateRange": {
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-19"
+    },
+    "source": "GSC CSV Manual Export",
+    "webTotals": {
+      "clicks": 171,
+      "impressions": 7825
+    },
+    "imageTotals": {
+      "clicks": 0,
+      "impressions": 951
+    },
+    "dates": [
+      {
+        "date": "2026-12-12",
+        "webClicks": 26,
+        "webImpressions": 1843,
+        "webPosition": 6.6,
+        "imageClicks": 0,
+        "imageImpressions": 87,
+        "imagePosition": 30.4
+      },
+      {
+        "date": "2026-12-13",
+        "webClicks": 35,
+        "webImpressions": 1725,
+        "webPosition": 6.2,
+        "imageClicks": 0,
+        "imageImpressions": 97,
+        "imagePosition": 22.3
+      },
+      {
+        "date": "2026-12-14",
+        "webClicks": 26,
+        "webImpressions": 1231,
+        "webPosition": 6.3,
+        "imageClicks": 0,
+        "imageImpressions": 140,
+        "imagePosition": 26.1
+      },
+      {
+        "date": "2026-12-15",
+        "webClicks": 15,
+        "webImpressions": 768,
+        "webPosition": 6.6,
+        "imageClicks": 0,
+        "imageImpressions": 155,
+        "imagePosition": 25.1
+      },
+      {
+        "date": "2026-12-16",
+        "webClicks": 17,
+        "webImpressions": 678,
+        "webPosition": 6.2,
+        "imageClicks": 0,
+        "imageImpressions": 163,
+        "imagePosition": 25.4
+      },
+      {
+        "date": "2026-12-17",
+        "webClicks": 30,
+        "webImpressions": 809,
+        "webPosition": 5.9,
+        "imageClicks": 0,
+        "imageImpressions": 150,
+        "imagePosition": 28.6
+      },
+      {
+        "date": "2026-12-18",
+        "webClicks": 12,
+        "webImpressions": 492,
+        "webPosition": 6.6,
+        "imageClicks": 0,
+        "imageImpressions": 100,
+        "imagePosition": 34.2
+      },
+      {
+        "date": "2026-12-19",
+        "webClicks": 10,
+        "webImpressions": 279,
+        "webPosition": 7.8,
+        "imageClicks": 0,
+        "imageImpressions": 59,
+        "imagePosition": 35.5
+      }
+    ],
+    "topPages": [
+      {
+        "page": "https://aitoolhindi.online/",
+        "webClicks": 79,
+        "webImpressions": 2695,
+        "webPosition": 5.19,
+        "imageImpressions": 6
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-english-kaise-sikhe/",
+        "webClicks": 41,
+        "webImpressions": 1612,
+        "webPosition": 6.11,
+        "imageImpressions": 84
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-content-kaise-banaye/",
+        "webClicks": 17,
+        "webImpressions": 794,
+        "webPosition": 6.37,
+        "imageImpressions": 52
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-padhai-kaise-kare/",
+        "webClicks": 10,
+        "webImpressions": 586,
+        "webPosition": 7.76,
+        "imageImpressions": 21
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-photo-kaise-banaye/",
+        "webClicks": 6,
+        "webImpressions": 622,
+        "webPosition": 8.25,
+        "imageImpressions": 704
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-website-kaise-banaye/",
+        "webClicks": 4,
+        "webImpressions": 59,
+        "webPosition": 9.24,
+        "imageImpressions": 9
+      },
+      {
+        "page": "https://aitoolhindi.online/free-ai-se-photo-banane-wale-apps/",
+        "webClicks": 3,
+        "webImpressions": 344,
+        "webPosition": 7.4,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-kundali-kaise-dekhe/",
+        "webClicks": 3,
+        "webImpressions": 112,
+        "webPosition": 7.9,
+        "imageImpressions": 1
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-video-se-paise-kaise-kamaye/",
+        "webClicks": 2,
+        "webImpressions": 209,
+        "webPosition": 7.25,
+        "imageImpressions": 2
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-time-table-kaise-banaye/",
+        "webClicks": 1,
+        "webImpressions": 172,
+        "webPosition": 5.64,
+        "imageImpressions": 18
+      },
+      {
+        "page": "http://aitoolhindi.online/",
+        "webClicks": 1,
+        "webImpressions": 11,
+        "webPosition": 2.64,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-thumbnail-kaise-banaye/",
+        "webClicks": 1,
+        "webImpressions": 10,
+        "webPosition": 6.2,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-kapde-kaise-change-kare/",
+        "webClicks": 1,
+        "webImpressions": 7,
+        "webPosition": 70.43,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/kya-ai-voice-se-channel-monetize-hota-hai-poora-step-by-step-tutorial/",
+        "webClicks": 0,
+        "webImpressions": 223,
+        "webPosition": 6.23,
+        "imageImpressions": 9
+      },
+      {
+        "page": "https://aitoolhindi.online/google-gemini-se-music-kaise-banaye/",
+        "webClicks": 0,
+        "webImpressions": 208,
+        "webPosition": 7.04,
+        "imageImpressions": 2
+      },
+      {
+        "page": "https://aitoolhindi.online/gemini-ai-photo-prompt-kaise-likhe/",
+        "webClicks": 0,
+        "webImpressions": 61,
+        "webPosition": 6.43,
+        "imageImpressions": 33
+      },
+      {
+        "page": "https://aitoolhindi.online/arena-ai-se-video-kaise-banaye/",
+        "webClicks": 0,
+        "webImpressions": 45,
+        "webPosition": 6.36,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/deepseek-kaise-use-kare/",
+        "webClicks": 0,
+        "webImpressions": 30,
+        "webPosition": 7.47,
+        "imageImpressions": 2
+      },
+      {
+        "page": "https://aitoolhindi.online/ai-se-ppt-kaise-banaye/",
+        "webClicks": 0,
+        "webImpressions": 23,
+        "webPosition": 26.61,
+        "imageImpressions": 29
+      },
+      {
+        "page": "https://aitoolhindi.online/base44-se-app-kaise-banaye-apk-or-ios/",
+        "webClicks": 0,
+        "webImpressions": 8,
+        "webPosition": 6.62,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/trending-sheru-bhai-ai-photo-tutorial-best-tools-prompts-in-hindi/",
+        "webClicks": 0,
+        "webImpressions": 4,
+        "webPosition": 7.25,
+        "imageImpressions": 5
+      },
+      {
+        "page": "https://aitoolhindi.online/page/4/",
+        "webClicks": 0,
+        "webImpressions": 2,
+        "webPosition": 6,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/about-us/",
+        "webClicks": 0,
+        "webImpressions": 2,
+        "webPosition": 7.5,
+        "imageImpressions": 0
+      },
+      {
+        "page": "https://aitoolhindi.online/chatgpt-se-paise-kaise-kamaye/",
+        "webClicks": 0,
+        "webImpressions": 1,
+        "webPosition": 10,
+        "imageImpressions": 1
+      }
+    ],
+    "topQueries": [
+      {
+        "query": "ai tool hindi",
+        "webClicks": 56,
+        "webImpressions": 1816,
+        "webPosition": 4.5,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise sikhe",
+        "webClicks": 23,
+        "webImpressions": 392,
+        "webPosition": 5.17,
+        "imageImpressions": 3
+      },
+      {
+        "query": "ai se content kaise banaye",
+        "webClicks": 10,
+        "webImpressions": 335,
+        "webPosition": 5.59,
+        "imageImpressions": 3
+      },
+      {
+        "query": "ai से पढ़ाई कैसे करें",
+        "webClicks": 4,
+        "webImpressions": 16,
+        "webPosition": 8.69,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise seekhein?",
+        "webClicks": 2,
+        "webImpressions": 102,
+        "webPosition": 5.88,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai tools hindi",
+        "webClicks": 2,
+        "webImpressions": 86,
+        "webPosition": 6.09,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se padhai kaise kare",
+        "webClicks": 2,
+        "webImpressions": 62,
+        "webPosition": 8.15,
+        "imageImpressions": 0
+      },
+      {
+        "query": "free ai se content kaise banaye",
+        "webClicks": 2,
+        "webImpressions": 34,
+        "webPosition": 6.62,
+        "imageImpressions": 1
+      },
+      {
+        "query": "ai hindi",
+        "webClicks": 1,
+        "webImpressions": 96,
+        "webPosition": 9.79,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai content kaise banaye",
+        "webClicks": 1,
+        "webImpressions": 57,
+        "webPosition": 7.3,
+        "imageImpressions": 2
+      },
+      {
+        "query": "ai hindi tool",
+        "webClicks": 1,
+        "webImpressions": 55,
+        "webPosition": 7.05,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai told hindi",
+        "webClicks": 1,
+        "webImpressions": 29,
+        "webPosition": 4.17,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise sikhe free me",
+        "webClicks": 1,
+        "webImpressions": 24,
+        "webPosition": 6.58,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai tools in hindi",
+        "webClicks": 1,
+        "webImpressions": 18,
+        "webPosition": 6.22,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai content kaise banayein?",
+        "webClicks": 1,
+        "webImpressions": 14,
+        "webPosition": 5.64,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise sikhein?",
+        "webClicks": 1,
+        "webImpressions": 13,
+        "webPosition": 6.38,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise sikhe?",
+        "webClicks": 1,
+        "webImpressions": 12,
+        "webPosition": 6.58,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se kundali kaise dekhe",
+        "webClicks": 1,
+        "webImpressions": 9,
+        "webPosition": 10.22,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai tool hind",
+        "webClicks": 1,
+        "webImpressions": 7,
+        "webPosition": 3.71,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise sikhe free",
+        "webClicks": 1,
+        "webImpressions": 7,
+        "webPosition": 3.86,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ए टूल्स",
+        "webClicks": 1,
+        "webImpressions": 4,
+        "webPosition": 4,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai hindi tool app",
+        "webClicks": 1,
+        "webImpressions": 4,
+        "webPosition": 8.25,
+        "imageImpressions": 0
+      },
+      {
+        "query": "au tool hindi",
+        "webClicks": 1,
+        "webImpressions": 3,
+        "webPosition": 2.67,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se website kaise banaye",
+        "webClicks": 1,
+        "webImpressions": 3,
+        "webPosition": 19.67,
+        "imageImpressions": 0
+      },
+      {
+        "query": "एआई टूल",
+        "webClicks": 1,
+        "webImpressions": 2,
+        "webPosition": 7.5,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se padhai kaise kare ai tool in hindi",
+        "webClicks": 0,
+        "webImpressions": 67,
+        "webPosition": 6.6,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english kaise sikhe ai tool",
+        "webClicks": 0,
+        "webImpressions": 39,
+        "webPosition": 7.85,
+        "imageImpressions": 0
+      },
+      {
+        "query": "एआई टूल हिंदी",
+        "webClicks": 0,
+        "webImpressions": 35,
+        "webPosition": 4.37,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se photo kaise banaen",
+        "webClicks": 0,
+        "webImpressions": 30,
+        "webPosition": 10.23,
+        "imageImpressions": 19
+      },
+      {
+        "query": "ai se photo kaise banayein?",
+        "webClicks": 0,
+        "webImpressions": 29,
+        "webPosition": 9.14,
+        "imageImpressions": 1
+      },
+      {
+        "query": "ai se kaise padhe",
+        "webClicks": 0,
+        "webImpressions": 28,
+        "webPosition": 8.96,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai to hindi",
+        "webClicks": 0,
+        "webImpressions": 23,
+        "webPosition": 9,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai photo kaise banayein?",
+        "webClicks": 0,
+        "webImpressions": 21,
+        "webPosition": 8.9,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai tool hindi website",
+        "webClicks": 0,
+        "webImpressions": 19,
+        "webPosition": 3.32,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai english kaise sikhe",
+        "webClicks": 0,
+        "webImpressions": 15,
+        "webPosition": 4.87,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se padhaai kaise karein?",
+        "webClicks": 0,
+        "webImpressions": 15,
+        "webPosition": 8.4,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se photo banane ke liye kya likhe",
+        "webClicks": 0,
+        "webImpressions": 15,
+        "webPosition": 8.73,
+        "imageImpressions": 11
+      },
+      {
+        "query": "ai se padhai kaise kare in hindi",
+        "webClicks": 0,
+        "webImpressions": 14,
+        "webPosition": 8.71,
+        "imageImpressions": 0
+      },
+      {
+        "query": "content kaise banaye",
+        "webClicks": 0,
+        "webImpressions": 14,
+        "webPosition": 9.43,
+        "imageImpressions": 1
+      },
+      {
+        "query": "ai tools kya hai in hindi",
+        "webClicks": 0,
+        "webImpressions": 13,
+        "webPosition": 1.23,
+        "imageImpressions": 0
+      },
+      {
+        "query": "hindi ai tools",
+        "webClicks": 0,
+        "webImpressions": 13,
+        "webPosition": 8.85,
+        "imageImpressions": 0
+      },
+      {
+        "query": "content kaise banayein?",
+        "webClicks": 0,
+        "webImpressions": 13,
+        "webPosition": 10.15,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se photo kaise banaye free",
+        "webClicks": 0,
+        "webImpressions": 12,
+        "webPosition": 11,
+        "imageImpressions": 1
+      },
+      {
+        "query": "a i tool hindi",
+        "webClicks": 0,
+        "webImpressions": 11,
+        "webPosition": 4.18,
+        "imageImpressions": 0
+      },
+      {
+        "query": "best ai tool hindi",
+        "webClicks": 0,
+        "webImpressions": 11,
+        "webPosition": 4.91,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai tool in hindi",
+        "webClicks": 0,
+        "webImpressions": 11,
+        "webPosition": 5.91,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai english kaise seekhein?",
+        "webClicks": 0,
+        "webImpressions": 11,
+        "webPosition": 6.82,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se kaise photo banayein?",
+        "webClicks": 0,
+        "webImpressions": 11,
+        "webPosition": 8.91,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se english bolna kaise sikhe",
+        "webClicks": 0,
+        "webImpressions": 10,
+        "webPosition": 7.3,
+        "imageImpressions": 0
+      },
+      {
+        "query": "ai se kaise padhein?",
+        "webClicks": 0,
+        "webImpressions": 10,
+        "webPosition": 7.4,
+        "imageImpressions": 0
+      }
+    ]
+  }
 }
