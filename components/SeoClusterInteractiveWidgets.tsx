@@ -14,6 +14,10 @@ import {
   Film,
   Image as ImageIcon,
   Mic,
+  FileText,
+  Calendar,
+  Video,
+  Clock,
 } from 'lucide-react';
 
 // ============================================================================
@@ -649,6 +653,507 @@ Lighting: ${lighting}`,
   );
 }
 
+// ============================================================================
+// 4. AI Content Brief & Human Outline Builder
+// ============================================================================
+type ContentFormat = 'blog' | 'youtube' | 'instagram' | 'linkedin';
+
+export function ContentAiBriefBuilderWidget() {
+  const [format, setFormat] = useState<ContentFormat>('blog');
+  const [lang, setLang] = useState<'Hinglish' | 'Simple Hindi' | 'English'>('Hinglish');
+  const [topic, setTopic] = useState('');
+  const [aiBrief, setAiBrief] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const activeTopic = topic.trim() || 'Best Free AI Apps for Students in 2026';
+
+  const quickOutline = useMemo(() => {
+    if (aiBrief) return aiBrief;
+    const labels: Record<ContentFormat, string> = {
+      blog: 'SEO Blog Outline (Human Friendly)',
+      youtube: 'YouTube Video Script Hook + Flow',
+      instagram: 'Instagram Carousel / Reel Breakdown',
+      linkedin: 'LinkedIn Value Post Structure',
+    };
+    return `${labels[format]} [${lang}]\nTopic: ${activeTopic}\n\n1. Opening Hook: Start with a real problem readers face today (no robotic intro).\n2. Core Value: Break steps into 3 to 4 actionable bullets with real tool examples.\n3. Personal Tip: Add 1 practical mistake beginners must avoid.\n4. Next Step CTA: Invite readers to comment or try 1 simple step right now.`;
+  }, [aiBrief, format, lang, activeTopic]);
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Create a ready-to-use ${format} content outline and strong opening hook in natural ${lang} for the topic "${activeTopic}". Keep sentences crisp (2-3 lines max), strictly conversational, human-sounding, zero em-dashes or en-dashes, with 4 short numbered steps.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiBrief(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(quickOutline);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Interactive AI Content Brief Builder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#1A2138] text-white p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1 pb-4 border-b border-white/10">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B] flex items-center gap-1.5">
+          <FileText className="w-3.5 h-3.5" />
+          <span>Human-Style Content Studio</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-white">
+          AI Content Outline Aur Hook Builder
+        </h3>
+        <p className="!m-0 text-xs text-slate-300">
+          Platform choose karo aur apna topic daalkar non-robotic content structure tayyar karo.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(
+          [
+            { id: 'blog', label: 'SEO Blog' },
+            { id: 'youtube', label: 'YouTube Script' },
+            { id: 'instagram', label: 'Insta Reel / Post' },
+            { id: 'linkedin', label: 'LinkedIn Post' },
+          ] as const
+        ).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => {
+              setFormat(item.id);
+              setAiBrief(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              format === item.id ? 'bg-[#E8681C] text-white' : 'bg-white/10 text-slate-200 hover:bg-white/15'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="sm:col-span-2">
+          <label htmlFor="cb-topic" className="block text-xs font-semibold text-slate-300 mb-1.5">
+            Apna Content Topic Likho
+          </label>
+          <input
+            id="cb-topic"
+            type="text"
+            value={topic}
+            onChange={(e) => {
+              setTopic(e.target.value);
+              setAiBrief(null);
+            }}
+            placeholder="Example: Morning weight loss habits without gym..."
+            className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+          />
+        </div>
+        <div>
+          <label htmlFor="cb-lang" className="block text-xs font-semibold text-slate-300 mb-1.5">
+            Tone Language
+          </label>
+          <select
+            id="cb-lang"
+            value={lang}
+            onChange={(e) => {
+              setLang(e.target.value as 'Hinglish' | 'Simple Hindi' | 'English');
+              setAiBrief(null);
+            }}
+            className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+          >
+            <option value="Hinglish">Hinglish (Conversational)</option>
+            <option value="Simple Hindi">Simple Hindi</option>
+            <option value="English">Clean English</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-[#232B45] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiBrief ? 'Custom AI Outline Ready' : 'Quick Outline Blueprint'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGenerate}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Writing...' : 'AI Se Full Hook Banao'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {quickOutline}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 5. AI Video Income Path & Hook Planner
+// ============================================================================
+type VideoIncomeModel = 'youtube' | 'reels' | 'freelance' | 'affiliate';
+
+const VIDEO_PATHS: Record<
+  VideoIncomeModel,
+  { title: string; timeline: string; stack: string; firstAction: string; realisticRange: string }
+> = {
+  youtube: {
+    title: 'Faceless YouTube Shorts + Long Videos',
+    timeline: '45 se 90 days (YPP threshold)',
+    stack: 'ChatGPT + ElevenLabs + Kling/Gemini + CapCut',
+    firstAction: '1 specific niche pick karo (Facts, Tech Explainers ya Finance) aur week 1 me 5 strong hook scripts test karo.',
+    realisticRange: '15,000 se 80,000+ INR/month (post monetization)',
+  },
+  reels: {
+    title: 'Instagram Reels Theme Page & Brand Deals',
+    timeline: '20 se 45 days (fast reach)',
+    stack: 'Grok / Kling AI + Trending Audio + VN Editor',
+    firstAction: 'Daily 1 consistent aesthetic ya story Reel daalo jisme 3-second visual hook sharp ho.',
+    realisticRange: '10,000 se 50,000 INR/month (paid promos & collabs)',
+  },
+  freelance: {
+    title: 'Local Business Promo & Ad Clips (Fastest Cash)',
+    timeline: '7 se 21 days',
+    stack: 'Gemini Veo / Runway + Canva + WhatsApp Pitch',
+    firstAction: 'Cafes, gyms ya coaching centers ke liye 2 sample 15-sec promo reels banakar seedha pitch bhejo.',
+    realisticRange: '2,000 se 8,000 INR per client video',
+  },
+  affiliate: {
+    title: 'Product Review & Affiliate AI Clips',
+    timeline: '15 se 40 days',
+    stack: 'Kling Image-to-Video + Amazon/Flipkart Links',
+    firstAction: 'Trending gadgets ki short problem-solving video clips banao aur bio/description me link lagao.',
+    realisticRange: '5,000 se 40,000+ INR/month (commission)',
+  },
+};
+
+export function VideoEarningCalculatorWidget() {
+  const [model, setModel] = useState<VideoIncomeModel>('youtube');
+  const [niche, setNiche] = useState('');
+  const [aiIdeas, setAiIdeas] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const info = VIDEO_PATHS[model];
+
+  const handleGetIdeas = async () => {
+    setLoading(true);
+    setAiIdeas(null);
+    try {
+      const targetNiche = niche.trim() || 'Indian Tech & Mobile Hacks';
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Give 3 viral AI video ideas with 3-second opening hooks in conversational Hinglish for "${info.title}" in the niche "${targetNiche}". Keep it short, realistic, zero fake money promises, no em-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiIdeas(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section
+      aria-label="AI Video Income Path Finder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <Video className="w-3.5 h-3.5" />
+          <span>Interactive Video Income Planner</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          AI Video Se Kamai Ka Sahi Rasta Chuno
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apna goal select karo aur dekho realistic timeline, free tool stack aur pehla actionable step.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(
+          [
+            { id: 'youtube', label: 'YouTube Channel' },
+            { id: 'reels', label: 'Instagram Reels' },
+            { id: 'freelance', label: 'Client Promo Ads' },
+            { id: 'affiliate', label: 'Affiliate Videos' },
+          ] as const
+        ).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => {
+              setModel(item.id);
+              setAiIdeas(null);
+            }}
+            className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              model === item.id ? 'bg-[#E8681C] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl bg-white p-4 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-sm sm:text-base font-bold text-[#171D2F]">{info.title}</div>
+          <span className="text-xs font-bold text-[#D95D14] bg-[#FAF0E1] px-2.5 py-1 rounded-lg">
+            {info.realisticRange}
+          </span>
+        </div>
+        <div className="text-xs sm:text-sm text-[#333C4D] space-y-1">
+          <p className="!m-0"><strong>Time to Start Earning:</strong> {info.timeline}</p>
+          <p className="!m-0"><strong>Best Tool Stack:</strong> {info.stack}</p>
+          <p className="!m-0"><strong>Day 1 Step:</strong> {info.firstAction}</p>
+        </div>
+      </div>
+
+      <div className="pt-3 border-t border-black/[0.08] space-y-3">
+        <div className="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            value={niche}
+            onChange={(e) => setNiche(e.target.value)}
+            placeholder="Apna niche likho (jaise: Fitness, Bikes, Finance, Kids Stories)..."
+            className="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+          />
+          <button
+            type="button"
+            disabled={loading}
+            onClick={handleGetIdeas}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#171D2F] hover:bg-[#232B45] text-white text-xs font-bold cursor-pointer disabled:opacity-50 shrink-0"
+          >
+            {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+            <span>{loading ? 'Generating...' : '3 Viral Video Hooks Pao'}</span>
+          </button>
+        </div>
+
+        {aiIdeas && (
+          <div className="rounded-xl bg-[#1A2138] text-white p-4 text-xs sm:text-sm whitespace-pre-line leading-relaxed">
+            {aiIdeas}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 6. AI Custom Study Timetable Generator
+// ============================================================================
+type StudyProfile = 'school' | 'board' | 'college' | 'govt';
+
+const SAMPLE_SCHEDULES: Record<StudyProfile, Array<{ slot: string; task: string }>> = {
+  school: [
+    { slot: '6:00 AM - 7:15 AM', task: 'Maths / Science tough chapter revision (Fresh mind)' },
+    { slot: '8:00 AM - 2:00 PM', task: 'School classes + active short notes' },
+    { slot: '4:30 PM - 6:00 PM', task: 'Homework + daily practice questions' },
+    { slot: '8:30 PM - 9:30 PM', task: 'Quick Hindi / SST reading + bag pack (10 PM Sleep)' },
+  ],
+  board: [
+    { slot: '5:30 AM - 7:30 AM', task: 'High-weightage numericals & formulas (No phone)' },
+    { slot: '8:00 AM - 2:30 PM', task: 'School / Pre-board practice' },
+    { slot: '4:30 PM - 7:00 PM', task: 'Previous 5 year paper solving (Timed 2.5h)' },
+    { slot: '8:30 PM - 10:00 PM', task: 'Mistake notebook review + NCERT quick summary' },
+  ],
+  college: [
+    { slot: '7:00 AM - 8:30 AM', task: 'Coding / Core skill practice (2 problems daily)' },
+    { slot: '9:30 AM - 3:30 PM', task: 'College lectures + lab work' },
+    { slot: '5:30 PM - 7:00 PM', task: 'Semester exam notes + assignment clear' },
+    { slot: '9:00 PM - 10:30 PM', task: 'Portfolio project / English communication' },
+  ],
+  govt: [
+    { slot: '6:00 AM - 8:30 AM', task: 'Current Affairs + GS Static reading' },
+    { slot: '10:00 AM - 1:00 PM', task: 'Quant / Reasoning speed practice sets' },
+    { slot: '3:00 PM - 5:30 PM', task: 'Full mock test + weak topic error log' },
+    { slot: '8:00 PM - 9:30 PM', task: 'Optional / English comprehension revision' },
+  ],
+};
+
+export function AiTimetableBuilderWidget() {
+  const [profile, setProfile] = useState<StudyProfile>('board');
+  const [subjects, setSubjects] = useState('');
+  const [hours, setHours] = useState('4 Hours Self-Study');
+  const [aiTable, setAiTable] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    setAiTable(null);
+    try {
+      const subList = subjects.trim() || 'Maths (weak), Science, English, Social Studies';
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Create a practical, realistic daily study timetable in simple conversational Hinglish for a student profile "${profile}" who has "${hours}" daily for self-study. Subjects & weak areas: ${subList}. Format as crisp time-slot lines with short breaks and 7-8 hours sleep. Strictly NO em-dashes or en-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiTable(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    if (!aiTable) return;
+    try {
+      await navigator.clipboard.writeText(aiTable);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Interactive AI Study Timetable Builder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <Calendar className="w-3.5 h-3.5" />
+          <span>Interactive Routine Builder</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          Apna Custom AI Study Time Table Banao
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apni class/exam pick karo ya neeche apne subjects daalkar live AI routine generate karo.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(
+          [
+            { id: 'school', label: 'Class 6-9' },
+            { id: 'board', label: '10th / 12th Board' },
+            { id: 'college', label: 'College + Skill' },
+            { id: 'govt', label: 'SSC / Competitive' },
+          ] as const
+        ).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setProfile(item.id)}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              profile === item.id ? 'bg-[#171D2F] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl bg-white p-4 space-y-2">
+        <div className="text-xs font-bold text-[#D95D14] uppercase tracking-wider flex items-center gap-1.5">
+          <Clock className="w-3.5 h-3.5" />
+          <span>Ready Balanced Sample Routine</span>
+        </div>
+        <div className="divide-y divide-black/[0.06]">
+          {SAMPLE_SCHEDULES[profile].map((row) => (
+            <div key={row.slot} className="py-2 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-xs sm:text-sm">
+              <span className="font-bold text-[#171D2F] sm:w-40 shrink-0">{row.slot}</span>
+              <span className="text-[#333C4D]">{row.task}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-[#1A2138] text-white p-4 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="sm:col-span-2">
+            <input
+              type="text"
+              value={subjects}
+              onChange={(e) => setSubjects(e.target.value)}
+              placeholder="Weak + Strong Subjects likho (e.g. Maths weak, Physics, English)..."
+              className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+            />
+          </div>
+          <select
+            value={hours}
+            onChange={(e) => setHours(e.target.value)}
+            className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+          >
+            <option value="2 Hours Self-Study">2 Hrs Daily Study</option>
+            <option value="4 Hours Self-Study">4 Hrs Daily Study</option>
+            <option value="6 Hours Self-Study">6+ Hrs Exam Mode</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          disabled={loading}
+          onClick={handleGenerate}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+        >
+          {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+          <span>{loading ? 'Generating Routine...' : 'AI Se Personal Time Table Banao'}</span>
+        </button>
+
+        {aiTable && (
+          <div className="rounded-xl bg-[#232B45] p-3.5 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-[#F59E0B] uppercase">Your Custom AI Routine</span>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer"
+              >
+                {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+            <p className="!m-0 text-xs sm:text-sm text-slate-100 whitespace-pre-line leading-relaxed">
+              {aiTable}
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function renderSeoClusterWidget(widgetId: string) {
   switch (widgetId) {
     case 'ai-voice-monetize-checker':
@@ -657,6 +1162,12 @@ export function renderSeoClusterWidget(widgetId: string) {
       return <FreePhotoAppPickerWidget />;
     case 'gemini-video-prompt-studio':
       return <GeminiVideoPromptStudioWidget />;
+    case 'content-ai-brief-builder':
+      return <ContentAiBriefBuilderWidget />;
+    case 'video-earning-calculator':
+      return <VideoEarningCalculatorWidget />;
+    case 'ai-timetable-builder':
+      return <AiTimetableBuilderWidget />;
     default:
       return null;
   }
