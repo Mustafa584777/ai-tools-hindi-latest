@@ -289,7 +289,7 @@ export default function ArticleViewClient({
                   <div className="flex items-center gap-1.5 sm:gap-4 flex-nowrap overflow-x-auto min-w-0 whitespace-nowrap">
                     <a href="#author-box" className="flex items-center gap-1 hover:text-orange-700 transition-colors shrink-0">
                       <User className="w-3 h-3 sm:w-4 sm:h-4 text-orange-600 shrink-0" />
-                      <span><span className="hidden sm:inline">By </span>{post.author || 'Anwar'}</span>
+                      <span>By {(post.author || 'Anwar').replace(/^by\s+/i, '')}</span>
                     </a>
                     <span className="flex items-center gap-1 shrink-0">
                       <Calendar className="w-3 h-3 sm:w-4 sm:h-4 text-orange-600 shrink-0" />
@@ -532,40 +532,47 @@ function AskQuestionSection({
   };
 
   return (
-    <div className="p-6 bg-orange-50/80 border border-orange-200 rounded-3xl shadow-sm space-y-4">
-      <div className="flex items-center gap-2.5 text-black font-extrabold text-base">
-        <div className="p-1.5 rounded-xl bg-orange-600 text-white">
-          <User className="w-4 h-4" />
+    <div className="ask-question-box not-prose p-5 sm:p-6 bg-[#FAF0E1] rounded-2xl space-y-4">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 rounded-xl bg-[#E8681C] text-white flex items-center justify-center shrink-0">
+          <Sparkles className="w-4 h-4" />
         </div>
-        <span>और क्या जानना चाहते हैं?</span>
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-[#D95D14]">
+            Quick AI Help
+          </div>
+          <h3 className="!m-0 text-[#171D2F] font-bold text-base sm:text-lg tracking-tight">
+            और क्या जानना चाहते हैं?
+          </h3>
+        </div>
       </div>
 
-      <form onSubmit={handleAskQuestion} className="flex flex-col sm:flex-row gap-3">
+      <form onSubmit={handleAskQuestion} className="flex flex-col sm:flex-row gap-2.5">
         <input
           type="text"
           value={userQuestion}
           onChange={(e) => setUserQuestion(e.target.value)}
           placeholder={placeholders[placeholderIndex] || 'क्या आप बेस्ट इमेज जनरेशन टूल जानना चाहेंगे?'}
-          className="flex-1 px-4 py-3 bg-white border border-orange-200 rounded-xl text-xs sm:text-sm text-black font-medium focus:ring-2 focus:ring-orange-600/20"
+          className="ask-input flex-1 px-4 py-3 bg-white rounded-xl text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] font-medium focus:outline-none focus:ring-2 focus:ring-[#E8681C]/30"
         />
         <button
           type="submit"
           disabled={isAskingQuestion || !userQuestion.trim()}
-          className="px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm shadow-orange-500/20 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all cursor-pointer"
+          className="px-5 py-3 bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer shrink-0"
         >
-          {isAskingQuestion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-amber-100" />}
+          {isAskingQuestion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
           <span>Ask AI</span>
         </button>
       </form>
 
-      <div className="flex flex-wrap items-center gap-2 pt-1">
-        <span className="text-[11px] font-bold text-slate-500">सुझाव (Suggestions):</span>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-semibold text-[#4B5565]">सुझाव:</span>
         {placeholders.map((q, idx) => (
           <button
             key={idx}
             type="button"
             onClick={() => setUserQuestion(q)}
-            className="text-[11px] px-3 py-1 bg-white hover:bg-orange-100 text-orange-800 rounded-lg border border-orange-200 font-medium transition-colors cursor-pointer"
+            className="ask-chip text-[11px] px-3 py-1.5 bg-white hover:bg-[#1A2138] hover:text-white text-[#333C4D] rounded-xl font-medium transition-colors cursor-pointer text-left"
           >
             {q}
           </button>
@@ -573,18 +580,18 @@ function AskQuestionSection({
       </div>
 
       {questionAnswer && (
-        <div className="mt-4 p-5 bg-white border border-orange-200 rounded-2xl space-y-3">
-          <div className="flex items-center justify-between border-b border-orange-100 pb-2">
-            <span className="text-xs font-extrabold text-orange-600">AI Answer (उत्तर):</span>
+        <div className="ask-answer mt-3 p-4 sm:p-5 bg-white rounded-xl space-y-3">
+          <div className="flex items-center justify-between border-b border-black/[0.06] pb-2">
+            <span className="text-xs font-bold text-[#D95D14]">AI Answer (उत्तर)</span>
             <button
               type="button"
               onClick={() => setQuestionAnswer(null)}
-              className="text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+              className="text-[#64748B] hover:text-[#171D2F] text-xs font-semibold cursor-pointer"
             >
               Clear
             </button>
           </div>
-          <div className="prose prose-slate max-w-none text-black text-sm leading-relaxed font-medium">
+          <div className="prose prose-slate max-w-none text-[#171D2F] text-sm leading-relaxed font-normal">
             <div dangerouslySetInnerHTML={{ __html: questionAnswer }} />
           </div>
         </div>

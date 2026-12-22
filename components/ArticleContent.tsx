@@ -432,8 +432,9 @@ const ArticleContent = memo(function ArticleContent({
     const tables = container.querySelectorAll('table');
     tables.forEach((table) => {
       if (!table.parentElement?.classList.contains('table-responsive-wrapper')) {
+        const insideWpTable = table.parentElement?.classList.contains('wp-block-table');
         const wrapper = document.createElement('div');
-        wrapper.className = 'table-responsive-wrapper w-full max-w-full overflow-x-auto my-6 border border-slate-200 rounded-xl shadow-sm';
+        wrapper.className = `table-responsive-wrapper w-full max-w-full overflow-x-auto rounded-2xl ${insideWpTable ? 'my-0' : 'my-5'}`;
         table.parentNode?.insertBefore(wrapper, table);
         wrapper.appendChild(table);
       }

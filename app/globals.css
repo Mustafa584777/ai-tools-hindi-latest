@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 html,
 body {
@@ -34,43 +35,70 @@ article p {
   font-weight: 400 !important;
 }
 
-/* Theme table styles for WordPress imported tables and editor tables */
+/* Modern warm-editorial table styles (clean, no outer top/bottom borders or extra wrapper gaps) */
+.wp-block-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 1.25rem 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0.875rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
-  background-color: #ffffff;
-  border-radius: 0.75rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  background-color: #faf6f0;
+  border-radius: 0.875rem;
   overflow: hidden;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  box-shadow: none;
+  border: none;
+}
+
+.prose > table,
+.editor-content > table {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 th {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #faf0e1;
+  color: #171d2f;
   font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
   text-align: left;
-  padding: 0.875rem 1rem;
-  border-bottom: 2px solid #e2e8f0;
-  border-right: 1px solid #f1f5f9;
+  padding: 0.8rem 0.95rem;
+  border: none;
+  border-bottom: 2px solid #e8681c;
 }
 
 td {
-  padding: 0.875rem 1rem;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
-  border-right: 1px solid #f1f5f9;
+  padding: 0.78rem 0.95rem;
+  color: #333c4d;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  border: none;
+  border-bottom: 1px solid rgba(23, 29, 47, 0.07);
 }
 
-tr:nth-child(even) {
-  background-color: #fafafa;
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
-tr:hover {
-  background-color: #f8fafc;
+tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+tbody tr:hover td {
+  background-color: rgba(232, 104, 28, 0.06);
 }
 
 /* Responsive table wrapper and media constraints */
@@ -81,8 +109,20 @@ tr:hover {
 }
 
 .prose table, .editor-content table {
-  display: block;
+  display: table;
   width: 100%;
+  min-width: 480px;
+  max-width: none;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+.prose > table, .editor-content > table {
+  display: block;
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -97,7 +137,7 @@ tr:hover {
 }
 
 .prose figure, .editor-content figure, article figure,
-.wp-block-table, .wp-block-image {
+.wp-block-image {
   max-width: 100% !important;
   width: 100% !important;
   margin-left: 0 !important;
@@ -148,12 +188,29 @@ article:not(.tool-directory-card) img:not([data-tool-logo="true"]) {
   color: #c2410c !important; /* orange-700 */
 }
 
-/* Table of Contents link overrides (no underlines, non-bold) */
+/* Table of Contents link & ordered-list overrides (compact font, clean numbering, no underlines) */
+article nav[aria-label="Table of Contents"] ol.toc-list {
+  list-style-type: decimal !important;
+  padding-left: 1.35rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+article nav[aria-label="Table of Contents"] li {
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.2rem !important;
+  line-height: 1.45 !important;
+  color: #333c4d !important;
+}
+article nav[aria-label="Table of Contents"] li::marker {
+  color: #d95d14;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
 article nav[aria-label="Table of Contents"] a,
 article nav[aria-label="Table of Contents"] a:hover {
   text-decoration: none !important;
   font-weight: 400 !important;
-  color: #1e293b !important;
+  color: #333c4d !important;
 }
 article nav[aria-label="Table of Contents"] a:hover {
   color: #ea580c !important;
@@ -422,3 +479,220 @@ article .article-tool-card img,
 .article-faq-details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* ==========================================================================
+   Site-Wide Dark Mode Theme (Midnight Navy Editorial Palette)
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0f1422 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .site-header {
+  background-color: rgba(15, 20, 34, 0.94) !important;
+  color: #f1f5f9 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark main section.bg-\[\#FDF7EF\] {
+  background-color: #0f1422 !important;
+}
+
+html.dark .bg-white:not(.tool-cta-btn) {
+  background-color: #171e31 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-\[\#FAF6F0\],
+html.dark .bg-\[\#FAF0E1\],
+html.dark .bg-\[\#FDF7EF\] {
+  background-color: #1e2740 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .bg-\[\#F2ECFB\] {
+  background-color: #211f38 !important;
+}
+
+html.dark .bg-\[\#EDF5F2\] {
+  background-color: #162a2a !important;
+}
+
+html.dark .text-black,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-\[\#171D2F\] {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-\[\#333C4D\],
+html.dark .text-\[\#4B5565\] {
+  color: #cbd5e1 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .border-orange-200,
+html.dark .border-orange-200\/60,
+html.dark .border-orange-100 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .prose li,
+html.dark .editor-content li,
+html.dark article li {
+  color: #e2e8f0 !important;
+}
+
+html.dark .prose a,
+html.dark .editor-content a,
+html.dark article:not(.tool-directory-card) a {
+  color: #fb923c !important;
+}
+
+html.dark .prose a:hover,
+html.dark .editor-content a:hover,
+html.dark article:not(.tool-directory-card) a:hover {
+  color: #fdba74 !important;
+}
+
+/* Dark mode Table of Contents */
+html.dark .toc-box {
+  background-color: #1e2740 !important;
+}
+html.dark .toc-toggle {
+  background-color: #283352 !important;
+  color: #e2e8f0 !important;
+}
+html.dark article nav[aria-label="Table of Contents"] li,
+html.dark article nav[aria-label="Table of Contents"] a {
+  color: #cbd5e1 !important;
+}
+html.dark article nav[aria-label="Table of Contents"] a:hover {
+  color: #fb923c !important;
+}
+
+/* Dark mode Tables */
+html.dark table {
+  background-color: #171e31 !important;
+}
+html.dark th {
+  background-color: #1e2740 !important;
+  color: #f8fafc !important;
+  border-bottom: 2px solid #e8681c !important;
+}
+html.dark td {
+  color: #cbd5e1 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+html.dark tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+html.dark tbody tr:hover td {
+  background-color: rgba(232, 104, 28, 0.12) !important;
+}
+
+/* Dark mode FAQ Accordions */
+html.dark .article-faq-details {
+  background-color: #1e2740 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .article-faq-details summary:hover {
+  background-color: rgba(232, 104, 28, 0.08) !important;
+}
+html.dark .article-faq-details [itemprop="acceptedAnswer"] {
+  color: #cbd5e1 !important;
+}
+html.dark .article-faq-details [itemprop="text"] {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Dark mode Ask Question Box & Inputs */
+html.dark .ask-question-box {
+  background-color: #1e2740 !important;
+}
+html.dark .ask-input {
+  background-color: #0f1422 !important;
+  color: #f1f5f9 !important;
+}
+html.dark .ask-chip {
+  background-color: #171e31 !important;
+  color: #e2e8f0 !important;
+}
+html.dark .ask-chip:hover {
+  background-color: #e8681c !important;
+  color: #ffffff !important;
+}
+html.dark .ask-answer {
+  background-color: #171e31 !important;
+}
+html.dark .ask-chat-dialog input {
+  background-color: #0f1422 !important;
+  color: #f1f5f9 !important;
+}
+html.dark .ask-chat-dialog form {
+  background-color: #171e31 !important;
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Keep inputs inside dark interactive widgets readable */
+html.dark [data-widget-ui="true"] input,
+html.dark [data-widget-ui="true"] select,
+html.dark [data-widget-ui="true"] textarea {
+  background-color: #0f1422 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Author Box & AI Summary dark adjustments */
+html.dark #author-box > div {
+  background: #1e2740 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .ai-summary-content {
+  color: #e2e8f0 !important;
+}
+html.dark .ai-summary-content h3,
+html.dark .ai-summary-content strong {
+  color: #f8fafc !important;
+}
+html.dark .ai-summary-content p,
+html.dark .ai-summary-content li {
+  color: #cbd5e1 !important;
+}
+html.dark .ai-summary-content table {
+  background-color: #171e31 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark .ai-summary-content th {
+  background-color: #252f4d !important;
+  color: #fdba74 !important;
+}
+html.dark .ai-summary-content td {
+  color: #e2e8f0 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .ai-summary-content tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+html.dark .ai-summary-content blockquote {
+  background-color: #1e2740 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Preserve white text on orange primary buttons inside prose/articles */
+html.dark .tool-cta-btn,
+html.dark .tool-cta-btn:hover {
+  color: #ffffff !important;
+}
+html.dark .article-tool-card a.tool-title-link {
+  color: #f8fafc !important;
+}
+

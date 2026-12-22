@@ -120,8 +120,8 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
       {isOpen && (
         <div
           role="dialog"
-          aria-label="Ponin"
-          className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-white rounded-3xl shadow-2xl border border-black/[0.08] overflow-hidden flex flex-col"
+          aria-label="Ask"
+          className="ask-chat-dialog w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] bg-white rounded-3xl shadow-2xl border border-black/[0.08] overflow-hidden flex flex-col"
         >
           {/* Header */}
           <div className="bg-[#1A2138] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -131,7 +131,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
               </div>
               <div className="min-w-0">
                 <div className="font-bold text-sm leading-tight truncate">
-                  Ponin
+                  Ask
                 </div>
                 <div className="text-[11px] text-slate-300 truncate mt-0.5 font-normal">
                   {topicTitle}
@@ -244,9 +244,9 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        title="Ponin"
+        title="Ask"
         aria-expanded={isOpen}
-        aria-label="Ponin"
+        aria-label="Ask"
         className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold text-xs sm:text-sm shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
       >
         {isOpen ? (
@@ -254,7 +254,7 @@ export default function TopicChatbot({ topicTitle, topicContent = '' }: TopicCha
         ) : (
           <MessageCircle className="w-4 h-4 shrink-0" />
         )}
-        <span>Ponin</span>
+        <span>Ask</span>
       </button>
     </div>
   );

@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X, Home, Folder, Compass, ArrowUpRight, Wand2 } from 'lucide-react';
+import { Menu, X, Home, Folder, Compass, ArrowUpRight, Wand2, Moon, Sun } from 'lucide-react';
 
 const BASE_CATEGORIES = ['AI Guides', 'Image Tutorials', 'Video Tutorials', 'ChatGPT Guides'];
 
@@ -13,6 +13,27 @@ interface NavbarProps {
 
 export default function Navbar({ categories: initialCategories }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    };
+    syncTheme();
+    window.addEventListener('ath-theme-change', syncTheme);
+    return () => window.removeEventListener('ath-theme-change', syncTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', nextDark);
+    try {
+      localStorage.setItem('ath_theme', nextDark ? 'dark' : 'light');
+    } catch {}
+    setIsDark(nextDark);
+    window.dispatchEvent(new Event('ath-theme-change'));
+  };
+
   const categories = useMemo(
     () =>
       initialCategories && initialCategories.length > 0
@@ -22,11 +43,11 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
   );
 
   return (
-    <header className="sticky top-0 z-50 bg-[#E8681C] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-8">
+    <header className="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md text-[#171D2F] border-b border-black/[0.06] transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-          <div className="w-8 h-8 relative rounded-lg overflow-hidden bg-white/15 shrink-0">
+          <div className="w-8 h-8 relative rounded-lg overflow-hidden bg-[#FAF0E1] shrink-0">
             <Image
               src="/logo.png"
               alt="AI Tool Hindi Logo"
@@ -37,43 +58,53 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
               referrerPolicy="no-referrer"
             />
           </div>
-          <span className="font-bold text-base sm:text-lg tracking-tight text-white">
+          <span className="font-bold text-base sm:text-lg tracking-tight text-[#171D2F] dark:text-slate-100">
             AI Tool Hindi
           </span>
         </Link>
 
         {/* Zone 2: Clean Desktop Links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-white/90">
-          <Link href="/" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
+        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#333C4D] dark:text-slate-300">
+          <Link href="/" className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0">
             Home
           </Link>
           <Link
             href="/free-tools"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0"
           >
             Free Tools
           </Link>
           <Link
             href="/tools"
             rel="nofollow"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0"
           >
             AI Directory
           </Link>
           <Link
             href="/about-us"
-            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0"
           >
             About
           </Link>
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Hamburger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme Toggle + Single Primary Action + Mobile Hamburger */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+            className="p-2 rounded-xl text-[#333C4D] hover:bg-[#FAF0E1] hover:text-[#E8681C] dark:text-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            {isDark ? <Sun className="w-[18px] h-[18px] text-[#F59E0B]" /> : <Moon className="w-[18px] h-[18px]" />}
+          </button>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-white hover:bg-white/15 transition-colors cursor-pointer"
+            className="md:hidden p-2 rounded-xl text-[#171D2F] hover:bg-[#FAF0E1] dark:text-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -82,17 +113,17 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
 
           <Link
             href="/free-prompt-generator-online"
-            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#171D2F] bg-white rounded-xl hover:bg-[#FAF0E1] transition-colors whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#E8681C] rounded-xl hover:bg-[#D45A12] transition-colors whitespace-nowrap shrink-0"
           >
             <span>Prompt Generator</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#E8681C]" />
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white text-[#171D2F] border-b border-black/[0.08] px-5 py-4 space-y-1.5 shadow-xl max-h-[75vh] overflow-y-auto">
+        <div className="md:hidden bg-white dark:bg-[#171E31] text-[#171D2F] dark:text-slate-100 border-b border-black/[0.08] dark:border-white/10 px-5 py-4 space-y-1.5 shadow-xl max-h-[75vh] overflow-y-auto">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
