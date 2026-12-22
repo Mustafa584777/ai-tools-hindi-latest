@@ -18,6 +18,8 @@ import {
   Calendar,
   Video,
   Clock,
+  BookOpen,
+  Compass,
 } from 'lucide-react';
 
 // ============================================================================
@@ -1154,6 +1156,466 @@ export function AiTimetableBuilderWidget() {
   );
 }
 
+// ============================================================================
+// 7. 5-Part AI Photo Prompt Studio
+// ============================================================================
+type PhotoPreset = 'portrait' | 'cartoon' | 'product' | 'thumbnail';
+
+const PHOTO_PRESETS: Record<
+  PhotoPreset,
+  { label: string; styleText: string; lighting: string; defaultScene: string }
+> = {
+  portrait: {
+    label: 'Realistic Portrait',
+    styleText: 'ultra-realistic DSLR portrait photography, 85mm lens, shallow depth of field',
+    lighting: 'warm golden hour sunlight, natural skin texture, soft rim light',
+    defaultScene: 'Young Indian creator wearing a casual denim jacket at a modern rooftop cafe in Delhi',
+  },
+  cartoon: {
+    label: '3D Cartoon / Pixar',
+    styleText: 'cute 3D animated character render, smooth clay texture, expressive eyes, vibrant colors',
+    lighting: 'soft studio three-point lighting, clean rim glow',
+    defaultScene: 'Happy smiling Indian boy holding a glowing smartphone with floating AI icons',
+  },
+  product: {
+    label: 'Product Photo',
+    styleText: 'commercial luxury product photography, crisp macro focus, minimalist pedestal',
+    lighting: 'dramatic studio softbox lighting, subtle reflections',
+    defaultScene: 'Matte black wireless earbuds resting on warm sandstone with water droplets',
+  },
+  thumbnail: {
+    label: 'YouTube Thumbnail',
+    styleText: 'high-contrast editorial graphic scene, bold composition, crisp focal subject',
+    lighting: 'vibrant orange and cyan rim lighting, clean dark background for text space',
+    defaultScene: 'Surprised tech creator pointing towards a glowing futuristic holographic screen',
+  },
+};
+
+export function PhotoPromptStudioWidget() {
+  const [preset, setPreset] = useState<PhotoPreset>('portrait');
+  const [ratio, setRatio] = useState<'16:9' | '9:16' | '1:1'>('1:1');
+  const [scene, setScene] = useState('');
+  const [aiPrompt, setAiPrompt] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const info = PHOTO_PRESETS[preset];
+  const activeScene = scene.trim() || info.defaultScene;
+
+  const builtPrompt = useMemo(() => {
+    if (aiPrompt) return aiPrompt;
+    return `${activeScene}, ${info.styleText}, ${info.lighting}, sharp focus, 4K detailed composition, aspect ratio ${ratio}, clean natural hands and face, no watermark, no blurry text.`;
+  }, [aiPrompt, activeScene, info, ratio]);
+
+  const handlePolish = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Write one crisp, high-detail English image generation prompt (max 55 words) for Google Gemini, Leonardo AI, or Midjourney. Style: ${info.label}. Aspect ratio: ${ratio}. User idea: "${activeScene}". Follow Subject + Setting + Lighting + Camera/Style + Quality. Include negative guidance like no watermark/distorted hands. Output ONLY the prompt, zero em-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiPrompt(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(builtPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="5-Part AI Photo Prompt Studio"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#1A2138] text-white p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1 pb-4 border-b border-white/10">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B] flex items-center gap-1.5">
+          <ImageIcon className="w-3.5 h-3.5" />
+          <span>5-Part Photo Prompt Builder</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-white">
+          Apna Pro AI Photo Prompt 5 Seconds Me Banao
+        </h3>
+        <p className="!m-0 text-xs text-slate-300">
+          Style aur ratio pick karo, apna scene Hinglish me likho aur copy-ready prompt Gemini ya Leonardo me paste kar do.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(PHOTO_PRESETS) as PhotoPreset[]).map((key) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => {
+              setPreset(key);
+              setAiPrompt(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              preset === key ? 'bg-[#E8681C] text-white' : 'bg-white/10 text-slate-200 hover:bg-white/15'
+            }`}
+          >
+            {PHOTO_PRESETS[key].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="sm:col-span-2">
+          <label htmlFor="pp-scene" className="block text-xs font-semibold text-slate-300 mb-1.5">
+            Kya Photo Banani Hai? (Hindi/English me likho)
+          </label>
+          <input
+            id="pp-scene"
+            type="text"
+            value={scene}
+            onChange={(e) => {
+              setScene(e.target.value);
+              setAiPrompt(null);
+            }}
+            placeholder="Example: Chai peeta hua young freelancer mountain balcony par..."
+            className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+          />
+        </div>
+        <div>
+          <label htmlFor="pp-ratio" className="block text-xs font-semibold text-slate-300 mb-1.5">
+            Aspect Ratio
+          </label>
+          <select
+            id="pp-ratio"
+            value={ratio}
+            onChange={(e) => {
+              setRatio(e.target.value as '16:9' | '9:16' | '1:1');
+              setAiPrompt(null);
+            }}
+            className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+          >
+            <option value="1:1">1:1 (Instagram DP / Post)</option>
+            <option value="9:16">9:16 (Reels / Wallpaper)</option>
+            <option value="16:9">16:9 (YouTube Thumbnail)</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-[#232B45] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiPrompt ? 'AI Polished Prompt Ready' : 'Instant 5-Part Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handlePolish}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Polishing...' : 'AI Se Enhance Karo'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy Prompt'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {builtPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 8. Interactive AI Study Explainer & Active Recall Quiz Generator
+// ============================================================================
+type StudyMode = 'explain' | 'mcq' | 'notes';
+
+export function AiStudyQuizBuilderWidget() {
+  const [mode, setMode] = useState<StudyMode>('mcq');
+  const [level, setLevel] = useState('Class 10 / 12 Board');
+  const [topic, setTopic] = useState('');
+  const [output, setOutput] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const activeTopic = topic.trim() || 'Ohm Law in Physics';
+
+  const quickPrompt = useMemo(() => {
+    if (output) return output;
+    if (mode === 'explain') {
+      return `Mujhe "${activeTopic}" bilkul simple Hinglish me (${level} level) samjhao. Pehle 2 line ka easy meaning batao, phir ek real-life example do, aur last me 3 key points likho jo exam me yaad rahein.`;
+    }
+    if (mode === 'notes') {
+      return `"${activeTopic}" ke crisp short revision notes (${level} level) banao. Har bullet max 1 line ka ho, important formulas ya dates bold karo, aur end me 2 common exam mistakes add karo.`;
+    }
+    return `Mere liye "${activeTopic}" (${level} level) par 5 important MCQs banao. Pehle sirf questions aur 4 options dena, aur sabse niche answer key + 1 line ka simple reason likhna.`;
+  }, [output, mode, activeTopic, level]);
+
+  const handleRunAi = async () => {
+    setLoading(true);
+    try {
+      const instruction =
+        mode === 'explain'
+          ? `Explain "${activeTopic}" for a ${level} student in friendly conversational Hinglish. Give a 2-line simple meaning, 1 relatable everyday example, and 3 quick revision bullets. Strictly NO em-dashes or en-dashes.`
+          : mode === 'notes'
+          ? `Write crisp short revision notes on "${activeTopic}" for a ${level} student in simple Hinglish. Include 5 short bullets and 2 exam mistakes to avoid. Strictly NO em-dashes or en-dashes.`
+          : `Create 4 short exam-style MCQs on "${activeTopic}" for a ${level} student in simple Hinglish/English mix, with options A-D and a compact Answer Key at the bottom. Strictly NO em-dashes or en-dashes.`;
+
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'generate', prompt: instruction }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setOutput(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(quickPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Interactive AI Study Helper & Quiz Generator"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>Interactive AI Study Tutor</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          Kisi Bhi Chapter Ko Yahan Easy Samjho Ya Quiz Banao
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apna tough topic likho aur ek click me live Hinglish explanation, short notes ya practice MCQs generate karo.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {(
+          [
+            { id: 'explain', label: 'Easy Explain' },
+            { id: 'notes', label: 'Short Notes' },
+            { id: 'mcq', label: 'Practice MCQs' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => {
+              setMode(tab.id);
+              setOutput(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              mode === tab.id ? 'bg-[#E8681C] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="sm:col-span-2">
+          <input
+            type="text"
+            value={topic}
+            onChange={(e) => {
+              setTopic(e.target.value);
+              setOutput(null);
+            }}
+            placeholder="Topic likho (e.g. Photosynthesis, Pythagoras Theorem, 1857 Revolt)..."
+            className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+          />
+        </div>
+        <select
+          value={level}
+          onChange={(e) => {
+            setLevel(e.target.value);
+            setOutput(null);
+          }}
+          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+        >
+          <option value="Class 6-9">Class 6 to 9</option>
+          <option value="Class 10 / 12 Board">Class 10 / 12 Board</option>
+          <option value="College / B.Tech">College / Degree</option>
+          <option value="SSC / UPSC / Competitive">Competitive Exam</option>
+        </select>
+      </div>
+
+      <div className="rounded-xl bg-[#1A2138] text-white p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {output ? 'Live AI Tutor Answer' : 'Ready Study Prompt (Ya Seedha Answer Pao)'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleRunAi}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+              <span>{loading ? 'Solving...' : 'Abhi Answer Pao'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm text-slate-100 whitespace-pre-line leading-relaxed select-all">
+          {quickPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 9. Privacy-Safe AI Kundali Prompt Builder
+// ============================================================================
+type KundaliFocus = 'career' | 'marriage' | 'study' | 'finance';
+
+const KUNDALI_FOCUS_LABELS: Record<KundaliFocus, { label: string; angle: string }> = {
+  career: {
+    label: 'Career & Job',
+    angle: '10th house (karma), current Mahadasha/Antardasha, job vs business fit aur agle 12 months ke practical opportunities',
+  },
+  marriage: {
+    label: 'Marriage & Match',
+    angle: '7th house, Venus/Jupiter placement, compatibility strengths aur relationship communication ke practical tips',
+  },
+  study: {
+    label: 'Study & Focus',
+    angle: '4th aur 5th house, Mercury strength, distraction habits kam karne ke simple daily routines aur best stream focus',
+  },
+  finance: {
+    label: 'Money & Growth',
+    angle: '2nd aur 11th house, saving habits, risky decisions kab avoid karein aur steady income build karne ki direction',
+  },
+};
+
+export function AiKundaliPromptBuilderWidget() {
+  const [focus, setFocus] = useState<KundaliFocus>('career');
+  const [customChart, setCustomChart] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const info = KUNDALI_FOCUS_LABELS[focus];
+  const generatedPrompt = useMemo(() => {
+    const chartPlaceholder =
+      customChart.trim() ||
+      '[Apna Lagna, Rashi, Nakshatra aur current Mahadasha yahan paste karo]';
+    return `Mere paas Vedic Kundali chart data hai: ${chartPlaceholder}.
+Mujhe simple aur realistic Hinglish me "${info.label}" ke baare me guide karo.
+Focus areas: ${info.angle}.
+Koi darane wali prediction ya mehenge upay mat batana. Sirf clear strengths, dhyan rakhne wali baatein aur 3 practical habits do jo main follow kar sakun.`;
+  }, [focus, customChart, info]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Privacy-Safe AI Kundali Prompt Builder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5" />
+          <span>Safe Kundali Prompt Builder</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          Sahi AI Astrology Prompt 1 Click Me Banao
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apni private birth details kisi random box me dene ke bajay, apna topic pick karo aur clean prompt ChatGPT ya Gemini me copy karo.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(KUNDALI_FOCUS_LABELS) as KundaliFocus[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setFocus(k)}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              focus === k ? 'bg-[#E8681C] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {KUNDALI_FOCUS_LABELS[k].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl bg-white p-4 space-y-2.5">
+        <div className="text-xs font-bold text-[#171D2F]">Optional: Apna Lagna / Rashi Note Add Karein</div>
+        <input
+          type="text"
+          value={customChart}
+          onChange={(e) => setCustomChart(e.target.value)}
+          placeholder="Example: Mesh Lagna, Vrishabh Rashi, Shani Mahadasha..."
+          className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FAF7F2] text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+        />
+        <p className="!m-0 text-[11px] text-[#64748B]">
+          Tip: Exact date, time aur city daalne se pehle kisi free Kundali app se planetary chart nikal kar paste karna zyada accurate result deta hai.
+        </p>
+      </div>
+
+      <div className="rounded-xl bg-[#1A2138] text-white p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">Copy-Ready Astrology Prompt</span>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+          >
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied!' : 'Copy Prompt'}</span>
+          </button>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {generatedPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export function renderSeoClusterWidget(widgetId: string) {
   switch (widgetId) {
     case 'ai-voice-monetize-checker':
@@ -1168,6 +1630,12 @@ export function renderSeoClusterWidget(widgetId: string) {
       return <VideoEarningCalculatorWidget />;
     case 'ai-timetable-builder':
       return <AiTimetableBuilderWidget />;
+    case 'photo-prompt-studio':
+      return <PhotoPromptStudioWidget />;
+    case 'ai-study-quiz-builder':
+      return <AiStudyQuizBuilderWidget />;
+    case 'ai-kundali-prompt-builder':
+      return <AiKundaliPromptBuilderWidget />;
     default:
       return null;
   }
