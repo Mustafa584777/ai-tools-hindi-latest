@@ -20,6 +20,8 @@ import {
   Clock,
   BookOpen,
   Compass,
+  Languages,
+  Music,
 } from 'lucide-react';
 
 // ============================================================================
@@ -1538,7 +1540,7 @@ export function AiKundaliPromptBuilderWidget() {
 Mujhe simple aur realistic Hinglish me "${info.label}" ke baare me guide karo.
 Focus areas: ${info.angle}.
 Koi darane wali prediction ya mehenge upay mat batana. Sirf clear strengths, dhyan rakhne wali baatein aur 3 practical habits do jo main follow kar sakun.`;
-  }, [focus, customChart, info]);
+  }, [customChart, info]);
 
   const handleCopy = async () => {
     try {
@@ -1616,6 +1618,489 @@ Koi darane wali prediction ya mehenge upay mat batana. Sirf clear strengths, dhy
   );
 }
 
+// ============================================================================
+// 10. AI English Speaking Partner & Roleplay Builder
+// ============================================================================
+type EnglishGoal = 'daily' | 'interview' | 'office' | 'grammar';
+
+const ENGLISH_SCENARIOS: Record<
+  EnglishGoal,
+  { label: string; promptIntro: string; sampleReply: string }
+> = {
+  daily: {
+    label: 'Daily Conversation',
+    promptIntro: 'Act as my friendly English speaking buddy. Ask me 1 easy daily life question at a time, wait for my reply, gently fix my grammar mistake in simple words, and then ask the next question.',
+    sampleReply: 'Tip: ChatGPT app me Headphone / Voice icon dabakar roz 10 minute bina hesitation bolo.',
+  },
+  interview: {
+    label: 'Job Interview Prep',
+    promptIntro: 'Act as a polite HR interviewer taking my job interview. Ask 1 interview question at a time, rate my spoken answer out of 10, and show me a cleaner, more confident way to say the exact same answer.',
+    sampleReply: 'Tip: Pehle apna introduction ("Tell me about yourself") voice mode me practice karo.',
+  },
+  office: {
+    label: 'Office & Client Calls',
+    promptIntro: 'Pretend to be my team manager or international client on a Zoom call. Keep the English polite and practical. Correct awkward sentences softly and teach 2 better office phrases after every 3 replies.',
+    sampleReply: 'Tip: Short sentences ("Could we schedule...", "Let me clarify...") fluency jaldi badhate hain.',
+  },
+  grammar: {
+    label: 'Sentence Fixer',
+    promptIntro: 'Below is my English/Hinglish sentence. Fix the grammar, give 1 casual natural version and 1 polite professional version, and explain the main mistake in 1 simple Hinglish line:',
+    sampleReply: 'Tip: Roz apni 5 WhatsApp chats ya emails AI se polish karwane se writing tez hoti hai.',
+  },
+};
+
+export function EnglishSpeakingPartnerWidget() {
+  const [goal, setGoal] = useState<EnglishGoal>('daily');
+  const [userText, setUserText] = useState('');
+  const [aiResult, setAiResult] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const info = ENGLISH_SCENARIOS[goal];
+  const fullPrompt = useMemo(() => {
+    if (aiResult) return aiResult;
+    const customPart = userText.trim()
+      ? `\n\nMy topic / sentence: "${userText.trim()}"`
+      : '\n\nMy current level: Beginner (Hinglish comfortable). Start with Question 1 now.';
+    return `${info.promptIntro}${customPart}`;
+  }, [aiResult, info, userText]);
+
+  const handlePracticeNow = async () => {
+    setLoading(true);
+    try {
+      const target = userText.trim() || 'I wants to improve my spoken English for better job.';
+      const instruction =
+        goal === 'grammar'
+          ? `Correct this sentence: "${target}". Give (1) Corrected Natural English, (2) Formal Office Version, and (3) 1-line simple Hinglish explanation of the mistake. Zero em-dashes.`
+          : `Give a short 4-line English speaking practice dialogue for "${info.label}" about "${target}" plus 2 easy vocabulary phrases with simple Hindi meanings. Keep it friendly and beginner-friendly, zero em-dashes.`;
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'generate', prompt: instruction }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiResult(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(fullPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Interactive AI English Speaking Partner"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#1A2138] text-white p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1 pb-4 border-b border-white/10">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B] flex items-center gap-1.5">
+          <Languages className="w-3.5 h-3.5" />
+          <span>Interactive AI English Coach</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-white">
+          Apna Sentence Fix Karo Ya Live Speaking Prompt Pao
+        </h3>
+        <p className="!m-0 text-xs text-slate-300">
+          Apna goal select karo, koi tooti-phooti English line likho aur instant natural upgrade + ChatGPT roleplay prompt pao.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(ENGLISH_SCENARIOS) as EnglishGoal[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => {
+              setGoal(k);
+              setAiResult(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              goal === k ? 'bg-[#E8681C] text-white' : 'bg-white/10 text-slate-200 hover:bg-white/15'
+            }`}
+          >
+            {ENGLISH_SCENARIOS[k].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="eng-input" className="block text-xs font-semibold text-slate-300">
+          Apni English Line Ya Topic Likho (Optional)
+        </label>
+        <input
+          id="eng-input"
+          type="text"
+          value={userText}
+          onChange={(e) => {
+            setUserText(e.target.value);
+            setAiResult(null);
+          }}
+          placeholder="Example: Yesterday I go to office late because traffic..."
+          className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+        />
+        <p className="!m-0 text-[11px] text-slate-300/90">{info.sampleReply}</p>
+      </div>
+
+      <div className="rounded-xl bg-[#232B45] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiResult ? 'Live AI Coach Feedback' : 'Copy-Paste Roleplay Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handlePracticeNow}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Checking...' : 'Live Practice / Fix'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {fullPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 11. Gemini AI Music & Lyria Prompt Builder
+// ============================================================================
+type MusicGenre = 'lofi' | 'bollywood' | 'rap' | 'cinematic';
+
+const MUSIC_GENRES: Record<
+  MusicGenre,
+  { label: string; template: string }
+> = {
+  lofi: {
+    label: 'Lo-Fi Study Chill',
+    template: 'Warm chill Lo-Fi beats, 75 BPM, soft electric piano chords, gentle vinyl crackle, mellow sub-bass, calming late-night study vibe, instrumental track.',
+  },
+  bollywood: {
+    label: 'Desi Acoustic / Pop',
+    template: 'Modern Indian acoustic pop, 95 BPM, warm acoustic guitar strumming with subtle tabla groove and soft flute melody, uplifting romantic monsoon mood.',
+  },
+  rap: {
+    label: 'Desi Hip-Hop / Beat',
+    template: 'Hard-hitting Desi hip-hop trap beat, 130 BPM, punchy 808 bass, crisp hi-hats, subtle sitar riff sample, confident energetic gym/reel vibe.',
+  },
+  cinematic: {
+    label: 'Reels Cinematic BG',
+    template: 'Epic cinematic motivational background track, 110 BPM, building ambient synth pads, deep drums, emotional piano bridge, clean 30-second loop feel.',
+  },
+};
+
+export function GeminiMusicPromptBuilderWidget() {
+  const [genre, setGenre] = useState<MusicGenre>('lofi');
+  const [mood, setMood] = useState('Calm & Focused');
+  const [idea, setIdea] = useState('');
+  const [aiTrack, setAiTrack] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const builtPrompt = useMemo(() => {
+    if (aiTrack) return aiTrack;
+    const base = MUSIC_GENRES[genre].template;
+    const extra = idea.trim() ? ` Theme: ${idea.trim()}.` : '';
+    return `Create a 30-second music track in style: ${base} Mood: ${mood}.${extra}`;
+  }, [aiTrack, genre, mood, idea]);
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    try {
+      const themeText = idea.trim() || 'late night coding and rain outside window';
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Write 1 crisp AI music generation prompt (Genre: ${MUSIC_GENRES[genre].label}, Mood: ${mood}, Theme: "${themeText}") for Google Gemini Lyria / Suno AI, followed by 4 short Hinglish/English hook lines of sample lyrics if applicable. Zero em-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiTrack(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(builtPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Gemini AI Music Prompt Builder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <Music className="w-3.5 h-3.5" />
+          <span>Interactive AI Music Prompt Builder</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          Gemini &amp; Lyria Ke Liye Clean Music Prompt Banao
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apna genre aur mood select karo, phir copy-ready music prompt Gemini ya Suno me paste karke turant audio banao.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(MUSIC_GENRES) as MusicGenre[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => {
+              setGenre(k);
+              setAiTrack(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              genre === k ? 'bg-[#E8681C] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {MUSIC_GENRES[k].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="sm:col-span-2">
+          <input
+            type="text"
+            value={idea}
+            onChange={(e) => {
+              setIdea(e.target.value);
+              setAiTrack(null);
+            }}
+            placeholder="Track theme likho (e.g. Travel reel, monsoon drive, podcast intro)..."
+            className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+          />
+        </div>
+        <select
+          value={mood}
+          onChange={(e) => {
+            setMood(e.target.value);
+            setAiTrack(null);
+          }}
+          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+        >
+          <option value="Calm & Focused">Mood: Calm</option>
+          <option value="Happy & Uplifting">Mood: Happy</option>
+          <option value="High Energy & Bold">Mood: Energetic</option>
+          <option value="Emotional & Soft">Mood: Emotional</option>
+        </select>
+      </div>
+
+      <div className="rounded-xl bg-[#1A2138] text-white p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiTrack ? 'Custom AI Music Prompt + Lyrics' : 'Ready Gemini Music Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGenerate}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Composing...' : 'AI Se Lyrics + Prompt Pao'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {builtPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 12. Hinglish-to-Pro Gemini Photo Prompt Converter
+// ============================================================================
+type GeminiPhotoMood = 'selfie' | 'festival' | 'street' | 'cinematic';
+
+const GEMINI_PHOTO_STYLES: Record<
+  GeminiPhotoMood,
+  { label: string; suffix: string; sampleIdea: string }
+> = {
+  selfie: {
+    label: 'Selfie Upgrade',
+    suffix: 'keep my face 100% identical to uploaded photo, natural skin pores, 85mm DSLR bokeh, soft golden sunlight, editorial portrait',
+    sampleIdea: 'Boy standing on modern cafe rooftop during sunset wearing clean black jacket',
+  },
+  festival: {
+    label: 'Desi Festival Look',
+    suffix: 'traditional embroidered kurta look, warm marigold flower bokeh and glowing diyas in background, authentic Indian lighting, 4K sharp details',
+    sampleIdea: 'Happy Indian youth celebrating Diwali on decorated terrace at twilight',
+  },
+  street: {
+    label: 'Urban Street Style',
+    suffix: 'candid 35mm street photography, crisp shadows, natural reflections, rainy evening neon glow, photorealistic textures',
+    sampleIdea: 'Creator walking through colorful Jaipur market holding vintage camera',
+  },
+  cinematic: {
+    label: 'Cinematic Hero Shot',
+    suffix: 'dramatic rim lighting, shallow depth of field, movie still color grading, ultra-sharp eyes, clean hands and natural posture, no watermark',
+    sampleIdea: 'Focused coder working in dark minimalist studio with warm desk lamp',
+  },
+};
+
+export function GeminiPhotoConverterWidget() {
+  const [mood, setMood] = useState<GeminiPhotoMood>('selfie');
+  const [idea, setIdea] = useState('');
+  const [aiPrompt, setAiPrompt] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const preset = GEMINI_PHOTO_STYLES[mood];
+  const finalPrompt = useMemo(() => {
+    if (aiPrompt) return aiPrompt;
+    const rawIdea = idea.trim() || preset.sampleIdea;
+    return `${rawIdea}, ${preset.suffix}.`;
+  }, [aiPrompt, idea, preset]);
+
+  const handleConvert = async () => {
+    setLoading(true);
+    try {
+      const rawIdea = idea.trim() || preset.sampleIdea;
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Convert this Hinglish/English photo idea into 1 clean, high-converting Google Gemini image prompt (max 55 words) in English with exact lighting, lens, framing, and policy-safe wording (no celebrity names, no watermark). Style preset: ${preset.label}. Idea: "${rawIdea}". Output ONLY the prompt, zero em-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiPrompt(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(finalPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Hinglish to Gemini Photo Prompt Converter"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#1A2138] text-white p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1 pb-4 border-b border-white/10">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B] flex items-center gap-1.5">
+          <Wand2 className="w-3.5 h-3.5" />
+          <span>Hinglish-to-Gemini Prompt Converter</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-white">
+          Apne Simple Idea Ko Pro Gemini Photo Prompt Me Badlo
+        </h3>
+        <p className="!m-0 text-xs text-slate-300">
+          Bas Hinglish me batao kaisi photo chahiye, yeh converter magic camera &amp; lighting keywords khud add kar dega.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(GEMINI_PHOTO_STYLES) as GeminiPhotoMood[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => {
+              setMood(k);
+              setAiPrompt(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              mood === k ? 'bg-[#E8681C] text-white' : 'bg-white/10 text-slate-200 hover:bg-white/15'
+            }`}
+          >
+            {GEMINI_PHOTO_STYLES[k].label}
+          </button>
+        ))}
+      </div>
+
+      <input
+        type="text"
+        value={idea}
+        onChange={(e) => {
+          setIdea(e.target.value);
+          setAiPrompt(null);
+        }}
+        placeholder="Example: Meri selfie ko royal wedding palace background aur warm light me banao..."
+        className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+      />
+
+      <div className="rounded-xl bg-[#232B45] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiPrompt ? 'Pro Converted Gemini Prompt' : 'Instant Upgraded Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleConvert}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Converting...' : 'AI Se Pro Convert Karo'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy Prompt'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {finalPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export function renderSeoClusterWidget(widgetId: string) {
   switch (widgetId) {
     case 'ai-voice-monetize-checker':
@@ -1636,6 +2121,12 @@ export function renderSeoClusterWidget(widgetId: string) {
       return <AiStudyQuizBuilderWidget />;
     case 'ai-kundali-prompt-builder':
       return <AiKundaliPromptBuilderWidget />;
+    case 'english-speaking-partner':
+      return <EnglishSpeakingPartnerWidget />;
+    case 'gemini-music-prompt-builder':
+      return <GeminiMusicPromptBuilderWidget />;
+    case 'gemini-photo-prompt-converter':
+      return <GeminiPhotoConverterWidget />;
     default:
       return null;
   }
