@@ -97,9 +97,31 @@ export default function HomeViewClient({
     });
   }, [posts, searchQuery, activeCategory]);
 
-  const showcaseImages = useMemo(
-    () => posts.filter((p) => p.image).slice(0, 2),
-    [posts]
+  const showcaseCards = useMemo(
+    () => [
+      {
+        id: 'learn-ai',
+        label: 'Learn AI',
+        href: '/ai-se-english-kaise-sikhe/',
+        image: '/wp-content/uploads/2026/05/AI-Se-English-Kaise-Sikhe-1024x683.webp',
+        alt: 'Learn AI step by step guides in Hindi',
+      },
+      {
+        id: 'explore-tools',
+        label: 'Explore Tools',
+        href: '/tools/',
+        image: '/wp-content/uploads/2026/12/deepseek-workflow-guide.jpg',
+        alt: 'Explore curated AI tools directory',
+      },
+      {
+        id: 'trending-prompts',
+        label: 'Trending Prompts',
+        href: '/free-prompt-generator-online/',
+        image: '/wp-content/uploads/2026/12/sheru-bhai-ai-photo-thumbnail.webp',
+        alt: 'Trending AI photo and video prompts',
+      },
+    ],
+    []
   );
 
   return (
@@ -107,8 +129,8 @@ export default function HomeViewClient({
       <Navbar categories={categories} />
 
       <main className="flex-1">
-        {/* Clean Editorial Warm-Canvas Hero */}
-        <section className="bg-[#FDF7EF] py-12 sm:py-16 md:py-20 px-4 sm:px-6">
+        {/* Clean Editorial Warm-Canvas Hero (pure white on mobile) */}
+        <section className="bg-white md:bg-[#FDF7EF] py-8 sm:py-16 md:py-20 px-4 sm:px-6">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5 text-left">
               <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
@@ -172,35 +194,33 @@ export default function HomeViewClient({
               </div>
             </div>
 
-            {/* Clean Editorial Photo Preview Stack */}
-            {showcaseImages.length > 0 && (
-              <div className="lg:col-span-5 grid grid-cols-2 gap-3.5 items-end">
-                {showcaseImages.map((item, idx) => (
-                  <Link
-                    key={item.id}
-                    href={`/${item.slug}`}
-                    className={`group block bg-white p-2 rounded-2xl shadow-[0_12px_32px_rgba(23,29,47,0.08)] transition-transform duration-200 hover:-translate-y-1 ${
-                      idx === 1 ? 'translate-y-4' : ''
-                    }`}
-                  >
-                    <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FAF0E1]">
-                      <BlogImage
-                        src={item.image}
-                        alt={item.imageAlt || item.title}
-                        fill
-                        sizes="(max-width: 1024px) 45vw, 240px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
+            {/* Clean 3-Card Polaroid Preview Strip */}
+            <div className="lg:col-span-5 grid grid-cols-3 gap-2.5 sm:gap-3.5 items-end">
+              {showcaseCards.map((card, idx) => (
+                <Link
+                  key={card.id}
+                  href={card.href}
+                  className={`group block bg-white p-1.5 sm:p-2 rounded-2xl shadow-[0_10px_28px_rgba(23,29,47,0.08)] border border-black/[0.04] md:border-0 transition-transform duration-200 hover:-translate-y-1 ${
+                    idx === 1 ? '-translate-y-2 sm:-translate-y-3' : ''
+                  }`}
+                >
+                  <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FAF0E1]">
+                    <BlogImage
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 1024px) 30vw, 180px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="px-1 pt-2 pb-0.5 text-center">
+                    <div className="text-[11px] sm:text-xs font-bold text-[#171D2F] leading-tight">
+                      {card.label}
                     </div>
-                    <div className="px-2 pt-2.5 pb-1">
-                      <div className="text-[11px] font-bold text-[#171D2F] line-clamp-1">
-                        {item.category}
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

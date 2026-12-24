@@ -263,18 +263,18 @@ export default function ArticleViewClient({
     <>
       <Navbar categories={categories} />
 
-      <main className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 md:py-12 space-y-6 sm:space-y-8 w-full max-w-full overflow-hidden">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-black hover:text-orange-600 transition-colors">
+      <main className="flex-1 max-w-7xl mx-auto px-0 md:px-6 py-4 md:py-10 lg:py-12 space-y-4 md:space-y-8 w-full max-w-full overflow-hidden bg-white md:bg-transparent">
+        <Link href="/" className="inline-flex items-center gap-2 px-4 md:px-0 text-sm font-bold text-black hover:text-orange-600 transition-colors">
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
         </Link>
 
         {/* 2-Column Desktop Layout (Article main + Right Sidebar for Related Articles) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
           {/* Main Article Column */}
           <div className="md:col-span-8 space-y-6 w-full max-w-full overflow-hidden">
-            <article className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 overflow-hidden shadow-sm w-full max-w-full">
-              <div className="px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 pb-2 space-y-2">
+            <article className="bg-white rounded-none md:rounded-3xl border-0 md:border md:border-slate-200 overflow-hidden shadow-none md:shadow-sm w-full max-w-full">
+              <div className="px-4 md:px-8 pt-2 md:pt-6 pb-2 space-y-2">
                 <span className="inline-block px-3.5 py-1 bg-orange-50 text-orange-700 font-bold text-xs rounded-full border border-orange-200">
                   {post.category}
                 </span>
@@ -283,7 +283,7 @@ export default function ArticleViewClient({
                 </h1>
               </div>
 
-              <div className="px-4 sm:px-6 md:px-8 pb-6 sm:pb-8 pt-0 space-y-4 sm:space-y-6">
+              <div className="px-4 md:px-8 pb-6 md:pb-8 pt-0 space-y-4 sm:space-y-6">
                 {/* Metadata bar */}
                 <div className="flex flex-row items-center justify-between gap-1.5 sm:gap-2 py-2 sm:py-3 text-[9px] sm:text-xs text-black font-medium">
                   <div className="flex items-center gap-1.5 sm:gap-4 flex-nowrap overflow-x-auto min-w-0 whitespace-nowrap">
@@ -427,8 +427,8 @@ export default function ArticleViewClient({
           </div>
 
           {/* Right Sidebar (Desktop aside tag containing 6 related articles) */}
-          <aside className="md:col-span-4 space-y-6 w-full">
-            <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <aside className="md:col-span-4 space-y-6 w-full px-4 md:px-0">
+            <div className="bg-white rounded-none md:rounded-3xl border-0 md:border md:border-slate-200 p-0 md:p-5 shadow-none md:shadow-sm space-y-4">
               <h3 className="font-extrabold text-black text-base border-b border-slate-100 pb-3">
                 Related Articles
               </h3>

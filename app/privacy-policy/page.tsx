@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
       <Navbar />
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-6">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight">Privacy Policy</h1>
-        <p className="text-sm text-slate-500 font-medium">Last updated: October 2026</p>
+        <p className="text-sm text-slate-500 font-medium">Last updated: December 2026</p>
 
         <div className="prose prose-slate max-w-none text-black font-medium leading-relaxed space-y-6 text-base sm:text-lg">
           <p>
@@ -46,6 +46,23 @@ export default function PrivacyPolicyPage() {
             <li>To analyze website usage and improve our content and services.</li>
             <li>To prevent fraud, protect the security of our website, and comply with legal obligations.</li>
           </ul>
+
+          <h2 className="text-2xl font-bold text-black pt-4">Microsoft Clarity &amp; Third-Party Analytics</h2>
+          <p>
+            We partner with <strong>Microsoft Clarity</strong> and Google Analytics to capture how you use and interact with our website through behavioral metrics, heatmaps, and session replay to improve and optimize our tutorials and user experience. Website usage data is captured using first- and third-party cookies and other tracking technologies to determine the popularity of articles and online activity. Additionally, we use this information for site optimization, fraud and security purposes, and improving readability.
+          </p>
+          <p>
+            Microsoft Clarity does not sell your personal information and applies automated masking for sensitive inputs. For more information about how Microsoft collects and uses your data, visit the{' '}
+            <a
+              href="https://www.microsoft.com/privacy/privacystatement"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-orange-600 underline font-bold hover:text-orange-700"
+            >
+              Microsoft Privacy Statement
+            </a>
+            .
+          </p>
 
           <h2 className="text-2xl font-bold text-black pt-4">Data Sharing and Disclosure</h2>
           <p>

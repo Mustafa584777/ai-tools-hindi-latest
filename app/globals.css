@@ -696,3 +696,143 @@ html.dark .article-tool-card a.tool-title-link {
   color: #f8fafc !important;
 }
 
+/* Mobile Pure White Seamless Article Canvas */
+@media (max-width: 767px) {
+  html:not(.dark) body {
+    background-color: #ffffff !important;
+  }
+  html:not(.dark) main {
+    background-color: #ffffff !important;
+  }
+  article {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html.dark article {
+    background-color: #0f1422 !important;
+  }
+  html.dark main {
+    background-color: #0f1422 !important;
+  }
+}
+
+/* Seamless Flat Interactive Elements (Remove outer & nested box borders, tinted backgrounds, and redundant padding) */
+[data-widget-ui="true"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  color: #171D2F !important;
+}
+
+[data-widget-ui="true"] > div,
+[data-widget-ui="true"] div[class*="border"],
+[data-widget-ui="true"] div[class*="bg-orange-50"],
+[data-widget-ui="true"] div[class*="bg-amber-50"],
+[data-widget-ui="true"] div[class*="bg-slate-50"],
+[data-widget-ui="true"] div[class*="bg-slate-100"],
+[data-widget-ui="true"] div[class*="bg-emerald-50"],
+[data-widget-ui="true"] div[class*="bg-white"] {
+  border-color: transparent !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Keep readable dark text on flattened root/header/steps of formerly dark-bg widgets */
+[data-widget-ui="true"] > div h3,
+[data-widget-ui="true"] > div .text-white,
+[data-widget-ui="true"] > div .text-slate-200,
+[data-widget-ui="true"] > div .text-slate-300 {
+  color: #171D2F !important;
+}
+[data-widget-ui="true"] > div p.text-slate-300,
+[data-widget-ui="true"] > div .text-slate-300 {
+  color: #4B5565 !important;
+}
+
+/* Keep interactive prompt/code preview blocks dark & legible */
+[data-widget-ui="true"] div[class*="bg-[#1A2138]"],
+[data-widget-ui="true"] div[class*="bg-[#232B45]"],
+[data-widget-ui="true"] div[class*="bg-slate-900"],
+[data-widget-ui="true"] div[class*="bg-slate-950"] {
+  background-color: #1A2138 !important;
+  color: #f8fafc !important;
+  padding: 0.875rem !important;
+  border-radius: 0.75rem !important;
+}
+[data-widget-ui="true"] div[class*="bg-[#1A2138]"] p,
+[data-widget-ui="true"] div[class*="bg-[#232B45]"] p,
+[data-widget-ui="true"] div[class*="bg-slate-900"] p,
+[data-widget-ui="true"] div[class*="bg-slate-950"] p,
+[data-widget-ui="true"] div[class*="bg-[#1A2138]"] span.text-white,
+[data-widget-ui="true"] div[class*="bg-[#232B45]"] span.text-white {
+  color: #f8fafc !important;
+}
+
+/* Keep orange/navy buttons high contrast */
+[data-widget-ui="true"] button {
+  box-shadow: none !important;
+}
+[data-widget-ui="true"] button[class*="bg-[#E8681C]"],
+[data-widget-ui="true"] button[class*="bg-orange-600"],
+[data-widget-ui="true"] button[class*="bg-[#1A2138]"],
+[data-widget-ui="true"] button[class*="bg-slate-900"],
+[data-widget-ui="true"] button[class*="bg-slate-950"] {
+  color: #ffffff !important;
+}
+[data-widget-ui="true"] button[class*="bg-white/10"],
+[data-widget-ui="true"] button[class*="bg-white/15"] {
+  background-color: #f1f5f9 !important;
+  color: #171D2F !important;
+}
+[data-widget-ui="true"] div[class*="bg-[#1A2138]"] button[class*="bg-white/15"],
+[data-widget-ui="true"] div[class*="bg-[#232B45]"] button[class*="bg-white/15"] {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+[data-widget-ui="true"] input,
+[data-widget-ui="true"] select,
+[data-widget-ui="true"] textarea {
+  border: 1px solid rgba(23, 29, 47, 0.14) !important;
+  background-color: #ffffff !important;
+  color: #171D2F !important;
+}
+
+html.dark [data-widget-ui="true"] {
+  color: #f1f5f9 !important;
+}
+html.dark [data-widget-ui="true"] > div h3,
+html.dark [data-widget-ui="true"] > div .text-white,
+html.dark [data-widget-ui="true"] h3,
+html.dark [data-widget-ui="true"] strong {
+  color: #f8fafc !important;
+}
+html.dark [data-widget-ui="true"] > div p,
+html.dark [data-widget-ui="true"] > div .text-slate-300,
+html.dark [data-widget-ui="true"] p,
+html.dark [data-widget-ui="true"] li,
+html.dark [data-widget-ui="true"] label {
+  color: #cbd5e1 !important;
+}
+html.dark [data-widget-ui="true"] input,
+html.dark [data-widget-ui="true"] select,
+html.dark [data-widget-ui="true"] textarea {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background-color: #171e31 !important;
+  color: #f1f5f9 !important;
+}
+html.dark [data-widget-ui="true"] button[class*="bg-white/10"],
+html.dark [data-widget-ui="true"] button[class*="bg-white/15"] {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+}
+
