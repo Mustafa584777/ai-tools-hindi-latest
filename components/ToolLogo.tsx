@@ -40,7 +40,7 @@ export default function ToolLogo({ tool, size = 'md' }: ToolLogoProps) {
         style={{ backgroundColor: tool.accentColor || '#ea580c' }}
         aria-hidden="true"
       >
-        {tool.logoText || tool.name.slice(0, 2).toUpperCase()}
+        {tool.logoText || (typeof tool.name === 'string' && tool.name.trim() ? tool.name : 'AI').slice(0, 2).toUpperCase()}
       </div>
     );
   }

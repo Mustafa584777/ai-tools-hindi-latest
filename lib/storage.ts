@@ -53,12 +53,12 @@ export function getCachedAdminPostsSync(): BlogPost[] {
     const deletedKeys = getPendingDeletedPostKeys();
     return parsed
       .filter((p) => {
-        if (!p || !p.slug) return false;
+        if (!p || typeof p !== 'object' || typeof p.slug !== 'string' || !p.slug.trim()) return false;
         const slugKey = p.slug.toLowerCase();
-        const idKey = (p.id || '').toLowerCase();
+        const idKey = typeof p.id === 'string' ? p.id.toLowerCase() : '';
         return !deletedKeys.has(slugKey) && (!idKey || !deletedKeys.has(idKey));
       })
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
   } catch {
     return [];
   }
@@ -74,8 +74,10 @@ export function getCachedAdminCategoriesSync(): LocalCategorySettings | null {
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.customCategories)) {
       return {
-        customCategories: parsed.customCategories,
-        deletedCategories: Array.isArray(parsed.deletedCategories) ? parsed.deletedCategories : [],
+        customCategories: parsed.customCategories.filter((c: unknown): c is string => typeof c === 'string'),
+        deletedCategories: Array.isArray(parsed.deletedCategories)
+          ? parsed.deletedCategories.filter((c: unknown): c is string => typeof c === 'string')
+          : [],
       };
     }
   } catch {}
@@ -161,8 +163,10 @@ export function getPendingCategoriesLocal(): LocalCategorySettings | null {
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.customCategories)) {
       return {
-        customCategories: parsed.customCategories,
-        deletedCategories: Array.isArray(parsed.deletedCategories) ? parsed.deletedCategories : [],
+        customCategories: parsed.customCategories.filter((c: unknown): c is string => typeof c === 'string'),
+        deletedCategories: Array.isArray(parsed.deletedCategories)
+          ? parsed.deletedCategories.filter((c: unknown): c is string => typeof c === 'string')
+          : [],
         updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : undefined,
       };
     }

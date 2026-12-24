@@ -121,7 +121,25 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/((?!api|sw\\.js|_next/webpack-hmr|__nextjs).*)',
+        source: '/admin-panel/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/admin/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/((?!api|admin|sw\\.js|_next/webpack-hmr|__nextjs).*)',
         headers: [
           {
             key: 'Cache-Control',

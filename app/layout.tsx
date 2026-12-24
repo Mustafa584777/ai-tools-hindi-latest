@@ -98,6 +98,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: SITE_SCHEMA_JSON }}
         />
+      </head>
+      <body
+        suppressHydrationWarning
+        className={`${plusJakarta.variable} ${notoHindi.variable} bg-white md:bg-[#FDF7EF] text-[#171D2F] antialiased min-h-screen flex flex-col`}
+      >
+        <CacheRegistrar />
+        {children}
         {/* Google tag (gtag.js) deferred until after load */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-RRHCK8H04T"
@@ -114,20 +121,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Microsoft Clarity */}
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
-            (function(c,l,a,r,i,t,y){
+            try {
+              (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
                 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "zy0mz61fjr");
+                y=l.getElementsByTagName(r)[0];
+                if(y&&y.parentNode){y.parentNode.insertBefore(t,y);}else{l.head.appendChild(t);}
+              })(window, document, "clarity", "script", "zy0mz61fjr");
+            } catch (e) {}
           `}
         </Script>
-      </head>
-      <body
-        suppressHydrationWarning
-        className={`${plusJakarta.variable} ${notoHindi.variable} bg-white md:bg-[#FDF7EF] text-[#171D2F] antialiased min-h-screen flex flex-col`}
-      >
-        <CacheRegistrar />
-        {children}
       </body>
     </html>
   );

@@ -29,12 +29,12 @@ export function getCachedAdminToolsSync(): AiTool[] {
     const deletedKeys = getPendingDeletedToolKeys();
     return parsed
       .filter((t) => {
-        if (!t || !t.slug) return false;
+        if (!t || typeof t !== 'object' || typeof t.slug !== 'string' || !t.slug.trim()) return false;
         const slugKey = t.slug.toLowerCase();
-        const idKey = (t.id || '').toLowerCase();
+        const idKey = typeof t.id === 'string' ? t.id.toLowerCase() : '';
         return !deletedKeys.has(slugKey) && (!idKey || !deletedKeys.has(idKey));
       })
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
   } catch {
     return [];
   }

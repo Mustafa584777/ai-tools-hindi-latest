@@ -130,14 +130,16 @@ export default function AdminPanelClient() {
       try {
         const saved = localStorage.getItem('aitoolhindi_github_config');
         if (saved) {
-          return {
-            token: '',
-            owner: '',
-            repo: '',
-            branch: 'main',
-            ...JSON.parse(saved),
-            autoPush: false,
-          };
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            return {
+              token: typeof parsed.token === 'string' ? parsed.token : '',
+              owner: typeof parsed.owner === 'string' ? parsed.owner : '',
+              repo: typeof parsed.repo === 'string' ? parsed.repo : '',
+              branch: typeof parsed.branch === 'string' && parsed.branch.trim() ? parsed.branch : 'main',
+              autoPush: false,
+            };
+          }
         }
       } catch {}
     }
@@ -476,7 +478,8 @@ export default function AdminPanelClient() {
       { name: string; slug: string; total: number; published: number; draft: number; hidden: boolean }
     >();
 
-    const ensureRow = (rawName: string) => {
+    const ensureRow = (rawName: unknown) => {
+      if (typeof rawName !== 'string') return null;
       const name = rawName.trim();
       if (!name) return null;
       if (!statsMap.has(name)) {
@@ -492,12 +495,13 @@ export default function AdminPanelClient() {
       return statsMap.get(name)!;
     };
 
-    for (const c of customCategories) {
+    for (const c of Array.isArray(customCategories) ? customCategories : []) {
       ensureRow(c);
     }
 
-    for (const p of posts) {
-      const row = ensureRow(p.category || 'AI Guides');
+    for (const p of Array.isArray(posts) ? posts : []) {
+      if (!p || typeof p !== 'object') continue;
+      const row = ensureRow(typeof p.category === 'string' && p.category.trim() ? p.category : 'AI Guides');
       if (row) {
         row.total += 1;
         if (p.status === 'draft') row.draft += 1;

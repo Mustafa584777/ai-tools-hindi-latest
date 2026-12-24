@@ -1,5 +1,5 @@
-const CACHE_NAME = 'aitoolhindi-pages-v10';
-const META_CACHE_NAME = 'aitoolhindi-meta-v10';
+const CACHE_NAME = 'aitoolhindi-pages-v11';
+const META_CACHE_NAME = 'aitoolhindi-meta-v11';
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 self.addEventListener('install', (event) => {
@@ -33,15 +33,18 @@ function shouldCacheRequest(request) {
   // Only cache same-origin requests
   if (url.origin !== self.location.origin) return false;
 
-  // Skip Service Worker itself, dev HMR, and dynamic AI endpoints
+  // Skip Service Worker itself, dev HMR, hashed Next.js chunks (handled by HTTP immutable cache),
+  // dynamic API endpoints, mutable data JSONs, and admin routes
   if (
     url.pathname === '/sw.js' ||
-    url.pathname.startsWith('/_next/webpack-hmr') ||
+    url.pathname.startsWith('/_next/') ||
     url.pathname.startsWith('/__nextjs') ||
-    url.pathname.startsWith('/api/ai-supervisor') ||
-    url.pathname.startsWith('/api/tools') ||
-    url.pathname.startsWith('/api/articles') ||
-    url.pathname.startsWith('/admin')
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/admin') ||
+    url.pathname === '/posts.json' ||
+    url.pathname === '/posts-summary.json' ||
+    url.pathname === '/tools.json' ||
+    url.pathname === '/categories.json'
   ) {
     return false;
   }
