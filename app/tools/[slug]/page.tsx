@@ -53,15 +53,12 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   return {
     title: `${tool.name} – ${tool.category} AI Tool Review & Guide | Aitoolhindi.online`,
     description: tool.tagline || tool.description,
+    alternates: {
+      canonical: `https://aitoolhindi.online/tools/${tool.slug}/`,
+    },
     robots: {
-      index: false,
-      follow: false,
-      nocache: true,
-      googleBot: {
-        index: false,
-        follow: false,
-        noimageindex: true,
-      },
+      index: true,
+      follow: true,
     },
   };
 }
@@ -116,7 +113,6 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/tools"
-            rel="nofollow"
             className="inline-flex items-center gap-2 text-sm font-bold text-slate-800 hover:text-orange-600 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -180,7 +176,6 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               <Link
                 href="/tools"
-                rel="nofollow"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-2xl transition-colors whitespace-nowrap"
               >
                 <Compass className="w-4 h-4 text-orange-600" />
@@ -330,7 +325,6 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                   <Link
                     key={other.id}
                     href={`/tools/${other.slug}`}
-                    rel="nofollow"
                     className="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-50 hover:bg-orange-50/60 border border-slate-100 hover:border-orange-200 transition-colors"
                   >
                     <ToolLogo tool={other} size="sm" />

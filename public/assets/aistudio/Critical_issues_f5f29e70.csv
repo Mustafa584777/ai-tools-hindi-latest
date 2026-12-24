@@ -1,0 +1,7 @@
+Reason,Source,Validation,Pages
+Blocked by robots.txt,Website,Not Started,5
+Page with redirect,Website,Not Started,3
+Not found (404),Website,Not Started,2
+Crawled - currently not indexed,Google systems,Not Started,13
+Excluded by ‘noindex’ tag,Website,N/A,0
+Discovered - currently not indexed,Google systems,Passed,21

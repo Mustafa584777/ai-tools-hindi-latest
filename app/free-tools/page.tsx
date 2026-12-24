@@ -7,15 +7,12 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'Free AI Tools & Prompt Generators – Aitoolhindi.online',
   description: 'Explore 100% free AI prompt generators, editors, and AI tool directories in Hindi and Hinglish.',
+  alternates: {
+    canonical: 'https://aitoolhindi.online/free-tools/',
+  },
   robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
+    index: true,
+    follow: true,
   },
 };
 
@@ -31,7 +28,7 @@ export default function FreeToolsPage() {
     {
       name: 'AI Tools Directory',
       slug: 'tools',
-      description: '500+ best AI tools filtered by category, pricing, and reviews in Hindi.',
+      description: 'Best curated AI tools filtered by category, pricing, pros-cons, and simple Hindi guides.',
       category: 'Directory',
       badge: 'Updated',
     },

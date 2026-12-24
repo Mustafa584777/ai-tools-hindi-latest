@@ -76,7 +76,6 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
           </Link>
           <Link
             href="/tools"
-            rel="nofollow"
             className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0"
           >
             AI Directory
@@ -144,7 +143,6 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
 
           <Link
             href="/tools"
-            rel="nofollow"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#171D2F] hover:bg-[#FAF0E1] transition-colors"
           >

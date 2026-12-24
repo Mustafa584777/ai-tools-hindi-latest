@@ -24,7 +24,6 @@ export default function ArticleToolsBox({ tool }: ArticleToolsBoxProps) {
           <div className="flex flex-wrap items-center gap-1.5">
             <Link
               href={`/tools/${tool.slug}`}
-              rel="nofollow"
               className="tool-title-link font-bold text-[#171D2F] text-base leading-tight"
             >
               {tool.name}
@@ -46,7 +45,6 @@ export default function ArticleToolsBox({ tool }: ArticleToolsBoxProps) {
 
       <Link
         href={`/tools/${tool.slug}`}
-        rel="nofollow"
         className="tool-cta-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] !text-white font-bold text-xs rounded-xl whitespace-nowrap shrink-0 transition-colors no-underline"
       >
         <span>Check Tool</span>

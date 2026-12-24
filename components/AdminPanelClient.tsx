@@ -1374,9 +1374,9 @@ export default function AdminPanelClient() {
         </div>
 
         <div className="px-3 py-3 bg-orange-50/70 border border-orange-100 rounded-2xl text-xs text-slate-700 space-y-1">
-          <div className="font-extrabold text-orange-800">SEO Protection Active</div>
+          <div className="font-extrabold text-orange-800">SEO Indexing Active</div>
           <p className="leading-relaxed text-[11px]">
-            All /tools pages are marked noindex, excluded from sitemap.xml, and blocked in robots.txt.
+            All /tools, /free-tools, and article pages are indexable and included in sitemap.xml. Admin &amp; API routes remain blocked in robots.txt.
           </p>
         </div>
       </aside>

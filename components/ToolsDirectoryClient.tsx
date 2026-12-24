@@ -232,7 +232,6 @@ export default function ToolsDirectoryClient({
                         <div className="flex items-center justify-between gap-2">
                           <Link
                             href={`/tools/${tool.slug}`}
-                            rel="nofollow"
                             className="font-bold text-lg text-[#171D2F] hover:text-[#D95D14] transition-colors truncate no-underline"
                           >
                             {tool.name}
@@ -282,7 +281,6 @@ export default function ToolsDirectoryClient({
                   <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-3">
                     <Link
                       href={`/tools/${tool.slug}`}
-                      rel="nofollow"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#171D2F] hover:text-[#D95D14] transition-colors whitespace-nowrap no-underline"
                     >
                       <span>Check this tool</span>
