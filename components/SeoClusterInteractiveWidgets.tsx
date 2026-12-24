@@ -22,6 +22,9 @@ import {
   Compass,
   Languages,
   Music,
+  Cpu,
+  Globe,
+  Trophy,
 } from 'lucide-react';
 
 // ============================================================================
@@ -2101,6 +2104,540 @@ export function GeminiPhotoConverterWidget() {
   );
 }
 
+// ============================================================================
+// 13. DeepSeek R1 & Coding Prompt Lab
+// ============================================================================
+type DeepSeekMode = 'reasoning' | 'coding' | 'writing' | 'freelance';
+type DeepSeekEnv = 'web' | 'ollama' | 'api';
+
+const DEEPSEEK_MODES: Record<DeepSeekMode, { label: string; sample: string; template: string }> = {
+  reasoning: {
+    label: 'R1 Reasoning',
+    sample: 'Small YouTube channel ko 90 din me 10K subscribers tak pahunchane ka step-by-step math aur content plan banao',
+    template: 'Think step by step before answering. Show assumptions, break the problem into clear milestones, highlight edge cases, and finish with a crisp action checklist in simple Hinglish.',
+  },
+  coding: {
+    label: 'Coding & Debug',
+    sample: 'Python me CSV file clean karke duplicate rows hatane aur report save karne ka fast script likho',
+    template: 'Act as a senior software engineer. Write clean, well-commented production code, explain the logic briefly in simple Hinglish, list common bugs to avoid, and include one quick test example.',
+  },
+  writing: {
+    label: 'Hindi Content',
+    sample: 'Beginners ke liye mutual fund SIP par 600 words ka easy Hinglish guide outline likho',
+    template: 'Write in clear, conversational Hinglish without robotic phrasing. Use short 2-line paragraphs, real examples, bullet takeaways, and zero unnecessary jargon.',
+  },
+  freelance: {
+    label: 'Freelance Pitch',
+    sample: 'Local dentist clinic ke liye AI chatbot aur booking page pitch proposal banao',
+    template: 'Create a sharp client-ready proposal with: problem statement, 3 deliverables, timeline, realistic INR pricing options, and a short polite follow-up message.',
+  },
+};
+
+export function DeepSeekPromptLabWidget() {
+  const [mode, setMode] = useState<DeepSeekMode>('reasoning');
+  const [env, setEnv] = useState<DeepSeekEnv>('web');
+  const [task, setTask] = useState('');
+  const [aiResult, setAiResult] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const envHint =
+    env === 'ollama'
+      ? 'Keep response concise and structured for local Ollama model memory.'
+      : env === 'api'
+        ? 'Return cleanly formatted output suitable for JSON/API parsing.'
+        : 'Format output cleanly with short headings and bullet points for quick reading.';
+
+  const finalPrompt = useMemo(() => {
+    if (aiResult) return aiResult;
+    const preset = DEEPSEEK_MODES[mode];
+    const userTask = task.trim() || preset.sample;
+    return `Task: ${userTask}\n\nInstructions: ${preset.template} ${envHint}`;
+  }, [aiResult, mode, task, envHint]);
+
+  const handleUpgrade = async () => {
+    setLoading(true);
+    try {
+      const preset = DEEPSEEK_MODES[mode];
+      const userTask = task.trim() || preset.sample;
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Create 1 crisp, copy-ready prompt tailored for DeepSeek (${preset.label}, Setup: ${env}) for this user task: "${userTask}". Output ONLY the final prompt (max 90 words), zero em-dashes, no intro text.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiResult(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(finalPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="DeepSeek Prompt Lab"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <Cpu className="w-3.5 h-3.5" />
+          <span>Interactive DeepSeek Prompt Lab</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          DeepSeek R1 &amp; Coding Ke Liye Perfect Prompt Banao
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Apna mode aur setup chuno (Web, Ollama Local, ya API), task likho aur optimized prompt copy karke seedha DeepSeek me paste karo.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(DEEPSEEK_MODES) as DeepSeekMode[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => {
+              setMode(k);
+              setAiResult(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              mode === k ? 'bg-[#E8681C] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {DEEPSEEK_MODES[k].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input
+          type="text"
+          value={task}
+          onChange={(e) => {
+            setTask(e.target.value);
+            setAiResult(null);
+          }}
+          placeholder="Apna task likho (e.g. React login form bug fix, budget math)..."
+          className="sm:col-span-2 w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+        />
+        <select
+          value={env}
+          onChange={(e) => {
+            setEnv(e.target.value as DeepSeekEnv);
+            setAiResult(null);
+          }}
+          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+        >
+          <option value="web">Setup: Web / App (Free)</option>
+          <option value="ollama">Setup: Local Ollama</option>
+          <option value="api">Setup: DeepSeek API</option>
+        </select>
+      </div>
+
+      <div className="rounded-xl bg-[#1A2138] text-white p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiResult ? 'AI-Upgraded DeepSeek Prompt' : 'Ready-to-Use DeepSeek Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleUpgrade}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Optimizing...' : 'AI Se Upgrade Karo'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {finalPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 14. Arena AI Video Battle Prompt Tester + 4-Step Visual Flow
+// ============================================================================
+type ArenaStyle = 'drone' | 'product' | 'street' | 'anime';
+
+const ARENA_STYLES: Record<ArenaStyle, { label: string; sample: string; camera: string }> = {
+  drone: {
+    label: 'Cinematic Drone',
+    sample: 'Misty Manali mountain highway at sunrise with a lone motorcycle curving along the valley',
+    camera: 'Smooth FPV aerial pull-back drone shot, golden hour volumetric light, 24fps film motion, crisp horizon stability, zero morphing.',
+  },
+  product: {
+    label: 'Product Ad',
+    sample: 'Matte black wireless earbuds rotating on dark wet basalt stone with subtle water droplets',
+    camera: 'Macro studio orbit shot, dramatic rim lighting, slow-motion water shimmer, ultra-sharp commercial product finish, no text artifacts.',
+  },
+  street: {
+    label: 'Desi Street Scene',
+    sample: 'Evening rain in colorful Jaipur bazaar reflecting warm lantern glow on cobblestones',
+    camera: 'Handheld 35mm gimbal tracking shot, natural human walking physics, wet asphalt reflections, realistic Bollywood-grade color grading.',
+  },
+  anime: {
+    label: 'Anime Action',
+    sample: 'Young hero standing on a windy rooftop over a glowing neon city as rain pours',
+    camera: 'Dynamic sweeping anime camera pan, flowing jacket cloth physics, vibrant cel-shaded lighting, high-frame fluidity, dramatic mood.',
+  },
+};
+
+const ARENA_STEPS = [
+  { num: '1', title: 'Open Video Arena', desc: 'arena.ai kholo aur Video tab select karo' },
+  { num: '2', title: 'Same Prompt Daalo', desc: 'Camera + motion + lighting ek saath likho' },
+  { num: '3', title: 'Compare A vs B', desc: 'Physics, face stability aur speed check karo' },
+  { num: '4', title: 'Vote & Pick Winner', desc: 'Best model reveal dekh kar export karo' },
+];
+
+export function ArenaVideoPromptTesterWidget() {
+  const [style, setStyle] = useState<ArenaStyle>('drone');
+  const [scene, setScene] = useState('');
+  const [duration, setDuration] = useState('5s Vertical Reel (9:16)');
+  const [aiResult, setAiResult] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const builtPrompt = useMemo(() => {
+    if (aiResult) return aiResult;
+    const preset = ARENA_STYLES[style];
+    const desc = scene.trim() || preset.sample;
+    return `${desc}. ${preset.camera} Format: ${duration}. High temporal consistency, smooth motion, natural lighting.`;
+  }, [aiResult, style, scene, duration]);
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    try {
+      const preset = ARENA_STYLES[style];
+      const desc = scene.trim() || preset.sample;
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Write 1 crisp English AI video generation prompt (max 55 words) for blind A/B testing on Arena AI (style: ${preset.label}, format: ${duration}). Scene: "${desc}". Include exact camera movement, subject physics, and lighting. Output ONLY the prompt, zero em-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiResult(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(builtPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="Arena AI Video Battle Prompt Builder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#1A2138] text-white p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1 pb-4 border-b border-white/10">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B] flex items-center gap-1.5">
+          <Trophy className="w-3.5 h-3.5" />
+          <span>Arena AI Video Battle Workflow &amp; Prompt Tester</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-white">
+          A/B Model Battle Ke Liye Fair Video Prompt Banao
+        </h3>
+        <p className="!m-0 text-xs text-slate-300">
+          Do top AI video models ko sahi se compare karne ke liye ek structured prompt use karo jisme camera, physics aur format clear ho.
+        </p>
+      </div>
+
+      {/* Clean 4-Step Visual Workflow Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {ARENA_STEPS.map((st) => (
+          <div key={st.num} className="rounded-xl bg-white/10 p-3 space-y-1">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#E8681C] text-white text-[11px] font-bold">
+              {st.num}
+            </span>
+            <div className="text-xs font-bold text-white leading-tight">{st.title}</div>
+            <div className="text-[11px] text-slate-300 leading-snug">{st.desc}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(ARENA_STYLES) as ArenaStyle[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => {
+              setStyle(k);
+              setAiResult(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              style === k ? 'bg-[#E8681C] text-white' : 'bg-white/10 text-slate-200 hover:bg-white/15'
+            }`}
+          >
+            {ARENA_STYLES[k].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input
+          type="text"
+          value={scene}
+          onChange={(e) => {
+            setScene(e.target.value);
+            setAiResult(null);
+          }}
+          placeholder="Video scene likho (e.g. Tiger walking through foggy forest)..."
+          className="sm:col-span-2 w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+        />
+        <select
+          value={duration}
+          onChange={(e) => {
+            setDuration(e.target.value);
+            setAiResult(null);
+          }}
+          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-medium text-[#171D2F] focus:outline-none"
+        >
+          <option value="5s Vertical Reel (9:16)">9:16 Reel / Short (5s)</option>
+          <option value="5s Landscape (16:9)">16:9 YouTube (5s)</option>
+          <option value="8s Cinematic Wide (16:9)">16:9 Cinematic (8s)</option>
+        </select>
+      </div>
+
+      <div className="rounded-xl bg-[#232B45] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiResult ? 'Pro Arena Test Prompt' : 'Battle-Ready Video Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGenerate}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Generating...' : 'AI Se Polish Karo'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {builtPrompt}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================================
+// 15. No-Code AI Website Blueprint Builder + Launch Roadmap
+// ============================================================================
+type SiteGoal = 'business' | 'portfolio' | 'blog' | 'store';
+
+const SITE_GOALS: Record<SiteGoal, { label: string; sections: string; sample: string; recommended: string }> = {
+  business: {
+    label: 'Local Business',
+    sections: 'Hero + WhatsApp CTA, Services Grid, Pricing / Packages, Google Map & Reviews, Contact Form',
+    sample: 'Jaipur based home interior design studio targeting middle-class families',
+    recommended: 'Hostinger AI Website Builder ya Durable',
+  },
+  portfolio: {
+    label: 'Portfolio / Freelance',
+    sections: 'Clean Hero Intro, Top 4 Case Studies, Skills & Tools, Client Testimonials, Book a Call',
+    sample: 'Video editor aur motion graphics freelancer serving YouTube creators',
+    recommended: 'Framer AI ya Base44',
+  },
+  blog: {
+    label: 'Blog / Content Site',
+    sections: 'Category Navbar, Featured Guide Hero, Latest Articles Grid, Newsletter Box, About/Policy Footer',
+    sample: 'Simple Hindi tech & personal finance tutorial blog for mobile users',
+    recommended: 'WordPress + Elementor AI ya Next.js + Cursor',
+  },
+  store: {
+    label: 'Online Store',
+    sections: 'Offer Banner, Bestsellers Grid, Trust Badges, COD & UPI Checkout Info, FAQ & Return Policy',
+    sample: 'Handmade organic skincare and herbal soap brand in India',
+    recommended: 'Shopify Magic ya WooCommerce + Hostinger AI',
+  },
+};
+
+const SITE_LAUNCH_STEPS = [
+  { num: '1', title: 'Goal & Niche', desc: 'Target user aur main CTA finalize karo' },
+  { num: '2', title: 'AI Design Draft', desc: 'Ek strong prompt se clean layout banao' },
+  { num: '3', title: 'SEO & Real Copy', desc: 'H1, meta, speed aur mobile check karo' },
+  { num: '4', title: 'Domain & Launch', desc: 'SSL, HTTPS aur Search Console jodo' },
+];
+
+export function AiWebsiteBlueprintBuilderWidget() {
+  const [goal, setGoal] = useState<SiteGoal>('business');
+  const [niche, setNiche] = useState('');
+  const [aiResult, setAiResult] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const preset = SITE_GOALS[goal];
+  const blueprint = useMemo(() => {
+    if (aiResult) return aiResult;
+    const brand = niche.trim() || preset.sample;
+    return `Build a modern, mobile-first ${preset.label} website for: ${brand}.\n\nRequired Sections: ${preset.sections}.\nStyle: Clean editorial layout, fast loading, crisp contrast, Hindi/English friendly typography, clear single CTA.\nRecommended Builder: ${preset.recommended}.`;
+  }, [aiResult, niche, preset]);
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    try {
+      const brand = niche.trim() || preset.sample;
+      const res = await fetch('/api/ai/generate-prompt/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'generate',
+          prompt: `Write a compact, copy-ready AI website builder prompt (max 85 words) for a ${preset.label} website about "${brand}". Include sections, mobile-first layout, SEO title suggestion, and primary call-to-action. Simple English/Hinglish, zero em-dashes.`,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.prompt) setAiResult(data.prompt);
+    } catch {} finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(blueprint);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
+  return (
+    <section
+      aria-label="AI Website Blueprint Builder"
+      data-widget-ui="true"
+      className="not-prose my-7 rounded-2xl bg-[#FAF0E1] p-5 sm:p-6 space-y-5"
+    >
+      <div className="space-y-1">
+        <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14] flex items-center gap-1.5">
+          <Globe className="w-3.5 h-3.5" />
+          <span>Interactive AI Website Blueprint Builder</span>
+        </div>
+        <h3 className="!m-0 text-lg sm:text-xl font-bold tracking-tight text-[#171D2F]">
+          Apni Website Ka Exact Sitemap &amp; AI Builder Prompt Banao
+        </h3>
+        <p className="!m-0 text-xs sm:text-sm text-[#4B5565]">
+          Website type chuno aur apna business idea likho, yeh tool turant builder-ready prompt aur recommended platform bata dega.
+        </p>
+      </div>
+
+      {/* Clean 4-Step Launch Roadmap */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {SITE_LAUNCH_STEPS.map((st) => (
+          <div key={st.num} className="rounded-xl bg-white p-3 space-y-1">
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1A2138] text-white text-[11px] font-bold">
+              {st.num}
+            </span>
+            <div className="text-xs font-bold text-[#171D2F] leading-tight">{st.title}</div>
+            <div className="text-[11px] text-[#4B5565] leading-snug">{st.desc}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(Object.keys(SITE_GOALS) as SiteGoal[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => {
+              setGoal(k);
+              setAiResult(null);
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              goal === k ? 'bg-[#E8681C] text-white' : 'bg-white text-[#171D2F] hover:bg-white/80'
+            }`}
+          >
+            {SITE_GOALS[k].label}
+          </button>
+        ))}
+      </div>
+
+      <input
+        type="text"
+        value={niche}
+        onChange={(e) => {
+          setNiche(e.target.value);
+          setAiResult(null);
+        }}
+        placeholder="Apna brand ya business idea likho (e.g. Coaching institute in Patna, Cafe site)..."
+        className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none"
+      />
+
+      <div className="rounded-xl bg-[#1A2138] text-white p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#F59E0B]">
+            {aiResult ? 'Custom AI Website Prompt' : 'Builder-Ready Blueprint Prompt'}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGenerate}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />}
+              <span>{loading ? 'Building...' : 'AI Se Custom Banao'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="!m-0 text-xs sm:text-sm font-mono text-white/95 whitespace-pre-line leading-relaxed select-all">
+          {blueprint}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export function renderSeoClusterWidget(widgetId: string) {
   switch (widgetId) {
     case 'ai-voice-monetize-checker':
@@ -2127,6 +2664,12 @@ export function renderSeoClusterWidget(widgetId: string) {
       return <GeminiMusicPromptBuilderWidget />;
     case 'gemini-photo-prompt-converter':
       return <GeminiPhotoConverterWidget />;
+    case 'deepseek-prompt-lab':
+      return <DeepSeekPromptLabWidget />;
+    case 'arena-video-prompt-tester':
+      return <ArenaVideoPromptTesterWidget />;
+    case 'ai-website-blueprint-builder':
+      return <AiWebsiteBlueprintBuilderWidget />;
     default:
       return null;
   }
