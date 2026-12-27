@@ -395,10 +395,8 @@ const ArticleContent = memo(function ArticleContent({
         }
 
         markLoaded();
-        if (!imgEl.src.includes('picsum.photos')) {
-          imgEl.src = `https://picsum.photos/seed/${encodeURIComponent(imgEl.alt || 'aitoolhindi')}/800/450`;
-          imgEl.classList.add('opacity-90');
-        }
+        imgEl.onerror = null;
+        imgEl.style.display = 'none';
       };
 
       imgEl.onerror = handleImgError;

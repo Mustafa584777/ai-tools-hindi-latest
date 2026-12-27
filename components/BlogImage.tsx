@@ -25,11 +25,12 @@ function BlogImageInner({
   className = '',
   sizes = '(max-width: 768px) 100vw, 400px',
   priority = false,
-  fallbackSrc = 'https://picsum.photos/seed/articledefault/800/450',
+  fallbackSrc = '',
 }: Omit<BlogImageProps, 'src'> & { resolved: string }) {
   const [overrideSrc, setOverrideSrc] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const currentSrc = overrideSrc || resolved;
@@ -61,14 +62,16 @@ function BlogImageInner({
       }
     }
 
-    if (currentSrc !== fallbackSrc) {
+    if (fallbackSrc && currentSrc !== fallbackSrc && !fallbackSrc.includes('picsum.photos')) {
       setOverrideSrc(fallbackSrc);
     } else {
+      setFailed(true);
       setIsLoaded(true);
     }
   }, [currentSrc, fallbackSrc, retryCount]);
 
   useEffect(() => {
+    if (failed) return;
     const el = imgRef.current;
     if (!el) return;
     let rafId: number | null = null;
@@ -90,7 +93,21 @@ function BlogImageInner({
       if (rafId !== null) cancelAnimationFrame(rafId);
       clearTimeout(safetyTimer);
     };
-  }, [currentSrc, handleError]);
+  }, [currentSrc, failed, handleError]);
+
+  if (failed || !currentSrc || currentSrc.includes('picsum.photos')) {
+    return (
+      <div
+        role="img"
+        aria-label={alt || 'AI Tool Hindi'}
+        className={`${fill ? 'absolute inset-0' : 'w-full aspect-video rounded-xl'} bg-gradient-to-br from-[#FAF0E1] via-[#F6E4C8] to-[#F3D7AD] flex items-center justify-center p-4 text-center`}
+      >
+        <span className="text-xs sm:text-sm font-bold text-[#9A4410] line-clamp-2">
+          {alt || 'AI Tool Hindi'}
+        </span>
+      </div>
+    );
+  }
 
   const imageElement = (
     <Image

@@ -10,12 +10,49 @@ const postsBySlugDir = path.join(publicDir, 'posts-by-slug');
 function stripTableOfContents(html = '') {
   if (!html) return '';
   let cleaned = html;
-  cleaned = cleaned.replace(
-    /<div[^>]+(?:id=["']toc_container["']|class=["'][^"']*\b(?:toc_container|ez-toc-container|lwptoc)\b[^"']*["'])[^>]*>[\s\S]*?<\/div>\s*/gi,
-    ''
-  );
-  cleaned = cleaned.replace(/<nav[^>]+aria-label=["']Table of Contents["'][^>]*>[\s\S]*?<\/nav>\s*/gi, '');
-  return cleaned;
+
+  // 1. Balanced div removal for ez-toc-container / toc_container / lwptoc (preserving any accidental <figure> images inside)
+  let matchIdx = -1;
+  while (
+    (matchIdx = cleaned.search(
+      /<div\b[^>]*\b(?:id=["'](?:ez-toc-container|toc_container)["']|class=["'][^"']*\b(?:ez-toc-container|ez-toc|toc_container|lwptoc)\b[^"']*["'])/i
+    )) !== -1
+  ) {
+    let depth = 0;
+    let endIdx = -1;
+    const sub = cleaned.substring(matchIdx);
+    const regex = /<\/?div\b[^>]*>/gi;
+    let m;
+    while ((m = regex.exec(sub)) !== null) {
+      if (m[0].startsWith('</')) {
+        depth--;
+        if (depth === 0) {
+          endIdx = matchIdx + m.index + m[0].length;
+          break;
+        }
+      } else {
+        depth++;
+      }
+    }
+    if (endIdx !== -1) {
+      const removedBlock = cleaned.substring(matchIdx, endIdx);
+      const rescuedFigures = removedBlock.match(/<figure\b[^>]*class=["'][^"']*wp-block-image[^"']*["'][^>]*>[\s\S]*?<\/figure>/gi) || [];
+      cleaned = cleaned.substring(0, matchIdx) + rescuedFigures.join('') + cleaned.substring(endIdx);
+    } else {
+      break;
+    }
+  }
+
+  // 2. Remove any orphaned <nav> containing ez-toc-list or Table of Contents label
+  cleaned = cleaned.replace(/<nav\b[^>]*>[\s\S]*?ez-toc-list[\s\S]*?<\/nav>\s*(?:<\/div>\s*)?/gi, '');
+  cleaned = cleaned.replace(/<nav\b[^>]*aria-label=["']Table of Contents["'][^>]*>[\s\S]*?<\/nav>\s*/gi, '');
+  cleaned = cleaned.replace(/<ul\b[^>]*class=["'][^"']*ez-toc-list[^"']*["'][^>]*>[\s\S]*?<\/ul>/gi, '');
+
+  // 3. Remove ez-toc marker spans and leftover empty paragraphs
+  cleaned = cleaned.replace(/<span\b[^>]*class=["'][^"']*ez-toc-section(?:-end)?[^"']*["'][^>]*><\/span>/gi, '');
+  cleaned = cleaned.replace(/<p>\s*<\/p>/gi, '');
+
+  return cleaned.trim();
 }
 
 function collectWpFiles() {
