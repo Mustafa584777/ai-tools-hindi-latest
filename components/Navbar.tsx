@@ -81,6 +81,12 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
             AI Directory
           </Link>
           <Link
+            href="/prompts"
+            className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0"
+          >
+            Prompts
+          </Link>
+          <Link
             href="/about-us"
             className="hover:text-[#E8681C] transition-colors whitespace-nowrap shrink-0"
           >
@@ -139,6 +145,15 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
           >
             <Compass className="w-4 h-4 text-[#D95D14]" />
             <span>AI Tools Directory</span>
+          </Link>
+
+          <Link
+            href="/prompts"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#171D2F] hover:bg-[#FAF0E1] transition-colors"
+          >
+            <Wand2 className="w-4 h-4 text-[#D95D14]" />
+            <span>AI Prompts Hub</span>
           </Link>
 
           <div className="pt-3 pb-1 px-3.5 text-[11px] font-bold uppercase tracking-widest text-[#64748B]">

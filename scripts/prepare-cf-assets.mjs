@@ -152,7 +152,12 @@ function main() {
     fs.copyFileSync(toolsFile, path.join(publicDir, 'tools.json'));
   }
 
-  console.log('[prepare-cf-assets] Generated public/posts.json, posts-summary.json, posts-by-slug/, tools.json, wp-files.json');
+  const promptsFile = path.join(dataDir, 'prompts.json');
+  if (fs.existsSync(promptsFile)) {
+    fs.copyFileSync(promptsFile, path.join(publicDir, 'prompts.json'));
+  }
+
+  console.log('[prepare-cf-assets] Generated public/posts.json, posts-summary.json, posts-by-slug/, tools.json, prompts.json, wp-files.json');
 }
 
 main();

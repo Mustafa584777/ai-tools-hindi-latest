@@ -154,7 +154,7 @@ export default function HomeViewClient({
       {
         id: 'trending-prompts',
         label: 'Trending Prompts',
-        href: '/free-prompt-generator-online/',
+        href: '/prompts/',
         image: '/wp-content/uploads/2026/12/sheru-bhai-ai-photo-thumbnail.webp',
         alt: 'Trending AI photo and video prompts',
       },

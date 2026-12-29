@@ -191,6 +191,16 @@ const nextConfig: NextConfig = {
         destination: '/ai-se-prompt-kaise-banaye/',
         permanent: true,
       },
+      {
+        source: '/happy-new-year-2027-ai-photo-editing-prompts/',
+        destination: '/prompts/happy-new-year-2027-ai-photo-editing-prompts/',
+        permanent: true,
+      },
+      {
+        source: '/happy-new-year-2027-ai-photo-editing-prompts',
+        destination: '/prompts/happy-new-year-2027-ai-photo-editing-prompts/',
+        permanent: true,
+      },
     ];
   },
   output: 'standalone',

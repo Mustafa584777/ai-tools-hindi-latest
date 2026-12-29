@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getPublishedPostSummariesServer } from '@/lib/serverPosts';
 import { getAllToolsServer } from '@/lib/serverTools';
+import { getAllPromptsServer } from '@/lib/serverPrompts';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -29,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     { path: '', priority: 1.0, changeFrequency: 'daily' as const },
     { path: '/tools', priority: 0.9, changeFrequency: 'weekly' as const },
+    { path: '/prompts', priority: 0.9, changeFrequency: 'weekly' as const },
     { path: '/free-tools', priority: 0.9, changeFrequency: 'weekly' as const },
     { path: '/free-prompt-generator-online', priority: 0.9, changeFrequency: 'weekly' as const },
     { path: '/about-us', priority: 0.6, changeFrequency: 'monthly' as const },
@@ -49,9 +51,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority,
   }));
 
-  const [allSummaries, allTools, deletedCategories] = await Promise.all([
+  const [allSummaries, allTools, allPrompts, deletedCategories] = await Promise.all([
     getPublishedPostSummariesServer(),
     getAllToolsServer(),
+    getAllPromptsServer(),
     Promise.resolve(getLocalDeletedCategories()),
   ]);
 
@@ -93,6 +96,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
+  const promptUrls = allPrompts
+    .filter((pack) => pack.slug)
+    .map((pack) => {
+      const ts = pack.updatedAt || pack.createdAt;
+      return {
+        url: `${baseUrl}/prompts/${pack.slug}/`,
+        ...(ts ? { lastModified: new Date(ts) } : {}),
+        changeFrequency: 'weekly' as const,
+        priority: 0.9,
+      };
+    });
+
   const blogUrls = activePosts.map((post) => {
     const ts = post.updatedAt || post.createdAt;
     return {
@@ -103,5 +118,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticPages, ...categoryPages, ...toolUrls, ...blogUrls];
+  return [...staticPages, ...categoryPages, ...toolUrls, ...promptUrls, ...blogUrls];
 }
