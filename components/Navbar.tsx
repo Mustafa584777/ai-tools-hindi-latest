@@ -133,15 +133,6 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
           </Link>
 
           <Link
-            href="/free-tools"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#D95D14] hover:bg-[#FAF0E1] transition-colors"
-          >
-            <Wand2 className="w-4 h-4 text-[#D95D14]" />
-            <span>Free AI Tools Suite</span>
-          </Link>
-
-          <Link
             href="/tools"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#171D2F] hover:bg-[#FAF0E1] transition-colors"

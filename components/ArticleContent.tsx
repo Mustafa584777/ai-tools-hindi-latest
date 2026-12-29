@@ -443,8 +443,56 @@ const ArticleContent = memo(function ArticleContent({
       pre.classList.add('max-w-full', 'overflow-x-auto', 'whitespace-pre-wrap', 'break-words');
     });
 
+    const copyBtns = container.querySelectorAll<HTMLButtonElement>('.ath-copy-prompt-btn');
+    const copyHandlers: { el: HTMLButtonElement; handler: () => void }[] = [];
+    copyBtns.forEach((btn) => {
+      const handler = async () => {
+        const box = btn.closest('[data-prompt-box="true"]');
+        const codeEl = box?.querySelector('pre, code');
+        const text = codeEl?.textContent?.trim() || '';
+        if (!text) return;
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch {}
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            copied = true;
+          } catch {}
+        }
+        if (copied) {
+          const original = btn.getAttribute('data-label') || btn.textContent || 'Copy Prompt';
+          btn.setAttribute('data-label', original);
+          btn.textContent = 'Copied!';
+          btn.style.backgroundColor = '#15803d';
+          btn.style.color = '#ffffff';
+          window.setTimeout(() => {
+            btn.textContent = original;
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+          }, 1800);
+        }
+      };
+      btn.addEventListener('click', handler);
+      copyHandlers.push({ el: btn, handler });
+    });
+
     return () => {
       handlers.forEach(({ el, handler }) => {
+        el.removeEventListener('click', handler);
+      });
+      copyHandlers.forEach(({ el, handler }) => {
         el.removeEventListener('click', handler);
       });
     };
