@@ -1506,5 +1506,945 @@
       }
     ],
     "updatedAt": 1798515121328
+  },
+  {
+    "id": "tool-sarvam-ai",
+    "slug": "sarvam-ai",
+    "name": "Sarvam AI",
+    "tagline": "Bharat ka Apna Sovereign AI: Natural Hindi/Hinglish Voiceover, STT & Translation",
+    "category": "Audio & Voice",
+    "pricing": "Freemium",
+    "pricingDetails": "₹100 free non-expiring credits on signup · Pay-as-you-go · Pro ₹9,999/mo credit bundle",
+    "indiaPricing": "₹100 free credits · Pay-as-you-go (no forced monthly fee)",
+    "freeQuota": "₹100 free universal credits on verified signup (never expire)",
+    "platforms": [
+      "Web",
+      "API"
+    ],
+    "bestFor": "Authentic Indian Hindi/Hinglish voiceovers & regional language apps",
+    "description": "Sarvam AI khas Indian languages (Hindi, Hinglish, Tamil, Telugu, Bengali aur 10+ regional languages) ke liye banaya gaya sovereign AI platform hai. Iske Bulbul text-to-speech models Indian names, accents aur Hinglish code-switching ko ElevenLabs se bhi zyada natural bolte hain.",
+    "features": [
+      "Natural Indian accents aur Hinglish code-switching (Bulbul TTS)",
+      "10+ major Indian languages mein speech-to-text aur translation",
+      "No forced monthly subscription: sirf usage ke hisab se pay-as-you-go",
+      "₹100 free credits jo kabhi expire nahi hote"
+    ],
+    "useCases": [
+      "Hindi YouTube videos aur Reels ke liye desi voiceover banana",
+      "Regional Indian languages mein podcasts aur explainer audio",
+      "Indian customer support voice agents aur apps build karna"
+    ],
+    "pros": [
+      "Indian names aur Hinglish pronunciation best-in-class",
+      "Official INR billing aur non-expiring ₹100 free credits",
+      "Monthly fee ki zaroorat nahi (pay-as-you-go)"
+    ],
+    "cons": [
+      "High-volume Pro bundles startups/businesses ke liye mehenge hain",
+      "Editing dashboard creator apps jitna drag-and-drop nahi hai"
+    ],
+    "quickStart": [
+      "sarvam.ai open karke verified email ya phone se account banao (₹100 free credits milte hain).",
+      "Dashboard mein Text-to-Speech (Bulbul) select karo aur Hindi ya Hinglish voice pick karo.",
+      "Short conversational script paste karke tone adjust karo aur MP3 download karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Desi Tech Explainer Voiceover",
+        "prompt": "Namaste dosto! Aaj hum baat karenge teen aise free AI tools ki, jo India ke students aur creators ka roz ka do ghanta bacha sakte hain. Chaliye seedha pehle tool se shuru karte hain."
+      },
+      {
+        "label": "Motivational Short Story Script",
+        "prompt": "Ramesh chhote shehar se tha, lekin roz ek ghanta nayi skill seekhta tha. Chhah mahine baad, uska pehla freelance client uske phone par tha. Yaad rakho, speed se zyada consistency matter karti hai."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Sarvam AI India mein free test kar sakte hain?",
+        "answer": "Haan, verified signup par ₹100 ke free universal credits milte hain jo expire nahi hote aur TTS, STT aur translation sab test kar sakte hain."
+      },
+      {
+        "question": "Sarvam AI aur ElevenLabs mein Hindi ke liye kaunsa better hai?",
+        "answer": "Shuddh Hindi names, local intonation aur Hinglish mixing ke liye Sarvam AI zyada natural Indian feel deta hai, jabki dramatic storytelling aur English voices mein ElevenLabs aage hai."
+      },
+      {
+        "question": "Kya Sarvam AI par har mahine subscription lena padta hai?",
+        "answer": "Nahi, normal creators aur testers pay-as-you-go model use kar sakte hain. Monthly Pro/Growth plans heavy business usage ke liye hain."
+      }
+    ],
+    "websiteUrl": "https://www.sarvam.ai",
+    "logoText": "SV",
+    "accentColor": "#d95d14",
+    "featured": true,
+    "tags": [
+      "hindi-voice",
+      "tts",
+      "india-first",
+      "free-tier",
+      "audio-ai"
+    ],
+    "createdAt": 1798548404272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-luvvoice",
+    "slug": "luvvoice",
+    "name": "Luvvoice",
+    "tagline": "Free Commercial-Use Hindi & English AI Voice Generator (MP3 Download)",
+    "category": "Audio & Voice",
+    "pricing": "Freemium",
+    "pricingDetails": "10,000 free chars/mo with commercial rights · Lite $4.75/mo (annual) · Plus $7.75/mo (annual)",
+    "indiaPricing": "Free (10,000 chars/mo) · Lite approx ₹400/mo (annual)",
+    "freeQuota": "10,000 characters/mo free + unlimited commercial use rights",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Beginners wanting simple free Hindi MP3 voiceovers with commercial rights",
+    "description": "Luvvoice ek simple browser-based AI text-to-speech tool hai jo 70+ languages aur 200+ voices support karta hai. Sabse bada plus point yeh hai ki free tier par bhi MP3 download aur commercial use rights milte hain.",
+    "features": [
+      "200+ voices across 70+ languages (Hindi Indian voices included)",
+      "Free tier par bhi commercial use rights aur MP3 download",
+      "Simple speed aur pitch adjustment controls",
+      "No complex API setup, seedhe browser mein paste karke generate"
+    ],
+    "useCases": [
+      "YouTube Shorts aur Instagram Reels ke liye fast Hindi voiceover",
+      "Low-budget creators ke liye commercial-safe audio narration",
+      "Study notes ko sunne ke liye audio MP3 mein convert karna"
+    ],
+    "pros": [
+      "Beginner-friendly aur 30 second mein MP3 ready",
+      "Free tier mein commercial rights clear hain",
+      "Paid plans kaafi affordable hain (approx ₹400/mo annual)"
+    ],
+    "cons": [
+      "Free tier limit 10,000 characters/month hai",
+      "Voice cloning aur deep emotion sliders nahi milte"
+    ],
+    "quickStart": [
+      "luvvoice.com open karo aur Language list mein Hindi (India) select karo.",
+      "Available male/female Indian voice test karke apna script box mein paste karo.",
+      "Speed/pitch halka adjust karke Generate dabao aur MP3 save kar lo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Shorts Fact Narration",
+        "prompt": "Kya aapko pata hai ki duniya ka pehla email 1971 mein bheja gaya tha? Us waqt kisi ne nahi socha tha ki aaj roz billions emails bheje jayenge."
+      },
+      {
+        "label": "Product Ad Voiceover",
+        "prompt": "Agar aap apne phone se clean studio audio chahte hain, to ab mehenge mic ki zaroorat nahi. Bas sahi free AI tools ka use karo aur apna content next level le jao."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Luvvoice ki free audio YouTube par use kar sakte hain?",
+        "answer": "Haan, Luvvoice free tier par unlimited commercial use rights mention karta hai. Bas original script aur helpful visuals ke saath upload karein."
+      },
+      {
+        "question": "Luvvoice free plan mein kitne characters milte hain?",
+        "answer": "Har mahine 10,000 characters free milte hain, jo roughly 8 se 10 minute ke voiceover ke liye kaafi hote hain."
+      },
+      {
+        "question": "Luvvoice mein Hindi accent natural kaise banayein?",
+        "answer": "Clean Devanagari script aur sahi punctuation (commas, full stops) likho, aur speaking speed ko 0.95x se 1.05x ke beech test karo."
+      }
+    ],
+    "websiteUrl": "https://luvvoice.com",
+    "logoText": "LV",
+    "accentColor": "#2563eb",
+    "featured": false,
+    "tags": [
+      "hindi-voice",
+      "tts",
+      "free-tier",
+      "commercial-use",
+      "audio-ai"
+    ],
+    "createdAt": 1798548403272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-narakeet",
+    "slug": "narakeet",
+    "name": "Narakeet",
+    "tagline": "Pay-As-You-Go Hindi Text-to-Speech & Slides-to-Video Creator",
+    "category": "Audio & Voice",
+    "pricing": "Freemium",
+    "pricingDetails": "Short non-commercial free test · Pay-as-you-go from $6 for 30 min (credits never expire)",
+    "indiaPricing": "Free test · Pack $6 (~₹500) for 30 min (no monthly lock-in)",
+    "freeQuota": "Short non-commercial audio test without signup card",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "One-off Hindi training videos, PowerPoint voiceovers & pay-per-use creators",
+    "description": "Narakeet un creators aur trainers ke liye useful hai jo har mahine subscription nahi lena chahte. Isme credit packs buy karke never-expiring minutes ke saath Hindi/English voiceovers aur PPT-to-video bana sakte hain.",
+    "features": [
+      "Natural Hindi, Marathi, Tamil, Telugu, Bengali aur 100+ languages",
+      "No monthly subscription: credit minutes kabhi expire nahi hote",
+      "PowerPoint slides ko automatically narrated video mein badalna",
+      "Fast batch script-to-audio workflow"
+    ],
+    "useCases": [
+      "PPT presentations par clean Hindi voiceover jodna",
+      "Training courses aur tutorial videos banana",
+      "Occasional creators jinko monthly plan ki zaroorat nahi"
+    ],
+    "pros": [
+      "Credits expire nahi hote (pay only when you create)",
+      "PowerPoint-to-video feature teachers ke liye time-saver hai",
+      "Indian language coverage strong hai"
+    ],
+    "cons": [
+      "Free test output commercial use ke liye allowed nahi hai",
+      "UI thoda basic hai compare to modern video editors"
+    ],
+    "quickStart": [
+      "narakeet.com par Text to Audio tool open karo aur Hindi language select karo.",
+      "Voice preview sun kar Apni short script paste karo ya PPT upload karo.",
+      "Commercial use chahiye to smallest $6 (30 min) top-up pack lo aur export karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Tutorial Slide Intro",
+        "prompt": "Is video lesson mein hum teen simple steps mein sikhenge ki apne smartphone se professional presentation aur audio narration kaise banayein."
+      },
+      {
+        "label": "Explainer Video Outro",
+        "prompt": "Agar yeh step-by-step guide pasand aayi ho, to channel ko subscribe zaroor karein aur agla topic comments mein batayein."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Narakeet free voiceovers monetize kar sakte hain?",
+        "answer": "Nahi, Narakeet free tier par commercial use mana hai. YouTube monetization ya client work ke liye paid top-up pack zaroori hai."
+      },
+      {
+        "question": "Narakeet mein sabse sasta paid pack kitne ka hai?",
+        "answer": "Top-up packs $6 for 30 minutes (approx ₹500) se start hote hain aur yeh credits expire nahi hote."
+      },
+      {
+        "question": "Monthly users ke liye Narakeet better hai ya Luvvoice?",
+        "answer": "Kabhi-kabhi PPT voiceover banane walon ke liye Narakeet best hai; rozana Shorts/Reels banane walon ke liye Luvvoice ya Sarvam AI zyada economical padega."
+      }
+    ],
+    "websiteUrl": "https://www.narakeet.com",
+    "logoText": "NK",
+    "accentColor": "#0f766e",
+    "featured": false,
+    "tags": [
+      "hindi-voice",
+      "tts",
+      "pay-as-you-go",
+      "presentation",
+      "audio-ai"
+    ],
+    "createdAt": 1798548402272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-adobe-podcast",
+    "slug": "adobe-podcast",
+    "name": "Adobe Podcast Enhance",
+    "tagline": "Phone Mic Ko Studio Quality Banane Wala Free AI Noise & Echo Remover",
+    "category": "Audio & Voice",
+    "pricing": "Freemium",
+    "pricingDetails": "Free 30 min/file & 1 hr/day audio cleanup · Video & sliders via Adobe Firefly Pro ~$19.99/mo",
+    "indiaPricing": "Free daily audio cleanup · Paid via Adobe plan approx ₹1,650+/mo",
+    "freeQuota": "Free up to 30 min (500 MB) per file, 1 hr/day total audio",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Cleaning fan noise, echo & phone-mic audio for YouTube and Reels",
+    "description": "Adobe Podcast Enhance Speech Indian YouTubers aur podcasters ka sabse popular free audio tool hai. Ghar ke pankhe ka shor, sadak ka noise aur kamre ka echo hata kar phone ki awaaz ko DSLR/studio mic jaisa crisp bana deta hai.",
+    "features": [
+      "One-click AI background noise, fan sound aur room echo removal",
+      "Free tier par 30 min/file aur 1 hour/day processing",
+      "Instant Before vs After audio toggle comparison",
+      "Hindi aur English dono recordings par strong vocal clarity"
+    ],
+    "useCases": [
+      "Bina mehange condenser mic ke phone recording clean karna",
+      "YouTube voiceovers aur podcasts se fan/traffic noise hatana",
+      "Outdoor Reels ya interview audio ko clear banana"
+    ],
+    "pros": [
+      "Free tier kaafi generous hai (daily 1 hour audio)",
+      "Zero audio editing skill chahiye (sirf upload aur download)",
+      "Voice clarity genuinely impressive hoti hai"
+    ],
+    "cons": [
+      "Free tier par sirf audio files (video upload paid plan mein)",
+      "Strength slider paid tier mein hai; kabhi-kabhi heavy noise over-process hota hai"
+    ],
+    "quickStart": [
+      "podcast.adobe.com open karke Enhance Speech select karo aur free Adobe login karo.",
+      "Apni MP3 ya WAV recording upload karo (max 30 min / 500 MB free).",
+      "Before/After toggle se awaaz check karo aur enhanced audio download kar lo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Best Recording Setup Tip",
+        "prompt": "Record karne se pehle ceiling fan band karo aur phone mic ko muh se 15 cm door rakho. Isse Adobe Enhance bina robotic artifact ke crystal-clear audio dega."
+      },
+      {
+        "label": "Workflow For Reels Video",
+        "prompt": "Video editor se sirf audio ko MP3 export karo, Adobe Enhance mein clean karo, aur wapas editor mein original muted video track par sync kar do."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Adobe Podcast Enhance bilkul free hai?",
+        "answer": "Haan, audio files (30 min max, 500 MB, 1 hour/day) bilkul free clean hoti hain. Video upload aur strength slider paid Adobe plan mein milte hain."
+      },
+      {
+        "question": "Kya yeh Hindi recordings par achha kaam karta hai?",
+        "answer": "Haan, yeh speech frequencies aur noise ko alag karta hai, isliye Hindi aur Hinglish dono voiceovers kaafi crisp ban jate hain."
+      },
+      {
+        "question": "Audio robotic kyun sunayi deti hai kabhi-kabhi?",
+        "answer": "Agar background music ya bahut tez traffic/wind ho to AI voice ko over-smooth kar sakta hai. Clear raw speech upload karo to result best aata hai."
+      }
+    ],
+    "websiteUrl": "https://podcast.adobe.com",
+    "logoText": "AP",
+    "accentColor": "#7c3aed",
+    "featured": true,
+    "tags": [
+      "audio-cleanup",
+      "free-tier",
+      "podcast",
+      "youtube",
+      "audio-ai"
+    ],
+    "createdAt": 1798548401272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-exemplary-ai",
+    "slug": "exemplary-ai",
+    "name": "Exemplary AI",
+    "tagline": "Hindi & Hinglish Auto-Captions, Transcripts & Short Clips for Reels/Shorts",
+    "category": "Video Generation",
+    "pricing": "Freemium",
+    "pricingDetails": "200 free one-time credits (720p watermarked) · Paid plans approx $19 to $29/mo",
+    "indiaPricing": "Free 200 starter credits · Paid approx ₹1,600 to ₹2,450/mo",
+    "freeQuota": "200 one-time credits (up to 30 min file, 720p with watermark)",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Burning Hindi/Hinglish auto-captions onto Reels, Shorts & podcasts",
+    "description": "Exemplary AI creators ko long videos ya Reels audio se accurate transcripts, Romanized Hinglish/Devanagari captions aur short viral clips generate karne mein madad karta hai.",
+    "features": [
+      "Hindi aur Hinglish speech-to-text auto captions",
+      "Long videos ko automated viral Shorts/Reels clips mein katna",
+      "Filler word removal aur speaker detection",
+      "Customizable subtitle styles aur SRT/VTT export"
+    ],
+    "useCases": [
+      "Instagram Reels aur YouTube Shorts par Hinglish subtitles lagana",
+      "Podcast episodes se 5 to 10 highlight clips nikalna",
+      "Hindi video interviews ka instant text transcript banana"
+    ],
+    "pros": [
+      "Hinglish caption accuracy strong hai",
+      "No credit card needed for free 200 starter credits",
+      "Podcast-to-Shorts workflow kaafi fast hai"
+    ],
+    "cons": [
+      "Free export 720p aur watermarked hota hai",
+      "Credits one-time hain (regular creators ko paid plan lena padta hai)"
+    ],
+    "quickStart": [
+      "exemplary.ai par free account banao (200 starter credits bina card ke milte hain).",
+      "Apna Reel/YouTube video ya link upload karo aur language mein Hindi/Hinglish choose karo.",
+      "Generated captions proofread karke styled subtitle video ya SRT export karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Caption Style Setup",
+        "prompt": "Reels ke liye 2-line max bold white captions with warm yellow/orange highlight active word rakho, aur frame ke bottom 25% UI zone se thoda upar position karo."
+      },
+      {
+        "label": "Quick Proofread Checklist",
+        "prompt": "Export se pehle Hindi proper nouns, tool names (ChatGPT, Gemini) aur ₹ numbers ko ek baar scan karke fix karo taaki retention aur trust badhe."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Exemplary AI Hinglish subtitles bana sakta hai?",
+        "answer": "Haan, yeh Hindi/Hinglish speech transcribe karne aur clean Romanized ya Devanagari captions export karne ke liye popular hai."
+      },
+      {
+        "question": "Free plan mein watermark hat sakta hai kya?",
+        "answer": "Free tier 720p export watermark ke saath deta hai. Watermark-free HD export ke liye paid subscription lena padta hai."
+      },
+      {
+        "question": "Sirf SRT captions free mein use kar sakte hain?",
+        "answer": "Transcript check karke SRT export ya CapCut/editor mein clean captions sync karna beginners ke liye smart option hota hai."
+      }
+    ],
+    "websiteUrl": "https://exemplary.ai",
+    "logoText": "EX",
+    "accentColor": "#e11d48",
+    "featured": false,
+    "tags": [
+      "captions",
+      "reels",
+      "video-editing",
+      "free-tier",
+      "hindi-voice"
+    ],
+    "createdAt": 1798548400272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-maestra-ai",
+    "slug": "maestra-ai",
+    "name": "Maestra AI",
+    "tagline": "Hindi Video Dubbing, AI Subtitles & Live Multilingual Translation",
+    "category": "Video Generation",
+    "pricing": "Freemium",
+    "pricingDetails": "Maestra Live: 10 free min/week · Studio: short trial · Paid from ~$23 to $29/mo (annual)",
+    "indiaPricing": "Live 10 min/week free · Paid approx ₹2,000+/mo",
+    "freeQuota": "Maestra Live: 10 free min/week (1 language); Studio has short trial only",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Translating English/Hindi videos with AI dubbing, voiceovers & subtitles",
+    "description": "Maestra AI content creators aur educators ke liye automated video dubbing, subtitle generation aur real-time live captioning tool hai. Isse English tutorials ko Hindi mein ya Hindi courses ko English audience ke liye localize kar sakte hain.",
+    "features": [
+      "125+ languages mein automated subtitles aur AI video dubbing",
+      "Maestra Live se real-time webinars/streams ke liye live translation",
+      "Built-in subtitle editor aur voiceover timing adjustment",
+      "Team sharing aur YouTube integration support"
+    ],
+    "useCases": [
+      "English course videos ko Hindi subtitles/dubbing se localize karna",
+      "Hindi podcasts ko global English audience tak pahunchana",
+      "Live webinars aur workshops mein real-time translated captions"
+    ],
+    "pros": [
+      "Live captioning/translation ka free weekly 10-min option milta hai",
+      "All-in-one subtitle + transcript + dubbing workflow",
+      "Multiple Indian aur global languages supported"
+    ],
+    "cons": [
+      "File-based Maestra Studio par permanent free plan nahi hai",
+      "Monthly pricing Indian solo creators ke liye thodi high lag sakti hai"
+    ],
+    "quickStart": [
+      "maestra.ai open karo aur zaroorat ke hisab se Studio (files) ya Live (events) select karo.",
+      "Source video language aur target translation language (Hindi/English) choose karo.",
+      "Auto-generated captions ya dubbed track preview karke timing polish karo aur export karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Dubbing Quality Tip",
+        "prompt": "Short, pause-friendly sentences wali videos dubbing mein sabse natural lagti hain. Export se pehle technical words ki spelling aur line timing edit kar lo."
+      },
+      {
+        "label": "Global Channel Strategy",
+        "prompt": "Apne top 3 best-performing Hindi YouTube videos ko English subtitles ke saath test karo taaki bina naye shoot ke global watch time mile."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Maestra AI free mein use kar sakte hain?",
+        "answer": "Maestra Live har hafte 10 minute free real-time translation deta hai. Uploaded video dubbing Studio mein sirf short trial ke baad paid plans lagte hain."
+      },
+      {
+        "question": "Maestra AI aur HeyGen mein difference kya hai?",
+        "answer": "HeyGen digital talking avatars aur lip-sync video creation mein strong hai, jabki Maestra subtitle localization, live translation aur multi-language dubbing par focus karta hai."
+      },
+      {
+        "question": "Kya Maestra Hindi subtitles generate karta hai?",
+        "answer": "Haan, Hindi aur kai dusri regional languages ke liye automated subtitle aur translation support available hai."
+      }
+    ],
+    "websiteUrl": "https://maestra.ai",
+    "logoText": "MA",
+    "accentColor": "#0284c7",
+    "featured": false,
+    "tags": [
+      "dubbing",
+      "captions",
+      "video-editing",
+      "hindi-voice",
+      "translation"
+    ],
+    "createdAt": 1798548399272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-seedance",
+    "slug": "seedance",
+    "name": "Seedance",
+    "tagline": "Fast Multi-Shot AI Video Generator for Rhythmic Reels & Ad Clips",
+    "category": "Video Generation",
+    "pricing": "Freemium",
+    "pricingDetails": "Limited signup credits · Paid plans from ~$14.90 to $19.90/mo",
+    "indiaPricing": "Free starter credits · Paid approx ₹1,250 to ₹1,700/mo",
+    "freeQuota": "Small one-time signup credits to test generations (no permanent free tier)",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Fast-paced 9:16 Reels hooks, fashion loops & stylized ad spots",
+    "description": "Seedance rapid multi-shot AI video generation aur dynamic choreography prompts ke liye trend kar raha hai. Creators ise 5-second attention-grabbing Reels intros aur product ad loops banane ke liye use karte hain. Note: Kai third-party wrapper sites exist karti hain, isliye official URL verify karke hi sign up karein.",
+    "features": [
+      "Dynamic multi-shot movement aur beat-friendly visual pacing",
+      "9:16 vertical Reels aur Shorts framing support",
+      "Text-to-video aur image-to-video generation modes",
+      "Fast stylized ad visuals aur smooth loop transitions"
+    ],
+    "useCases": [
+      "Instagram Reels ke pehle 3 second ka eye-catching visual hook",
+      "D2C products aur streetwear fashion showcase loops",
+      "Music-synced short promotional clips"
+    ],
+    "pros": [
+      "High-energy Reels motion aur choreography prompts par impressive output",
+      "Quick iteration speed ad testing ke liye useful hai",
+      "Kling/Runway ke alawa naya visual variety deta hai"
+    ],
+    "cons": [
+      "Permanent daily free tier nahi hai",
+      "Copycat/wrapper domains se bachna zaroori hai"
+    ],
+    "quickStart": [
+      "Official seedance.ai domain verify karke account banao aur free starter credits check karo.",
+      "Vertical 9:16 aspect ratio select karo aur ek clear visual action/camera move likho.",
+      "Generated 5s clip ko beat-sync music ke saath CapCut/Instagram Reels mein edit karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Reels Hook Loop (9:16)",
+        "prompt": "Vertical 9:16 fast-paced clip. Young Indian creator smiling as vibrant pink and saffron color powder bursts in slow motion, smooth whip-pan camera move, crisp daylight portrait focus."
+      },
+      {
+        "label": "Product Ad Reveal",
+        "prompt": "Vertical 9:16 luxury commercial shot. Matte black smartwatch rotating cleanly with soft warm golden rim lighting on dark slate stone, dramatic water droplets splash, sharp macro focus."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Seedance ka free version unlimited hai?",
+        "answer": "Nahi, naye users ko testing ke liye limited signup credits milte hain. Regular video creation ke liye paid credit plans lene padte hain."
+      },
+      {
+        "question": "Seedance use karte waqt kya precaution rakhna chahiye?",
+        "answer": "Internet par kai unofficial wrapper sites same naam se hain. Payment se pehle official domain (seedance.ai) aur refund terms zaroor check karein."
+      },
+      {
+        "question": "Seedance vs Kling AI kaunsa choose karein?",
+        "answer": "Realistic human walking/lip-sync aur regular testing ke liye Kling AI best hai; fast rhythmic transitions aur stylized ad loops ke liye Seedance try karo."
+      }
+    ],
+    "websiteUrl": "https://seedance.ai",
+    "logoText": "SD",
+    "accentColor": "#9333ea",
+    "featured": false,
+    "tags": [
+      "video-ai",
+      "reels",
+      "text-to-video",
+      "ad-creative"
+    ],
+    "createdAt": 1798548398272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-luma-dream-machine",
+    "slug": "luma-dream-machine",
+    "name": "Luma Dream Machine",
+    "tagline": "High-Fidelity Cinematic AI Video & Keyframe Camera Control Studio",
+    "category": "Video Generation",
+    "pricing": "Paid",
+    "pricingDetails": "Legacy free tier discontinued · Plus $30/mo ($300/yr) · Pro $90/mo",
+    "indiaPricing": "Paid only · Plus $30/mo (~₹2,550/mo) or $300/yr",
+    "freeQuota": "Legacy daily free tier discontinued (occasional promos only)",
+    "platforms": [
+      "Web",
+      "iOS"
+    ],
+    "bestFor": "Studio-grade B-roll, smooth keyframe transitions & commercial video",
+    "description": "Luma Dream Machine apni realistic lighting, smooth physics aur start/end keyframe video control ke liye jaana jata hai. Important update: iska purana daily free tier ab band ho chuka hai, isliye yeh ab serious creators aur commercial teams ke liye paid studio tool hai.",
+    "features": [
+      "Start aur end keyframe control for seamless scene transitions",
+      "Cinematic lighting, reflections aur natural camera movement",
+      "Plus plan par 10,000 monthly credits + commercial usage rights",
+      "Web aur iOS app par fast clip iteration"
+    ],
+    "useCases": [
+      "Brand commercials aur high-budget YouTube B-roll clips",
+      "Do alag scenes ko start/end keyframe se smoothly connect karna",
+      "Product showcase aur architectural visualization videos"
+    ],
+    "pros": [
+      "Realistic lighting aur camera physics top tier hain",
+      "Keyframe transitions storytelling videos ko premium banati hain",
+      "Commercial rights paid Plus plan mein clearly included"
+    ],
+    "cons": [
+      "Purana free daily plan band ho chuka hai",
+      "$30/month price beginners ke liye expensive hai (Kling/Veo saste options hain)"
+    ],
+    "quickStart": [
+      "lumalabs.ai par official app open karke plan compare karo (commercial work ke liye Plus best start hai).",
+      "Ek sharp starting image (aur chahe to ending frame) upload karo.",
+      "Sirf camera direction aur subject movement crisp English mein likhkar render karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Keyframe Scene Morph",
+        "prompt": "Smooth continuous dolly-in camera movement from a sunlit minimalist desk into a glowing futuristic city skyline visible through the floor-to-ceiling window, natural filmic lighting, zero flicker."
+      },
+      {
+        "label": "Food Commercial Slow-Mo",
+        "prompt": "Cinematic macro slow-motion shot of hot masala chai pouring smoothly into a clay kulhad cup with delicate rising steam, warm evening street bokeh, commercial lighting."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Luma Dream Machine ab bhi free hai?",
+        "answer": "Nahi, iska purana daily-reset free tier discontinued ho chuka hai. Regular access ke liye Plus ($30/mo) ya Pro ($90/mo) plan lena padta hai."
+      },
+      {
+        "question": "₹0 budget ho to Luma ka best free alternative kya hai?",
+        "answer": "Free credits ke saath test karne ke liye Kling AI, Google Gemini (eligible plans/trials) ya Runway starter credits try kar sakte ho."
+      },
+      {
+        "question": "Start & End keyframe feature kis kaam aata hai?",
+        "answer": "Do images upload karne par Luma un dono ke beech ka smooth cinematic transition automatically generate karta hai."
+      }
+    ],
+    "websiteUrl": "https://lumalabs.ai",
+    "logoText": "LM",
+    "accentColor": "#171d2f",
+    "featured": false,
+    "tags": [
+      "video-ai",
+      "text-to-video",
+      "commercial-use",
+      "cinematic"
+    ],
+    "createdAt": 1798548397272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-notebooklm",
+    "slug": "notebooklm",
+    "name": "Google NotebookLM",
+    "tagline": "Free AI Study Partner: PDF/YouTube Se Notes, Quiz & Audio Podcast",
+    "category": "Research & Search",
+    "pricing": "Freemium",
+    "pricingDetails": "Free: 100 notebooks & 50 sources each · Higher limits in Google AI Pro (₹1,950/mo)",
+    "indiaPricing": "Free (generous!) · Expanded caps in Google AI Pro ₹1,950/mo",
+    "freeQuota": "100 notebooks, up to 50 PDFs/YouTube/URL sources per notebook free",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "bestFor": "UPSC/JEE/NEET/college exam revision, PDF notes & Audio Overview podcasts",
+    "description": "Google NotebookLM Indian students aur researchers ke liye game-changer free tool hai. Aap apni NCERT PDFs, coaching notes ya YouTube lectures upload karke sirf unhi sources ke basis par citation-backed answers, flashcards, mind maps aur Audio Overview podcasts bana sakte hain.",
+    "features": [
+      "Free mein 100 notebooks aur har notebook mein 50 sources (PDF, URL, YouTube)",
+      "Inline source citations taaki hallucination/fake facts ka risk minimal rahe",
+      "Audio Overview se notes ko sunne layak AI podcast mein badalna",
+      "Hindi commands aur English-to-Hindi textbook summary support"
+    ],
+    "useCases": [
+      "UPSC, SSC, JEE, NEET aur semester exams ki fast PDF revision",
+      "Lambe YouTube lectures aur articles ke 5-minute structured notes",
+      "Travel karte waqt apne chapters ko Audio Podcast ke form mein sunna"
+    ],
+    "pros": [
+      "Free tier itna generous hai ki zyada students ko paid ki zaroorat nahi",
+      "Sirf uploaded sources se jawab deta hai (high accuracy + page citations)",
+      "Google account se 10 second mein start"
+    ],
+    "cons": [
+      "Open web live news search ke liye Perplexity better hai",
+      "Scanned low-quality handwritten PDFs kabhi-kabhi galat read hoti hain"
+    ],
+    "quickStart": [
+      "notebooklm.google.com open karke Google account se sign in karo.",
+      "Create New Notebook par click karke apni syllabus PDF, Docs ya YouTube lecture URL add karo.",
+      "Chat mein poochho: \"Is chapter ke 10 key points aur 5 exam MCQs simple Hinglish mein banao\"."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Exam Revision Summary (Hinglish)",
+        "prompt": "Sirf uploaded PDF sources ke basis par is chapter ki 10 bullet-point summary simple Hinglish mein do. Har important definition aur date ke saath exact source citation zaroor lagao."
+      },
+      {
+        "label": "Practice MCQ Generator",
+        "prompt": "Uploaded notes se 10 medium-to-hard MCQs banao (4 options ke saath). Answer key aur 1-line explanation bilkul end mein alag section mein dena."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Google NotebookLM Indian students ke liye free hai?",
+        "answer": "Haan, free Google account ke saath 100 notebooks aur har notebook mein 50 sources bilkul free milte hain."
+      },
+      {
+        "question": "Kya NotebookLM Hindi PDF ya Hindi answers support karta hai?",
+        "answer": "Haan, aap English textbook upload karke Hinglish ya Hindi mein summary aur flashcards maang sakte hain."
+      },
+      {
+        "question": "NotebookLM aur ChatGPT mein study ke liye kya fark hai?",
+        "answer": "NotebookLM sirf aapki uploaded kitab/notes se bandh kar citation ke saath jawab deta hai, isliye galat facts (hallucination) ka chance bahut kam hota hai."
+      }
+    ],
+    "websiteUrl": "https://notebooklm.google.com",
+    "logoText": "NB",
+    "accentColor": "#16a34a",
+    "featured": true,
+    "tags": [
+      "study",
+      "pdf",
+      "notes",
+      "research",
+      "free-tier"
+    ],
+    "createdAt": 1798548396272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-chatpdf",
+    "slug": "chatpdf",
+    "name": "ChatPDF",
+    "tagline": "Bina Login Instant PDF Upload Karke Sawal-Jawab & Summary Pao",
+    "category": "Research & Search",
+    "pricing": "Freemium",
+    "pricingDetails": "Free: 2 PDFs/day (no signup required) · Plus ~$8.99/mo ($5.42/mo annual)",
+    "indiaPricing": "Free (2 PDFs/day) · Plus approx ₹460 to ₹760/mo",
+    "freeQuota": "Up to 2 PDF documents analyzed per day free (no login needed)",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Quick one-off PDF reading, contracts, research papers & homework Q&A",
+    "description": "ChatPDF ka sabse bada advantage hai speed: bina account banaye seedha PDF drop karo aur turant key takeaways, Hindi translation ya specific page ke sawal poochho. Heavy multi-file study ke liye NotebookLM aur quick 1-file reading ke liye ChatPDF perfect pair hai.",
+    "features": [
+      "No signup required for quick free PDF analysis",
+      "Instant page-referenced answers with clickable scroll jump",
+      "Long legal docs, textbooks aur research papers ko Hindi mein explain",
+      "Plus plan mein unlimited docs aur multi-file folders"
+    ],
+    "useCases": [
+      "Job offer letters, bank terms ya rental PDFs ka simple explanation",
+      "College assignments aur research papers jaldi scan karna",
+      "English PDF reports ko Hindi/Hinglish bullet summary mein badalna"
+    ],
+    "pros": [
+      "Account banaye bina 5 second mein kaam start",
+      "Clean, distraction-free PDF side-by-side reader",
+      "Affordable Plus annual pricing (~₹460/mo)"
+    ],
+    "cons": [
+      "Free tier par daily sirf 2 documents analyze kar sakte hain",
+      "Multi-source audio podcast ya YouTube links support nahi karta (NotebookLM mein hai)"
+    ],
+    "quickStart": [
+      "chatpdf.com open karo aur Drop PDF box mein apni document upload karo.",
+      "Auto-suggested questions click karo ya Hindi/Hinglish mein apna sawal type karo.",
+      "Jawab ke saath mile page number par click karke original line verify karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "PDF Hindi Executive Summary",
+        "prompt": "Is poore PDF ke 7 sabse important points simple Hinglish mein summarize karo. Koi bhi risk, deadline ya hidden condition alag se highlight karo."
+      },
+      {
+        "label": "Exam Paper Quick Q&A",
+        "prompt": "Is document mein sabse zyada repeat hone wale 5 concepts kaunse hain? Har concept ko 2 simple sentences mein page number ke saath samjhao."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya ChatPDF bina login ke free chalta hai?",
+        "answer": "Haan, quick testing ke liye daily 2 PDFs bina account banaye analyze kar sakte hain."
+      },
+      {
+        "question": "ChatPDF vs NotebookLM mein kaunsa choose karein?",
+        "answer": "1 quick PDF jaldi read karna ho to ChatPDF fast hai; pure semester ke 20+ PDFs aur YouTube lectures organize karne hon to Google NotebookLM better hai."
+      },
+      {
+        "question": "Kya private bank ya ID PDF upload karna safe hai?",
+        "answer": "Aadhaar, PAN, bank statements ya sensitive legal contracts kisi bhi free cloud PDF tool par upload na karein."
+      }
+    ],
+    "websiteUrl": "https://www.chatpdf.com",
+    "logoText": "CP",
+    "accentColor": "#4f46e5",
+    "featured": false,
+    "tags": [
+      "pdf",
+      "study",
+      "research",
+      "free-tier",
+      "notes"
+    ],
+    "createdAt": 1798548395272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-kickresume",
+    "slug": "kickresume",
+    "name": "Kickresume",
+    "tagline": "ATS-Friendly Resume & Cover Letter Builder (Free Templates + Student Perks)",
+    "category": "Productivity",
+    "pricing": "Freemium",
+    "pricingDetails": "4 free basic templates + unlimited PDF/DOCX · Premium $24/mo ($8/mo annual) · Free for eligible students",
+    "indiaPricing": "Free basic templates · Premium approx ₹680/mo (annual) or student verified free",
+    "freeQuota": "4 free resume + 4 cover letter templates, unlimited PDF/DOCX downloads",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "bestFor": "Freshers, IT/corporate job seekers & college students building ATS resumes",
+    "description": "Kickresume Indian freshers, software engineers aur working professionals ko clean, recruiter-friendly aur ATS-pass hone wale resumes jaldi banane deta hai. Eligible college students ISIC/UNiDAYS verification se Premium free access bhi claim kar sakte hain.",
+    "features": [
+      "4 free basic resume & cover letter templates with unlimited PDF/DOCX export",
+      "20,000+ pre-written role-specific resume bullet phrases",
+      "AI Resume Writer & ATS checker (Premium plan)",
+      "Verified students/teachers ke liye free Premium eligibility"
+    ],
+    "useCases": [
+      "College placements aur fresher job applications ke liye clean resume",
+      "LinkedIn profile ko structured resume PDF mein convert karna",
+      "Har job description ke hisab se tailored cover letter ready karna"
+    ],
+    "pros": [
+      "Free tier par bhi watermark-free PDF/DOCX download milta hai",
+      "Students/teachers verification se Premium free le sakte hain",
+      "Layouts clean aur international standard ke hain"
+    ],
+    "cons": [
+      "AI writer aur ATS score checker paid Premium mein locked hain",
+      "Monthly billing ($24/mo) mehengi hai; annual ya free tier zyada sensible hai"
+    ],
+    "quickStart": [
+      "kickresume.com open karo aur free basic template select karo (ya student verification check karo).",
+      "Apni education, projects aur skills fill karo, pre-written role bullets se wording improve karo.",
+      "Single-column clean layout preview karke PDF download karo aur job portal par apply karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Fresher Project Bullet Polish",
+        "prompt": "Mera college project ek weather app tha (React + API). Isko ATS-friendly resume ke liye 2 crisp action-verb bullet points mein likho jisme clear tech stack aur outcome dikhe."
+      },
+      {
+        "label": "Short Cover Letter Intro",
+        "prompt": "Ek junior digital marketer role ke liye 90 words ka confident, non-generic cover letter opening likho jisme Reels content growth aur basic SEO skills highlight hon."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Kickresume se free mein PDF resume download hota hai?",
+        "answer": "Haan, 4 free basic resume templates par unlimited PDF aur DOCX downloads milte hain."
+      },
+      {
+        "question": "Kya Indian students ko Kickresume Premium free mil sakta hai?",
+        "answer": "Haan, eligible students aur teachers UNiDAYS, ISIC ya ITIC verification ke zariye free Premium access claim kar sakte hain."
+      },
+      {
+        "question": "Free plan mein kya locked rehta hai?",
+        "answer": "Basic template editing aur PDF download free hai, jabki AI bullet writer aur automated ATS checker Premium plan mein aate hain."
+      }
+    ],
+    "websiteUrl": "https://www.kickresume.com",
+    "logoText": "KR",
+    "accentColor": "#0f172a",
+    "featured": false,
+    "tags": [
+      "resume",
+      "career",
+      "study",
+      "free-tier",
+      "productivity"
+    ],
+    "createdAt": 1798548394272,
+    "updatedAt": 1798548405272
+  },
+  {
+    "id": "tool-lovable",
+    "slug": "lovable",
+    "name": "Lovable",
+    "tagline": "Prompt Se Clean Full-Stack Web Apps & SaaS Prototypes Banao (Free Daily Credits)",
+    "category": "Coding & Dev",
+    "pricing": "Freemium",
+    "pricingDetails": "Free: 5 daily credits (~30/mo max) · Pro $25/mo ($21/mo annual) · Business $50/mo",
+    "indiaPricing": "Free (5 daily credits) · Pro approx ₹1,790 to ₹2,150/mo",
+    "freeQuota": "5 daily build credits (up to ~30/mo), live .lovable.app hosting included",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Indie makers, freelancers & non-coders shipping clean web apps & MVPs fast",
+    "description": "Lovable (lovable.dev) ek popular AI full-stack app builder hai jo plain English/Hinglish prompts ko modern React/Tailwind UI, database integrations aur live hosted web apps mein convert karta hai. Base44 ke comparison mein iska UI design aur GitHub code sync developers ko kaafi pasand aata hai.",
+    "features": [
+      "Free tier par daily 5 build credits (~30/mo) aur live .lovable.app domain",
+      "Clean React/Tailwind frontend with GitHub two-way code sync",
+      "Built-in preview, rapid iteration aur one-click publish",
+      "Pro plan mein custom domain aur code mode support"
+    ],
+    "useCases": [
+      "Client websites, portfolios aur landing pages 15 minute mein ship karna",
+      "SaaS startup MVP prototype investor/user testing ke liye banana",
+      "Interactive calculators, directories aur mini web tools launch karna"
+    ],
+    "pros": [
+      "UI aesthetics aur responsive layout quality kaafi modern hoti hai",
+      "Free 5 daily credits se bina card ke test aur learn kar sakte hain",
+      "GitHub export se vendor lock-in ka risk kam hota hai"
+    ],
+    "cons": [
+      "Complex production apps mein daily 5 free credits jaldi khatam ho sakte hain",
+      "Custom domain ke liye Pro plan ($25/mo) lena padta hai"
+    ],
+    "quickStart": [
+      "lovable.dev par free account banao (no credit card required).",
+      "Clear 1-paragraph app spec likho: target user, 3 core features, color palette.",
+      "Live preview check karke chhote follow-up prompts se polish karo aur publish karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Coaching Institute Landing Page",
+        "prompt": "Build a clean mobile-first landing page for an Indian JEE/NEET coaching center with batch schedule table in INR, student results strip, FAQ accordion, and WhatsApp inquiry CTA button. Warm cream & navy palette."
+      },
+      {
+        "label": "Freelance Rate Calculator",
+        "prompt": "Create a simple INR Freelance Project Rate Calculator web tool where users enter monthly income goal, billable hours/week, and expenses to see suggested hourly and per-project pricing instantly."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Lovable free mein use kar sakte hain?",
+        "answer": "Haan, free plan mein daily 5 build credits (~30 monthly cap) milte hain aur live .lovable.app URL par up to 5 projects host kar sakte hain."
+      },
+      {
+        "question": "Lovable aur Base44 mein kaunsa better hai?",
+        "answer": "Modern custom UI, GitHub code ownership aur developer handoff ke liye Lovable strong hai; simple all-in-one no-code database setup ke liye Base44 beginner-friendly hai."
+      },
+      {
+        "question": "Kya Lovable se bana code apni hosting par le ja sakte hain?",
+        "answer": "Haan, GitHub integration se code sync karke Vercel/Cloudflare/Netlify par deploy kar sakte hain."
+      }
+    ],
+    "websiteUrl": "https://lovable.dev",
+    "logoText": "LO",
+    "accentColor": "#ea580c",
+    "featured": true,
+    "tags": [
+      "no-code",
+      "web-app",
+      "coding",
+      "free-tier",
+      "freelancing"
+    ],
+    "createdAt": 1798548393272,
+    "updatedAt": 1798548405272
   }
 ]
