@@ -64,35 +64,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       (!p.category || !deletedSet.has(p.category.toLowerCase()))
   );
 
-  const uniqueCatSlugs = new Set<string>();
+  const uniqueCatLastMod = new Map<string, number>();
   for (const post of activePosts) {
     if (!post.category) continue;
     const catSlug = post.category.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-    if (catSlug) uniqueCatSlugs.add(catSlug);
+    if (!catSlug) continue;
+    const ts = post.updatedAt || post.createdAt || 0;
+    const prev = uniqueCatLastMod.get(catSlug) || 0;
+    if (ts >= prev) uniqueCatLastMod.set(catSlug, ts);
   }
 
-  const categoryPages = Array.from(uniqueCatSlugs).map((catSlug) => ({
+  const categoryPages = Array.from(uniqueCatLastMod.entries()).map(([catSlug, ts]) => ({
     url: `${baseUrl}/${catSlug}/`,
-    lastModified: new Date(),
+    ...(ts > 0 ? { lastModified: new Date(ts) } : {}),
     changeFrequency: 'weekly' as const,
     priority: 0.85,
   }));
 
   const toolUrls = allTools
     .filter((tool) => tool.slug)
-    .map((tool) => ({
-      url: `${baseUrl}/tools/${tool.slug}/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
-    }));
+    .map((tool) => {
+      const ts = tool.updatedAt || tool.createdAt;
+      return {
+        url: `${baseUrl}/tools/${tool.slug}/`,
+        ...(ts ? { lastModified: new Date(ts) } : {}),
+        changeFrequency: 'weekly' as const,
+        priority: 0.85,
+      };
+    });
 
-  const blogUrls = activePosts.map((post) => ({
-    url: `${baseUrl}/${post.slug}/`,
-    lastModified: new Date(post.createdAt || Date.now()),
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }));
+  const blogUrls = activePosts.map((post) => {
+    const ts = post.updatedAt || post.createdAt;
+    return {
+      url: `${baseUrl}/${post.slug}/`,
+      ...(ts ? { lastModified: new Date(ts) } : {}),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    };
+  });
 
   return [...staticPages, ...categoryPages, ...toolUrls, ...blogUrls];
 }

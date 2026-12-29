@@ -1,5 +1,5 @@
-const CACHE_NAME = 'aitoolhindi-pages-v11';
-const META_CACHE_NAME = 'aitoolhindi-meta-v11';
+const CACHE_NAME = 'aitoolhindi-pages-v12';
+const META_CACHE_NAME = 'aitoolhindi-meta-v12';
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 self.addEventListener('install', (event) => {
@@ -90,22 +90,9 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(CACHE_NAME);
       const cachedResponse = await cache.match(request);
 
-      // For HTML pages: return 7-day cached page immediately (0ms) AND refresh in background
-      // so layout/feature updates always sync cleanly across all visited articles.
+      // For HTML pages: ALWAYS Network-First so HTML strictly matches live deploy's
+      // hashed /_next/static/css & JS chunks. Fall back to cache only when offline.
       if (isNavigationOrHtml(request)) {
-        if (cachedResponse) {
-          event.waitUntil(
-            fetch(request, { cache: 'no-cache' })
-              .then((networkResponse) => {
-                if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-                  return storeWithTimestamp(request, networkResponse);
-                }
-              })
-              .catch(() => {})
-          );
-          return cachedResponse;
-        }
-
         try {
           const networkResponse = await fetch(request, { cache: 'no-cache' });
           if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {

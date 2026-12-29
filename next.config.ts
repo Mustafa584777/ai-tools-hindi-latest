@@ -139,11 +139,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/((?!api|admin|sw\\.js|_next/webpack-hmr|__nextjs).*)',
+        source: '/((?!api|admin|sw\\.js|_next/static|_next/image|_next/webpack-hmr|__nextjs|wp-content|tool-logos|assets|favicon\\.ico).*)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=0, s-maxage=604800, stale-while-revalidate=604800',
+            value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
           },
         ],
       },
