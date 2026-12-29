@@ -43,16 +43,55 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000018000,
-    "logoUrl": "/tool-logos/grok.png"
+    "logoUrl": "/tool-logos/grok.png",
+    "indiaPricing": "Free on X/web (limited) · SuperGrok approx ₹2,500/mo",
+    "freeQuota": "Limited daily chats & image prompts on grok.com / X",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "X App"
+    ],
+    "bestFor": "Live news research, X trends & fast image generation",
+    "quickStart": [
+      "grok.com ya X app open karke free account se login karo.",
+      "Chhota aur clear prompt likho, live news chahiye to DeepSearch on karo.",
+      "Image banane ke liye style, lighting aur aspect ratio prompt mein add karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Live Trend Brief (Hinglish)",
+        "prompt": "Aaj India mein AI tools aur tech se judi top 5 trending updates simple Hinglish mein bullet points ke saath batao. Har update ka short source angle bhi likho."
+      },
+      {
+        "label": "Realistic Indian Portrait",
+        "prompt": "A candid portrait of a young Indian creator working on a laptop at a sunny rooftop cafe in Jaipur, warm golden hour light, shallow depth of field, DSLR 50mm lens, natural skin texture, no text."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Grok India mein free mein use kar sakte hain?",
+        "answer": "Haan, grok.com aur X app par limited daily messages ke saath Grok bilkul free mein use kar sakte hain."
+      },
+      {
+        "question": "Grok aur ChatGPT mein sabse bada difference kya hai?",
+        "answer": "Grok X (Twitter) ke live trends aur real-time discussions turant scan karta hai, jabki ChatGPT long writing aur structured study workflows mein zyada popular hai."
+      },
+      {
+        "question": "Kya Grok se AI photos bana sakte hain?",
+        "answer": "Haan, Grok ke built-in image generator se text prompt likhkar realistic photos aur thumbnails bana sakte hain."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-google-gemini",
     "slug": "google-gemini",
     "name": "Google Gemini",
-    "tagline": "Google का मल्टीमॉडल AI — फोटो, वीडियो, म्यूज़िक, कोडिंग और रिसर्च सब एक जगह",
+    "tagline": "Google का मल्टीमॉडल AI: फोटो, वीडियो, म्यूज़िक, कोडिंग और रिसर्च सब एक जगह",
     "category": "AI Chatbots",
     "pricing": "Freemium",
-    "pricingDetails": "Free tier available · Gemini Advanced starts at $19.99/mo",
+    "pricingDetails": "Free tier · Google AI Plus ₹399/mo · Google AI Pro ₹1,950/mo",
     "description": "Google Gemini गूगल का सबसे पावरफुल AI मॉडल है जो टेक्स्ट लिखने, Imagen फोटो बनाने, Veo वीडियो जनरेट करने, कोडिंग और Gmail/Docs के साथ काम करने में माहिर है।",
     "features": [
       "हिंदी और Hinglish में बेहद नेचुरल बातचीत",
@@ -90,16 +129,55 @@
     ],
     "rating": "4.9",
     "createdAt": 1740000017000,
-    "logoUrl": "/tool-logos/google-gemini.png"
+    "logoUrl": "/tool-logos/google-gemini.png",
+    "indiaPricing": "Free · Google AI Plus ₹399/mo · AI Pro ₹1,950/mo",
+    "freeQuota": "Free daily chats, PDF upload & basic image generation",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Google Workspace"
+    ],
+    "bestFor": "Hindi writing, photo editing, Veo video & Google Docs/Gmail",
+    "quickStart": [
+      "gemini.google.com ya Gemini mobile app par Google account se sign in karo.",
+      "Photo editing ya notes ke liye + icon se image ya PDF upload karo.",
+      "Natural Hindi/Hinglish mein apna goal aur desired format (table, bullet list) batao."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Selfie Photo Edit Prompt",
+        "prompt": "Keep the exact same face and identity from my uploaded photo. Place me in a cozy minimalist home office with soft window light, wearing a dark navy casual blazer, photorealistic editorial look, crisp 4K detail."
+      },
+      {
+        "label": "30-Day Study Plan (Hinglish)",
+        "prompt": "Mujhe 30 din mein basic English speaking aur writing improve karni hai. Roz sirf 30 minute de sakta hoon. Ek simple table mein week-wise practice plan banao jisme daily speaking drill ho."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "India mein Google Gemini paid plans ka price kya hai?",
+        "answer": "Google AI Plus ₹399/month aur Google AI Pro ₹1,950/month par available hai (cloud storage ke saath). Basic Gemini chat aur image features free tier mein bhi milte hain."
+      },
+      {
+        "question": "Kya Google Gemini Hindi aur Hinglish samajhta hai?",
+        "answer": "Haan, Gemini Hindi aur Hinglish dono mein kaafi natural jawab deta hai aur YouTube, Gmail, Drive ke saath seedha connect ho jata hai."
+      },
+      {
+        "question": "Kya Gemini se AI video (Veo) bana sakte hain?",
+        "answer": "Haan, eligible Google AI Plus/Pro plans mein Gemini ke andar Veo video generation access milta hai."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-chatgpt",
     "slug": "chatgpt",
     "name": "ChatGPT",
-    "tagline": "दुनिया का सबसे पॉपुलर AI असिस्टेंट — राइटिंग, कोडिंग, वॉइस और इमेज क्रिएशन",
+    "tagline": "दुनिया का सबसे पॉपुलर AI असिस्टेंट: राइटिंग, कोडिंग, वॉइस और इमेज क्रिएशन",
     "category": "AI Chatbots",
     "pricing": "Freemium",
-    "pricingDetails": "Free tier available · Plus $20/mo",
+    "pricingDetails": "Free tier · ChatGPT Go ₹399/mo · ChatGPT Plus ₹1,999/mo",
     "description": "OpenAI का ChatGPT कंटेंट राइटिंग, फ्रीलांसिंग, कोडिंग, इंग्लिश प्रैक्टिस, प्रॉम्प्ट इंजीनियरिंग और इमेज जनरेशन के लिए सबसे ज्यादा इस्तेमाल होने वाला AI टूल है।",
     "features": [
       "Advanced Voice Mode से लाइव इंग्लिश और हिंदी प्रैक्टिस",
@@ -137,13 +215,53 @@
     ],
     "rating": "4.9",
     "createdAt": 1740000016000,
-    "logoUrl": "/tool-logos/chatgpt.png"
+    "logoUrl": "/tool-logos/chatgpt.png",
+    "indiaPricing": "Free · ChatGPT Go ₹399/mo · Plus ₹1,999/mo (incl. GST)",
+    "freeQuota": "Free daily messages, web search & limited image uploads/creation",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS"
+    ],
+    "bestFor": "All-round writing, English speaking, coding & freelancing",
+    "quickStart": [
+      "chatgpt.com open karo ya mobile app install karke login karo.",
+      "Role + Goal + Format pattern use karo (jaise: Act as an English tutor).",
+      "Voice icon dabakar hands-free English/Hindi speaking practice karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Daily English Tutor (Hinglish)",
+        "prompt": "Tum mere friendly English speaking coach ho. Hum 5 minute ek job interview role-play karenge. Har jawab ke baad meri 1 grammar mistake aur uska natural sentence simple Hinglish mein batao. Pehla sawaal pucho."
+      },
+      {
+        "label": "Freelancing Gig Copy",
+        "prompt": "Mere liye Fiverr/Upwork profile bio likho: main Hindi aur English mein AI-assisted YouTube scripts aur blog outlines likhta hoon. Tone simple, honest aur client-focused rakho, 120 words ke andar."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "India mein ChatGPT Go aur Plus kitne rupaye ka hai?",
+        "answer": "ChatGPT Go ₹399/month (UPI supported) aur ChatGPT Plus ₹1,999/month (18% GST sahit) hai. Beginners ke liye free tier bhi kaafi kaam ka hai."
+      },
+      {
+        "question": "Kya ChatGPT free plan mein images aur files upload kar sakte hain?",
+        "answer": "Haan, free tier mein daily cap ke saath image generation, PDF analysis aur web search available hota hai."
+      },
+      {
+        "question": "Students ke liye ChatGPT kaise best use karein?",
+        "answer": "Direct answers copy karne ke bajay tough topics ko simple Hinglish examples mein samjhane, MCQ quizzes banane aur essay structure check karne ke liye use karo."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-claude",
     "slug": "claude",
     "name": "Claude",
-    "tagline": "Anthropic का स्मार्ट AI — क्लीन कोडिंग, नेचुरल राइटिंग और बड़े डॉक्यूमेंट्स के लिए बेस्ट",
+    "tagline": "Anthropic का स्मार्ट AI: क्लीन कोडिंग, नेचुरल राइटिंग और बड़े डॉक्यूमेंट्स के लिए बेस्ट",
     "category": "AI Chatbots",
     "pricing": "Freemium",
     "pricingDetails": "Free tier available · Pro $20/mo",
@@ -183,13 +301,52 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000015000,
-    "logoUrl": "/tool-logos/claude.png"
+    "logoUrl": "/tool-logos/claude.png",
+    "indiaPricing": "Free tier · Pro $20/mo (approx ₹1,700 to ₹2,000/mo)",
+    "freeQuota": "Free daily message quota (resets every few hours)",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Desktop"
+    ],
+    "bestFor": "Human-like writing, coding, React Artifacts & long PDFs",
+    "quickStart": [
+      "claude.ai par account banao aur chat box mein clear context paste karo.",
+      "Code ya interactive tool ke liye bolo: Create a clean single-file HTML/React Artifact.",
+      "Long PDFs upload karke key takeaways, table ya Q&A extract karwao."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Human-Sounding Hinglish Blog",
+        "prompt": "Is topic par ek natural, non-robotic Hinglish section likho: \"College students AI se monthly ₹10,000 kaise kamayein\". Fake promises mat karo, sirf realistic 3 skills aur exact first step batao."
+      },
+      {
+        "label": "Clean Web Tool Artifact",
+        "prompt": "Ek clean, mobile-friendly YouTube Title & Hook Checker tool React mein banao jisme user title type kare aur instantly word count, power words aur readability feedback dikhe."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Claude writing mein ChatGPT se alag kyun lagta hai?",
+        "answer": "Claude ka tone zyada natural aur crisp hota hai, isliye blogs, scripts aur client emails kam robotic lagte hain."
+      },
+      {
+        "question": "Kya Claude free mein coding ke liye use kar sakte hain?",
+        "answer": "Haan, free plan mein Artifacts aur coding support milta hai, bas message limit ChatGPT se jaldi khatam ho sakti hai."
+      },
+      {
+        "question": "Kya Claude images generate karta hai?",
+        "answer": "Nahi, Claude native photo generate nahi karta, lekin SVG diagrams, UI mockups aur live React apps bana sakta hai."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-deepseek",
     "slug": "deepseek",
     "name": "DeepSeek",
-    "tagline": "फ्री और ओपन-सोर्स रीजनिंग AI — कोडिंग, मैथ और तेज़ प्रॉब्लम सॉल्विंग के लिए शानदार",
+    "tagline": "फ्री और ओपन-सोर्स रीजनिंग AI: कोडिंग, मैथ और तेज़ प्रॉब्लम सॉल्विंग के लिए शानदार",
     "category": "Coding & Dev",
     "pricing": "Free",
     "pricingDetails": "100% Free on web and mobile app",
@@ -229,7 +386,45 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000014000,
-    "logoUrl": "/tool-logos/deepseek.png"
+    "logoUrl": "/tool-logos/deepseek.png",
+    "indiaPricing": "100% Free on web & mobile app (API pay-per-use)",
+    "freeQuota": "Free unlimited everyday chat with DeepThink R1 & web search",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "bestFor": "Free coding, math reasoning, exam prep & logic problems",
+    "quickStart": [
+      "chat.deepseek.com open karke Google account se sign in karo.",
+      "Complex math ya coding sawal ke liye DeepThink (R1) button enable karo.",
+      "Step-by-step reasoning check karke final code ya answer test karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Exam Concept Breakdown",
+        "prompt": "Class 12 / competitive exam level par \"Simple vs Compound Interest shortcuts\" ko 3 solved Hinglish examples aur 2 common traps ke saath samjhao."
+      },
+      {
+        "label": "Debug Code Step-by-Step",
+        "prompt": "Neeche diye gaye JavaScript code mein bug find karo, root cause Hinglish mein 2 line mein batao, aur clean fixed code do: [paste your code here]"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya DeepSeek sach mein free hai?",
+        "answer": "Haan, DeepSeek ka consumer web app aur mobile app free hai. Paid billing sirf developers ke API usage par lagti hai."
+      },
+      {
+        "question": "DeepThink (R1) mode kab on karna chahiye?",
+        "answer": "Math problems, algorithm coding, logical puzzles aur multi-step planning ke liye DeepThink R1 best results deta hai."
+      },
+      {
+        "question": "Kya DeepSeek sensitive personal data ke liye safe hai?",
+        "answer": "Kisi bhi free AI chat mein Aadhaar, bank details ya private passwords share na karein. Sirf public learning aur coding ke liye use karein."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-perplexity-ai",
@@ -274,7 +469,46 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000013000,
-    "logoUrl": "/tool-logos/perplexity-ai.png"
+    "logoUrl": "/tool-logos/perplexity-ai.png",
+    "indiaPricing": "Free tier · Pro $20/mo (approx ₹1,700 to ₹2,000/mo)",
+    "freeQuota": "Unlimited quick searches + limited daily Pro/Deep searches",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Chrome Extension"
+    ],
+    "bestFor": "Fact-checked research, cited answers & tool comparisons",
+    "quickStart": [
+      "perplexity.ai open karke seedha sawaal type karo.",
+      "Har answer ke upar diye source citation numbers par click karke fact verify karo.",
+      "Academic, YouTube ya Deep Research toggle use karke focused report nikalo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Latest Tool Comparison",
+        "prompt": "Compare Kling AI vs Runway vs Google Veo for Indian Reels creators in 2026: free credits, watermark rules, lip-sync support, and India monthly pricing in a clean table with official sources."
+      },
+      {
+        "label": "Fact-Checked YouTube Script Facts",
+        "prompt": "India mein AI skills aur freelancing demand par 5 verified recent stats do. Har stat ke saath exact source link aur year zaroor mention karo."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Perplexity Google Search se kaise better hai?",
+        "answer": "Google links ki list deta hai, jabki Perplexity kai sources padhkar direct clean summary aur clickable citation links deta hai."
+      },
+      {
+        "question": "Kya bloggers aur YouTubers ke liye Perplexity helpful hai?",
+        "answer": "Haan, stats, pricing aur tool comparisons fact-check karne ke liye yeh sabse fast research tool hai."
+      },
+      {
+        "question": "Kya Perplexity bina login ke chalta hai?",
+        "answer": "Haan, quick searches bina login ke bhi ho jati hain; Pro search aur saved threads ke liye free account banana better hai."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-midjourney",
@@ -320,7 +554,44 @@
     ],
     "rating": "4.9",
     "createdAt": 1740000012000,
-    "logoUrl": "/tool-logos/midjourney.png"
+    "logoUrl": "/tool-logos/midjourney.png",
+    "indiaPricing": "Paid only · Basic $10/mo (approx ₹850 to ₹1,000/mo)",
+    "freeQuota": "No permanent free tier (paid subscription required)",
+    "platforms": [
+      "Web Editor",
+      "Discord"
+    ],
+    "bestFor": "Cinematic photography, concept art, posters & premium visuals",
+    "quickStart": [
+      "midjourney.com par login karke Basic ya Standard plan choose karo.",
+      "Web editor mein Subject + Setting + Lighting + Camera lens likho.",
+      "Consistent look ke liye Aspect Ratio (--ar 16:9 ya 9:16) aur Style Reference use karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Cinematic Thumbnail Shot",
+        "prompt": "Dramatic cinematic shot of a glowing smartphone displaying futuristic AI hologram icons floating above a dark desk, orange and teal rim lighting, ultra crisp bokeh, editorial tech photography --ar 16:9 --stylize 250"
+      },
+      {
+        "label": "Warm Lifestyle Poster",
+        "prompt": "Minimalist warm studio photography of handmade terracotta coffee cup on linen tablecloth, morning window shadows, soft cream palette, magazine cover aesthetic --ar 4:5"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Midjourney ka free version available hai?",
+        "answer": "Nahi, regular free tier band hai. Midjourney use karne ke liye kam se kam $10/month Basic plan lena padta hai."
+      },
+      {
+        "question": "Ab Discord ke bina Midjourney chala sakte hain?",
+        "answer": "Haan, ab midjourney.com web editor par seedhe browser se images generate, edit aur upscale kar sakte hain."
+      },
+      {
+        "question": "Free alternative kaunsa hai agar budget ₹0 hai?",
+        "answer": "Agar free mein realistic photos chahiye to Google Gemini, Leonardo AI (150 daily tokens) ya Ideogram try karo."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-leonardo-ai",
@@ -367,7 +638,45 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000011000,
-    "logoUrl": "/tool-logos/leonardo-ai.png"
+    "logoUrl": "/tool-logos/leonardo-ai.png",
+    "indiaPricing": "Free (150 daily tokens) · Paid from $12/mo (approx ₹1,000/mo)",
+    "freeQuota": "150 fast tokens every day (auto-refreshes)",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "bestFor": "Daily free HD images, thumbnails, logos & game art",
+    "quickStart": [
+      "leonardo.ai par free Google login karo (150 daily tokens turant milte hain).",
+      "Model picker mein Phoenix ya Flux select karo aur Aspect Ratio set karo.",
+      "Prompt Enhance toggle try karke 1 click mein better composition pao."
+    ],
+    "starterPrompts": [
+      {
+        "label": "YouTube Tech Thumbnail BG",
+        "prompt": "Bold dark navy studio background with subtle glowing warm orange neon rim light on the right side, empty clean left space for Hindi text, 3D futuristic depth, ultra sharp 8k render."
+      },
+      {
+        "label": "3D Mascot Logo Icon",
+        "prompt": "Cute minimalist 3D clay mascot icon of a friendly smiling robot holding a tiny paintbrush, soft cream background, warm orange and navy accents, clean app icon framing."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Leonardo AI mein daily kitne free credits milte hain?",
+        "answer": "Free plan users ko rozana 150 fast tokens milte hain jo har 24 ghante mein automatically refresh ho jate hain."
+      },
+      {
+        "question": "Kya Leonardo AI mobile par chalta hai?",
+        "answer": "Haan, Leonardo AI web browser ke saath Android aur iOS apps par bhi available hai."
+      },
+      {
+        "question": "Free images ko commercial use kar sakte hain?",
+        "answer": "Paid plans mein private generations aur commercial ownership zyada clear hoti hai; free creations public gallery mein dikh sakti hain."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-ideogram",
@@ -413,7 +722,44 @@
     ],
     "rating": "4.7",
     "createdAt": 1740000010000,
-    "logoUrl": "/tool-logos/ideogram.png"
+    "logoUrl": "/tool-logos/ideogram.png",
+    "indiaPricing": "Free weekly credits · Basic $8/mo (approx ₹700/mo)",
+    "freeQuota": "Free weekly generation credits (public images)",
+    "platforms": [
+      "Web",
+      "iOS"
+    ],
+    "bestFor": "Clean text inside images, posters, logos & T-shirt graphics",
+    "quickStart": [
+      "ideogram.ai open karo aur Google account se sign in karo.",
+      "Jo text photo par chahiye usse quotes \"...\" ke andar exact spelling mein likho.",
+      "Design ya Typography style select karo aur aspect ratio choose karke generate karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Clean Tech Logo",
+        "prompt": "Minimalist modern vector logo icon on pure white background, bold geometric spark merged with a play triangle in orange (#E8681C) and navy (#171D2F), clean typography below reading \"AI TOOL HINDI\", flat brand identity."
+      },
+      {
+        "label": "Motivational Poster Design",
+        "prompt": "Bold editorial poster design on warm cream textured paper, clean modern serif text centered reading \"CONSISTENCY BEATS TALENT\", subtle orange geometric accent bar, print-ready graphic layout."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Ideogram dusre image tools se kis cheez mein best hai?",
+        "answer": "Photo ya poster ke andar accurate English spelling aur clean typography likhne mein Ideogram sabse reliable tools mein se hai."
+      },
+      {
+        "question": "Kya Ideogram Hindi (Devanagari) text sahi likhta hai?",
+        "answer": "English text almost perfect aata hai, lekin Devanagari Hindi text ke liye Canva par manual text overlay add karna zyada sharp lagta hai."
+      },
+      {
+        "question": "Kya Ideogram free hai?",
+        "answer": "Haan, weekly free credits milte hain. Private generations aur higher limits ke liye paid plan available hai."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-canva-ai",
@@ -423,7 +769,7 @@
     "category": "Design & UI",
     "pricing": "Freemium",
     "pricingDetails": "Free plan available · Canva Pro $15/mo",
-    "description": "Canva Magic Studio हर क्रिएटर के लिए जरूरी टूल है — इससे आप AI से कुछ ही सेकंड्स में प्रेजेंटेशन (PPT), लोगो, थंबनेल, वॉटरमार्क/ऑब्जेक्ट रिमूवल और सोशल मीडिया ग्राफिक्स बना सकते हैं।",
+    "description": "Canva Magic Studio हर क्रिएटर के लिए जरूरी टूल है: इससे आप AI से कुछ ही सेकंड्स में प्रेजेंटेशन (PPT), लोगो, थंबनेल, वॉटरमार्क/ऑब्जेक्ट रिमूवल और सोशल मीडिया ग्राफिक्स बना सकते हैं।",
     "features": [
       "Magic Eraser से फोटो से अनचाहे ऑब्जेक्ट/वॉटरमार्क हटाएं",
       "Magic Design से टेक्स्ट डालते ही पूरी PPT और पोस्टर तैयार",
@@ -459,7 +805,47 @@
     ],
     "rating": "4.9",
     "createdAt": 1740000009000,
-    "logoUrl": "/tool-logos/canva-ai.png"
+    "logoUrl": "/tool-logos/canva-ai.png",
+    "indiaPricing": "Free tier · Canva Pro approx ₹499/mo (India plans vary by billing)",
+    "freeQuota": "Free templates, editor & limited Magic AI tries",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS"
+    ],
+    "bestFor": "Thumbnails, Instagram carousels, Hindi text & PPTs",
+    "quickStart": [
+      "canva.com open karke YouTube Thumbnail, Reel ya Presentation template pick karo.",
+      "Hindi text likhne ke liye Devanagari-friendly fonts jaise Noto Sans Devanagari choose karo.",
+      "Magic Eraser, Background Remover ya Magic Design use karke finishing touch do."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Magic Design PPT Prompt",
+        "prompt": "Create an 8-slide clean modern presentation on \"AI Tools for Indian Small Businesses\": problem, top 4 free tools, WhatsApp marketing example, weekly time saved, and simple getting-started checklist."
+      },
+      {
+        "label": "Magic Media Thumbnail Asset",
+        "prompt": "Clean flat-lay illustration of a creator desk with laptop, microphone, glowing AI spark icon and notebook, warm cream and orange color palette, minimalist editorial style."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Canva Hindi thumbnails ke liye best hai?",
+        "answer": "Haan, Canva mein clean Hindi fonts, ready 16:9 thumbnail sizes aur drag-drop elements milte hain, isliye AI backgrounds par crisp Hindi text add karna bahut easy hota hai."
+      },
+      {
+        "question": "Kya Canva ka Background Remover free hai?",
+        "answer": "Full one-click Background Remover aur Magic Eraser mostly Canva Pro mein included hain, jabki basic design editor bilkul free hai."
+      },
+      {
+        "question": "Students ko Canva Pro mil sakta hai?",
+        "answer": "Canva for Education eligible school teachers/students ko access deta hai; warna free tier se bhi YouTube thumbnails aur PPTs easily ban jate hain."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-runway",
@@ -504,7 +890,44 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000008000,
-    "logoUrl": "/tool-logos/runway.png"
+    "logoUrl": "/tool-logos/runway.png",
+    "indiaPricing": "Free 125 starter credits · Standard $15/mo (approx ₹1,300/mo)",
+    "freeQuota": "125 free credits one-time on signup",
+    "platforms": [
+      "Web",
+      "iOS"
+    ],
+    "bestFor": "Cinematic camera-controlled AI videos & drone-style B-roll",
+    "quickStart": [
+      "runwayml.com par free account banao aur Generative Video select karo.",
+      "Start frame ke liye sharp photo upload karo (text-to-video se better control milta hai).",
+      "Camera Control mein slow zoom/pan choose karke 5-second clip generate karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Cinematic Drone Reveal",
+        "prompt": "Slow cinematic FPV drone shot rising above misty green hills of Meghalaya at golden sunrise, gentle wind moving trees, smooth stabilized camera motion, natural daylight, 4K film grain."
+      },
+      {
+        "label": "Product Showcase Motion",
+        "prompt": "Smooth slow orbit camera movement around a matte black wireless earbuds case resting on warm sandstone, soft morning shadows, luxury commercial lighting, realistic reflections."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Runway mein free credits roz refresh hote hain?",
+        "answer": "Nahi, signup par 125 free credits one-time milte hain. Regular B-roll generation ke liye Standard plan lena padta hai."
+      },
+      {
+        "question": "Runway vs Kling AI mein kaunsa choose karein?",
+        "answer": "Smooth camera angles aur VFX/editing tools ke liye Runway best hai; human movement aur regular free testing ke liye Kling AI zyada convenient hai."
+      },
+      {
+        "question": "Best AI video output ke liye ek pro tip?",
+        "answer": "Pehle Gemini ya Leonardo se ek clean image banao, phir us image ko Runway mein Image-to-Video mode mein upload karke sirf camera motion describe karo."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-kling-ai",
@@ -550,7 +973,45 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000007000,
-    "logoUrl": "/tool-logos/kling-ai.png"
+    "logoUrl": "/tool-logos/kling-ai.png",
+    "indiaPricing": "Free monthly/login credits · Paid from $10/mo (approx ₹850/mo)",
+    "freeQuota": "Free starter/periodic credits with watermarked export",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "bestFor": "Realistic human motion, Reels B-roll, Lip-Sync & Virtual Try-On",
+    "quickStart": [
+      "klingai.com par account banao aur Image-to-Video tab choose karo.",
+      "Clear front-facing image upload karo aur sirf ek simple movement prompt likho.",
+      "Motion check karke audio/caption CapCut ya Instagram editor mein sync karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Reels Talking/Walking Clip",
+        "prompt": "The person walks slowly forward along a sunlit modern city street while looking naturally at the camera and smiling softly, realistic cloth movement, smooth handheld gimbal tracking shot, shallow depth of field."
+      },
+      {
+        "label": "Virtual Fashion Try-On Move",
+        "prompt": "Fashion model turns gently from front to side profile in soft daylight studio, showing crisp fabric texture and natural drape of the outfit, smooth subtle motion, no distortion."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Kling AI se free mein video bana sakte hain?",
+        "answer": "Haan, Kling AI free credits deta hai jisse watermark ke saath realistic 5s clips test aur generate kiye ja sakte hain."
+      },
+      {
+        "question": "Kling AI ka Virtual Try-On feature kis kaam aata hai?",
+        "answer": "Isse online sellers aur creators bina photoshoot ke model par naye kapde preview aur animate kar sakte hain."
+      },
+      {
+        "question": "Free video render slow kyun hota hai?",
+        "answer": "Peak traffic time mein free queue lambi ho sakti hai. Subah early hours mein generate karne ya chhote 5s clip chunne se wait time kam hota hai."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-heygen",
@@ -560,7 +1021,7 @@
     "category": "Video Generation",
     "pricing": "Freemium",
     "pricingDetails": "Free 3 videos/mo · Creator $29/mo",
-    "description": "HeyGen से आप सिर्फ स्क्रिप्ट लिखकर रियलिस्टिक AI अवतार से बोलने वाले वीडियो बनवा सकते हैं — बिल्कुल सही हिंदी लिप-सिंक और वॉइस क्लोनिंग के साथ।",
+    "description": "HeyGen से आप सिर्फ स्क्रिप्ट लिखकर रियलिस्टिक AI अवतार से बोलने वाले वीडियो बनवा सकते हैं: बिल्कुल सही हिंदी लिप-सिंक और वॉइस क्लोनिंग के साथ।",
     "features": [
       "100+ रियलिस्टिक AI अवतार और कस्टम डिजिटल ट्विन",
       "हिंदी समेत 40+ भाषाओं में वीडियो डबिंग और लिप-सिंक",
@@ -595,7 +1056,43 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000006000,
-    "logoUrl": "/tool-logos/heygen.png"
+    "logoUrl": "/tool-logos/heygen.png",
+    "indiaPricing": "Free (3 short videos/mo) · Creator $29/mo (approx ₹2,500/mo)",
+    "freeQuota": "Up to 3 short watermarked videos per month",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "Talking AI avatar videos, course explainers & Hindi dubbing",
+    "quickStart": [
+      "heygen.com par login karke stock AI avatar ya apna photo avatar select karo.",
+      "Short crisp Hindi/Hinglish script paste karo aur matching voice choose karo.",
+      "Preview play karke lip-sync check karo aur HD video export karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "60-Sec Explainer Avatar Script",
+        "prompt": "Namaste dosto! Aaj 60 seconds mein jaante hain AI se apna roz ka 2 ghanta kaise bachayein. Step 1: emails aur summaries ke liye ChatGPT use karo. Step 2: visuals ke liye Canva ya Gemini. Full guide niche link mein hai!"
+      },
+      {
+        "label": "Course Intro Script",
+        "prompt": "Welcome to module one! Is lesson mein hum zero se apna pehla AI workflow set up karenge, bina kisi coding ke. Chaliye seedha screen par shuru karte hain."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya HeyGen mein Hindi lip-sync natural lagta hai?",
+        "answer": "Haan, clear audio aur natural pacing ke saath HeyGen ka Hindi dubbing aur avatar lip-sync kaafi convincing aata hai."
+      },
+      {
+        "question": "Kya HeyGen avatar videos YouTube par monetize hote hain?",
+        "answer": "Sirf generic avatar script mass-produce karne par risk hota hai; original research, screen recordings aur value add karne par monetization chances strong rehte hain."
+      },
+      {
+        "question": "HeyGen free plan mein kya limit hai?",
+        "answer": "Free tier par har mahine limited short videos watermark ke saath export kiye ja sakte hain."
+      }
+    ],
+    "updatedAt": 1798515121327
   },
   {
     "id": "tool-elevenlabs",
@@ -640,7 +1137,46 @@
     ],
     "rating": "4.9",
     "createdAt": 1740000005000,
-    "logoUrl": "/tool-logos/elevenlabs.ico"
+    "logoUrl": "/tool-logos/elevenlabs.ico",
+    "indiaPricing": "Free 10,000 chars/mo · Starter $5/mo (approx ₹430/mo)",
+    "freeQuota": "10,000 characters/mo (~10 minutes audio)",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "API"
+    ],
+    "bestFor": "Ultra-natural Hindi/English voiceovers, audiobooks & dubbing",
+    "quickStart": [
+      "elevenlabs.io par sign in karo aur Text to Speech tab open karo.",
+      "Model mein Multilingual v2 select karo taaki Hindi pronunciation crisp aaye.",
+      "Natural pauses ke liye commas aur short sentences use karke MP3 download karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Warm Hindi Documentary Voice",
+        "prompt": "Kya aap jaante hain, 2026 mein sirf ek laptop aur sahi AI tools ke saath... chhote shahron ke creators global clients ke liye kaam kar rahe hain? Aaiye, 3 real steps samajhte hain."
+      },
+      {
+        "label": "Reels Hook Script Pacing",
+        "prompt": "Ruko! Agar aap abhi bhi pure ghante ek thumbnail par laga rahe ho, to yeh free trick miss kar rahe ho. Sirf 30 seconds do, poora setup dikhata hoon."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya ElevenLabs ki voice YouTube monetize karne ke liye safe hai?",
+        "answer": "Haan, Starter ($5/mo) ya paid plan commercial license deta hai. Bas content original, educational aur storytelling-rich hona chahiye."
+      },
+      {
+        "question": "Hindi voice robot jaisi na lage iske liye kya karein?",
+        "answer": "Devanagari ya clean Romanized Hinglish ke saath commas aur ellipsis (...) lagao, aur Stability slider ko mid range (40 to 55%) par test karo."
+      },
+      {
+        "question": "Free plan mein kitni audio banti hai?",
+        "answer": "Free plan har mahine 10,000 characters deta hai jo lagbhag 8 se 10 minute ke crisp voiceover ke barabar hota hai."
+      }
+    ],
+    "updatedAt": 1798515121328
   },
   {
     "id": "tool-suno-ai",
@@ -685,13 +1221,51 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000004000,
-    "logoUrl": "/tool-logos/suno-ai.png"
+    "logoUrl": "/tool-logos/suno-ai.png",
+    "indiaPricing": "Free 50 credits/day · Pro $10/mo (approx ₹850/mo)",
+    "freeQuota": "50 daily credits (~10 generated songs/day)",
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS"
+    ],
+    "bestFor": "Full Hindi/English songs, lo-fi beats & podcast jingles",
+    "quickStart": [
+      "suno.com open karo aur Custom Mode toggle on karo.",
+      "Lyrics box mein chhote Hindi/Hinglish lines daalo aur [Verse], [Chorus] tags use karo.",
+      "Style box mein genre (jaise warm acoustic lo-fi Hindi) likhkar Create dabao."
+    ],
+    "starterPrompts": [
+      {
+        "label": "YouTube Lo-Fi Background Music",
+        "prompt": "Warm instrumental chill lo-fi hip hop beat, soft flute melody, subtle vinyl crackle, relaxing study mood, 85 BPM, no vocals, gentle Indian acoustic feel."
+      },
+      {
+        "label": "Upbeat Tech Channel Jingle",
+        "prompt": "Upbeat modern indie pop jingle, bright electric guitar, claps, energetic Hindi intro vibe, crisp studio mix, catchy 15-second hook."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Suno AI ke free songs YouTube par commercial use kar sakte hain?",
+        "answer": "Nahi, commercial ownership aur monetization rights paid Pro/Premier subscription par hi milte hain."
+      },
+      {
+        "question": "Suno mein rozana kitne free credits milte hain?",
+        "answer": "Free plan mein daily 50 credits milte hain jisse lagbhag 10 gaane ya background tracks ban sakte hain."
+      },
+      {
+        "question": "Achha Hindi track banane ki best trick kya hai?",
+        "answer": "Bahut bade lyrics mat paste karo. Chhote rhythmic lines rakho aur Style prompt mein tempo + instruments clearly likho."
+      }
+    ],
+    "updatedAt": 1798515121328
   },
   {
     "id": "tool-cursor",
     "slug": "cursor",
     "name": "Cursor AI",
-    "tagline": "डेवलपर्स और नॉन-कोडर्स का सबसे फेवरेट AI कोड एडिटर — मिनटों में वेबसाइट व ऐप बनाएं",
+    "tagline": "डेवलपर्स और नॉन-कोडर्स का सबसे फेवरेट AI कोड एडिटर: मिनटों में वेबसाइट व ऐप बनाएं",
     "category": "Coding & Dev",
     "pricing": "Freemium",
     "pricingDetails": "Free Hobby tier · Pro $20/mo",
@@ -730,7 +1304,45 @@
     ],
     "rating": "4.9",
     "createdAt": 1740000003000,
-    "logoUrl": "/tool-logos/cursor.png"
+    "logoUrl": "/tool-logos/cursor.png",
+    "indiaPricing": "Free Hobby tier · Pro $20/mo (approx ₹1,700 to ₹2,000/mo)",
+    "freeQuota": "Free Hobby tier with limited fast completions & chat",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "bestFor": "Building full websites, Next.js apps & fixing bugs fast",
+    "quickStart": [
+      "cursor.com se desktop app download karo (VS Code extensions automatically import ho jate hain).",
+      "Koi project folder open karke Ctrl+I / Cmd+I se Agent mode start karo.",
+      "Ek chhote task se shuru karo aur har edit ke baad live browser mein test karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Build Landing Page Section",
+        "prompt": "Create a responsive Tailwind CSS pricing comparison section with Monthly/Yearly toggle, clean warm-cream background (#FDF7EF), navy headings (#171D2F) and orange primary button (#E8681C). Keep code minimal and accessible."
+      },
+      {
+        "label": "Fix Error Cleanly",
+        "prompt": "Analyze this build error and apply the smallest safe fix without changing unrelated files or removing existing features. Explain the root cause in 2 lines."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Cursor non-coders bhi use kar sakte hain?",
+        "answer": "Haan, basic folder/terminal samajh ke saath simple Hindi ya English instructions se websites aur tools banaye ja sakte hain."
+      },
+      {
+        "question": "Cursor aur VS Code mein kya difference hai?",
+        "answer": "Cursor VS Code ka AI-native version hai jisme poore codebase ko samajhne wala Agent, multi-file edits aur fast tab autocomplete built-in hota hai."
+      },
+      {
+        "question": "Kya Cursor free tier kaafi hai beginners ke liye?",
+        "answer": "Seekhne aur chhote side projects ke liye Hobby tier kaafi hai; heavy daily building ke liye Pro tier fast quota deta hai."
+      }
+    ],
+    "updatedAt": 1798515121328
   },
   {
     "id": "tool-base44",
@@ -776,7 +1388,43 @@
     ],
     "rating": "4.7",
     "createdAt": 1740000002000,
-    "logoUrl": "/tool-logos/base44.png"
+    "logoUrl": "/tool-logos/base44.png",
+    "indiaPricing": "Free starter credits · Paid plans from $20/mo (approx ₹1,700/mo)",
+    "freeQuota": "Free limited builder messages to test your first app",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "No-code MVP apps, client dashboards & calculator tools",
+    "quickStart": [
+      "base44.com open karo aur simple idea box mein apna app description type karo.",
+      "Database, user login aur mobile layout automatically generate hone ke baad live preview check karo.",
+      "Chhote follow-up prompts se colors, labels aur features refine karke publish karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "Local Business Booking App",
+        "prompt": "Build a simple mobile-friendly salon appointment booking app for an Indian studio with service list in INR, date/time slot picker, WhatsApp confirmation button, and admin view of bookings."
+      },
+      {
+        "label": "Student Study Tracker",
+        "prompt": "Create a clean daily study tracker web app where students add subjects, start a 25-min Pomodoro timer, mark daily targets complete, and view a weekly consistency bar chart."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Base44 se bina coding app bana sakte hain?",
+        "answer": "Haan, sirf text prompt likhkar UI, database aur hosting ke saath working web app minutes mein ban jata hai."
+      },
+      {
+        "question": "Kya Base44 web app ko Android APK mein convert kar sakte hain?",
+        "answer": "Directly mobile-responsive web app (PWA) live milta hai; Play Store APK ke liye trusted web-to-app wrapper ya developer export use karna padta hai."
+      },
+      {
+        "question": "Base44 vs Cursor kab choose karein?",
+        "answer": "Fast no-code prototype aur built-in hosting chahiye to Base44; full custom Next.js/React code aur local control chahiye to Cursor best hai."
+      }
+    ],
+    "updatedAt": 1798515121328
   },
   {
     "id": "tool-gamma-ai",
@@ -821,6 +1469,42 @@
     ],
     "rating": "4.8",
     "createdAt": 1740000001000,
-    "logoUrl": "/tool-logos/gamma-ai.png"
+    "logoUrl": "/tool-logos/gamma-ai.png",
+    "indiaPricing": "Free 400 signup credits · Plus approx $8/mo (₹700/mo)",
+    "freeQuota": "400 free credits on signup (~8 to 10 decks)",
+    "platforms": [
+      "Web"
+    ],
+    "bestFor": "2-minute PPT decks, college projects & client pitch slides",
+    "quickStart": [
+      "gamma.app par free Google login karo aur Create New > Generate choose karo.",
+      "Topic paste karo, slide count (e.g. 8 cards) aur Language (Hindi/English) select karo.",
+      "Theme pick karke final PPT ko .pptx ya PDF format mein export karo."
+    ],
+    "starterPrompts": [
+      {
+        "label": "College Project Presentation",
+        "prompt": "Create an 8-slide clean presentation on \"Impact of AI on Indian Agriculture\": introduction, 3 real Indian use cases, benefits for small farmers, challenges, future scope, and conclusion. Simple bullets."
+      },
+      {
+        "label": "Client Pitch Deck",
+        "prompt": "Build a 7-slide freelance social media agency pitch deck for local cafes: problem, content plan, Reels calendar, expected reach goals, pricing packages in INR, and contact slide."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Kya Gamma AI se bani PPT PowerPoint mein edit ho jati hai?",
+        "answer": "Haan, Gamma seedha .pptx (PowerPoint) aur PDF export deta hai jisse aap fonts aur logos later customize kar sakte hain."
+      },
+      {
+        "question": "Kya Gamma AI free credits renew hote hain?",
+        "answer": "Signup par 400 free credits milte hain aur referral invites se extra credits mil sakte hain. Unlimited usage ke liye Plus plan zaroori hai."
+      },
+      {
+        "question": "Free exports par watermark aata hai kya?",
+        "answer": "Free exports par ek chhota \"Made with Gamma\" badge dikhta hai; paid plan mein wo badge remove ho jata hai."
+      }
+    ],
+    "updatedAt": 1798515121328
   }
 ]

@@ -36,6 +36,14 @@ export interface AiTool {
   pros?: string[];
   cons?: string[];
   websiteUrl: string;
+  affiliateUrl?: string;
+  indiaPricing?: string;
+  freeQuota?: string;
+  platforms?: string[];
+  bestFor?: string;
+  quickStart?: string[];
+  starterPrompts?: { label: string; prompt: string }[];
+  faqs?: { question: string; answer: string }[];
   logoUrl?: string;
   logoText?: string;
   accentColor?: string;

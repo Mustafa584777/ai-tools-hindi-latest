@@ -2,17 +2,20 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, ArrowUpRight, Check } from 'lucide-react';
+import { Search, ArrowUpRight, ArrowRight, Check, Star, Compass } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { BlogPost } from '@/lib/types';
+import { AiTool, BlogPost } from '@/lib/types';
 import BlogImage from '@/components/BlogImage';
+import ToolLogo from '@/components/ToolLogo';
 import TopicChatbot from '@/components/TopicChatbot';
 
 interface HomeViewClientProps {
   initialPosts: BlogPost[];
+  initialTools?: AiTool[];
   categories?: string[];
   totalCount?: number;
+  totalToolsCount?: number;
 }
 
 const FEATURED_BUCKETS = [
@@ -44,12 +47,15 @@ const FEATURED_BUCKETS = [
 
 export default function HomeViewClient({
   initialPosts,
+  initialTools = [],
   categories,
   totalCount,
+  totalToolsCount,
 }: HomeViewClientProps) {
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeToolCategory, setActiveToolCategory] = useState<string>('All');
 
   useEffect(() => {
     if (totalCount && initialPosts.length >= totalCount) return;
@@ -70,6 +76,38 @@ export default function HomeViewClient({
       cancelled = true;
     };
   }, [initialPosts.length, totalCount]);
+
+  const toolCategoryChips = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const t of initialTools) {
+      if (!t.category) continue;
+      counts.set(t.category, (counts.get(t.category) || 0) + 1);
+    }
+    const top = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([name]) => name);
+    return ['All', ...top];
+  }, [initialTools]);
+
+  const displayedTools = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = initialTools.filter((tool) => {
+      if (activeToolCategory !== 'All' && tool.category !== activeToolCategory) return false;
+      if (!q) return true;
+      const haystack = [
+        tool.name,
+        tool.tagline,
+        tool.category,
+        tool.pricing,
+        ...(tool.tags || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+    return q || activeToolCategory !== 'All' ? filtered.slice(0, 8) : filtered.slice(0, 8);
+  }, [initialTools, activeToolCategory, searchQuery]);
 
   const filterChips = useMemo(() => {
     const counts = new Map<string, number>();
@@ -124,6 +162,8 @@ export default function HomeViewClient({
     []
   );
 
+  const toolsCount = totalToolsCount || initialTools.length;
+
   return (
     <>
       <Navbar categories={categories} />
@@ -134,18 +174,18 @@ export default function HomeViewClient({
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5 text-left">
               <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
-                Hindi AI Tutorials &amp; Guides
+                Hindi AI Tools Directory &amp; Practical Guides
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.15] text-[#171D2F]">
-                ChatGPT, Gemini aur AI Tools ko aasan Hindi mein seekho
+                Best AI Tools ko aasan Hindi mein khojo aur use karo
               </h1>
 
               <p className="text-sm sm:text-base text-[#4B5565] max-w-xl leading-relaxed font-normal">
-                Real practical tutorials, step-by-step prompts aur hand-tested AI guides. Students, creators aur freelancers ke liye simple bhasha mein.
+                India pricing, free credits, copy-paste prompts aur step-by-step Hinglish tutorials. Students, creators aur freelancers ke liye ek jagah.
               </p>
 
-              {/* Clean Search Bar */}
+              {/* Clean Combined Search Bar (AI Tools + Tutorials) */}
               <div className="pt-1 max-w-xl">
                 <div className="flex items-center bg-white rounded-2xl p-1.5 shadow-[0_8px_30px_rgba(23,29,47,0.06)] border border-black/[0.05]">
                   <Search className="w-4 h-4 text-[#64748B] ml-3 shrink-0" />
@@ -153,8 +193,8 @@ export default function HomeViewClient({
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Try “ChatGPT”, “Video AI” or “Photo Prompt”..."
-                    aria-label="Search Hindi AI tutorials"
+                    placeholder="Search AI tools (Gemini, Kling, ChatGPT) or guides..."
+                    aria-label="Search Hindi AI tools and tutorials"
                     className="w-full bg-transparent px-3 py-2.5 text-sm text-[#171D2F] placeholder-[#64748B] focus:outline-none font-medium"
                   />
                   {searchQuery ? (
@@ -166,13 +206,13 @@ export default function HomeViewClient({
                       Clear
                     </button>
                   ) : (
-                    <a
-                      href="#latest-guides"
+                    <Link
+                      href="/tools/"
                       className="inline-flex items-center gap-1 px-4 py-2.5 bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Search</span>
+                      <span>Directory</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                    </Link>
                   )}
                 </div>
 
@@ -180,15 +220,15 @@ export default function HomeViewClient({
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs font-medium text-[#4B5565]">
                   <span className="inline-flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#D95D14]" />
-                    100% Free Guides
+                    {toolsCount}+ Verified AI Tools
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#D95D14]" />
-                    {totalCount || posts.length}+ Hand-Tested Tutorials
+                    India Pricing (₹)
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#D95D14]" />
-                    Copy-Paste Prompts
+                    {totalCount || posts.length}+ Hindi Guides
                   </span>
                 </div>
               </div>
@@ -224,8 +264,112 @@ export default function HomeViewClient({
           </div>
         </section>
 
+        {/* Featured AI Tools Directory Band (White Background) */}
+        {initialTools.length > 0 && (
+          <section id="ai-tools-directory" className="bg-white py-10 sm:py-14 px-4 sm:px-6 border-t border-black/[0.04] md:border-t-0">
+            <div className="max-w-5xl mx-auto space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
+                    <Compass className="w-3.5 h-3.5" />
+                    <span>AI Tools Directory</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171D2F]">
+                    Popular AI Tools in Hindi
+                  </h2>
+                  <p className="text-sm text-[#4B5565] font-normal">
+                    Free quota, India price aur copy-paste prompts ke saath top verified tools.
+                  </p>
+                </div>
+
+                <Link
+                  href="/tools/"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                >
+                  <span>Explore All {toolsCount}+ Tools</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {/* Tool Category Filter Chips */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                {toolCategoryChips.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveToolCategory(cat)}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      activeToolCategory === cat
+                        ? 'bg-[#E8681C] text-white'
+                        : 'bg-[#FAF6F0] text-[#333C4D] hover:bg-[#FAF0E1]'
+                    }`}
+                  >
+                    {cat === 'All' ? 'Top Tools' : cat}
+                  </button>
+                ))}
+              </div>
+
+              {displayedTools.length === 0 ? (
+                <div className="py-10 text-center text-sm text-[#4B5565] font-medium">
+                  Is search mein koi AI tool nahi mila. Neeche matching guides check karo.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {displayedTools.map((tool) => (
+                    <Link
+                      key={tool.id}
+                      href={`/tools/${tool.slug}/`}
+                      className="group bg-[#FAF6F0] hover:bg-[#FAF0E1] rounded-2xl p-4 flex flex-col justify-between gap-3.5 transition-all hover:-translate-y-0.5"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-3">
+                          <ToolLogo tool={tool} size="sm" />
+                          <div className="min-w-0 flex-1">
+                            <h3 className="font-bold text-sm text-[#171D2F] group-hover:text-[#D95D14] transition-colors truncate">
+                              {tool.name}
+                            </h3>
+                            <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+                              <span
+                                className={
+                                  tool.pricing === 'Free' || tool.pricing === 'Open Source'
+                                    ? 'text-emerald-700 font-semibold'
+                                    : 'text-[#D95D14] font-semibold'
+                                }
+                              >
+                                {tool.pricing}
+                              </span>
+                              {tool.rating && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="inline-flex items-center gap-0.5 text-[#171D2F] tabular-nums">
+                                    <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                                    {tool.rating}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-[#4B5565] leading-relaxed line-clamp-2">
+                          {tool.tagline}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2.5 border-t border-black/[0.06] text-[11px] font-bold text-[#171D2F] group-hover:text-[#D95D14]">
+                        <span className="truncate">{tool.category}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Pastel Bento Category Cards (White Background Band) */}
-        <section className="bg-white py-12 sm:py-16 px-4 sm:px-6">
+        <section className="bg-white py-10 sm:py-14 px-4 sm:px-6 border-t border-black/[0.04]">
           <div className="max-w-5xl mx-auto space-y-6">
             <div className="space-y-1.5">
               <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
@@ -290,7 +434,7 @@ export default function HomeViewClient({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
-                  Latest Guides
+                  Practical Guides
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171D2F]">
                   Popular Hindi AI Tutorials
@@ -359,10 +503,10 @@ export default function HomeViewClient({
                 How It Works
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight !text-white">
-                How to Use Aitoolhindi Guides
+                How to Use Aitoolhindi Directory
               </h2>
               <p className="text-sm text-slate-300 font-normal">
-                Sirf 3 simple steps mein naya AI skill seekhna start karo.
+                Sirf 3 simple steps mein sahi AI tool chuno aur kaam start karo.
               </p>
             </div>
 
@@ -372,9 +516,9 @@ export default function HomeViewClient({
                   01
                 </span>
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-white">Choose a practical goal</h3>
+                  <h3 className="text-base font-bold text-white">Compare verified AI tools</h3>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Freelancing, blogging, photo prompts ya Reels scripts mein se apna favourite topic pick karo.
+                    Free quota, India pricing aur category filter se apne kaam ka best AI tool 1 minute mein select karo.
                   </p>
                 </div>
               </div>
@@ -384,9 +528,9 @@ export default function HomeViewClient({
                   02
                 </span>
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-white">Copy or customize prompts</h3>
+                  <h3 className="text-base font-bold text-white">Copy ready starter prompts</h3>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Article ke andar diye interactive studios aur step-by-step formulas se turant prompt ready karo.
+                    Har tool page par diye Hindi/Hinglish copy-paste prompts se bina soche turant result pao.
                   </p>
                 </div>
               </div>
@@ -396,9 +540,9 @@ export default function HomeViewClient({
                   03
                 </span>
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-white">Add your touch &amp; apply</h3>
+                  <h3 className="text-base font-bold text-white">Follow practical Hindi guides</h3>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Thodi human editing karke real projects, clients ya social media content mein use karo.
+                    Related tutorials padhkar real projects, YouTube content ya freelancing mein AI ko apply karo.
                   </p>
                 </div>
               </div>
@@ -408,7 +552,7 @@ export default function HomeViewClient({
       </main>
 
       <TopicChatbot
-        topicTitle="AI Tools & Hindi Tutorials"
+        topicTitle="AI Tools Directory & Hindi Tutorials"
         topicContent={posts.slice(0, 12).map((p) => `${p.title} (${p.category}): ${p.excerpt}`).join('\n')}
       />
       <Footer />

@@ -275,12 +275,17 @@ export default function ToolsDirectoryClient({
                     <p className="text-sm text-[#4B5565] font-normal leading-relaxed line-clamp-2">
                       {tool.tagline || tool.description}
                     </p>
+                    {tool.indiaPricing && (
+                      <p className="text-xs font-medium text-[#333C4D] truncate">
+                        {tool.indiaPricing}
+                      </p>
+                    )}
                   </div>
 
                   {/* Actions */}
                   <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-3">
                     <Link
-                      href={`/tools/${tool.slug}`}
+                      href={`/tools/${tool.slug}/`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#171D2F] hover:text-[#D95D14] transition-colors whitespace-nowrap no-underline"
                     >
                       <span>Check this tool</span>
@@ -288,9 +293,13 @@ export default function ToolsDirectoryClient({
                     </Link>
 
                     <a
-                      href={tool.websiteUrl}
+                      href={tool.affiliateUrl || tool.websiteUrl}
                       target="_blank"
-                      rel="noopener noreferrer nofollow"
+                      rel={
+                        tool.affiliateUrl
+                          ? 'sponsored nofollow noopener noreferrer'
+                          : 'noopener noreferrer nofollow'
+                      }
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-[#FAF0E1] text-[#171D2F] text-xs font-bold transition-colors whitespace-nowrap shrink-0 no-underline"
                     >
                       <span>Visit</span>
