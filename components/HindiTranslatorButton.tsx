@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
-import { Languages, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 const SKIP_TAGS = new Set([
   'SCRIPT',
@@ -28,16 +28,16 @@ const SKIP_SELECTOR = [
   'header',
 ].join(',');
 
-const BATCH_SIZE = 32;
+const FIRST_BATCH_SIZE = 36;
+const REST_BATCH_SIZE = 45;
+const REQUEST_TIMEOUT_MS = 9000;
 
 function shouldTranslateText(raw: string): boolean {
   const trimmed = raw.trim();
   if (trimmed.length < 2) return false;
-  // Skip pure numbers, symbols, URLs, emails
   if (/^[\d\s.,:/|₹$€%+\-–—()[\]#@!?*]+$/.test(trimmed)) return false;
   if (/^https?:\/\//i.test(trimmed)) return false;
   if (/^[\w.-]+@[\w.-]+\.\w+$/.test(trimmed)) return false;
-  // Must contain at least some Latin letters (if purely Devanagari already, skip API call)
   if (!/[a-zA-Z]{2,}/.test(trimmed)) return false;
   return true;
 }
@@ -64,6 +64,35 @@ function collectTranslatableNodes(root: HTMLElement): Text[] {
   return nodes;
 }
 
+async function fetchBatchWithTimeout(batch: string[]): Promise<string[]> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const res = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ texts: batch }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData?.error || 'Translation failed.');
+    }
+    const data = await res.json();
+    if (!Array.isArray(data?.translations)) {
+      throw new Error('Invalid translation response.');
+    }
+    return data.translations as string[];
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error('Translation timeout. Kripya dubara click karein.');
+    }
+    throw err;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export default function HindiTranslatorButton() {
   const pathname = usePathname();
   const [translatedPath, setTranslatedPath] = useState<string | null>(null);
@@ -72,7 +101,7 @@ export default function HindiTranslatorButton() {
 
   const isHindi = translatedPath === (pathname || '/');
   const originalsRef = useRef<Map<Text, string>>(new Map());
-  const cacheKey = `ath_hi_cache_v1:${pathname || '/'}`;
+  const cacheKey = `ath_hi_cache_v2:${pathname || '/'}`;
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -81,11 +110,27 @@ export default function HindiTranslatorButton() {
     }, 3200);
   }, []);
 
-  // Only clear stored originals when navigating to a different route
   useEffect(() => {
     originalsRef.current = new Map();
     document.documentElement.lang = 'en';
   }, [pathname]);
+
+  const applyTranslations = (
+    nodes: Text[],
+    rawStrings: string[],
+    trimmedInputs: string[],
+    map: Record<string, string>
+  ) => {
+    nodes.forEach((node, idx) => {
+      if (!node.isConnected) return;
+      const translated = map[trimmedInputs[idx]];
+      if (!translated) return;
+      const orig = rawStrings[idx];
+      const lead = orig.match(/^\s*/)?.[0] || '';
+      const trail = orig.match(/\s*$/)?.[0] || '';
+      node.nodeValue = `${lead}${translated}${trail}`;
+    });
+  };
 
   const restoreOriginal = useCallback(() => {
     originalsRef.current.forEach((origText, node) => {
@@ -113,7 +158,6 @@ export default function HindiTranslatorButton() {
       return;
     }
 
-    // Store exact original strings for instant reversible toggle
     const nextOriginals = new Map<Text, string>();
     const rawStrings: string[] = [];
     for (const node of nodes) {
@@ -123,10 +167,8 @@ export default function HindiTranslatorButton() {
     }
     originalsRef.current = nextOriginals;
 
-    // Preserve leading/trailing whitespace around each node
     const trimmedInputs = rawStrings.map((s) => s.trim());
 
-    // Check sessionStorage cache first for instant repeat toggle
     let cachedMap: Record<string, string> = {};
     try {
       const saved = sessionStorage.getItem(cacheKey);
@@ -135,7 +177,6 @@ export default function HindiTranslatorButton() {
 
     const uniqueUncached: string[] = [];
     const uniqueSet = new Set<string>();
-
     trimmedInputs.forEach((str) => {
       if (!cachedMap[str] && !uniqueSet.has(str)) {
         uniqueSet.add(str);
@@ -144,13 +185,7 @@ export default function HindiTranslatorButton() {
     });
 
     if (uniqueUncached.length === 0) {
-      nodes.forEach((node, idx) => {
-        const orig = rawStrings[idx];
-        const lead = orig.match(/^\s*/)?.[0] || '';
-        const trail = orig.match(/\s*$/)?.[0] || '';
-        const translated = cachedMap[trimmedInputs[idx]];
-        if (translated) node.nodeValue = `${lead}${translated}${trail}`;
-      });
+      applyTranslations(nodes, rawStrings, trimmedInputs, cachedMap);
       document.documentElement.lang = 'hi';
       setTranslatedPath(activePath);
       return;
@@ -158,65 +193,61 @@ export default function HindiTranslatorButton() {
 
     setIsLoading(true);
     try {
-      const batches: string[][] = [];
-      for (let i = 0; i < uniqueUncached.length; i += BATCH_SIZE) {
-        batches.push(uniqueUncached.slice(i, i + BATCH_SIZE));
-      }
+      // 1. Translate first viewport-priority batch immediately for instant feel (<3s)
+      const firstBatch = uniqueUncached.slice(0, FIRST_BATCH_SIZE);
+      const rest = uniqueUncached.slice(FIRST_BATCH_SIZE);
 
-      // Process up to 2 batches concurrently for speed without overloading
-      for (let i = 0; i < batches.length; i += 2) {
-        const chunk = batches.slice(i, i + 2);
-        const results = await Promise.all(
-          chunk.map(async (batch) => {
-            const res = await fetch('/api/translate', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ texts: batch }),
-            });
-            if (!res.ok) {
-              const errData = await res.json().catch(() => ({}));
-              throw new Error(errData?.error || 'Translation failed.');
-            }
-            const data = await res.json();
-            return { batch, translations: data.translations as string[] };
+      const firstTranslations = await fetchBatchWithTimeout(firstBatch);
+      firstBatch.forEach((origKey, idx) => {
+        const t = firstTranslations[idx];
+        if (typeof t === 'string' && t.trim()) {
+          cachedMap[origKey] = t.trim();
+        }
+      });
+
+      // Immediately render above-the-fold Hindi & unlock UI
+      applyTranslations(nodes, rawStrings, trimmedInputs, cachedMap);
+      document.documentElement.lang = 'hi';
+      setTranslatedPath(activePath);
+      setIsLoading(false);
+
+      // 2. Translate remaining below-the-fold segments quickly in parallel
+      if (rest.length > 0) {
+        const restBatches: string[][] = [];
+        for (let i = 0; i < rest.length; i += REST_BATCH_SIZE) {
+          restBatches.push(rest.slice(i, i + REST_BATCH_SIZE));
+        }
+
+        const settled = await Promise.allSettled(
+          restBatches.map(async (batch) => {
+            const translations = await fetchBatchWithTimeout(batch);
+            return { batch, translations };
           })
         );
 
-        for (const { batch, translations } of results) {
-          batch.forEach((origKey, idx) => {
-            const translated = translations?.[idx];
-            if (typeof translated === 'string' && translated.trim()) {
-              cachedMap[origKey] = translated.trim();
-            }
-          });
+        for (const item of settled) {
+          if (item.status === 'fulfilled') {
+            item.value.batch.forEach((origKey, idx) => {
+              const t = item.value.translations[idx];
+              if (typeof t === 'string' && t.trim()) {
+                cachedMap[origKey] = t.trim();
+              }
+            });
+          }
         }
+        applyTranslations(nodes, rawStrings, trimmedInputs, cachedMap);
       }
 
       try {
         sessionStorage.setItem(cacheKey, JSON.stringify(cachedMap));
       } catch {}
-
-      nodes.forEach((node, idx) => {
-        if (!node.isConnected) return;
-        const orig = rawStrings[idx];
-        const lead = orig.match(/^\s*/)?.[0] || '';
-        const trail = orig.match(/\s*$/)?.[0] || '';
-        const translated = cachedMap[trimmedInputs[idx]];
-        if (translated) {
-          node.nodeValue = `${lead}${translated}${trail}`;
-        }
-      });
-
-      document.documentElement.lang = 'hi';
-      setTranslatedPath(activePath);
     } catch (err) {
+      setIsLoading(false);
       const msg =
         err instanceof Error && err.message
           ? err.message
-          : 'Hindi translation abhi available nahi hai. Kripya thodi der baad try karein.';
+          : 'Hindi translation abhi available nahi hai.';
       showToast(msg);
-    } finally {
-      setIsLoading(false);
     }
   }, [isHindi, isLoading, pathname, cacheKey, restoreOriginal, showToast]);
 
@@ -229,18 +260,25 @@ export default function HindiTranslatorButton() {
         aria-label={isHindi ? 'Switch back to original language' : 'Translate page to natural Hindi'}
         aria-pressed={isHindi}
         title={isHindi ? 'Original text dikhayein' : 'Hindi mein padhein'}
-        className={`inline-flex items-center gap-1 px-2 py-2 rounded-[4px] text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 ${
+        className={`inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-[4px] text-xs font-bold transition-colors cursor-pointer disabled:opacity-65 whitespace-nowrap ${
           isHindi
             ? 'bg-[#E8681C] text-white shadow-[0_2px_8px_rgba(232,104,28,0.28)]'
-            : 'text-[#333C4D] hover:bg-[#FAF0E1] hover:text-[#E8681C] dark:text-slate-200 dark:hover:bg-white/10'
+            : 'bg-[#FAF6F0] text-[#171D2F] hover:bg-[#FAF0E1] hover:text-[#E8681C] dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15'
         }`}
       >
         {isLoading ? (
-          <Loader2 className="w-[17px] h-[17px] animate-spin" />
+          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
         ) : (
-          <Languages className="w-[17px] h-[17px]" />
+          <span
+            aria-hidden="true"
+            className="text-[15px] leading-none font-bold tracking-tight"
+          >
+            {isHindi ? 'EN' : 'अ'}
+          </span>
         )}
-        <span className="hidden sm:inline leading-none">{isHindi ? 'EN' : 'हिं'}</span>
+        <span className="text-[11px] leading-none font-semibold">
+          {isLoading ? '...' : isHindi ? '' : 'हिं'}
+        </span>
       </button>
 
       {toastMsg && (
