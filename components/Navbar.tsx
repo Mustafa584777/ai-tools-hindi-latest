@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, Home, Folder, Compass, ArrowUpRight, Wand2, Moon, Sun } from 'lucide-react';
+import HindiTranslatorButton from '@/components/HindiTranslatorButton';
 
 const BASE_CATEGORIES = ['AI Guides', 'Image Tutorials', 'Video Tutorials', 'ChatGPT Guides'];
 
@@ -94,8 +95,9 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
           </Link>
         </nav>
 
-        {/* Zone 3: Theme Toggle + Single Primary Action + Mobile Hamburger */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Zone 3: Hindi Translate + Theme Toggle + Single Primary Action + Mobile Hamburger */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <HindiTranslatorButton />
           <button
             type="button"
             onClick={toggleTheme}

@@ -429,7 +429,10 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                           </span>
                           <CopyPromptButton text={item.prompt} />
                         </div>
-                        <p className="text-sm text-[#171D2F] leading-relaxed font-medium select-all">
+                        <p
+                          data-no-translate="true"
+                          className="text-sm text-[#171D2F] leading-relaxed font-medium select-all"
+                        >
                           {item.prompt}
                         </p>
                       </div>
