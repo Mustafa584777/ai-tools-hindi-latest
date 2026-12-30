@@ -435,6 +435,21 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                       </div>
                     ))}
                   </div>
+
+                  {(tool.slug === 'chatgpt' || tool.slug === 'google-gemini') && (
+                    <div className="pt-2 text-xs sm:text-sm text-[#333C4D]">
+                      <span>Aur ready-made realistic prompts chahiye? Dekhein hamare </span>
+                      <Link
+                        href="/prompts/"
+                        className="font-bold text-[#D95D14] hover:text-[#B84A0C] underline underline-offset-2 transition-colors"
+                      >
+                        {tool.slug === 'google-gemini'
+                          ? 'Gemini copy-paste photo prompts'
+                          : 'ChatGPT copy-paste photo prompts'}
+                      </Link>
+                      <span>.</span>
+                    </div>
+                  )}
                 </section>
               )}
 
