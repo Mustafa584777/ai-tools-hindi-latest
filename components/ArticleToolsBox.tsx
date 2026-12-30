@@ -15,7 +15,7 @@ export default function ArticleToolsBox({ tool }: ArticleToolsBoxProps) {
   return (
     <aside
       aria-label={`${tool.name} AI Tool`}
-      className="not-prose article-tool-card my-7 bg-[#FAF0E1] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
+      className="not-prose article-tool-card my-7 bg-[#FAF0E1] rounded-[4px] shadow-[0_2px_12px_rgba(23,29,47,0.06)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <ToolLogo tool={tool} size="md" />
@@ -45,7 +45,7 @@ export default function ArticleToolsBox({ tool }: ArticleToolsBoxProps) {
 
       <Link
         href={`/tools/${tool.slug}`}
-        className="tool-cta-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] !text-white font-bold text-xs rounded-xl whitespace-nowrap shrink-0 transition-colors no-underline"
+        className="tool-cta-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] !text-white font-bold text-xs rounded-[4px] whitespace-nowrap shrink-0 transition-colors no-underline"
       >
         <span>Check Tool</span>
         <ArrowUpRight className="w-3.5 h-3.5 text-white" />

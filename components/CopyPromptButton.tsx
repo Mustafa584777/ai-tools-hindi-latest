@@ -35,7 +35,7 @@ export default function CopyPromptButton({ text, label = 'Copy Prompt' }: CopyPr
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
         copied
           ? 'bg-emerald-600 text-white'
           : 'bg-[#171D2F] hover:bg-[#E8681C] text-white'

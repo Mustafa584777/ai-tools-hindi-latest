@@ -262,7 +262,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
           </nav>
 
           {/* Hero Summary Card */}
-          <section className="bg-white rounded-3xl border border-black/[0.06] md:shadow-[0_6px_28px_rgba(23,29,47,0.06)] overflow-hidden">
+          <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] md:shadow-[0_6px_28px_rgba(23,29,47,0.06)] overflow-hidden">
             <div className="h-1.5 w-full bg-gradient-to-r from-[#E8681C] via-[#F59E0B] to-[#E8681C]" />
             <div className="p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-start gap-4 sm:gap-5 min-w-0">
@@ -299,7 +299,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                   href={outboundUrl}
                   target="_blank"
                   rel={outboundRel}
-                  className="tool-cta-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold text-sm rounded-2xl transition-colors whitespace-nowrap"
+                  className="tool-cta-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold text-sm rounded-[4px] transition-colors whitespace-nowrap"
                 >
                   <span>Visit {tool.name}</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -307,7 +307,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
                 <Link
                   href="/tools/"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#FAF6F0] hover:bg-[#FAF0E1] text-[#171D2F] font-bold text-xs rounded-2xl transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#FAF6F0] hover:bg-[#FAF0E1] text-[#171D2F] font-bold text-xs rounded-[4px] transition-colors whitespace-nowrap"
                 >
                   <Compass className="w-4 h-4 text-[#D95D14]" />
                   <span>Browse Directory</span>
@@ -322,7 +322,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
             </div>
 
             {/* Quick Specs Strip (India Pricing, Free Quota, Platforms, Best For) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-black/[0.06] bg-[#FAF6F0] divide-y sm:divide-y-0 sm:divide-x divide-black/[0.06]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4  bg-[#FAF6F0] ">
               <div className="p-4 sm:p-5 space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#D95D14]">
                   <IndianRupee className="w-3.5 h-3.5" />
@@ -372,7 +372,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
             {/* Left 8 cols */}
             <div className="lg:col-span-8 space-y-6">
               {/* Overview */}
-              <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-3">
+              <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-3">
                 <h2 className="text-xl font-bold text-[#171D2F] flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-[#D95D14]" />
                   <span>{tool.name} क्या है और कैसे काम करता है?</span>
@@ -384,7 +384,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               {/* Quick Start (3 Steps) */}
               {tool.quickStart && tool.quickStart.length > 0 && (
-                <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-4">
+                <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-4">
                   <h2 className="text-xl font-bold text-[#171D2F]">
                     Quick Start: 3 Easy Steps
                   </h2>
@@ -394,7 +394,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                         key={idx}
                         className="flex items-start gap-3.5 text-sm sm:text-base text-[#333C4D] font-normal leading-relaxed"
                       >
-                        <span className="w-7 h-7 rounded-xl bg-[#171D2F] text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                        <span className="w-7 h-7 rounded-[4px] bg-[#171D2F] text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
                           {idx + 1}
                         </span>
                         <span>{step}</span>
@@ -406,7 +406,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               {/* Ready Copy-Paste Prompts */}
               {tool.starterPrompts && tool.starterPrompts.length > 0 && (
-                <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-4">
+                <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-4">
                   <div className="space-y-1">
                     <h2 className="text-xl font-bold text-[#171D2F] flex items-center gap-2">
                       <Terminal className="w-5 h-5 text-[#D95D14]" />
@@ -421,7 +421,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                     {tool.starterPrompts.map((item, idx) => (
                       <div
                         key={idx}
-                        className="rounded-2xl bg-[#FAF6F0] p-4 sm:p-5 space-y-3 border border-black/[0.04]"
+                        className="rounded-[4px] bg-[#FAF6F0] p-4 sm:p-5 space-y-3 shadow-[0_2px_10px_rgba(23,29,47,0.04)]"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold uppercase tracking-wider text-[#D95D14]">
@@ -440,7 +440,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               {/* Key Features */}
               {tool.features && tool.features.length > 0 && (
-                <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-4">
+                <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-4">
                   <h2 className="text-xl font-bold text-[#171D2F] flex items-center gap-2">
                     <Layers className="w-5 h-5 text-[#D95D14]" />
                     <span>प्रमुख फीचर्स (Key Features)</span>
@@ -461,7 +461,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               {/* Use Cases */}
               {tool.useCases && tool.useCases.length > 0 && (
-                <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-4">
+                <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-4">
                   <h2 className="text-xl font-bold text-[#171D2F]">
                     Best Use Cases (कहाँ इस्तेमाल करें?)
                   </h2>
@@ -471,7 +471,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                         key={idx}
                         className="flex items-start gap-3 text-sm sm:text-base font-medium text-[#333C4D]"
                       >
-                        <span className="w-6 h-6 rounded-lg bg-[#FAF0E1] text-[#D95D14] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                        <span className="w-6 h-6 rounded-[4px] bg-[#FAF0E1] text-[#D95D14] font-bold text-xs flex items-center justify-center shrink-0 tabular-nums mt-0.5">
                           {idx + 1}
                         </span>
                         <span>{uc}</span>
@@ -485,7 +485,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
               {((tool.pros && tool.pros.length > 0) || (tool.cons && tool.cons.length > 0)) && (
                 <section className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {tool.pros && tool.pros.length > 0 && (
-                    <div className="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 space-y-3">
+                    <div className="bg-white rounded-[4px] border border-emerald-200 p-5 sm:p-6 space-y-3">
                       <h3 className="text-base font-bold text-emerald-800">
                         फायदे (Pros)
                       </h3>
@@ -504,7 +504,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                   )}
 
                   {tool.cons && tool.cons.length > 0 && (
-                    <div className="bg-white rounded-3xl border border-amber-200 p-5 sm:p-6 space-y-3">
+                    <div className="bg-white rounded-[4px] border border-amber-200 p-5 sm:p-6 space-y-3">
                       <h3 className="text-base font-bold text-amber-900">
                         कमियाँ / सीमाएं (Cons)
                       </h3>
@@ -526,12 +526,12 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               {/* Best Alternatives Comparison Table */}
               {comparisonTools.length > 1 && (
-                <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-4">
+                <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-4">
                   <h2 className="text-xl font-bold text-[#171D2F] flex items-center gap-2">
                     <Scale className="w-5 h-5 text-[#D95D14]" />
                     <span>{tool.name} vs Best Alternatives</span>
                   </h2>
-                  <div className="overflow-x-auto rounded-2xl">
+                  <div className="overflow-x-auto rounded-[4px]">
                     <table className="w-full min-w-[540px] text-left">
                       <thead>
                         <tr>
@@ -585,7 +585,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
 
               {/* FAQs */}
               {tool.faqs && tool.faqs.length > 0 && (
-                <section className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-7 space-y-4">
+                <section className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-7 space-y-4">
                   <h2 className="text-xl font-bold text-[#171D2F]">
                     {tool.name} FAQs (अक्सर पूछे जाने वाले सवाल)
                   </h2>
@@ -594,13 +594,13 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                       <details
                         key={idx}
                         open={idx === 0}
-                        className="article-faq-details group rounded-2xl bg-[#FAF6F0] border border-black/[0.05] overflow-hidden"
+                        className="article-faq-details group rounded-[4px] bg-[#FAF6F0] shadow-[0_2px_12px_rgba(23,29,47,0.05)] overflow-hidden"
                       >
                         <summary className="flex items-center justify-between gap-3 px-4 sm:px-5 py-4 cursor-pointer font-bold text-sm sm:text-base text-[#171D2F] list-none">
                           <span>{faq.question}</span>
                           <ChevronDown className="w-4 h-4 text-[#D95D14] shrink-0 transition-transform group-open:rotate-180" />
                         </summary>
-                        <div className="px-4 sm:px-5 pb-4 pt-1 text-sm text-[#333C4D] leading-relaxed border-t border-black/[0.05]">
+                        <div className="px-4 sm:px-5 pb-4 pt-1 text-sm text-[#333C4D] leading-relaxed ">
                           {faq.answer}
                         </div>
                       </details>
@@ -614,8 +614,8 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
             <aside className="lg:col-span-4 space-y-6">
               {/* Related Tutorials from Blog */}
               {relatedArticles.length > 0 && (
-                <div className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-6 space-y-4">
-                  <h3 className="font-bold text-base text-[#171D2F] flex items-center gap-2 border-b border-black/[0.06] pb-3">
+                <div className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-6 space-y-4">
+                  <h3 className="font-bold text-base text-[#171D2F] flex items-center gap-2  pb-3">
                     <BookOpen className="w-4 h-4 text-[#D95D14]" />
                     <span>Related Hindi Tutorials</span>
                   </h3>
@@ -624,7 +624,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                       <Link
                         key={art.id}
                         href={`/${art.slug}/`}
-                        className="block p-3.5 rounded-2xl bg-[#FAF6F0] hover:bg-[#FAF0E1] transition-colors space-y-1"
+                        className="block p-3.5 rounded-[4px] bg-[#FAF6F0] hover:bg-[#FAF0E1] transition-colors space-y-1"
                       >
                         <div className="text-[11px] font-bold text-[#D95D14]">
                           {art.category}
@@ -639,8 +639,8 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
               )}
 
               {/* Similar AI Tools */}
-              <div className="bg-white rounded-3xl border border-black/[0.06] p-5 sm:p-6 space-y-4">
-                <h3 className="font-bold text-base text-[#171D2F] border-b border-black/[0.06] pb-3">
+              <div className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-5 sm:p-6 space-y-4">
+                <h3 className="font-bold text-base text-[#171D2F]  pb-3">
                   Similar AI Tools
                 </h3>
                 <div className="space-y-3">
@@ -648,7 +648,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                     <Link
                       key={other.id}
                       href={`/tools/${other.slug}/`}
-                      className="flex items-center gap-3 p-2.5 rounded-2xl bg-[#FAF6F0] hover:bg-[#FAF0E1] transition-colors"
+                      className="flex items-center gap-3 p-2.5 rounded-[4px] bg-[#FAF6F0] hover:bg-[#FAF0E1] transition-colors"
                     >
                       <ToolLogo tool={other} size="sm" />
                       <div className="min-w-0 flex-1">
@@ -664,7 +664,7 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
                 </div>
                 <Link
                   href="/tools/"
-                  className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-[4px] bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold transition-colors"
                 >
                   <span>Explore All {allTools.length}+ Tools</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

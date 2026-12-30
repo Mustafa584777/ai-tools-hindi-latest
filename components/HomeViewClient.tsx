@@ -187,7 +187,7 @@ export default function HomeViewClient({
 
               {/* Clean Combined Search Bar (AI Tools + Tutorials) */}
               <div className="pt-1 max-w-xl">
-                <div className="flex items-center bg-white rounded-2xl p-1.5 shadow-[0_8px_30px_rgba(23,29,47,0.06)] border border-black/[0.05]">
+                <div className="flex items-center bg-white rounded-[4px] p-1.5 shadow-[0_8px_30px_rgba(23,29,47,0.06)] ">
                   <Search className="w-4 h-4 text-[#64748B] ml-3 shrink-0" />
                   <input
                     type="search"
@@ -201,14 +201,14 @@ export default function HomeViewClient({
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-[4px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       Clear
                     </button>
                   ) : (
                     <Link
                       href="/tools/"
-                      className="inline-flex items-center gap-1 px-4 py-2.5 bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 px-4 py-2.5 bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold rounded-[4px] transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Directory</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -240,11 +240,11 @@ export default function HomeViewClient({
                 <Link
                   key={card.id}
                   href={card.href}
-                  className={`group block bg-white p-1.5 sm:p-2 rounded-2xl shadow-[0_10px_28px_rgba(23,29,47,0.08)] border border-black/[0.04] md:border-0 transition-transform duration-200 hover:-translate-y-1 ${
+                  className={`group block bg-white p-1.5 sm:p-2 rounded-[4px] shadow-[0_10px_28px_rgba(23,29,47,0.08)]  transition-transform duration-200 hover:-translate-y-1 ${
                     idx === 1 ? '-translate-y-2 sm:-translate-y-3' : ''
                   }`}
                 >
-                  <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FAF0E1]">
+                  <div className="relative aspect-[4/5] w-full rounded-[4px] overflow-hidden bg-[#FAF0E1]">
                     <BlogImage
                       src={card.image}
                       alt={card.alt}
@@ -266,7 +266,7 @@ export default function HomeViewClient({
 
         {/* Featured AI Tools Directory Band (White Background) */}
         {initialTools.length > 0 && (
-          <section id="ai-tools-directory" className="bg-white py-10 sm:py-14 px-4 sm:px-6 border-t border-black/[0.04] md:border-t-0">
+          <section id="ai-tools-directory" className="bg-white py-10 sm:py-14 px-4 sm:px-6 ">
             <div className="max-w-5xl mx-auto space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div className="space-y-1.5">
@@ -284,7 +284,7 @@ export default function HomeViewClient({
 
                 <Link
                   href="/tools/"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-[4px] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
                 >
                   <span>Explore All {toolsCount}+ Tools</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ export default function HomeViewClient({
                     key={cat}
                     type="button"
                     onClick={() => setActiveToolCategory(cat)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-[4px] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       activeToolCategory === cat
                         ? 'bg-[#E8681C] text-white'
                         : 'bg-[#FAF6F0] text-[#333C4D] hover:bg-[#FAF0E1]'
@@ -319,7 +319,7 @@ export default function HomeViewClient({
                     <Link
                       key={tool.id}
                       href={`/tools/${tool.slug}/`}
-                      className="group bg-[#FAF6F0] hover:bg-[#FAF0E1] rounded-2xl p-4 flex flex-col justify-between gap-3.5 transition-all hover:-translate-y-0.5"
+                      className="group bg-[#FAF6F0] hover:bg-[#FAF0E1] rounded-[4px] p-4 flex flex-col justify-between gap-3.5 transition-all hover:-translate-y-0.5"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center gap-3">
@@ -356,7 +356,7 @@ export default function HomeViewClient({
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2.5 border-t border-black/[0.06] text-[11px] font-bold text-[#171D2F] group-hover:text-[#D95D14]">
+                      <div className="flex items-center justify-between pt-2.5  text-[11px] font-bold text-[#171D2F] group-hover:text-[#D95D14]">
                         <span className="truncate">{tool.category}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                       </div>
@@ -369,7 +369,7 @@ export default function HomeViewClient({
         )}
 
         {/* Pastel Bento Category Cards (White Background Band) */}
-        <section className="bg-white py-10 sm:py-14 px-4 sm:px-6 border-t border-black/[0.04]">
+        <section className="bg-white py-10 sm:py-14 px-4 sm:px-6 ">
           <div className="max-w-5xl mx-auto space-y-6">
             <div className="space-y-1.5">
               <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
@@ -388,7 +388,7 @@ export default function HomeViewClient({
                 <Link
                   key={bucket.key}
                   href={bucket.href}
-                  className={`${bucket.bg} rounded-2xl p-6 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5 group`}
+                  className={`${bucket.bg} rounded-[4px] p-6 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5 group`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1.5">
@@ -397,7 +397,7 @@ export default function HomeViewClient({
                         {bucket.title}
                       </h3>
                     </div>
-                    <span className="w-8 h-8 rounded-full bg-white text-[#171D2F] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                    <span className="w-8 h-8 rounded-[4px] bg-white text-[#171D2F] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -415,7 +415,7 @@ export default function HomeViewClient({
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-[4px] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeCategory === cat
                       ? 'bg-[#171D2F] text-white'
                       : 'bg-[#FAF6F0] text-[#333C4D] hover:bg-[#FAF0E1]'
@@ -455,7 +455,7 @@ export default function HomeViewClient({
                   <Link
                     key={post.id}
                     href={`/${post.slug}`}
-                    className="bg-white rounded-2xl overflow-hidden shadow-[0_2px_14px_rgba(23,29,47,0.05)] hover:shadow-[0_10px_28px_rgba(23,29,47,0.09)] transition-all flex flex-col group"
+                    className="bg-white rounded-[4px] overflow-hidden shadow-[0_2px_14px_rgba(23,29,47,0.05)] hover:shadow-[0_10px_28px_rgba(23,29,47,0.09)] transition-all flex flex-col group"
                   >
                     <div className="h-44 relative w-full bg-[#FAF0E1]">
                       <BlogImage
@@ -483,7 +483,7 @@ export default function HomeViewClient({
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-xs font-bold text-[#171D2F] group-hover:text-[#D95D14]">
+                      <div className="pt-3  flex items-center justify-between text-xs font-bold text-[#171D2F] group-hover:text-[#D95D14]">
                         <span>Read Tutorial</span>
                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>

@@ -221,7 +221,7 @@ export default async function PromptPackPage({ params }: PageProps) {
           />
 
           {/* Bottom Hub Return Strip */}
-          <section className="mt-12 rounded-2xl bg-[#FAF7F2] border border-black/[0.06] p-6 space-y-4">
+          <section className="not-prose mt-12 rounded-[4px] bg-[#FAF6F0] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold text-[#171D2F]">
@@ -233,10 +233,10 @@ export default async function PromptPackPage({ params }: PageProps) {
               </div>
               <Link
                 href="/prompts/"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold transition-colors shrink-0"
+                className="tool-cta-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[4px] bg-[#E8681C] hover:bg-[#D45A12] !text-white !no-underline text-xs font-bold shadow-[0_2px_8px_rgba(232,104,28,0.28)] transition-colors shrink-0"
               >
-                <span>All Prompts Hub</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span className="!text-white">All Prompts Hub</span>
+                <ArrowRight className="w-3.5 h-3.5 text-white" />
               </Link>
             </div>
 
@@ -246,7 +246,7 @@ export default async function PromptPackPage({ params }: PageProps) {
                   <Link
                     key={op.id}
                     href={`/prompts/${op.slug}/`}
-                    className="rounded-xl border border-black/[0.07] bg-white p-3.5 hover:border-[#E8681C]/50 transition-colors"
+                    className="no-prose-link rounded-[4px] bg-white shadow-[0_2px_10px_rgba(23,29,47,0.05)] hover:shadow-[0_6px_18px_rgba(23,29,47,0.09)] p-3.5 transition-all"
                   >
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#D95D14]">
                       {op.packCategory}

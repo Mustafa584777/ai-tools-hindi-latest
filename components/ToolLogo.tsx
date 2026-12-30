@@ -25,10 +25,10 @@ export default function ToolLogo({ tool, size = 'md' }: ToolLogoProps) {
 
   const sizeClasses =
     size === 'lg'
-      ? 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-2.5'
+      ? 'w-16 h-16 sm:w-20 sm:h-20 rounded-[4px] p-2.5'
       : size === 'sm'
-        ? 'w-9 h-9 rounded-xl p-1.5'
-        : 'w-11 h-11 sm:w-12 sm:h-12 rounded-xl p-1.5';
+        ? 'w-9 h-9 rounded-[4px] p-1.5'
+        : 'w-11 h-11 sm:w-12 sm:h-12 rounded-[4px] p-1.5';
 
   const textSizeClass =
     size === 'lg' ? 'text-xl sm:text-2xl' : size === 'sm' ? 'text-xs' : 'text-sm';
@@ -47,7 +47,7 @@ export default function ToolLogo({ tool, size = 'md' }: ToolLogoProps) {
 
   return (
     <div
-      className={`${sizeClasses} bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs`}
+      className={`${sizeClasses} bg-white shadow-[0_2px_10px_rgba(23,29,47,0.06)] flex items-center justify-center shrink-0 overflow-hidden shadow-2xs`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

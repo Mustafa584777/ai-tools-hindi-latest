@@ -111,7 +111,7 @@ export default function ArticleViewClient({
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
             </Link>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-orange-50 shadow-[0_2px_12px_rgba(23,29,47,0.06)] text-orange-700 text-xs font-bold">
               <Folder className="w-3.5 h-3.5 text-orange-600" />
               <span>Category Archive</span>
             </div>
@@ -131,7 +131,7 @@ export default function ArticleViewClient({
                 <Link
                   key={p.id}
                   href={`/${p.slug}`}
-                  className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group"
+                  className="bg-white rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group"
                 >
                   <div className="h-48 relative w-full bg-slate-200">
                     <BlogImage
@@ -157,7 +157,7 @@ export default function ArticleViewClient({
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-orange-600">
+                    <div className="pt-4  flex items-center justify-between text-xs font-bold text-orange-600">
                       <span>Read Article</span>
                       <ArrowLeft className="w-4 h-4 rotate-180 group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -183,7 +183,7 @@ export default function ArticleViewClient({
         <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-24 text-center space-y-4">
           <h1 className="text-2xl font-medium text-black">Page or Category Not Found (404)</h1>
           <p className="text-black font-normal">This exact URL slug does not exist or was deleted.</p>
-          <Link href="/" className="inline-block px-5 py-2.5 bg-orange-600 text-white rounded-xl text-sm font-bold shadow-sm">
+          <Link href="/" className="inline-block px-5 py-2.5 bg-orange-600 text-white rounded-[4px] text-sm font-bold shadow-sm">
             Back to Home
           </Link>
         </main>
@@ -273,9 +273,9 @@ export default function ArticleViewClient({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
           {/* Main Article Column */}
           <div className="md:col-span-8 space-y-6 w-full max-w-full overflow-hidden">
-            <article className="bg-white rounded-none md:rounded-3xl border-0 md:border md:border-slate-200 overflow-hidden shadow-none md:shadow-sm w-full max-w-full">
+            <article className="bg-white rounded-none md:rounded-[4px] border-0  overflow-hidden shadow-none md:shadow-sm w-full max-w-full">
               <div className="px-4 md:px-8 pt-2 md:pt-6 pb-2 space-y-2">
-                <span className="inline-block px-3.5 py-1 bg-orange-50 text-orange-700 font-bold text-xs rounded-full border border-orange-200">
+                <span className="inline-block px-3.5 py-1 bg-orange-50 text-orange-700 font-bold text-xs rounded-[4px] shadow-[0_2px_12px_rgba(23,29,47,0.06)]">
                   {post.category}
                 </span>
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight leading-snug sm:leading-tight text-black break-words">
@@ -321,7 +321,7 @@ export default function ArticleViewClient({
                       disabled={isSummarizing}
                       aria-label="Summarise article"
                       title="Summarise"
-                      className="inline-flex items-center justify-center gap-1.5 p-1.5 sm:px-3.5 sm:py-1.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-xl font-bold transition-all text-xs disabled:opacity-50 shadow-sm shadow-orange-500/20 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 p-1.5 sm:px-3.5 sm:py-1.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-[4px] font-bold transition-all text-xs disabled:opacity-50 shadow-sm shadow-orange-500/20 cursor-pointer"
                     >
                       {isSummarizing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-amber-100" />}
                       <span className="hidden sm:inline">{isSummarizing ? 'Summarising...' : 'Summarise'}</span>
@@ -331,7 +331,7 @@ export default function ArticleViewClient({
                       onClick={handleShare}
                       aria-label="Share article"
                       title="Share"
-                      className="inline-flex items-center justify-center gap-1 p-1.5 sm:px-3 sm:py-1.5 bg-slate-100 hover:bg-slate-200 text-black rounded-xl font-bold transition-colors text-xs cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 p-1.5 sm:px-3 sm:py-1.5 bg-slate-100 hover:bg-slate-200 text-black rounded-[4px] font-bold transition-colors text-xs cursor-pointer"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">{copied ? 'Copied!' : 'Share'}</span>
@@ -341,11 +341,11 @@ export default function ArticleViewClient({
 
                 {/* Inline AI Summary Section (Clean modern Orange & White homepage-inspired design) */}
                 {aiSummaryHtml && (
-                  <div className="bg-white rounded-3xl border border-orange-200 shadow-md overflow-hidden">
+                  <div className="bg-white rounded-[4px] shadow-[0_2px_12px_rgba(23,29,47,0.06)] shadow-md overflow-hidden">
                     <div className="h-1.5 w-full bg-gradient-to-r from-orange-600 via-amber-500 to-orange-600" />
-                    <div className="px-5 sm:px-7 py-4 bg-gradient-to-r from-orange-50/90 via-amber-50/40 to-white border-b border-orange-100 flex items-center justify-between gap-3">
+                    <div className="px-5 sm:px-7 py-4 bg-gradient-to-r from-orange-50/90 via-amber-50/40 to-white  flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="p-2.5 rounded-2xl bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-sm shadow-orange-500/25 shrink-0">
+                        <div className="p-2.5 rounded-[4px] bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-sm shadow-orange-500/25 shrink-0">
                           <Sparkles className="w-5 h-5" />
                         </div>
                         <div className="min-w-0">
@@ -361,7 +361,7 @@ export default function ArticleViewClient({
                         <button
                           onClick={() => handleSummarize(true)}
                           disabled={isSummarizing}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-orange-700 bg-white border border-orange-200 hover:bg-orange-50 rounded-xl transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-orange-700 bg-white shadow-[0_2px_12px_rgba(23,29,47,0.06)] hover:bg-orange-50 rounded-[4px] transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
                           title="नया Summary बनाएं"
                         >
                           <RotateCcw className={`w-3.5 h-3.5 ${isSummarizing ? 'animate-spin' : ''}`} />
@@ -369,7 +369,7 @@ export default function ArticleViewClient({
                         </button>
                         <button
                           onClick={() => setAiSummaryHtml(null)}
-                          className="p-1.5 hover:bg-orange-100/70 rounded-xl text-slate-500 hover:text-orange-700 transition-colors cursor-pointer"
+                          className="p-1.5 hover:bg-orange-100/70 rounded-[4px] text-slate-500 hover:text-orange-700 transition-colors cursor-pointer"
                           title="Close Summary"
                         >
                           <X className="w-5 h-5" />
@@ -392,9 +392,9 @@ export default function ArticleViewClient({
                 <AskQuestionSection postTitle={post.title} postContent={post.content} />
 
                 {/* Author Box */}
-                <div id="author-box" className="mt-8 pt-8 border-t border-slate-100">
-                  <div className="p-6 sm:p-8 bg-gradient-to-br from-orange-50/60 to-amber-50/30 rounded-2xl border border-orange-200/60 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 shadow-sm">
-                    <div className="w-16 h-16 rounded-full overflow-hidden bg-slate-200 shrink-0 shadow-md border border-orange-200 relative">
+                <div id="author-box" className="mt-8 pt-8 ">
+                  <div className="p-6 sm:p-8 bg-gradient-to-br from-orange-50/60 to-amber-50/30 rounded-[4px] shadow-[0_2px_14px_rgba(23,29,47,0.06)] flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 shadow-sm">
+                    <div className="w-16 h-16 rounded-[4px] overflow-hidden bg-slate-200 shrink-0 shadow-md shadow-[0_2px_12px_rgba(23,29,47,0.06)] relative">
                       <Image
                         src="/author.png"
                         alt={post.author || 'Anwar'}
@@ -409,7 +409,7 @@ export default function ArticleViewClient({
                     <div className="space-y-2 text-center sm:text-left flex-1">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                         <h3 className="font-extrabold text-black text-lg">{post.author || 'Anwar'}</h3>
-                        <span className="text-xs px-2.5 py-0.5 bg-orange-100 text-orange-800 rounded-full font-bold inline-block w-fit mx-auto sm:mx-0">
+                        <span className="text-xs px-2.5 py-0.5 bg-orange-100 text-orange-800 rounded-[4px] font-bold inline-block w-fit mx-auto sm:mx-0">
                           Founder &amp; Lead Editor
                         </span>
                       </div>
@@ -428,8 +428,8 @@ export default function ArticleViewClient({
 
           {/* Right Sidebar (Desktop aside tag containing 6 related articles) */}
           <aside className="md:col-span-4 space-y-6 w-full px-4 md:px-0">
-            <div className="bg-white rounded-none md:rounded-3xl border-0 md:border md:border-slate-200 p-0 md:p-5 shadow-none md:shadow-sm space-y-4">
-              <h3 className="font-extrabold text-black text-base border-b border-slate-100 pb-3">
+            <div className="bg-white rounded-none md:rounded-[4px] border-0  p-0 md:p-5 shadow-none md:shadow-sm space-y-4">
+              <h3 className="font-extrabold text-black text-base  pb-3">
                 Related Articles
               </h3>
               <div className="space-y-3.5">
@@ -440,9 +440,9 @@ export default function ArticleViewClient({
                     <Link
                       key={p.id}
                       href={`/${p.slug}`}
-                      className="flex items-center gap-3 group bg-slate-50 hover:bg-orange-50/50 p-2.5 rounded-2xl border border-slate-100 transition-all"
+                      className="flex items-center gap-3 group bg-slate-50 hover:bg-orange-50/50 p-2.5 rounded-[4px] shadow-[0_1px_8px_rgba(23,29,47,0.04)] transition-all"
                     >
-                      <div className="w-16 h-16 relative rounded-xl overflow-hidden bg-slate-200 shrink-0">
+                      <div className="w-16 h-16 relative rounded-[4px] overflow-hidden bg-slate-200 shrink-0">
                         <BlogImage
                           src={p.image}
                           alt={p.imageAlt || p.title}
@@ -532,9 +532,9 @@ function AskQuestionSection({
   };
 
   return (
-    <div className="ask-question-box not-prose p-5 sm:p-6 bg-[#FAF0E1] rounded-2xl space-y-4">
+    <div className="ask-question-box not-prose p-5 sm:p-6 bg-[#FAF0E1] rounded-[4px] space-y-4">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-xl bg-[#E8681C] text-white flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-[4px] bg-[#E8681C] text-white flex items-center justify-center shrink-0">
           <Sparkles className="w-4 h-4" />
         </div>
         <div>
@@ -553,12 +553,12 @@ function AskQuestionSection({
           value={userQuestion}
           onChange={(e) => setUserQuestion(e.target.value)}
           placeholder={placeholders[placeholderIndex] || 'क्या आप बेस्ट इमेज जनरेशन टूल जानना चाहेंगे?'}
-          className="ask-input flex-1 px-4 py-3 bg-white rounded-xl text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] font-medium focus:outline-none focus:ring-2 focus:ring-[#E8681C]/30"
+          className="ask-input flex-1 px-4 py-3 bg-white rounded-[4px] text-xs sm:text-sm text-[#171D2F] placeholder-[#64748B] font-medium focus:outline-none focus:ring-2 focus:ring-[#E8681C]/30"
         />
         <button
           type="submit"
           disabled={isAskingQuestion || !userQuestion.trim()}
-          className="px-5 py-3 bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+          className="px-5 py-3 bg-[#E8681C] hover:bg-[#D45A12] text-white font-bold rounded-[4px] text-xs sm:text-sm inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-colors cursor-pointer shrink-0"
         >
           {isAskingQuestion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
           <span>Ask AI</span>
@@ -572,7 +572,7 @@ function AskQuestionSection({
             key={idx}
             type="button"
             onClick={() => setUserQuestion(q)}
-            className="ask-chip text-[11px] px-3 py-1.5 bg-white hover:bg-[#1A2138] hover:text-white text-[#333C4D] rounded-xl font-medium transition-colors cursor-pointer text-left"
+            className="ask-chip text-[11px] px-3 py-1.5 bg-white hover:bg-[#1A2138] hover:text-white text-[#333C4D] rounded-[4px] font-medium transition-colors cursor-pointer text-left"
           >
             {q}
           </button>
@@ -580,8 +580,8 @@ function AskQuestionSection({
       </div>
 
       {questionAnswer && (
-        <div className="ask-answer mt-3 p-4 sm:p-5 bg-white rounded-xl space-y-3">
-          <div className="flex items-center justify-between border-b border-black/[0.06] pb-2">
+        <div className="ask-answer mt-3 p-4 sm:p-5 bg-white rounded-[4px] space-y-3">
+          <div className="flex items-center justify-between  pb-2">
             <span className="text-xs font-bold text-[#D95D14]">AI Answer (उत्तर)</span>
             <button
               type="button"

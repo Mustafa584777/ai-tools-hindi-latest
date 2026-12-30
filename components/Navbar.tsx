@@ -43,11 +43,11 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
   );
 
   return (
-    <header className="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md text-[#171D2F] border-b border-black/[0.06] transition-colors">
+    <header className="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md text-[#171D2F] shadow-[0_1px_12px_rgba(23,29,47,0.06)] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-          <div className="w-8 h-8 relative rounded-lg overflow-hidden bg-[#FAF0E1] shrink-0">
+          <div className="w-8 h-8 relative rounded-[4px] overflow-hidden bg-[#FAF0E1] shrink-0">
             <Image
               src="/logo.png"
               alt="AI Tool Hindi Logo"
@@ -118,7 +118,7 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
 
           <Link
             href="/free-prompt-generator-online"
-            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#E8681C] rounded-xl hover:bg-[#D45A12] transition-colors whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#E8681C] rounded-[4px] hover:bg-[#D45A12] transition-colors whitespace-nowrap shrink-0"
           >
             <span>Prompt Generator</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export default function Navbar({ categories: initialCategories }: NavbarProps) {
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-[#171E31] text-[#171D2F] dark:text-slate-100 border-b border-black/[0.08] dark:border-white/10 px-5 py-4 space-y-1.5 shadow-xl max-h-[75vh] overflow-y-auto">
+        <div className="md:hidden bg-white dark:bg-[#171E31] text-[#171D2F] dark:text-slate-100 px-5 py-4 space-y-1.5 shadow-[0_12px_28px_rgba(23,29,47,0.12)] max-h-[75vh] overflow-y-auto">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}

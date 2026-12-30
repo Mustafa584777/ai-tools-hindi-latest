@@ -69,7 +69,7 @@ export default function ToolsDirectoryClient({
 
       <main className="flex-1 w-full">
         {/* Directory Hero */}
-        <section className="bg-[#FDF7EF] border-b border-black/[0.06]">
+        <section className="bg-[#FDF7EF] ">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
             <div className="max-w-3xl space-y-2.5">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
@@ -94,7 +94,7 @@ export default function ToolsDirectoryClient({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search AI tools (e.g., Grok, Gemini, Midjourney, Video, Coding)..."
                   aria-label="Search AI tools"
-                  className="w-full pl-11 pr-10 py-3.5 bg-white border border-black/[0.06] rounded-2xl text-sm font-medium text-[#171D2F] placeholder:text-[#64748B] shadow-[0_6px_24px_rgba(23,29,47,0.05)] focus:outline-none focus:border-[#E8681C]"
+                  className="w-full pl-11 pr-10 py-3.5 bg-white  rounded-[4px] text-sm font-medium text-[#171D2F] placeholder:text-[#64748B] shadow-[0_6px_24px_rgba(23,29,47,0.05)] focus:outline-none focus:ring-2 focus:ring-[#E8681C]/30"
                 />
                 {searchQuery && (
                   <button
@@ -108,7 +108,7 @@ export default function ToolsDirectoryClient({
                 )}
               </div>
 
-              <div className="flex items-center gap-6 px-5 py-3 bg-white rounded-2xl shadow-[0_4px_20px_rgba(23,29,47,0.04)] text-xs font-semibold text-[#4B5565] shrink-0">
+              <div className="flex items-center gap-6 px-5 py-3 bg-white rounded-[4px] shadow-[0_4px_20px_rgba(23,29,47,0.04)] text-xs font-semibold text-[#4B5565] shrink-0">
                 <div>
                   <div className="text-lg font-bold text-[#171D2F] tabular-nums leading-none">
                     {initialTools.length}
@@ -142,7 +142,7 @@ export default function ToolsDirectoryClient({
                       key={cat}
                       type="button"
                       onClick={() => setSelectedCategory(cat)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-[4px] text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#E8681C] text-white'
                           : 'bg-white text-[#333C4D] hover:bg-[#FAF0E1]'
@@ -166,7 +166,7 @@ export default function ToolsDirectoryClient({
                         key={pricing}
                         type="button"
                         onClick={() => setSelectedPricing(pricing)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-[4px] text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#171D2F] text-white'
                             : 'bg-white text-[#4B5565] hover:bg-[#FAF0E1] hover:text-[#171D2F]'
@@ -200,7 +200,7 @@ export default function ToolsDirectoryClient({
         {/* Directory Grid */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {filteredTools.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 text-center space-y-4 shadow-[0_2px_20px_rgba(23,29,47,0.04)]">
+            <div className="bg-white rounded-[4px] p-12 text-center space-y-4 shadow-[0_2px_20px_rgba(23,29,47,0.04)]">
               <Sparkles className="w-8 h-8 text-[#D95D14] mx-auto" />
               <h2 className="text-xl font-bold text-[#171D2F]">
                 कोई matching AI tool नहीं मिला
@@ -211,7 +211,7 @@ export default function ToolsDirectoryClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold rounded-[4px] transition-colors cursor-pointer"
               >
                 Show All Tools
               </button>
@@ -221,7 +221,7 @@ export default function ToolsDirectoryClient({
               {filteredTools.map((tool) => (
                 <article
                   key={tool.id}
-                  className="tool-directory-card bg-white rounded-2xl shadow-[0_2px_16px_rgba(23,29,47,0.05)] hover:shadow-[0_10px_28px_rgba(23,29,47,0.09)] transition-all p-5 flex flex-col justify-between gap-4"
+                  className="tool-directory-card bg-white rounded-[4px] shadow-[0_2px_16px_rgba(23,29,47,0.05)] hover:shadow-[0_10px_28px_rgba(23,29,47,0.09)] transition-all p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3.5">
                     {/* Card Header */}
@@ -283,7 +283,7 @@ export default function ToolsDirectoryClient({
                   </div>
 
                   {/* Actions */}
-                  <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-3">
+                  <div className="pt-3.5  flex items-center justify-between gap-3">
                     <Link
                       href={`/tools/${tool.slug}/`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#171D2F] hover:text-[#D95D14] transition-colors whitespace-nowrap no-underline"
@@ -300,7 +300,7 @@ export default function ToolsDirectoryClient({
                           ? 'sponsored nofollow noopener noreferrer'
                           : 'noopener noreferrer nofollow'
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-[#FAF0E1] text-[#171D2F] text-xs font-bold transition-colors whitespace-nowrap shrink-0 no-underline"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] bg-[#FAF6F0] hover:bg-[#FAF0E1] text-[#171D2F] text-xs font-bold transition-colors whitespace-nowrap shrink-0 no-underline"
                     >
                       <span>Visit</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-3.5 md:col-span-1">
           <div className="flex items-center gap-2.5 text-white font-bold text-lg tracking-tight">
-            <div className="w-8 h-8 relative rounded-lg overflow-hidden bg-white/10 shrink-0">
+            <div className="w-8 h-8 relative rounded-[4px] overflow-hidden bg-white/10 shrink-0">
               <Image
                 src="/logo.png"
                 alt="Aitoolhindi.online Logo"

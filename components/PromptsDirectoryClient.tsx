@@ -67,7 +67,7 @@ export default function PromptsDirectoryClient({
 
       <main className="flex-1">
         {/* Clean Editorial Hero */}
-        <section className="bg-white md:bg-[#FDF7EF] py-8 sm:py-14 px-4 sm:px-6 border-b border-black/[0.05]">
+        <section className="bg-white md:bg-[#FDF7EF] py-8 sm:py-14 px-4 sm:px-6">
           <div className="max-w-5xl mx-auto space-y-5">
             <div className="text-[11px] font-bold uppercase tracking-widest text-[#D95D14]">
               AI Photo Prompt Packs &amp; Guides
@@ -81,7 +81,7 @@ export default function PromptsDirectoryClient({
 
             {/* Search Bar */}
             <div className="max-w-xl pt-1">
-              <div className="flex items-center bg-white rounded-2xl p-1.5 shadow-[0_8px_30px_rgba(23,29,47,0.06)] border border-black/[0.06]">
+              <div className="flex items-center bg-white rounded-[4px] p-1.5 shadow-[0_4px_20px_rgba(23,29,47,0.07)]">
                 <Search className="w-4 h-4 text-[#64748B] ml-3 shrink-0" />
                 <input
                   type="search"
@@ -95,7 +95,7 @@ export default function PromptsDirectoryClient({
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="px-4 py-2 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0"
+                    className="px-4 py-2 bg-[#171D2F] hover:bg-[#E8681C] text-white text-xs font-bold rounded-[4px] transition-colors cursor-pointer shrink-0"
                   >
                     Clear
                   </button>
@@ -112,10 +112,10 @@ export default function PromptsDirectoryClient({
                     key={tab}
                     type="button"
                     onClick={() => setActiveFilter(tab)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                    className={`px-4 py-2 rounded-[4px] text-xs font-bold transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#171D2F] text-white'
-                        : 'bg-white text-[#333C4D] border border-black/[0.08] hover:border-[#E8681C] hover:text-[#D95D14]'
+                        ? 'bg-[#171D2F] text-white shadow-[0_2px_8px_rgba(23,29,47,0.18)]'
+                        : 'bg-white text-[#333C4D] shadow-[0_2px_10px_rgba(23,29,47,0.06)] hover:text-[#D95D14]'
                     }`}
                   >
                     {tab}
@@ -129,7 +129,7 @@ export default function PromptsDirectoryClient({
         {/* Prompt Packs Grid */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-12">
           {totalResults === 0 && (
-            <div className="rounded-2xl border border-black/[0.08] bg-[#FAF7F2] p-8 text-center space-y-3">
+            <div className="rounded-[4px] bg-[#FAF6F0] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-8 text-center space-y-3">
               <p className="text-base font-bold text-[#171D2F]">Koi matching prompt nahi mila</p>
               <p className="text-sm text-[#4B5565]">
                 Search keyword clear karein ya Free Prompt Generator tool try karein.
@@ -140,7 +140,7 @@ export default function PromptsDirectoryClient({
                   setSearchQuery('');
                   setActiveFilter('All');
                 }}
-                className="inline-flex items-center px-4 py-2 rounded-xl bg-[#E8681C] text-white text-xs font-bold hover:bg-[#D45A12] transition-colors cursor-pointer"
+                className="inline-flex items-center px-4 py-2 rounded-[4px] bg-[#E8681C] text-white text-xs font-bold hover:bg-[#D45A12] transition-colors cursor-pointer"
               >
                 Show All Prompts
               </button>
@@ -149,7 +149,7 @@ export default function PromptsDirectoryClient({
 
           {filteredPacks.length > 0 && (
             <div className="space-y-5">
-              <div className="flex items-end justify-between gap-4 border-b border-black/[0.06] pb-3">
+              <div className="flex items-end justify-between gap-4 pb-2">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#171D2F]">
                     Copy-Paste Prompt Packs
@@ -168,7 +168,7 @@ export default function PromptsDirectoryClient({
                   <Link
                     key={pack.id}
                     href={`/prompts/${pack.slug}/`}
-                    className="group flex flex-col rounded-2xl border border-black/[0.08] bg-white overflow-hidden hover:border-[#E8681C]/50 hover:shadow-[0_12px_32px_rgba(23,29,47,0.08)] transition-all"
+                    className="group flex flex-col rounded-[4px] bg-white shadow-[0_2px_16px_rgba(23,29,47,0.06)] hover:shadow-[0_10px_28px_rgba(23,29,47,0.1)] overflow-hidden transition-all"
                   >
                     <div className="relative aspect-video w-full bg-[#FAF0E1] overflow-hidden">
                       <BlogImage
@@ -196,7 +196,7 @@ export default function PromptsDirectoryClient({
                           {pack.excerpt}
                         </p>
                       </div>
-                      <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between text-xs font-semibold text-[#333C4D]">
+                      <div className="pt-2 flex items-center justify-between text-xs font-semibold text-[#333C4D]">
                         <span>{pack.audience}</span>
                         <span className="inline-flex items-center gap-1 text-[#D95D14] font-bold">
                           Open Pack
@@ -213,7 +213,7 @@ export default function PromptsDirectoryClient({
           {/* Existing Root Prompt Guides (Preserving Indexed URLs) */}
           {filteredGuides.length > 0 && (
             <div className="space-y-5">
-              <div className="flex items-end justify-between gap-4 border-b border-black/[0.06] pb-3">
+              <div className="flex items-end justify-between gap-4 pb-2">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#171D2F]">
                     Prompt Writing &amp; AI Photo Guides
@@ -232,7 +232,7 @@ export default function PromptsDirectoryClient({
                   <Link
                     key={post.id}
                     href={`/${post.slug}/`}
-                    className="group flex flex-col rounded-2xl border border-black/[0.07] bg-white overflow-hidden hover:border-[#E8681C]/40 hover:shadow-md transition-all"
+                    className="group flex flex-col rounded-[4px] bg-white shadow-[0_2px_14px_rgba(23,29,47,0.06)] hover:shadow-[0_8px_24px_rgba(23,29,47,0.1)] overflow-hidden transition-all"
                   >
                     <div className="relative aspect-[16/10] w-full bg-[#FAF0E1] overflow-hidden">
                       <BlogImage
@@ -265,7 +265,7 @@ export default function PromptsDirectoryClient({
           )}
 
           {/* Utility CTA Strip */}
-          <div className="rounded-2xl bg-[#FAF7F2] border border-black/[0.06] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="rounded-[4px] bg-[#FAF6F0] shadow-[0_2px_14px_rgba(23,29,47,0.06)] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <div className="space-y-1.5 max-w-xl">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D95D14]">
                 <Wand2 className="w-3.5 h-3.5" />
@@ -281,14 +281,14 @@ export default function PromptsDirectoryClient({
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/free-prompt-generator-online/"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[4px] bg-[#E8681C] hover:bg-[#D45A12] text-white text-xs font-bold shadow-[0_2px_8px_rgba(232,104,28,0.25)] transition-colors"
               >
                 <span>Prompt Generator</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/tools/"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-black/[0.1] hover:border-[#171D2F] text-[#171D2F] text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[4px] bg-white shadow-[0_2px_10px_rgba(23,29,47,0.07)] hover:text-[#D95D14] text-[#171D2F] text-xs font-bold transition-colors"
               >
                 <span>AI Tools Directory</span>
               </Link>

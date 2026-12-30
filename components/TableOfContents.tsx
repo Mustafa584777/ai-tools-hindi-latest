@@ -21,8 +21,8 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
   };
 
   return (
-    <div className="toc-box not-prose my-5 sm:my-6 bg-[#FAF6F0] rounded-2xl p-4 sm:p-5 transition-all">
-      <div className="flex items-center justify-between pb-2.5 border-b border-black/[0.06]">
+    <div className="toc-box not-prose my-5 sm:my-6 bg-[#FAF6F0] rounded-[4px] shadow-[0_2px_12px_rgba(23,29,47,0.05)] p-4 sm:p-5 transition-all">
+      <div className="flex items-center justify-between pb-2.5">
         <div className="flex items-center gap-2">
           <List className="w-3.5 h-3.5 text-[#D95D14]" />
           <span className="font-bold text-[#171D2F] text-xs sm:text-[13px] tracking-tight">
@@ -32,7 +32,7 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="toc-toggle inline-flex items-center gap-1 text-[11px] font-semibold text-[#4B5565] hover:text-[#171D2F] px-2.5 py-1 rounded-lg bg-white transition-colors cursor-pointer"
+          className="toc-toggle inline-flex items-center gap-1 text-[11px] font-semibold text-[#4B5565] hover:text-[#171D2F] px-2.5 py-1 rounded-[4px] bg-white shadow-[0_1px_4px_rgba(23,29,47,0.06)] transition-colors cursor-pointer"
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Hide Table of Contents' : 'Show Table of Contents'}
         >
